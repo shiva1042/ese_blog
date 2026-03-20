@@ -1,8 +1,8 @@
 /* ── Flashcards Page ── */
 .flashcards-page {
-  max-width: 900px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 0 1rem 3rem;
+  padding: 0 0 3rem;
 }
 
 /* ── Header ── */

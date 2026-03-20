@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hayt Engineering Electromagnetics - ESE Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Electromagnetic Theory</span>
+<h1>Hayt: Engineering Electromagnetics &mdash; Fundamentals</h1>
+<p>Based on <em>Engineering Electromagnetics</em> by William H. Hayt Jr. and John A. Buck. Covers Coulomb's law, Gauss's law applications, electric potential and energy, Laplace/Poisson equations, integral theorems, Faraday's law, displacement current, and plane waves in lossy media.</p>
+
+<h2>1. Coulomb's Law &mdash; Multiple Charges and Continuous Distributions</h2>
+
+<h3>1.1 Point Charges</h3>
+<pre>
+Force on charge Q at position r due to charge Q' at r':
+
+F = QQ' (r &minus; r') / (4&pi;&epsilon;<sub>0</sub> |r &minus; r'|<sup>3</sup>)
+
+For N charges (superposition):
+F = Q &sum;<sub>k=1</sub><sup>N</sup> Q<sub>k</sub>(r &minus; r<sub>k</sub>) / (4&pi;&epsilon;<sub>0</sub> |r &minus; r<sub>k</sub>|<sup>3</sup>)
+
+Electric field: E = F/Q = &sum;<sub>k</sub> Q<sub>k</sub>(r &minus; r<sub>k</sub>) / (4&pi;&epsilon;<sub>0</sub> |r &minus; r<sub>k</sub>|<sup>3</sup>)
+</pre>
+
+<h3>1.2 Continuous Charge Distributions</h3>
+<pre>
+Line charge (&rho;<sub>L</sub> C/m):
+  E = &int; &rho;<sub>L</sub> dl' (r &minus; r') / (4&pi;&epsilon;<sub>0</sub> |r &minus; r'|<sup>3</sup>)
+
+Surface charge (&rho;<sub>S</sub> C/m<sup>2</sup>):
+  E = &int; &rho;<sub>S</sub> dS' (r &minus; r') / (4&pi;&epsilon;<sub>0</sub> |r &minus; r'|<sup>3</sup>)
+
+Volume charge (&rho;<sub>V</sub> C/m<sup>3</sup>):
+  E = &int; &rho;<sub>V</sub> dv' (r &minus; r') / (4&pi;&epsilon;<sub>0</sub> |r &minus; r'|<sup>3</sup>)
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Find the force on a 5 &mu;C charge at (3, 4, 0) due to charges 2 &mu;C at origin and &minus;3 &mu;C at (0, 4, 0).
+    <br><br>
+    F<sub>1</sub> = (5 &times; 2 &times; 10<sup>&minus;12</sup>)(3a&#770;<sub>x</sub> + 4a&#770;<sub>y</sub>) / (4&pi;&epsilon;<sub>0</sub> &times; 25 &times; 5) = 0.719(0.6a&#770;<sub>x</sub> + 0.8a&#770;<sub>y</sub>) mN
+    <br>= 0.431a&#770;<sub>x</sub> + 0.575a&#770;<sub>y</sub> mN
+    <br><br>
+    F<sub>2</sub> = (5 &times; (&minus;3) &times; 10<sup>&minus;12</sup>)(3a&#770;<sub>x</sub>) / (4&pi;&epsilon;<sub>0</sub> &times; 9 &times; 3) = &minus;1.498 a&#770;<sub>x</sub> mN
+    <br><br>
+    F<sub>total</sub> = (0.431 &minus; 1.498)a&#770;<sub>x</sub> + 0.575a&#770;<sub>y</sub> = &minus;1.067a&#770;<sub>x</sub> + 0.575a&#770;<sub>y</sub> mN
+</div>
+
+<h2>2. Gauss's Law Applications</h2>
+
+<h3>2.1 Statement</h3>
+<pre>
+&oint;<sub>S</sub> D &middot; dS = Q<sub>enc</sub>
+
+Differential form: &nabla;&middot;D = &rho;<sub>v</sub>
+
+where D = &epsilon;E (electric flux density)
+</pre>
+
+<h3>2.2 Applications with Symmetry</h3>
+<table>
+    <tr><th>Charge Distribution</th><th>Gaussian Surface</th><th>E field</th></tr>
+    <tr><td>Infinite line charge (&rho;<sub>L</sub>)</td><td>Cylinder (radius &rho;, length L)</td><td>E = &rho;<sub>L</sub>/(2&pi;&epsilon;<sub>0</sub>&rho;) a&#770;<sub>&rho;</sub></td></tr>
+    <tr><td>Infinite sheet charge (&rho;<sub>S</sub>)</td><td>Pillbox</td><td>E = &rho;<sub>S</sub>/(2&epsilon;<sub>0</sub>) a&#770;<sub>n</sub></td></tr>
+    <tr><td>Uniformly charged sphere (Q, radius a)</td><td>Concentric sphere (radius r)</td><td>E = Q/(4&pi;&epsilon;<sub>0</sub>r<sup>2</sup>) a&#770;<sub>r</sub> (r &gt; a)<br>E = Qr/(4&pi;&epsilon;<sub>0</sub>a<sup>3</sup>) a&#770;<sub>r</sub> (r &lt; a)</td></tr>
+    <tr><td>Coaxial cable (&rho;<sub>S</sub> on inner)</td><td>Cylinder between conductors</td><td>E = &rho;<sub>S</sub>a/(&epsilon;<sub>0</sub>&rho;) a&#770;<sub>&rho;</sub> (a &lt; &rho; &lt; b)</td></tr>
+    <tr><td>Conducting sphere (Q, radius a)</td><td>Concentric sphere</td><td>E = Q/(4&pi;&epsilon;<sub>0</sub>r<sup>2</sup>) (r &gt; a), 0 (r &lt; a)</td></tr>
+</table>
+
+<div class="important">
+    <strong>Key Point:</strong> Gauss's law is always true, but it is only useful for calculating E when the charge distribution has sufficient symmetry (planar, cylindrical, or spherical) so that E can be pulled out of the integral.
+</div>
+
+<h2>3. Electric Potential and Energy</h2>
+
+<h3>3.1 Electric Potential</h3>
+<pre>
+V(r) = &minus;&int;<sub>&infin;</sub><sup>r</sup> E &middot; dl
+
+Point charge: V = Q / (4&pi;&epsilon;<sub>0</sub>r)
+
+Potential difference: V<sub>AB</sub> = V<sub>A</sub> &minus; V<sub>B</sub> = &minus;&int;<sub>B</sub><sup>A</sup> E &middot; dl
+
+Relationship: E = &minus;&nabla;V
+</pre>
+
+<h3>3.2 Energy Stored in Electric Field</h3>
+<pre>
+Energy in terms of charges:
+  W<sub>E</sub> = (1/2) &sum;<sub>k</sub> Q<sub>k</sub> V<sub>k</sub>
+
+Energy in terms of field:
+  W<sub>E</sub> = (1/2) &int; D &middot; E dv = (1/2) &int; &epsilon;|E|<sup>2</sup> dv
+
+Energy density: w<sub>E</sub> = (1/2) &epsilon;|E|<sup>2</sup>  (J/m<sup>3</sup>)
+
+Capacitor energy: W = (1/2)CV<sup>2</sup> = Q<sup>2</sup>/(2C)
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Find the energy stored per unit length in a coaxial cable (inner radius a, outer radius b, voltage V<sub>0</sub>).
+    <br><br>
+    E = V<sub>0</sub> / (&rho; ln(b/a)) a&#770;<sub>&rho;</sub>  (between conductors)
+    <br><br>
+    W/L = (1/2)&epsilon; &int;<sub>0</sub><sup>2&pi;</sup> &int;<sub>a</sub><sup>b</sup> V<sub>0</sub><sup>2</sup>/(&rho;<sup>2</sup> ln<sup>2</sup>(b/a)) &rho; d&rho; d&phi;
+    <br>= (&epsilon; &pi; V<sub>0</sub><sup>2</sup>) / ln(b/a)  (equivalently, (1/2)CV<sub>0</sub><sup>2</sup>/L where C/L = 2&pi;&epsilon;/ln(b/a))
+</div>
+
+<h2>4. Laplace and Poisson Equations</h2>
+
+<h3>4.1 Formulations</h3>
+<pre>
+Poisson's equation: &nabla;<sup>2</sup>V = &minus;&rho;<sub>v</sub>/&epsilon;  (charge present)
+Laplace's equation: &nabla;<sup>2</sup>V = 0          (charge-free region)
+</pre>
+
+<h3>4.2 Solutions in Various Geometries</h3>
+<table>
+    <tr><th>Geometry</th><th>Coordinates</th><th>Solution Form</th></tr>
+    <tr><td>Parallel plates</td><td>Cartesian (1D)</td><td>V = Ax + B</td></tr>
+    <tr><td>Coaxial cylinders</td><td>Cylindrical (1D)</td><td>V = A ln(&rho;) + B</td></tr>
+    <tr><td>Concentric spheres</td><td>Spherical (1D)</td><td>V = A/r + B</td></tr>
+    <tr><td>Two-plane wedge</td><td>Cylindrical (&phi; only)</td><td>V = A&phi; + B</td></tr>
+    <tr><td>Conical boundary</td><td>Spherical (&theta; only)</td><td>V = A ln(tan(&theta;/2)) + B</td></tr>
+</table>
+
+<div class="example">
+    <strong>Worked Example:</strong> Find potential between two concentric conducting spheres: inner (r = a, V = V<sub>0</sub>) and outer (r = b, V = 0).
+    <br><br>
+    &nabla;<sup>2</sup>V = (1/r<sup>2</sup>) d/dr(r<sup>2</sup> dV/dr) = 0
+    <br>r<sup>2</sup> dV/dr = A &rArr; V = &minus;A/r + B
+    <br>BC: V(a) = V<sub>0</sub> &rArr; &minus;A/a + B = V<sub>0</sub>
+    <br>BC: V(b) = 0 &rArr; &minus;A/b + B = 0 &rArr; B = A/b
+    <br>A = V<sub>0</sub> / (1/b &minus; 1/a) = V<sub>0</sub>ab/(a &minus; b)
+    <br><br>
+    V(r) = V<sub>0</sub>a(r &minus; b) / (r(a &minus; b))
+    <br>E = &minus;dV/dr = V<sub>0</sub>ab / (r<sup>2</sup>(a &minus; b)) a&#770;<sub>r</sub>
+    <br>C = 4&pi;&epsilon;ab/(b &minus; a)
+</div>
+
+<h2>5. Integral Theorems</h2>
+
+<h3>5.1 Divergence Theorem (Gauss's Theorem)</h3>
+<pre>
+&oint;<sub>S</sub> A &middot; dS = &int;<sub>V</sub> (&nabla;&middot;A) dv
+
+Converts closed surface integral to volume integral.
+Physical: total flux out of volume = total source within volume.
+Used to derive: Gauss's law differential form from integral form.
+</pre>
+
+<h3>5.2 Stokes' Theorem</h3>
+<pre>
+&oint;<sub>C</sub> A &middot; dl = &int;<sub>S</sub> (&nabla;&times;A) &middot; dS
+
+Converts closed line integral to open surface integral.
+Physical: circulation around loop = total curl flux through loop.
+Used to derive: Faraday's law differential form from integral form.
+
+Right-hand rule: thumb in direction of dS, fingers show direction of dl.
+</pre>
+
+<h3>5.3 Vector Identities</h3>
+<pre>
+&nabla;&times;(&nabla;V) = 0            (curl of gradient is zero)
+&nabla;&middot;(&nabla;&times;A) = 0          (divergence of curl is zero)
+&nabla;&times;(&nabla;&times;A) = &nabla;(&nabla;&middot;A) &minus; &nabla;<sup>2</sup>A
+</pre>
+
+<h2>6. Faraday's Law</h2>
+
+<h3>6.1 Transformer EMF and Motional EMF</h3>
+<pre>
+General Faraday's law:
+  EMF = &minus;d&Phi;/dt = &minus;d/dt &int;<sub>S</sub> B &middot; dS
+
+Two contributions:
+
+Transformer EMF (time-varying B, stationary circuit):
+  EMF<sub>trans</sub> = &minus;&int;<sub>S</sub> (&part;B/&part;t) &middot; dS
+
+Motional EMF (moving conductor in static B):
+  EMF<sub>motion</sub> = &oint; (v &times; B) &middot; dl
+
+Combined (moving circuit in time-varying B):
+  EMF = &minus;&int;<sub>S</sub> (&part;B/&part;t) &middot; dS + &oint; (v &times; B) &middot; dl
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> A rectangular loop (sides a and b) moves with velocity v = v<sub>0</sub>a&#770;<sub>x</sub> through a field B = B<sub>0</sub>cos(&beta;x) a&#770;<sub>z</sub>. Find the motional EMF.
+    <br><br>
+    The EMF is generated on the two sides parallel to a&#770;<sub>y</sub> (at x and x + a):
+    <br>EMF = &int; (v &times; B) &middot; dl
+    <br>v &times; B = v<sub>0</sub>a&#770;<sub>x</sub> &times; B<sub>0</sub>cos(&beta;x)a&#770;<sub>z</sub> = &minus;v<sub>0</sub>B<sub>0</sub>cos(&beta;x)a&#770;<sub>y</sub>
+    <br><br>
+    EMF = v<sub>0</sub>B<sub>0</sub>b[cos(&beta;(x+a)) &minus; cos(&beta;x)]
+    <br>= &minus;2v<sub>0</sub>B<sub>0</sub>b sin(&beta;a/2) sin(&beta;x + &beta;a/2)
+</div>
+
+<h2>7. Displacement Current</h2>
+
+<h3>7.1 Maxwell's Correction to Ampere's Law</h3>
+<pre>
+Original Ampere's law: &nabla;&times;H = J  (incomplete)
+Problem: &nabla;&middot;(&nabla;&times;H) = &nabla;&middot;J = 0, but continuity requires &nabla;&middot;J = &minus;&part;&rho;<sub>v</sub>/&part;t
+
+Maxwell's fix: add displacement current density J<sub>d</sub> = &part;D/&part;t
+
+Complete Ampere's law: &nabla;&times;H = J + &part;D/&part;t
+
+Displacement current: I<sub>d</sub> = &int; (&part;D/&part;t) &middot; dS = &epsilon; dV/dt &times; (A/d) = C dV/dt
+
+Physical insight: Displacement current flows through the dielectric of a
+capacitor, completing the current loop that conduction current starts.
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> A parallel plate capacitor (area 100 cm<sup>2</sup>, separation 1 mm, &epsilon;<sub>r</sub> = 4) has voltage V = 100 sin(2&pi; &times; 10<sup>6</sup>t) V. Find the displacement current.
+    <br><br>
+    E = V/d = 10<sup>5</sup> sin(&omega;t) V/m
+    <br>D = &epsilon;E = 4 &times; 8.854 &times; 10<sup>&minus;12</sup> &times; 10<sup>5</sup> sin(&omega;t) = 3.54 &times; 10<sup>&minus;6</sup> sin(&omega;t) C/m<sup>2</sup>
+    <br>&part;D/&part;t = 3.54 &times; 10<sup>&minus;6</sup> &times; 2&pi; &times; 10<sup>6</sup> cos(&omega;t) = 22.24 cos(&omega;t) A/m<sup>2</sup>
+    <br>I<sub>d</sub> = 22.24 &times; 100 &times; 10<sup>&minus;4</sup> cos(&omega;t) = 0.2224 cos(&omega;t) A
+    <br><br>
+    Check: I<sub>d</sub> = C dV/dt = (&epsilon;A/d)(100 &times; 2&pi; &times; 10<sup>6</sup> cos(&omega;t)) = same result.
+</div>
+
+<h2>8. Plane Wave in Lossy Media</h2>
+
+<h3>8.1 Propagation Parameters</h3>
+<pre>
+Complex permittivity: &epsilon;<sub>c</sub> = &epsilon;' &minus; j&epsilon;" where &epsilon;" = &sigma;/&omega;
+Loss tangent: tan&delta; = &epsilon;"/&epsilon;' = &sigma;/(&omega;&epsilon;)
+
+Propagation constant: &gamma; = &alpha; + j&beta;
+
+General formulas:
+  &alpha; = &omega;&radic;(&mu;&epsilon;'/2) [&radic;(1 + tan<sup>2</sup>&delta;) &minus; 1]<sup>1/2</sup>  (Np/m)
+
+  &beta; = &omega;&radic;(&mu;&epsilon;'/2) [&radic;(1 + tan<sup>2</sup>&delta;) + 1]<sup>1/2</sup>  (rad/m)
+</pre>
+
+<h3>8.2 Special Cases</h3>
+<pre>
+Low-loss dielectric (&sigma; &lt;&lt; &omega;&epsilon;, tan&delta; &lt;&lt; 1):
+  &alpha; &asymp; &sigma;&radic;(&mu;/&epsilon;)/2 = &sigma;&eta;/2
+  &beta; &asymp; &omega;&radic;(&mu;&epsilon;)
+  &eta; &asymp; &radic;(&mu;/&epsilon;) (real, same as lossless)
+
+Good conductor (&sigma; &gt;&gt; &omega;&epsilon;, tan&delta; &gt;&gt; 1):
+  &alpha; = &beta; = &radic;(&pi;f&mu;&sigma;)
+  &eta; = (1+j)&radic;(&omega;&mu;/(2&sigma;)) = (1+j)/(&sigma;&delta;)
+  Skin depth: &delta; = 1/&alpha; = 1/&radic;(&pi;f&mu;&sigma;)
+
+  Wave attenuates by factor e = 2.718 per skin depth
+  In dB: 8.686 dB per skin depth
+</pre>
+
+<h3>8.3 Skin Depth Table</h3>
+<table>
+    <tr><th>Material</th><th>&sigma; (S/m)</th><th>&delta; at 60 Hz</th><th>&delta; at 1 MHz</th><th>&delta; at 1 GHz</th></tr>
+    <tr><td>Copper</td><td>5.8 &times; 10<sup>7</sup></td><td>8.53 mm</td><td>66 &mu;m</td><td>2.09 &mu;m</td></tr>
+    <tr><td>Aluminum</td><td>3.5 &times; 10<sup>7</sup></td><td>11.0 mm</td><td>85 &mu;m</td><td>2.69 &mu;m</td></tr>
+    <tr><td>Steel (&mu;<sub>r</sub>=200)</td><td>10<sup>7</sup></td><td>0.46 mm</td><td>3.56 &mu;m</td><td>0.113 &mu;m</td></tr>
+    <tr><td>Sea water</td><td>4</td><td>32.5 m</td><td>0.25 m</td><td>7.96 mm</td></tr>
+</table>
+
+<div class="important">
+    <strong>Key Formula Summary:</strong>
+    <br>Skin depth &delta; = 1/&radic;(&pi;f&mu;&sigma;) for good conductors.
+    <br>At one skin depth: field amplitude reduces to 1/e = 36.8% of surface value.
+    <br>At 5&delta;: amplitude is e<sup>&minus;5</sup> = 0.67%, practically zero. This is the effective penetration depth.
+</div>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> Three charges: 3 &mu;C at (0,0,0), &minus;2 &mu;C at (1,0,0), 4 &mu;C at (0,1,0). Find E at (1,1,0).
+        <br><em>Answer: Sum contributions using superposition. E<sub>1</sub> from 3 &mu;C: distance &radic;2, direction (1,1,0)/&radic;2. E<sub>2</sub> from &minus;2 &mu;C: distance 1, direction (0,1,0). E<sub>3</sub> from 4 &mu;C: distance 1, direction (1,0,0). Compute each magnitude and sum vector components.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> Use Gauss's law to find E at distance r from an infinite sheet with surface charge density &rho;<sub>s</sub> = 10 nC/m<sup>2</sup>.
+        <br><em>Answer: E = &rho;<sub>s</sub>/(2&epsilon;<sub>0</sub>) = 10 &times; 10<sup>&minus;9</sup>/(2 &times; 8.854 &times; 10<sup>&minus;12</sup>) = 564.7 V/m (directed away from sheet). The field is uniform and independent of distance.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> A uniformly charged sphere (radius 5 cm, &rho;<sub>v</sub> = 10<sup>&minus;6</sup> C/m<sup>3</sup>) has total charge Q = ?. Find E at r = 3 cm and r = 10 cm.
+        <br><em>Answer: Q = &rho;<sub>v</sub>(4/3)&pi;a<sup>3</sup> = 10<sup>&minus;6</sup> &times; 5.236 &times; 10<sup>&minus;4</sup> = 0.524 nC. At r = 3 cm (inside): E = &rho;<sub>v</sub>r/(3&epsilon;<sub>0</sub>) = 1130 V/m. At r = 10 cm (outside): E = Q/(4&pi;&epsilon;<sub>0</sub>r<sup>2</sup>) = 471 V/m.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> What is the physical meaning of the divergence theorem?
+        <br><em>Answer: The total outward flux of a vector field through a closed surface equals the integral of the divergence over the enclosed volume. It connects the local source/sink behavior (&nabla;&middot;A) to the global flux behavior (&oint; A &middot; dS).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> A conducting bar moves at 10 m/s through B = 0.5 T. If the bar is 20 cm long, find the motional EMF.
+        <br><em>Answer: EMF = Bvl = 0.5 &times; 10 &times; 0.2 = 1.0 V.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> Calculate the displacement current density in a medium with &epsilon;<sub>r</sub> = 3 if E = 100 cos(10<sup>9</sup>t) V/m.
+        <br><em>Answer: J<sub>d</sub> = &epsilon;&part;E/&part;t = 3 &times; 8.854 &times; 10<sup>&minus;12</sup> &times; (&minus;100 &times; 10<sup>9</sup>) sin(10<sup>9</sup>t) = &minus;2.656 sin(10<sup>9</sup>t) A/m<sup>2</sup>.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> A plane wave at 100 MHz propagates in a medium with &epsilon;<sub>r</sub> = 9, &mu;<sub>r</sub> = 1, &sigma; = 0. Find &beta;, v<sub>p</sub>, and &eta;.
+        <br><em>Answer: &beta; = &omega;&radic;(&mu;&epsilon;) = 2&pi; &times; 10<sup>8</sup> &times; 3/c = 6.283 rad/m. v<sub>p</sub> = c/3 = 10<sup>8</sup> m/s. &eta; = 377/3 = 125.7 &Omega;.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> What is the skin depth in sea water (&sigma; = 4 S/m, &mu;<sub>r</sub> = 1) at 10 kHz?
+        <br><em>Answer: &delta; = 1/&radic;(&pi; &times; 10<sup>4</sup> &times; 4&pi; &times; 10<sup>&minus;7</sup> &times; 4) = 1/&radic;(1.579 &times; 10<sup>&minus;2</sup>) = 7.96 m. This explains why submarines use very low frequency (VLF) for communication.</em>
+    </div>
+</div>
+
+</body>
+</html>

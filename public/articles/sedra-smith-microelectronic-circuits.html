@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sedra &amp; Smith — Microelectronic Circuits | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .quiz-section { background: #f3e5f5; border-left: 4px solid #8e24aa; padding: 1rem; border-radius: 4px; margin: 1rem 0; }
+    details summary { cursor: pointer; font-weight: 600; margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Sedra &amp; Smith &mdash; Microelectronic Circuits: Key Topics for ESE</h1>
+  <div class="article-section-tag">Analog Circuits &mdash; ESE Electronics &amp; Telecom</div>
+
+  <!-- ============================================================ -->
+  <h2>1. MOSFET Small-Signal Model</h2>
+
+  <h3>1.1 Small-Signal Parameters</h3>
+  <p>For a MOSFET operating in saturation (V<sub>DS</sub> &ge; V<sub>GS</sub> &minus; V<sub>th</sub>), the drain current is:</p>
+  <pre><code>I<sub>D</sub> = &frac12; &mu;<sub>n</sub> C<sub>ox</sub> (W/L) (V<sub>GS</sub> &minus; V<sub>th</sub>)<sup>2</sup> (1 + &lambda; V<sub>DS</sub>)</code></pre>
+
+  <p>The key small-signal parameters are:</p>
+  <table>
+    <tr><th>Parameter</th><th>Expression</th><th>Physical Meaning</th></tr>
+    <tr><td>g<sub>m</sub> (transconductance)</td><td>g<sub>m</sub> = 2I<sub>D</sub> / (V<sub>GS</sub> &minus; V<sub>th</sub>) = &radic;(2 &mu;<sub>n</sub> C<sub>ox</sub> (W/L) I<sub>D</sub>)</td><td>Change in i<sub>D</sub> per unit change in v<sub>gs</sub></td></tr>
+    <tr><td>r<sub>o</sub> (output resistance)</td><td>r<sub>o</sub> = V<sub>A</sub> / I<sub>D</sub> = 1 / (&lambda; I<sub>D</sub>)</td><td>Finite slope of output characteristics</td></tr>
+    <tr><td>g<sub>mb</sub> (body transconductance)</td><td>g<sub>mb</sub> = &eta; g<sub>m</sub>, where &eta; = &gamma; / (2&radic;(2&Phi;<sub>F</sub> + V<sub>SB</sub>))</td><td>Effect of body (substrate) voltage on i<sub>D</sub></td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Note:</strong> Typically &eta; ranges from 0.1 to 0.3. The body effect is modelled as a second transconductance g<sub>mb</sub> from the bulk terminal.
+  </div>
+
+  <h3>1.2 Small-Signal Equivalent Circuit</h3>
+  <pre><code>Gate (G) ──┐
+            │  (no gate current in MOSFET)
+           v<sub>gs</sub>
+            │
+Source (S) ─┘
+                    ┌── g<sub>m</sub> v<sub>gs</sub> ──┐
+Drain (D) ─────────┤              ├── r<sub>o</sub> ── Source (S)
+                    └── g<sub>mb</sub> v<sub>bs</sub> ──┘
+
+For body grounded (V<sub>SB</sub> = 0): g<sub>mb</sub> = 0, model simplifies to g<sub>m</sub> v<sub>gs</sub> || r<sub>o</sub></code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> A MOSFET has &mu;<sub>n</sub>C<sub>ox</sub> = 200 &mu;A/V<sup>2</sup>, W/L = 50, I<sub>D</sub> = 0.5 mA, &lambda; = 0.02 V<sup>&minus;1</sup>.<br>
+    g<sub>m</sub> = &radic;(2 &times; 200 &times; 10<sup>&minus;6</sup> &times; 50 &times; 0.5 &times; 10<sup>&minus;3</sup>) = &radic;(10<sup>&minus;5</sup>) = 3.16 mA/V<br>
+    r<sub>o</sub> = 1 / (0.02 &times; 0.5 &times; 10<sup>&minus;3</sup>) = 100 k&Omega;<br>
+    V<sub>ov</sub> = 2I<sub>D</sub>/g<sub>m</sub> = 2 &times; 0.5/3.16 = 0.316 V
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>2. BJT Hybrid-&pi; Model</h2>
+
+  <h3>2.1 Small-Signal Parameters</h3>
+  <table>
+    <tr><th>Parameter</th><th>Formula</th><th>Typical Value</th></tr>
+    <tr><td>g<sub>m</sub></td><td>I<sub>C</sub> / V<sub>T</sub></td><td>40 &times; I<sub>C</sub> (at room temperature, V<sub>T</sub> &asymp; 25 mV)</td></tr>
+    <tr><td>r<sub>&pi;</sub></td><td>&beta; / g<sub>m</sub> = V<sub>T</sub> / I<sub>B</sub></td><td>Typically 1&ndash;10 k&Omega;</td></tr>
+    <tr><td>r<sub>o</sub></td><td>V<sub>A</sub> / I<sub>C</sub></td><td>Typically 50&ndash;200 k&Omega;</td></tr>
+    <tr><td>r<sub>x</sub></td><td>Base spreading resistance</td><td>Typically 50&ndash;200 &Omega;</td></tr>
+  </table>
+
+  <pre><code>Hybrid-&pi; Model:
+
+  B ──[r<sub>x</sub>]──┬── r<sub>&pi;</sub> ──┬── E
+               │         │
+              v<sub>&pi;</sub>   g<sub>m</sub> v<sub>&pi;</sub>   r<sub>o</sub>
+               │         │
+  C ───────────┴─────────┘</code></pre>
+
+  <div class="important">
+    <strong>ESE Key Point:</strong> The voltage gain of a CE amplifier = &minus;g<sub>m</sub>(R<sub>C</sub> || r<sub>o</sub>). Since r<sub>o</sub> &gt;&gt; R<sub>C</sub> typically, A<sub>v</sub> &asymp; &minus;g<sub>m</sub> R<sub>C</sub> = &minus;I<sub>C</sub> R<sub>C</sub> / V<sub>T</sub>.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>3. Current Mirrors</h2>
+
+  <h3>3.1 Basic Current Mirror</h3>
+  <pre><code>         V<sub>DD</sub>
+          │
+      ┌───┴───┐
+      │       │
+    [M1]    [M2]
+      │       │
+    I<sub>REF</sub>    I<sub>OUT</sub>
+      │       │
+     GND     Load
+
+I<sub>OUT</sub> = I<sub>REF</sub> &times; (W/L)<sub>2</sub> / (W/L)<sub>1</sub>
+
+Output resistance: R<sub>out</sub> = r<sub>o2</sub> = V<sub>A</sub> / I<sub>OUT</sub></code></pre>
+
+  <h3>3.2 Cascode Current Mirror</h3>
+  <p>Stacks a cascode transistor on top to boost output resistance:</p>
+  <pre><code>R<sub>out</sub> = g<sub>m2</sub> r<sub>o2</sub> r<sub>o4</sub>    (for MOSFET cascode)
+
+This is approximately g<sub>m</sub> r<sub>o</sub><sup>2</sup>, giving output resistance ~100 M&Omega; or more.</code></pre>
+
+  <h3>3.3 Wilson Current Mirror</h3>
+  <pre><code>Wilson mirror uses 3 transistors to achieve:
+  R<sub>out</sub> &asymp; &beta; r<sub>o</sub> / 2  (BJT version)
+  R<sub>out</sub> &asymp; g<sub>m</sub> r<sub>o</sub><sup>2</sup> / 2  (MOSFET version)
+
+Advantage: High output resistance + better I<sub>OUT</sub>/I<sub>REF</sub> matching than basic mirror.</code></pre>
+
+  <table>
+    <tr><th>Mirror Type</th><th>R<sub>out</sub> (BJT)</th><th>R<sub>out</sub> (MOS)</th><th>Matching Accuracy</th></tr>
+    <tr><td>Basic</td><td>r<sub>o</sub></td><td>r<sub>o</sub></td><td>Moderate</td></tr>
+    <tr><td>Cascode</td><td>&beta; r<sub>o</sub></td><td>g<sub>m</sub> r<sub>o</sub><sup>2</sup></td><td>Good</td></tr>
+    <tr><td>Wilson</td><td>&beta; r<sub>o</sub>/2</td><td>g<sub>m</sub> r<sub>o</sub><sup>2</sup>/2</td><td>Excellent</td></tr>
+  </table>
+
+  <!-- ============================================================ -->
+  <h2>4. Differential Pair</h2>
+
+  <h3>4.1 MOSFET Differential Pair Analysis</h3>
+  <pre><code>Differential gain:   A<sub>d</sub> = g<sub>m</sub> (R<sub>D</sub> || r<sub>o</sub>)
+Common-mode gain:    A<sub>cm</sub> = &minus;R<sub>D</sub> / (2 R<sub>SS</sub>)
+CMRR:                CMRR = A<sub>d</sub> / A<sub>cm</sub> = g<sub>m</sub> R<sub>SS</sub>  (with current source tail)
+                     CMRR (dB) = 20 log<sub>10</sub>(g<sub>m</sub> R<sub>SS</sub>)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> A MOS diff pair has g<sub>m</sub> = 2 mA/V, R<sub>D</sub> = 10 k&Omega;, R<sub>SS</sub> = 500 k&Omega;.<br>
+    A<sub>d</sub> = 2 &times; 10<sup>&minus;3</sup> &times; 10 &times; 10<sup>3</sup> = 20 V/V<br>
+    A<sub>cm</sub> = &minus;10 &times; 10<sup>3</sup> / (2 &times; 500 &times; 10<sup>3</sup>) = &minus;0.01 V/V<br>
+    CMRR = 20 / 0.01 = 2000 = 66 dB
+  </div>
+
+  <h3>4.2 Input Range and Linearity</h3>
+  <p>The differential pair is linear for |v<sub>id</sub>| &le; &radic;(2) V<sub>ov</sub> (MOSFET) or |v<sub>id</sub>| &le; 2V<sub>T</sub> (BJT, &asymp; 52 mV at room temp).</p>
+
+  <!-- ============================================================ -->
+  <h2>5. Frequency Response &amp; Miller Effect</h2>
+
+  <h3>5.1 Miller Effect</h3>
+  <p>A capacitor C<sub>f</sub> connected between input and output of an amplifier with gain &minus;A is equivalent to:</p>
+  <pre><code>Miller input capacitance:   C<sub>in,Miller</sub> = C<sub>f</sub> (1 + A)
+Miller output capacitance:  C<sub>out,Miller</sub> = C<sub>f</sub> (1 + 1/A)
+
+For a CS amplifier with C<sub>gd</sub>:
+  C<sub>in</sub> = C<sub>gs</sub> + C<sub>gd</sub>(1 + g<sub>m</sub> R<sub>D</sub>)
+  Dominant pole: f<sub>H</sub> = 1 / (2&pi; R<sub>sig</sub> C<sub>in</sub>)</code></pre>
+
+  <div class="important">
+    <strong>Key Concept:</strong> The Miller effect multiplies C<sub>gd</sub> (or C<sub>bc</sub> in BJT) by the gain, making it the dominant factor limiting bandwidth. This is why cascode configurations (which reduce voltage gain at the input node) improve bandwidth.
+  </div>
+
+  <h3>5.2 Dominant Pole Approximation</h3>
+  <p>If one pole f<sub>p1</sub> is much lower than all others, the &minus;3 dB bandwidth is simply:</p>
+  <pre><code>f<sub>H</sub> &asymp; f<sub>p1</sub>
+
+GBW = |A<sub>v</sub>| &times; f<sub>H</sub>   (for single-pole roll-off)
+
+Open-circuit time constant method:
+  f<sub>H</sub> &asymp; 1 / (2&pi; &Sigma; R<sub>i</sub> C<sub>i</sub>)
+where R<sub>i</sub> is the resistance seen by capacitor C<sub>i</sub> with all others open.</code></pre>
+
+  <!-- ============================================================ -->
+  <h2>6. Multistage Amplifier Design</h2>
+
+  <h3>6.1 CE&ndash;CB (Cascode) Configuration</h3>
+  <pre><code>Advantages of cascode:
+  - Input stage (CE): provides g<sub>m</sub> (current gain)
+  - Output stage (CB): provides high output resistance
+  - Voltage gain: A<sub>v</sub> &asymp; &minus;g<sub>m</sub> (R<sub>C</sub> || r<sub>o,cascode</sub>)
+  - Bandwidth: Greatly improved (Miller effect reduced)
+  - R<sub>out</sub> &asymp; g<sub>m2</sub> r<sub>o2</sub> r<sub>o1</sub>  (&asymp; &beta; r<sub>o</sub> for BJT)</code></pre>
+
+  <h3>6.2 CE&ndash;CC (Common Emitter &ndash; Common Collector) Cascade</h3>
+  <pre><code>CE stage: provides voltage gain A<sub>v</sub> = &minus;g<sub>m1</sub> (R<sub>C1</sub> || R<sub>in2</sub>)
+CC stage: provides current gain, low output impedance
+  R<sub>out</sub> &asymp; (r<sub>&pi;2</sub> + R<sub>source</sub>) / (&beta;<sub>2</sub> + 1)
+
+Typical use: driving low-impedance loads with high gain.</code></pre>
+
+  <!-- ============================================================ -->
+  <h2>7. Feedback Amplifier Analysis</h2>
+
+  <h3>7.1 Four Feedback Topologies</h3>
+  <table>
+    <tr><th>Topology</th><th>Senses</th><th>Feeds Back</th><th>Stabilises</th><th>Effect on Z<sub>in</sub></th><th>Effect on Z<sub>out</sub></th></tr>
+    <tr><td>Series-Shunt</td><td>Voltage</td><td>Voltage</td><td>A<sub>v</sub></td><td>Increases</td><td>Decreases</td></tr>
+    <tr><td>Series-Series</td><td>Current</td><td>Voltage</td><td>G<sub>m</sub></td><td>Increases</td><td>Increases</td></tr>
+    <tr><td>Shunt-Shunt</td><td>Voltage</td><td>Current</td><td>R<sub>m</sub></td><td>Decreases</td><td>Decreases</td></tr>
+    <tr><td>Shunt-Series</td><td>Current</td><td>Current</td><td>A<sub>i</sub></td><td>Decreases</td><td>Increases</td></tr>
+  </table>
+
+  <h3>7.2 Loop Gain and Return Ratio</h3>
+  <pre><code>Closed-loop gain: A<sub>f</sub> = A / (1 + A&beta;)
+
+Loop gain: T = A&beta;
+
+Desensitivity factor: (1 + T)
+
+Z<sub>in,f</sub> = Z<sub>in</sub> &times; (1 + T)   [series feedback at input]
+Z<sub>in,f</sub> = Z<sub>in</sub> / (1 + T)   [shunt feedback at input]
+Z<sub>out,f</sub> = Z<sub>out</sub> / (1 + T)  [voltage (shunt) sensing at output]
+Z<sub>out,f</sub> = Z<sub>out</sub> &times; (1 + T) [current (series) sensing at output]
+
+Bandwidth extension: BW<sub>f</sub> = BW &times; (1 + T)</code></pre>
+
+  <div class="note">
+    <strong>Note:</strong> The return ratio method (Blackman's formula) is more rigorous for complex feedback networks where identifying A and &beta; separately is difficult.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>8. Class AB Output Stage</h2>
+
+  <h3>8.1 Operating Principle</h3>
+  <p>Class AB biases the output transistors slightly above cut-off to eliminate crossover distortion while maintaining reasonable efficiency.</p>
+
+  <pre><code>Biasing arrangement (V<sub>BE</sub> multiplier):
+
+         V<sub>CC</sub>
+          │
+        [Q<sub>N</sub>]  (NPN)
+          │──── V<sub>out</sub> ──── Load ──── GND
+        [Q<sub>P</sub>]  (PNP)
+          │
+        &minus;V<sub>CC</sub>
+
+Quiescent current: I<sub>Q</sub> is set by V<sub>BE</sub> multiplier bias circuit
+  V<sub>bias</sub> = V<sub>BEN</sub> + |V<sub>BEP</sub>| &asymp; 1.2&ndash;1.4 V
+  I<sub>Q</sub> typically 1&ndash;10 mA (enough to avoid crossover distortion)
+
+Power efficiency: 25% &lt; &eta;<sub>AB</sub> &lt; 78.5%
+  Falls between Class A (&eta;<sub>max</sub> = 25% for resistive load)
+  and Class B (&eta;<sub>max</sub> = &pi;/4 &asymp; 78.5%)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> A Class AB output stage drives a 8 &Omega; speaker with V<sub>CC</sub> = 15 V.<br>
+    Peak output voltage &asymp; V<sub>CC</sub> &minus; V<sub>CE,sat</sub> &asymp; 15 &minus; 0.5 = 14.5 V<br>
+    Maximum output power: P<sub>L</sub> = V<sub>p</sub><sup>2</sup> / (2R<sub>L</sub>) = 14.5<sup>2</sup> / (2 &times; 8) = 13.1 W<br>
+    DC supply power at max output: P<sub>DC</sub> = 2 V<sub>CC</sub> V<sub>p</sub> / (&pi; R<sub>L</sub>) = 2 &times; 15 &times; 14.5 / (&pi; &times; 8) = 17.3 W<br>
+    Efficiency: &eta; = 13.1 / 17.3 = 75.7%
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>9. Practice Quiz</h2>
+  <div class="quiz-section">
+    <p><strong>Q1.</strong> A MOSFET has g<sub>m</sub> = 5 mA/V and r<sub>o</sub> = 50 k&Omega;. What is the intrinsic gain?</p>
+    <details><summary>Answer</summary>A<sub>0</sub> = g<sub>m</sub> r<sub>o</sub> = 5 &times; 10<sup>&minus;3</sup> &times; 50 &times; 10<sup>3</sup> = 250 V/V (or 48 dB).</details>
+
+    <p><strong>Q2.</strong> In a BJT at I<sub>C</sub> = 1 mA with &beta; = 100, find g<sub>m</sub> and r<sub>&pi;</sub>.</p>
+    <details><summary>Answer</summary>g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub> = 1 mA / 25 mV = 40 mA/V. r<sub>&pi;</sub> = &beta;/g<sub>m</sub> = 100/40 = 2.5 k&Omega;.</details>
+
+    <p><strong>Q3.</strong> What is the output resistance of a cascode current mirror with g<sub>m</sub> = 2 mA/V and r<sub>o</sub> = 100 k&Omega;?</p>
+    <details><summary>Answer</summary>R<sub>out</sub> = g<sub>m</sub> r<sub>o</sub><sup>2</sup> = 2 &times; 10<sup>&minus;3</sup> &times; (100 &times; 10<sup>3</sup>)<sup>2</sup> = 20 G&Omega;.</details>
+
+    <p><strong>Q4.</strong> A differential pair has g<sub>m</sub> = 1 mA/V, R<sub>D</sub> = 20 k&Omega;, and a current source tail with R<sub>SS</sub> = 1 M&Omega;. Find CMRR in dB.</p>
+    <details><summary>Answer</summary>CMRR = g<sub>m</sub> R<sub>SS</sub> = 10<sup>&minus;3</sup> &times; 10<sup>6</sup> = 1000. CMRR (dB) = 20 log(1000) = 60 dB.</details>
+
+    <p><strong>Q5.</strong> A CE amplifier has C<sub>gd</sub> = 0.5 pF, C<sub>gs</sub> = 2 pF, g<sub>m</sub> = 5 mA/V, R<sub>D</sub> = 10 k&Omega;, R<sub>sig</sub> = 10 k&Omega;. Find f<sub>H</sub> using Miller.</p>
+    <details><summary>Answer</summary>C<sub>in</sub> = C<sub>gs</sub> + C<sub>gd</sub>(1 + g<sub>m</sub>R<sub>D</sub>) = 2 + 0.5(1 + 50) = 2 + 25.5 = 27.5 pF. f<sub>H</sub> = 1/(2&pi; &times; 10<sup>4</sup> &times; 27.5 &times; 10<sup>&minus;12</sup>) &asymp; 579 kHz.</details>
+
+    <p><strong>Q6.</strong> A series-shunt feedback amplifier has A = 10<sup>4</sup> and &beta; = 0.01. Find the closed-loop gain and desensitivity.</p>
+    <details><summary>Answer</summary>A<sub>f</sub> = 10<sup>4</sup> / (1 + 10<sup>4</sup> &times; 0.01) = 10<sup>4</sup>/101 &asymp; 99 V/V. Desensitivity = 1 + T = 101.</details>
+
+    <p><strong>Q7.</strong> What is the maximum theoretical efficiency of a Class B output stage?</p>
+    <details><summary>Answer</summary>&eta;<sub>max</sub> = &pi;/4 &asymp; 78.5%. This occurs when the output swings to V<sub>CC</sub>.</details>
+
+    <p><strong>Q8.</strong> In a Wilson current mirror, why is matching accuracy better than a basic mirror?</p>
+    <details><summary>Answer</summary>The Wilson mirror uses negative feedback through the third transistor, which forces I<sub>OUT</sub> &asymp; I<sub>REF</sub> regardless of &beta; variations. The error reduces from 2/&beta; (basic) to 2/&beta;<sup>2</sup> (Wilson).</details>
+  </div>
+
+</article>
+</body>
+</html>

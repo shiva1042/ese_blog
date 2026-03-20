@@ -1,9 +1,16 @@
 /* ── Layout ── */
 .main-content {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 2rem 2.5rem;
   min-height: calc(100vh - 140px);
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1.5rem 1rem;
+  }
 }
 
 /* ── Page Transition ── */

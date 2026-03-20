@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Douglas Hall Microprocessor Interfacing - ESE Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Microprocessors &amp; Microcontrollers</span>
+<h1>Douglas Hall: Microprocessor Interfacing &mdash; Practical Guide</h1>
+<p>Based on <em>Microprocessors and Interfacing</em> by Douglas V. Hall. Covers memory-mapped vs port-mapped I/O, address decoding, ADC/DAC interfacing, keyboard/display, stepper motor, RTC interfacing, and bus standards.</p>
+
+<h2>1. Memory-Mapped vs Port-Mapped I/O</h2>
+
+<h3>1.1 Comparison Table</h3>
+<table>
+    <tr><th>Feature</th><th>Memory-Mapped I/O</th><th>Port-Mapped (I/O-Mapped) I/O</th></tr>
+    <tr><td>Address space</td><td>Shared with memory (reduces available memory)</td><td>Separate I/O address space</td></tr>
+    <tr><td>8085 instructions</td><td>All memory instructions (MOV, LDA, STA, etc.)</td><td>IN and OUT only</td></tr>
+    <tr><td>Control signals</td><td>MEMR&#772;, MEMW&#772;</td><td>IOR&#772;, IOW&#772;</td></tr>
+    <tr><td>Address lines</td><td>16-bit (A<sub>0</sub>&ndash;A<sub>15</sub>)</td><td>8-bit (A<sub>0</sub>&ndash;A<sub>7</sub>), duplicated on A<sub>8</sub>&ndash;A<sub>15</sub></td></tr>
+    <tr><td>Max devices</td><td>65536 addresses (shared)</td><td>256 ports</td></tr>
+    <tr><td>ALU operations</td><td>Can perform directly on I/O data</td><td>Must go through accumulator</td></tr>
+    <tr><td>Hardware complexity</td><td>Full 16-bit decoding</td><td>Simpler 8-bit decoding</td></tr>
+    <tr><td>Speed</td><td>Faster (single instruction)</td><td>Two instructions (IN/OUT + process)</td></tr>
+    <tr><td>Used in</td><td>Motorola 68xx, ARM</td><td>Intel 8085, x86</td></tr>
+</table>
+
+<h2>2. Memory Interfacing &mdash; Address Decoding</h2>
+
+<h3>2.1 Address Decoding with 74138 (3-to-8 Decoder)</h3>
+<pre>
+74138 has 3 select inputs (A, B, C) and 3 enable inputs (G1, G2A&#772;, G2B&#772;)
+8 active-low outputs: Y0&#772; to Y7&#772;
+
+Memory Map Example (2K blocks using 74138):
+  A15-A13 &rarr; C, B, A inputs of 74138
+  A12-A0 &rarr; address within 2K block (13 address bits = 8192 bytes)
+
+  Y0&#772; (000): 0000H &ndash; 1FFFH  &rarr; ROM (2764 EPROM, 8K)
+  Y1&#772; (001): 2000H &ndash; 3FFFH  &rarr; ROM
+  Y2&#772; (010): 4000H &ndash; 5FFFH  &rarr; RAM (6264, 8K)
+  Y3&#772; (011): 6000H &ndash; 7FFFH  &rarr; RAM
+  Y4&#772; (100): 8000H &ndash; 9FFFH  &rarr; I/O devices
+  ...
+
+Connections:
+  A15 &rarr; C,  A14 &rarr; B,  A13 &rarr; A
+  G1 &rarr; +5V,  G2A&#772; &rarr; GND,  G2B&#772; &rarr; GND (always enabled)
+  Y0&#772; &rarr; CE&#772; of first ROM
+  Y2&#772; &rarr; CE&#772; of first RAM
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Design address decoding for a 4K EPROM at 0000H&ndash;0FFFH and 2K RAM at 8000H&ndash;87FFH.
+    <br><br>
+    EPROM (4K = 2<sup>12</sup>): needs A<sub>11</sub>&ndash;A<sub>0</sub>. Decode A<sub>15</sub>&ndash;A<sub>12</sub> = 0000.
+    <br>CE&#772; = A<sub>15</sub> OR A<sub>14</sub> OR A<sub>13</sub> OR A<sub>12</sub> (active when all are 0)
+    <br>Use NAND gate: CE&#772; = (A<sub>15</sub>' &middot; A<sub>14</sub>' &middot; A<sub>13</sub>' &middot; A<sub>12</sub>')'  or use 74138.
+    <br><br>
+    RAM (2K = 2<sup>11</sup>): needs A<sub>10</sub>&ndash;A<sub>0</sub>. Decode A<sub>15</sub>&ndash;A<sub>11</sub> = 10000.
+    <br>CE&#772; active when A<sub>15</sub>=1, A<sub>14</sub>=0, A<sub>13</sub>=0, A<sub>12</sub>=0, A<sub>11</sub>=0.
+</div>
+
+<h2>3. ADC Interfacing</h2>
+
+<h3>3.1 ADC 0804 (8-bit, Successive Approximation)</h3>
+<pre>
+ADC 0804 Pinout (key signals):
+  V<sub>in+</sub>, V<sub>in&minus;</sub>: Differential analog input
+  CS&#772;:    Chip Select
+  WR&#772;:    Write (start conversion on rising edge)
+  RD&#772;:    Read (enable data output)
+  INTR&#772;:  End of conversion (low when done)
+  CLK:   Clock input or use internal RC (CLK IN + CLK R)
+  D0&ndash;D7: Digital output
+
+Resolution: V<sub>ref</sub>/2<sup>n</sup> = 5V/256 = 19.53 mV per step
+
+Interface to 8085:
+  CS&#772; &rarr; decoded address line
+  WR&#772; &rarr; IOW&#772;
+  RD&#772; &rarr; IOR&#772;
+  INTR&#772; &rarr; status bit or interrupt input
+
+Software (polling):
+  OUT ADC_PORT        ; Start conversion (WR&#772; pulse)
+WAIT: IN STATUS_PORT
+  ANI 01H             ; Check INTR&#772; bit
+  JNZ WAIT            ; Wait until conversion complete
+  IN ADC_PORT         ; Read converted data
+</pre>
+
+<h3>3.2 ADC 0809 (8-channel, 8-bit Multiplexed)</h3>
+<pre>
+Features: 8 analog inputs (IN0&ndash;IN7), 3-bit channel select (A, B, C)
+No internal clock &mdash; requires external clock (~640 kHz)
+Conversion time: ~100 &mu;s
+
+Channel selection: Write channel address to ADD A, B, C pins
+ALE: Latches channel address
+Start: ALE + Start pulse initiates conversion
+EOC: End of conversion output (high when done)
+OE: Output enable to read data
+</pre>
+
+<h2>4. DAC Interfacing</h2>
+
+<h3>4.1 DAC 0808 (8-bit Current Output)</h3>
+<pre>
+DAC 0808 converts 8-bit digital input to proportional output current:
+
+I<sub>out</sub> = V<sub>ref</sub>/(R &times; 256) &times; Digital Input
+
+For V<sub>ref</sub> = 5V, R = 5 k&Omega;:
+  Full-scale current = 5/(5000 &times; 256) &times; 255 = 0.996 mA
+
+Output is current &mdash; use op-amp (741) for current-to-voltage conversion:
+  V<sub>out</sub> = &minus;I<sub>out</sub> &times; R<sub>f</sub>
+
+Interface to 8085:
+  D0&ndash;D7 &rarr; data bus through latch (e.g., 74LS373)
+  Latch enabled by decoded address + IOW&#772;
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Generate a staircase waveform using DAC 0808.
+    <br><br>
+    <pre>
+        MVI A, 00H        ; Start from 0
+STAIR:  OUT DAC_PORT       ; Output to DAC
+        CALL DELAY         ; Wait for step duration
+        INR A              ; Increment step
+        JNZ STAIR          ; Loop through 0&ndash;255
+        JMP STAIR          ; Repeat from 0 (auto-wraps)
+    </pre>
+    Step size = V<sub>ref</sub>/256 = 19.53 mV (for 5V reference)
+    <br>Period = 256 &times; delay time
+</div>
+
+<h2>5. Keyboard Matrix Scanning</h2>
+
+<h3>5.1 Matrix Keyboard (4&times;4 = 16 keys)</h3>
+<pre>
+Configuration:
+  4 rows (R0&ndash;R3) connected to input port
+  4 columns (C0&ndash;C3) connected to output port
+  Key press connects one row to one column
+
+Scanning Algorithm:
+1. Ground one column at a time (output 0 on one column)
+2. Read all rows
+3. If any row is 0, key at that row-column intersection is pressed
+4. Move to next column
+5. Debounce: wait 10&ndash;20 ms, re-read to confirm
+
+Key code = (column number &times; 4) + row number
+
+Software:
+  MVI B, FEH         ; Column scan pattern (11111110)
+  MVI C, 00H         ; Column counter
+SCAN: MOV A, B
+  OUT COL_PORT        ; Drive one column low
+  IN ROW_PORT         ; Read rows
+  CPI FFH             ; All rows high?
+  JNZ FOUND           ; If not, key found
+  RLC                 ; Shift to next column (rotate left)
+  MOV B, A
+  INR C               ; Next column
+  MOV A, C
+  CPI 04H
+  JNZ SCAN            ; Scan all 4 columns
+  JMP SCAN            ; No key pressed, rescan
+FOUND: ; Decode row and compute key code
+</pre>
+
+<h2>6. Seven-Segment Display Multiplexing</h2>
+
+<h3>6.1 Multiplexed Display Circuit</h3>
+<pre>
+For 4-digit display:
+  - Common segment lines (a&ndash;g, dp) driven by one output port
+  - Individual digit enables (4 lines) driven by another port
+  - Only one digit lit at a time, but scanned fast (&gt;50 Hz per digit)
+
+Segment encoding (common anode, active low):
+  0 = C0H, 1 = F9H, 2 = A4H, 3 = B0H
+  4 = 99H, 5 = 92H, 6 = 82H, 7 = F8H
+  8 = 80H, 9 = 90H, A = 88H, b = 83H
+
+Refresh rate: 4 digits &times; 200 Hz = 800 Hz scanning rate
+Duty cycle per digit: 25% (brightness reduced, increase LED current by 4&times;)
+
+Software:
+  MVI C, 04H          ; 4 digits
+  LXI H, DIGIT_BUF    ; Buffer with 4 digit values
+  MVI B, 01H          ; Digit select (bit 0)
+DISP: MOV A, M
+  OUT SEG_PORT         ; Output segment data
+  MOV A, B
+  OUT DIG_PORT         ; Enable digit
+  CALL SHORT_DELAY     ; ~2.5 ms
+  MOV A, B
+  RLC
+  MOV B, A
+  INX H
+  DCR C
+  JNZ DISP
+</pre>
+
+<h2>7. Stepper Motor Interfacing</h2>
+
+<h3>7.1 Stepper Motor Drive Sequences</h3>
+<table>
+    <tr><th>Step</th><th>Full-Step (One Phase)</th><th>Full-Step (Two Phase)</th><th>Half-Step</th></tr>
+    <tr><td>1</td><td>1000 (08H)</td><td>1010 (0AH)</td><td>1000</td></tr>
+    <tr><td>2</td><td>0100 (04H)</td><td>0110 (06H)</td><td>1010</td></tr>
+    <tr><td>3</td><td>0010 (02H)</td><td>0101 (05H)</td><td>0010</td></tr>
+    <tr><td>4</td><td>0001 (01H)</td><td>1001 (09H)</td><td>0110</td></tr>
+    <tr><td>5</td><td colspan="2">(repeat from step 1)</td><td>0100</td></tr>
+    <tr><td>6</td><td colspan="2"></td><td>0101</td></tr>
+    <tr><td>7</td><td colspan="2"></td><td>0001</td></tr>
+    <tr><td>8</td><td colspan="2"></td><td>1001</td></tr>
+</table>
+
+<pre>
+; Full-step clockwise rotation (one-phase-on)
+STEP_TABLE: DB 08H, 04H, 02H, 01H
+
+        LXI H, STEP_TABLE
+        MVI C, 04H       ; 4 steps per revolution cycle
+ROTATE: MOV A, M
+        OUT MOTOR_PORT    ; Drive stepper coils
+        CALL DELAY        ; Speed control (delay between steps)
+        INX H
+        DCR C
+        JNZ ROTATE
+        JMP START         ; Repeat for continuous rotation
+
+Step angle = 360&deg; / (number of steps per revolution)
+  Typical: 1.8&deg;/step &rarr; 200 steps/revolution
+  Speed (RPM) = 60 / (steps_per_rev &times; step_delay_seconds)
+</pre>
+
+<h2>8. Real-Time Clock and Bus Standards</h2>
+
+<h3>8.1 RTC Interfacing (DS1307 Example)</h3>
+<pre>
+DS1307 RTC:
+  Interface: I2C (SDA, SCL)
+  Registers: seconds, minutes, hours, day, date, month, year
+  Backup: 3V lithium battery maintains time
+  Address: 68H (7-bit I2C address)
+
+Registers (BCD format):
+  00H: Seconds (0&ndash;59), bit 7 = Clock Halt
+  01H: Minutes (0&ndash;59)
+  02H: Hours (1&ndash;12 or 0&ndash;23), bit 6 = 12/24 mode
+  03H: Day (1&ndash;7)
+  04H: Date (1&ndash;31)
+  05H: Month (1&ndash;12)
+  06H: Year (0&ndash;99)
+  07H: Control (SQW output configuration)
+</pre>
+
+<h3>8.2 Bus Standards</h3>
+<table>
+    <tr><th>Feature</th><th>ISA Bus</th><th>PCI Bus</th></tr>
+    <tr><td>Data width</td><td>8/16-bit</td><td>32/64-bit</td></tr>
+    <tr><td>Clock speed</td><td>8 MHz</td><td>33/66 MHz</td></tr>
+    <tr><td>Max throughput</td><td>16 MB/s</td><td>133/533 MB/s</td></tr>
+    <tr><td>Bus mastering</td><td>Limited</td><td>Full support</td></tr>
+    <tr><td>Plug and Play</td><td>No (jumper settings)</td><td>Yes (auto-configuration)</td></tr>
+    <tr><td>Interrupt sharing</td><td>No (dedicated IRQ per device)</td><td>Yes (shared, level-triggered)</td></tr>
+    <tr><td>Address/data</td><td>Separate</td><td>Multiplexed (AD lines)</td></tr>
+    <tr><td>Configuration</td><td>Manual (I/O, IRQ, DMA)</td><td>Configuration space (256 bytes)</td></tr>
+</table>
+
+<div class="note">
+    <strong>Note:</strong> ISA was the standard expansion bus for IBM PC/AT systems. PCI replaced ISA and later evolved into PCI Express (PCIe) which uses serial point-to-point links with lane aggregation (x1, x4, x8, x16).
+</div>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> In port-mapped I/O on the 8085, what is the maximum number of I/O ports available?
+        <br><em>Answer: 256 input ports and 256 output ports (8-bit address, A<sub>0</sub>&ndash;A<sub>7</sub>). Total 512 ports (256 unique addresses, but IN and OUT use separate control signals).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> A 74138 decoder with A<sub>15</sub>, A<sub>14</sub>, A<sub>13</sub> as select inputs generates chip selects for 8K blocks. What is the address range for output Y5&#772;?
+        <br><em>Answer: Y5 is selected when CBA = 101. Address range: A000H to BFFFH (A<sub>15</sub>A<sub>14</sub>A<sub>13</sub> = 101, remaining 13 bits = 0000H to 1FFFH).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> ADC 0804 with V<sub>ref</sub>/2 = 1.28V. What is the step size and output for 2.0V input?
+        <br><em>Answer: V<sub>ref</sub> = 2.56V. Step size = 2.56/256 = 10 mV. Output for 2.0V = 2000/10 = 200 = C8H.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> A DAC 0808 with 10 k&Omega; feedback resistor and V<sub>ref</sub> = 10V reference. What is V<sub>out</sub> for digital input FFH?
+        <br><em>Answer: I<sub>out</sub> = (10/R<sub>ref</sub>) &times; (255/256) &asymp; 0.996 mA. V<sub>out</sub> = I<sub>out</sub> &times; R<sub>f</sub> = 0.996 &times; 10 = 9.96V.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> In a 4&times;4 keyboard matrix, key at row 2, column 3 is pressed. What is the key code?
+        <br><em>Answer: Key code = column &times; 4 + row = 3 &times; 4 + 2 = 14.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> Why must multiplexed 7-segment displays be refreshed at greater than 50 Hz per digit?
+        <br><em>Answer: Below 50 Hz, the human eye perceives flicker. At 50+ Hz per digit, persistence of vision makes the display appear continuously lit. For 6 digits at 50 Hz each, total scan rate = 300 Hz.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> A stepper motor has 1.8&deg; step angle. How many steps for one complete revolution, and what is the RPM at 500 steps/second?
+        <br><em>Answer: Steps/revolution = 360/1.8 = 200. RPM = (500/200) &times; 60 = 150 RPM.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> What is the maximum data throughput of a 32-bit PCI bus running at 33 MHz?
+        <br><em>Answer: 32 bits &times; 33 MHz = 1056 Mbit/s = 132 MB/s (typically quoted as 133 MB/s).</em>
+    </div>
+</div>
+
+</body>
+</html>

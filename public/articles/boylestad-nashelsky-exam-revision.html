@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boylestad &amp; Nashelsky — Exam Revision Guide | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .quiz-section { background: #f3e5f5; border-left: 4px solid #8e24aa; padding: 1rem; border-radius: 4px; margin: 1rem 0; }
+    details summary { cursor: pointer; font-weight: 600; margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Boylestad &amp; Nashelsky &mdash; Electronic Devices &amp; Circuit Theory: Exam Revision</h1>
+  <div class="article-section-tag">Analog Circuits &mdash; ESE Electronics &amp; Telecom</div>
+
+  <!-- ============================================================ -->
+  <h2>1. DC Load Line and Q-Point</h2>
+
+  <h3>1.1 Load Line Equation</h3>
+  <pre><code>For a CE configuration with R<sub>C</sub> and R<sub>E</sub>:
+
+KVL: V<sub>CC</sub> = I<sub>C</sub> R<sub>C</sub> + V<sub>CE</sub> + I<sub>E</sub> R<sub>E</sub>
+
+Since I<sub>C</sub> &asymp; I<sub>E</sub>:
+  V<sub>CE</sub> = V<sub>CC</sub> &minus; I<sub>C</sub>(R<sub>C</sub> + R<sub>E</sub>)
+
+This is the DC load line equation (linear on I<sub>C</sub> vs V<sub>CE</sub> axes).
+
+x-intercept: V<sub>CE</sub> = V<sub>CC</sub>  (when I<sub>C</sub> = 0, cutoff)
+y-intercept: I<sub>C</sub> = V<sub>CC</sub>/(R<sub>C</sub> + R<sub>E</sub>)  (when V<sub>CE</sub> = 0, saturation)</code></pre>
+
+  <h3>1.2 Optimum Q-Point</h3>
+  <pre><code>For maximum symmetric swing:
+  V<sub>CEQ</sub> = V<sub>CC</sub> / 2    (midpoint of load line)
+  I<sub>CQ</sub> = V<sub>CC</sub> / (2(R<sub>C</sub> + R<sub>E</sub>))
+
+Maximum undistorted output swing:
+  V<sub>pp(max)</sub> = 2 &times; min(V<sub>CEQ</sub> &minus; V<sub>CE,sat</sub>, I<sub>CQ</sub> R<sub>C</sub>)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> V<sub>CC</sub> = 20 V, R<sub>C</sub> = 4 k&Omega;, R<sub>E</sub> = 1 k&Omega;.<br>
+    Load line: V<sub>CE</sub> = 20 &minus; I<sub>C</sub> &times; 5 k<br>
+    x-intercept: V<sub>CE</sub> = 20 V<br>
+    y-intercept: I<sub>C</sub> = 20/5k = 4 mA<br>
+    Optimum Q-point: V<sub>CEQ</sub> = 10 V, I<sub>CQ</sub> = 2 mA
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>2. Bias Stability Factor</h2>
+
+  <h3>2.1 Definition and Significance</h3>
+  <pre><code>The stability factor S quantifies how sensitive I<sub>C</sub> is to changes in I<sub>CO</sub> (leakage current):
+
+  S = &Delta;I<sub>C</sub> / &Delta;I<sub>CO</sub>
+
+Since I<sub>CO</sub> doubles for every 10&deg;C rise, a large S means the Q-point
+shifts significantly with temperature.
+
+Ideal: S = 1  (I<sub>C</sub> independent of I<sub>CO</sub>)
+Worst: S = &beta; + 1  (I<sub>C</sub> fully dependent on I<sub>CO</sub>)</code></pre>
+
+  <h3>2.2 Stability Factors for All BJT Biasing Configurations</h3>
+  <table>
+    <tr><th>Configuration</th><th>Stability Factor S</th><th>Typical Value (&beta;=100)</th><th>Rating</th></tr>
+    <tr><td>Fixed bias</td><td>S = &beta; + 1</td><td>101</td><td>Poor</td></tr>
+    <tr><td>Emitter-stabilised</td><td>S = (&beta;+1)(1+R<sub>B</sub>/R<sub>E</sub>) / (&beta;+1+R<sub>B</sub>/R<sub>E</sub>)</td><td>~11 (R<sub>B</sub>/R<sub>E</sub>=10)</td><td>Good</td></tr>
+    <tr><td>Collector feedback</td><td>S = (&beta;+1) / (1+&beta;R<sub>C</sub>/R<sub>B</sub>)</td><td>~34 (R<sub>C</sub>/R<sub>B</sub>=0.02)</td><td>Moderate</td></tr>
+    <tr><td>Voltage divider</td><td>S = (&beta;+1)(1+R<sub>Th</sub>/R<sub>E</sub>) / (&beta;+1+R<sub>Th</sub>/R<sub>E</sub>)</td><td>~6 (R<sub>Th</sub>/R<sub>E</sub>=5)</td><td>Excellent</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Design Rule:</strong> For good thermal stability, choose biasing components such that S &le; 10. This typically requires R<sub>Th</sub>/R<sub>E</sub> &le; 10 in voltage divider bias, meaning R<sub>Th</sub> &lt;&lt; &beta;R<sub>E</sub>.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>3. FET Biasing</h2>
+
+  <h3>3.1 JFET Self-Bias</h3>
+  <pre><code>         V<sub>DD</sub>
+          │
+        [R<sub>D</sub>]
+          │
+     D ───┘
+     │
+     G ──[R<sub>G</sub>]── GND
+     │
+     S
+     │
+    [R<sub>S</sub>]
+     │
+    GND
+
+Since I<sub>G</sub> = 0: V<sub>GS</sub> = &minus;I<sub>D</sub> R<sub>S</sub>
+
+Bias line: I<sub>D</sub> = &minus;V<sub>GS</sub> / R<sub>S</sub>  (straight line through origin)
+
+Q-point: intersection of bias line with Shockley equation:
+  I<sub>D</sub> = I<sub>DSS</sub> (1 &minus; V<sub>GS</sub>/V<sub>P</sub>)<sup>2</sup>
+
+Graphical solution: Plot both equations, find intersection.</code></pre>
+
+  <h3>3.2 JFET Voltage Divider Bias</h3>
+  <pre><code>V<sub>GG</sub> = V<sub>DD</sub> R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>)
+
+V<sub>GS</sub> = V<sub>GG</sub> &minus; I<sub>D</sub> R<sub>S</sub>
+
+Bias line: I<sub>D</sub> = (V<sub>GG</sub> &minus; V<sub>GS</sub>) / R<sub>S</sub>
+
+This allows V<sub>GS</sub> to be set closer to mid-point of pinch-off curve,
+improving Q-point stability compared to self-bias.</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> JFET with I<sub>DSS</sub> = 10 mA, V<sub>P</sub> = &minus;4 V, R<sub>S</sub> = 500 &Omega;.<br>
+    Bias line: I<sub>D</sub> = &minus;V<sub>GS</sub>/0.5 k (passes through origin with slope &minus;2 mA/V)<br>
+    Try V<sub>GS</sub> = &minus;2 V: I<sub>D</sub> = 10(1 &minus; (&minus;2)/(&minus;4))<sup>2</sup> = 10(0.5)<sup>2</sup> = 2.5 mA<br>
+    From bias line: I<sub>D</sub> = 2/0.5 = 4 mA (no match)<br>
+    Try V<sub>GS</sub> = &minus;1.5 V: I<sub>D</sub> = 10(1 &minus; 0.375)<sup>2</sup> = 10(0.625)<sup>2</sup> = 3.91 mA<br>
+    From bias line: I<sub>D</sub> = 1.5/0.5 = 3 mA (no match)<br>
+    Solving iteratively or graphically: V<sub>GS</sub> &asymp; &minus;1.7 V, I<sub>D</sub> &asymp; 3.4 mA
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>4. Small-Signal Analysis Shortcuts</h2>
+
+  <h3>4.1 Quick Gain Formulas</h3>
+  <table>
+    <tr><th>Configuration</th><th>A<sub>v</sub></th><th>Z<sub>in</sub></th><th>Z<sub>out</sub></th></tr>
+    <tr><td>CE (bypassed R<sub>E</sub>)</td><td>&minus;g<sub>m</sub>(R<sub>C</sub> || R<sub>L</sub>)</td><td>R<sub>B</sub> || r<sub>&pi;</sub></td><td>R<sub>C</sub></td></tr>
+    <tr><td>CE (unbypassed R<sub>E</sub>)</td><td>&minus;(R<sub>C</sub> || R<sub>L</sub>)/(r<sub>e</sub> + R<sub>E</sub>)</td><td>R<sub>B</sub> || (&beta;(r<sub>e</sub>+R<sub>E</sub>))</td><td>R<sub>C</sub></td></tr>
+    <tr><td>CB</td><td>g<sub>m</sub>(R<sub>C</sub> || R<sub>L</sub>)</td><td>r<sub>e</sub> = V<sub>T</sub>/I<sub>E</sub></td><td>R<sub>C</sub></td></tr>
+    <tr><td>CC (Emitter follower)</td><td>&asymp; 1</td><td>R<sub>B</sub> || (&beta;(r<sub>e</sub>+R<sub>E</sub>||R<sub>L</sub>))</td><td>r<sub>e</sub> + R<sub>B</sub>/&beta;</td></tr>
+    <tr><td>CS (MOSFET)</td><td>&minus;g<sub>m</sub>(R<sub>D</sub> || R<sub>L</sub>)</td><td>R<sub>G</sub> (very high)</td><td>R<sub>D</sub></td></tr>
+    <tr><td>CD (Source follower)</td><td>g<sub>m</sub>(R<sub>S</sub>||R<sub>L</sub>)/(1+g<sub>m</sub>(R<sub>S</sub>||R<sub>L</sub>))</td><td>R<sub>G</sub></td><td>1/g<sub>m</sub> || R<sub>S</sub></td></tr>
+    <tr><td>CG</td><td>g<sub>m</sub>(R<sub>D</sub> || R<sub>L</sub>)</td><td>1/g<sub>m</sub> || R<sub>S</sub></td><td>R<sub>D</sub></td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Memory Aid:</strong> r<sub>e</sub> = V<sub>T</sub>/I<sub>E</sub> &asymp; 26 mV / I<sub>E</sub>(mA) at room temperature. For I<sub>E</sub> = 1 mA, r<sub>e</sub> = 26 &Omega;. This is the key parameter in all BJT small-signal calculations.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>5. Frequency Response</h2>
+
+  <h3>5.1 Low-Frequency Analysis (f<sub>L</sub> Determination)</h3>
+  <pre><code>Three coupling/bypass capacitors set the low-frequency cutoff:
+
+Input coupling capacitor C<sub>1</sub>:
+  f<sub>L1</sub> = 1 / (2&pi; (R<sub>sig</sub> + R<sub>in</sub>) C<sub>1</sub>)
+
+Output coupling capacitor C<sub>2</sub>:
+  f<sub>L2</sub> = 1 / (2&pi; (R<sub>out</sub> + R<sub>L</sub>) C<sub>2</sub>)
+
+Bypass capacitor C<sub>E</sub>:
+  f<sub>LE</sub> = 1 / (2&pi; R<sub>E,eq</sub> C<sub>E</sub>)
+  where R<sub>E,eq</sub> = R<sub>E</sub> || (r<sub>e</sub> + R<sub>B</sub>/(&beta;+1))
+
+Dominant low-frequency pole: f<sub>L</sub> &asymp; max(f<sub>L1</sub>, f<sub>L2</sub>, f<sub>LE</sub>)
+Usually f<sub>LE</sub> dominates because R<sub>E,eq</sub> is smallest.</code></pre>
+
+  <h3>5.2 High-Frequency Analysis (f<sub>H</sub> Determination)</h3>
+  <pre><code>BJT high-frequency model includes:
+  C<sub>&pi;</sub> (base-emitter capacitance): ~10&ndash;50 pF
+  C<sub>&mu;</sub> (base-collector capacitance): ~1&ndash;5 pF
+
+Unity gain frequency: f<sub>T</sub> = g<sub>m</sub> / (2&pi;(C<sub>&pi;</sub> + C<sub>&mu;</sub>))
+
+For CE amplifier (Miller approximation):
+  C<sub>in</sub> = C<sub>&pi;</sub> + C<sub>&mu;</sub>(1 + g<sub>m</sub>R'<sub>L</sub>)   [Miller input]
+  C<sub>out</sub> = C<sub>&mu;</sub>(1 + 1/(g<sub>m</sub>R'<sub>L</sub>))       [Miller output]
+
+  f<sub>H</sub> &asymp; 1 / (2&pi; R'<sub>sig</sub> C<sub>in</sub>)
+  where R'<sub>sig</sub> = R<sub>sig</sub> || R<sub>B</sub> || r<sub>&pi;</sub></code></pre>
+
+  <!-- ============================================================ -->
+  <h2>6. Miller Capacitance</h2>
+
+  <pre><code>Miller's Theorem:
+A feedback impedance Z<sub>f</sub> between input and output of an amplifier
+with gain A<sub>v</sub> can be replaced by:
+
+  Z<sub>1</sub> = Z<sub>f</sub> / (1 &minus; A<sub>v</sub>)   (at input)
+  Z<sub>2</sub> = Z<sub>f</sub> / (1 &minus; 1/A<sub>v</sub>) (at output)
+
+For a capacitor C<sub>f</sub> (Z<sub>f</sub> = 1/j&omega;C<sub>f</sub>) with gain A<sub>v</sub> = &minus;|A<sub>v</sub>|:
+
+  C<sub>M</sub> = C<sub>f</sub>(1 + |A<sub>v</sub>|)       [Miller input capacitance]
+  C<sub>M,out</sub> = C<sub>f</sub>(1 + 1/|A<sub>v</sub>|)  [Miller output capacitance, &asymp; C<sub>f</sub> for large gain]
+
+For BJT CE amplifier:
+  C<sub>M</sub> = C<sub>bc</sub>(1 + |A<sub>v</sub>|) = C<sub>&mu;</sub>(1 + g<sub>m</sub>R'<sub>L</sub>)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> A CE amplifier has C<sub>&mu;</sub> = 2 pF, C<sub>&pi;</sub> = 20 pF, g<sub>m</sub> = 40 mA/V, R<sub>C</sub> = 5 k&Omega;, R<sub>sig</sub> = 1 k&Omega;, r<sub>&pi;</sub> = 2.5 k&Omega;.<br>
+    |A<sub>v</sub>| = g<sub>m</sub> R<sub>C</sub> = 40 &times; 5 = 200<br>
+    C<sub>M</sub> = 2(1 + 200) = 402 pF<br>
+    C<sub>in,total</sub> = C<sub>&pi;</sub> + C<sub>M</sub> = 20 + 402 = 422 pF<br>
+    R'<sub>sig</sub> = R<sub>sig</sub> || r<sub>&pi;</sub> = 1k || 2.5k = 714 &Omega;<br>
+    f<sub>H</sub> = 1/(2&pi; &times; 714 &times; 422 &times; 10<sup>&minus;12</sup>) = 528 kHz<br>
+    Note: Without Miller effect, f<sub>H</sub> would be much higher!
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>7. High-Frequency Hybrid-&pi; Equivalent</h2>
+
+  <pre><code>Complete high-frequency BJT hybrid-&pi; model:
+
+  B ──[r<sub>x</sub>]──┬──── C<sub>&pi;</sub> ────┬── E
+               │              │
+              r<sub>&pi;</sub>     g<sub>m</sub>v<sub>&pi;</sub>    r<sub>o</sub>
+               │              │
+  C ───────────┼── C<sub>&mu;</sub> ───────┤
+               │              │
+               └──────────────┘
+
+Key relationships:
+  f<sub>T</sub> = g<sub>m</sub> / (2&pi;(C<sub>&pi;</sub> + C<sub>&mu;</sub>))        [unity-gain bandwidth]
+  f<sub>&beta;</sub> = f<sub>T</sub> / &beta;                        [&beta;-cutoff frequency]
+  |h<sub>fe</sub>| = f<sub>T</sub> / f  (for f &gt; f<sub>&beta;</sub>)    [current gain rolls off at 20 dB/dec]
+
+GBW product:
+  GBW = |A<sub>v</sub>| &times; f<sub>H</sub> = g<sub>m</sub> R'<sub>L</sub> &times; f<sub>H</sub> (constant for single-pole systems)</code></pre>
+
+  <div class="important">
+    <strong>ESE Shortcut:</strong> For quick f<sub>H</sub> estimation, the dominant pole is almost always determined by the Miller-multiplied C<sub>&mu;</sub> at the base node. If C<sub>M</sub> = C<sub>&mu;</sub>(1 + g<sub>m</sub>R<sub>C</sub>) &gt;&gt; C<sub>&pi;</sub>, then f<sub>H</sub> &asymp; 1/(2&pi; R'<sub>sig</sub> C<sub>M</sub>).
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>8. Practice Quiz</h2>
+  <div class="quiz-section">
+    <p><strong>Q1.</strong> Draw the DC load line for V<sub>CC</sub> = 12 V, R<sub>C</sub> = 3 k&Omega;, R<sub>E</sub> = 1 k&Omega;. Find the saturation current and cutoff voltage.</p>
+    <details><summary>Answer</summary>Cutoff: V<sub>CE</sub> = 12 V (I<sub>C</sub> = 0). Saturation: I<sub>C(sat)</sub> = 12/(3k + 1k) = 3 mA (V<sub>CE</sub> = 0).</details>
+
+    <p><strong>Q2.</strong> What is the stability factor S for emitter-stabilised bias with R<sub>B</sub> = 200 k&Omega;, R<sub>E</sub> = 2 k&Omega;, &beta; = 100?</p>
+    <details><summary>Answer</summary>R<sub>B</sub>/R<sub>E</sub> = 100. S = 101(1+100)/(101+100) = 101 &times; 101/201 = 50.75. This is moderate stability.</details>
+
+    <p><strong>Q3.</strong> A JFET has I<sub>DSS</sub> = 8 mA, V<sub>P</sub> = &minus;4 V, R<sub>S</sub> = 1 k&Omega; (self-bias). Estimate V<sub>GS</sub> and I<sub>D</sub>.</p>
+    <details><summary>Answer</summary>Bias line: I<sub>D</sub> = &minus;V<sub>GS</sub>/1k. Solving with Shockley: V<sub>GS</sub> &asymp; &minus;1.8 V, I<sub>D</sub> &asymp; 1.8 mA (from I<sub>D</sub> = 8(1&minus;1.8/4)<sup>2</sup> = 8(0.55)<sup>2</sup> = 2.42 mA; iterate to convergence &asymp; V<sub>GS</sub> &asymp; &minus;1.9 V, I<sub>D</sub> &asymp; 2.2 mA).</details>
+
+    <p><strong>Q4.</strong> A CE amplifier has I<sub>C</sub> = 2 mA, &beta; = 150, R<sub>C</sub> = 4.7 k&Omega;. Find A<sub>v</sub> (bypassed R<sub>E</sub>).</p>
+    <details><summary>Answer</summary>g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub> = 2/0.025 = 80 mA/V (or r<sub>e</sub> = 13 &Omega;). A<sub>v</sub> = &minus;g<sub>m</sub>R<sub>C</sub> = &minus;80 &times; 4.7 = &minus;376 V/V.</details>
+
+    <p><strong>Q5.</strong> If C<sub>&mu;</sub> = 3 pF and |A<sub>v</sub>| = 100, find the Miller capacitance C<sub>M</sub>.</p>
+    <details><summary>Answer</summary>C<sub>M</sub> = C<sub>&mu;</sub>(1 + |A<sub>v</sub>|) = 3(1 + 100) = 303 pF.</details>
+
+    <p><strong>Q6.</strong> Which capacitor typically sets the lower cutoff frequency f<sub>L</sub> in a CE amplifier: C<sub>1</sub>, C<sub>2</sub>, or C<sub>E</sub>?</p>
+    <details><summary>Answer</summary>C<sub>E</sub> (bypass capacitor) typically dominates f<sub>L</sub> because R<sub>E,eq</sub> is very small (r<sub>e</sub> + R<sub>B</sub>/&beta;, often ~30&ndash;50 &Omega;), requiring a large C<sub>E</sub> to achieve a low cutoff frequency.</details>
+
+    <p><strong>Q7.</strong> What is f<sub>T</sub> for a BJT with g<sub>m</sub> = 40 mA/V, C<sub>&pi;</sub> = 15 pF, C<sub>&mu;</sub> = 2 pF?</p>
+    <details><summary>Answer</summary>f<sub>T</sub> = g<sub>m</sub>/(2&pi;(C<sub>&pi;</sub>+C<sub>&mu;</sub>)) = 40 &times; 10<sup>&minus;3</sup>/(2&pi; &times; 17 &times; 10<sup>&minus;12</sup>) = 374.7 MHz.</details>
+
+    <p><strong>Q8.</strong> Why does the cascode configuration improve bandwidth compared to a simple CE stage?</p>
+    <details><summary>Answer</summary>The CB stage on top presents a low input impedance (&asymp; 1/g<sub>m</sub>) as the load for the CE stage, reducing its effective voltage gain to &asymp; &minus;1. This dramatically reduces the Miller multiplication of C<sub>&mu;</sub> (C<sub>M</sub> &asymp; 2C<sub>&mu;</sub> instead of C<sub>&mu;</sub>(1+g<sub>m</sub>R<sub>C</sub>)), greatly increasing f<sub>H</sub>.</details>
+  </div>
+
+</article>
+</body>
+</html>

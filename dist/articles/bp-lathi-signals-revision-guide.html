@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signals &amp; Systems Revision Guide (B.P. Lathi) | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Signals &amp; Systems Revision Guide (B.P. Lathi)</h1>
+  <p class="article-section-tag">Signals &amp; Systems &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>This revision guide covers essential topics from B.P. Lathi's "Linear Systems and Signals," focusing on signal energy and power, orthogonal signal representation, correlation, spectral density functions, ideal and practical filters, and the analog-to-digital conversion chain. These concepts are frequently tested in ESE prelims and mains.</p>
+
+  <!-- ===== SECTION 1: SIGNAL ENERGY AND POWER ===== -->
+  <h2>1. Signal Energy and Power</h2>
+
+  <h3>1.1 Energy of a Continuous-Time Signal</h3>
+  <pre><code>Energy: E<sub>x</sub> = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> |x(t)|<sup>2</sup> dt
+
+For real signals: E<sub>x</sub> = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> x<sup>2</sup>(t) dt
+
+Parseval's theorem (energy in frequency domain):
+  E<sub>x</sub> = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> |x(t)|<sup>2</sup> dt = (1/2&pi;) &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> |X(j&omega;)|<sup>2</sup> d&omega;
+       = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> |X(f)|<sup>2</sup> df</code></pre>
+
+  <h3>1.2 Power of a Signal</h3>
+  <pre><code>Power: P<sub>x</sub> = lim<sub>T&rarr;&infin;</sub> (1/T) &int;<sub>&minus;T/2</sub><sup>T/2</sup> |x(t)|<sup>2</sup> dt
+
+For periodic signals with period T<sub>0</sub>:
+  P<sub>x</sub> = (1/T<sub>0</sub>) &int;<sub>0</sub><sup>T<sub>0</sub></sup> |x(t)|<sup>2</sup> dt
+
+Parseval's theorem for periodic signals (Fourier series):
+  P<sub>x</sub> = &sum;<sub>n=&minus;&infin;</sub><sup>&infin;</sup> |c<sub>n</sub>|<sup>2</sup>
+
+where c<sub>n</sub> are the complex Fourier series coefficients.</code></pre>
+
+  <div class="example">
+    <strong>Worked Example 1:</strong> Find the energy of x(t) = e<sup>&minus;2t</sup>u(t).<br><br>
+    E<sub>x</sub> = &int;<sub>0</sub><sup>&infin;</sup> e<sup>&minus;4t</sup> dt = [&minus;e<sup>&minus;4t</sup>/4]<sub>0</sub><sup>&infin;</sup> = 0 &minus; (&minus;1/4) = <strong>1/4 = 0.25 J</strong>
+  </div>
+
+  <div class="example">
+    <strong>Worked Example 2:</strong> Find the power of x(t) = 5cos(10t + &pi;/4).<br><br>
+    P<sub>x</sub> = (1/T<sub>0</sub>)&int;<sub>0</sub><sup>T<sub>0</sub></sup> 25cos<sup>2</sup>(10t + &pi;/4) dt = 25/2 = <strong>12.5 W</strong><br>
+    (Using the identity: average of cos<sup>2</sup> = 1/2)<br>
+    RMS value: x<sub>rms</sub> = 5/&radic;2 &asymp; 3.536
+  </div>
+
+  <!-- ===== SECTION 2: ORTHOGONAL SIGNAL REPRESENTATION ===== -->
+  <h2>2. Orthogonal Signal Representation</h2>
+
+  <h3>2.1 Orthogonality of Signals</h3>
+  <pre><code>Two signals x<sub>1</sub>(t) and x<sub>2</sub>(t) are orthogonal over [t<sub>1</sub>, t<sub>2</sub>] if:
+
+  &int;<sub>t<sub>1</sub></sub><sup>t<sub>2</sub></sup> x<sub>1</sub>(t) x<sub>2</sub><sup>*</sup>(t) dt = 0
+
+For real signals: &int;<sub>t<sub>1</sub></sub><sup>t<sub>2</sub></sup> x<sub>1</sub>(t) x<sub>2</sub>(t) dt = 0
+
+Orthonormal set: signals are orthogonal AND each has unit energy
+  &int; |&phi;<sub>k</sub>(t)|<sup>2</sup> dt = 1  for all k</code></pre>
+
+  <h3>2.2 Signal Approximation</h3>
+  <pre><code>Approximate x(t) using an orthogonal set {&phi;<sub>1</sub>, &phi;<sub>2</sub>, ..., &phi;<sub>N</sub>}:
+
+  x(t) &asymp; &sum;<sub>k=1</sub><sup>N</sup> c<sub>k</sub> &phi;<sub>k</sub>(t)
+
+Optimal coefficients (minimizing mean-square error):
+  c<sub>k</sub> = &lang;x, &phi;<sub>k</sub>&rang; / &lang;&phi;<sub>k</sub>, &phi;<sub>k</sub>&rang;
+       = &int; x(t)&phi;<sub>k</sub><sup>*</sup>(t) dt / &int; |&phi;<sub>k</sub>(t)|<sup>2</sup> dt
+
+For orthonormal sets: c<sub>k</sub> = &int; x(t)&phi;<sub>k</sub><sup>*</sup>(t) dt</code></pre>
+
+  <h3>2.3 Gram-Schmidt Orthogonalization</h3>
+  <p>Given a set of linearly independent signals {x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>}, produce an orthonormal set {&phi;<sub>1</sub>, &phi;<sub>2</sub>, ..., &phi;<sub>N</sub>}:</p>
+  <pre><code>Step 1: &phi;<sub>1</sub>(t) = x<sub>1</sub>(t) / ||x<sub>1</sub>||
+  where ||x<sub>1</sub>|| = &radic;(&int;|x<sub>1</sub>(t)|<sup>2</sup> dt)
+
+Step 2: g<sub>2</sub>(t) = x<sub>2</sub>(t) &minus; &lang;x<sub>2</sub>, &phi;<sub>1</sub>&rang; &phi;<sub>1</sub>(t)
+         &phi;<sub>2</sub>(t) = g<sub>2</sub>(t) / ||g<sub>2</sub>||
+
+Step 3: g<sub>3</sub>(t) = x<sub>3</sub>(t) &minus; &lang;x<sub>3</sub>, &phi;<sub>1</sub>&rang; &phi;<sub>1</sub>(t) &minus; &lang;x<sub>3</sub>, &phi;<sub>2</sub>&rang; &phi;<sub>2</sub>(t)
+         &phi;<sub>3</sub>(t) = g<sub>3</sub>(t) / ||g<sub>3</sub>||
+
+General: g<sub>k</sub>(t) = x<sub>k</sub>(t) &minus; &sum;<sub>i=1</sub><sup>k&minus;1</sup> &lang;x<sub>k</sub>, &phi;<sub>i</sub>&rang; &phi;<sub>i</sub>(t)
+         &phi;<sub>k</sub>(t) = g<sub>k</sub>(t) / ||g<sub>k</sub>||</code></pre>
+
+  <div class="example">
+    <strong>Worked Example 3:</strong> Apply Gram-Schmidt to x<sub>1</sub>(t) = 1, x<sub>2</sub>(t) = t on [0, 1].<br><br>
+    <pre><code>Step 1: ||x<sub>1</sub>||<sup>2</sup> = &int;<sub>0</sub><sup>1</sup> 1 dt = 1
+  &phi;<sub>1</sub>(t) = 1/&radic;1 = 1
+
+Step 2: &lang;x<sub>2</sub>, &phi;<sub>1</sub>&rang; = &int;<sub>0</sub><sup>1</sup> t &middot; 1 dt = 1/2
+  g<sub>2</sub>(t) = t &minus; (1/2)(1) = t &minus; 1/2
+  ||g<sub>2</sub>||<sup>2</sup> = &int;<sub>0</sub><sup>1</sup> (t &minus; 1/2)<sup>2</sup> dt = 1/12
+  &phi;<sub>2</sub>(t) = (t &minus; 1/2)/&radic;(1/12) = &radic;12 &middot; (t &minus; 1/2) = 2&radic;3(t &minus; 1/2)
+
+Verify: &int;<sub>0</sub><sup>1</sup> &phi;<sub>1</sub>(t)&phi;<sub>2</sub>(t)dt = 2&radic;3 &int;<sub>0</sub><sup>1</sup>(t&minus;1/2)dt = 2&radic;3 &middot; 0 = 0 ✓</code></pre>
+  </div>
+
+  <!-- ===== SECTION 3: CORRELATION ===== -->
+  <h2>3. Correlation Functions</h2>
+
+  <h3>3.1 Cross-Correlation</h3>
+  <pre><code>Continuous-time cross-correlation:
+  R<sub>xy</sub>(&tau;) = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> x(t) y(t + &tau;) dt     (for energy signals)
+  R<sub>xy</sub>(&tau;) = lim<sub>T&rarr;&infin;</sub> (1/T) &int;<sub>&minus;T/2</sub><sup>T/2</sup> x(t) y(t + &tau;) dt  (for power signals)
+
+Properties:
+  R<sub>xy</sub>(&tau;) = R<sub>yx</sub>(&minus;&tau;)
+  |R<sub>xy</sub>(&tau;)| &le; &radic;(R<sub>xx</sub>(0) &middot; R<sub>yy</sub>(0))  (Schwarz inequality)</code></pre>
+
+  <h3>3.2 Autocorrelation</h3>
+  <pre><code>Autocorrelation (energy signal):
+  R<sub>xx</sub>(&tau;) = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> x(t) x(t + &tau;) dt = x(&minus;&tau;) * x(&tau;)
+
+Autocorrelation (power signal):
+  R<sub>xx</sub>(&tau;) = lim<sub>T&rarr;&infin;</sub> (1/T) &int;<sub>&minus;T/2</sub><sup>T/2</sup> x(t) x(t + &tau;) dt
+
+Properties of autocorrelation:
+  R<sub>xx</sub>(0) = E<sub>x</sub>  (energy) or P<sub>x</sub>  (power)  [maximum value]
+  R<sub>xx</sub>(&tau;) = R<sub>xx</sub>(&minus;&tau;)  (even function)
+  |R<sub>xx</sub>(&tau;)| &le; R<sub>xx</sub>(0)  (maximum at origin)
+  R<sub>xx</sub>(&tau;) &harr; |X(f)|<sup>2</sup>  (Fourier transform pair)</code></pre>
+
+  <div class="note">
+    <strong>Key relationship (Lathi):</strong> Autocorrelation is equivalent to convolution of x(t) with x(&minus;t). In the frequency domain, the Fourier transform of R<sub>xx</sub>(&tau;) gives |X(f)|<sup>2</sup>, which is the energy spectral density.
+  </div>
+
+  <!-- ===== SECTION 4: SPECTRAL DENSITY ===== -->
+  <h2>4. Energy Spectral Density and Power Spectral Density</h2>
+
+  <h3>4.1 Energy Spectral Density (ESD)</h3>
+  <pre><code>For energy signals:
+
+  &Psi;<sub>x</sub>(f) = |X(f)|<sup>2</sup>    (also written S<sub>x</sub>(f) or G<sub>x</sub>(f))
+
+E<sub>x</sub> = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> &Psi;<sub>x</sub>(f) df
+
+ESD through LTI system:
+  &Psi;<sub>y</sub>(f) = |H(f)|<sup>2</sup> &middot; &Psi;<sub>x</sub>(f)
+
+Wiener-Khinchin theorem (energy signals):
+  &Psi;<sub>x</sub>(f) = F{R<sub>xx</sub>(&tau;)}    (Fourier transform of autocorrelation)</code></pre>
+
+  <h3>4.2 Power Spectral Density (PSD)</h3>
+  <pre><code>For power signals (including random signals):
+
+  S<sub>x</sub>(f) = lim<sub>T&rarr;&infin;</sub> |X<sub>T</sub>(f)|<sup>2</sup> / T
+
+where X<sub>T</sub>(f) is the FT of the truncated signal.
+
+Wiener-Khinchin theorem (power signals):
+  S<sub>x</sub>(f) = F{R<sub>xx</sub>(&tau;)}
+
+Total power:
+  P<sub>x</sub> = R<sub>xx</sub>(0) = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> S<sub>x</sub>(f) df
+
+PSD through LTI system:
+  S<sub>y</sub>(f) = |H(f)|<sup>2</sup> &middot; S<sub>x</sub>(f)</code></pre>
+
+  <table>
+    <tr><th>Property</th><th>ESD (&Psi;<sub>x</sub>(f))</th><th>PSD (S<sub>x</sub>(f))</th></tr>
+    <tr><td>Applicable to</td><td>Energy signals</td><td>Power signals</td></tr>
+    <tr><td>Units</td><td>J/Hz (or V<sup>2</sup>&middot;s/Hz)</td><td>W/Hz (or V<sup>2</sup>/Hz)</td></tr>
+    <tr><td>Total from density</td><td>E = &int;&Psi;(f)df</td><td>P = &int;S(f)df</td></tr>
+    <tr><td>Related to</td><td>|X(f)|<sup>2</sup></td><td>F{R<sub>xx</sub>(&tau;)}</td></tr>
+    <tr><td>Always</td><td>&ge; 0</td><td>&ge; 0</td></tr>
+    <tr><td>Even function?</td><td>Yes (for real signals)</td><td>Yes (for real signals)</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Worked Example 4:</strong> Find the ESD of x(t) = e<sup>&minus;at</sup>u(t), a &gt; 0.<br><br>
+    <pre><code>X(f) = 1/(a + j2&pi;f)
+
+&Psi;<sub>x</sub>(f) = |X(f)|<sup>2</sup> = 1/(a<sup>2</sup> + 4&pi;<sup>2</sup>f<sup>2</sup>)
+
+Energy: E = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> df/(a<sup>2</sup> + 4&pi;<sup>2</sup>f<sup>2</sup>)
+         = (1/a) &middot; (1/2&pi;) &middot; &pi; = 1/(2a)
+
+Check: &int;<sub>0</sub><sup>&infin;</sup> e<sup>&minus;2at</sup>dt = 1/(2a) ✓</code></pre>
+  </div>
+
+  <!-- ===== SECTION 5: IDEAL FILTER CHARACTERISTICS ===== -->
+  <h2>5. Ideal Filter Characteristics</h2>
+
+  <h3>5.1 Ideal Lowpass Filter (LPF)</h3>
+  <pre><code>Frequency response:
+  H(f) = { 1,  |f| &le; f<sub>c</sub>
+          { 0,  |f| &gt; f<sub>c</sub>
+
+  (with linear phase: H(f) = e<sup>&minus;j2&pi;ft<sub>0</sub></sup> in passband)
+
+Impulse response:
+  h(t) = 2f<sub>c</sub> sinc(2f<sub>c</sub>(t &minus; t<sub>0</sub>))
+
+where sinc(x) = sin(&pi;x)/(&pi;x)</code></pre>
+
+  <h3>5.2 Ideal Highpass Filter (HPF)</h3>
+  <pre><code>H<sub>HPF</sub>(f) = 1 &minus; H<sub>LPF</sub>(f)
+
+  H(f) = { 0,  |f| &le; f<sub>c</sub>
+          { 1,  |f| &gt; f<sub>c</sub>
+
+h(t) = &delta;(t &minus; t<sub>0</sub>) &minus; 2f<sub>c</sub> sinc(2f<sub>c</sub>(t &minus; t<sub>0</sub>))</code></pre>
+
+  <h3>5.3 Ideal Bandpass Filter (BPF)</h3>
+  <pre><code>H(f) = { 1,  f<sub>1</sub> &le; |f| &le; f<sub>2</sub>
+        { 0,  otherwise
+
+Center frequency: f<sub>0</sub> = (f<sub>1</sub> + f<sub>2</sub>)/2
+Bandwidth: B = f<sub>2</sub> &minus; f<sub>1</sub></code></pre>
+
+  <table>
+    <tr><th>Filter Type</th><th>Passband</th><th>Stopband</th><th>Impulse Response</th></tr>
+    <tr><td>Ideal LPF</td><td>|f| &le; f<sub>c</sub></td><td>|f| &gt; f<sub>c</sub></td><td>sinc function (non-causal)</td></tr>
+    <tr><td>Ideal HPF</td><td>|f| &gt; f<sub>c</sub></td><td>|f| &le; f<sub>c</sub></td><td>&delta;(t) &minus; sinc (non-causal)</td></tr>
+    <tr><td>Ideal BPF</td><td>f<sub>1</sub> &le; |f| &le; f<sub>2</sub></td><td>Elsewhere</td><td>Modulated sinc (non-causal)</td></tr>
+    <tr><td>Ideal BSF</td><td>|f| &lt; f<sub>1</sub> or |f| &gt; f<sub>2</sub></td><td>f<sub>1</sub> &le; |f| &le; f<sub>2</sub></td><td>&delta;(t) &minus; modulated sinc</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Why ideal filters are unrealizable:</strong>
+    <ul>
+      <li>The impulse response h(t) = sinc function extends from t = &minus;&infin; to &infin; &rarr; <strong>non-causal</strong></li>
+      <li>h(t) &ne; 0 for t &lt; 0 &rarr; output appears before input</li>
+      <li>The magnitude response has an infinitely sharp cutoff &rarr; requires infinite order</li>
+    </ul>
+  </div>
+
+  <!-- ===== SECTION 6: PALEY-WIENER CRITERION ===== -->
+  <h2>6. Paley-Wiener Criterion</h2>
+  <pre><code>A necessary and sufficient condition for a magnitude response |H(f)|
+to be realizable (as a causal filter) is:
+
+  &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> |ln|H(f)|| / (1 + f<sup>2</sup>) df &lt; &infin;
+
+Implications:
+1. |H(f)| can be zero at discrete frequencies, but NOT over a
+   continuous band of frequencies.
+2. An ideal filter (|H(f)| = 0 for a band) violates Paley-Wiener
+   &rarr; unrealizable.
+3. Practical filters with gradual rolloff satisfy Paley-Wiener.</code></pre>
+
+  <div class="note">
+    <strong>Physical interpretation:</strong> The Paley-Wiener criterion states that you cannot have an absolutely perfect frequency cutoff with a causal (physically realizable) filter. There will always be some signal leakage in the stopband, though it can be made arbitrarily small.
+  </div>
+
+  <!-- ===== SECTION 7: PRACTICAL FILTER APPROXIMATIONS ===== -->
+  <h2>7. Practical Filter Approximations</h2>
+
+  <table>
+    <tr><th>Filter Type</th><th>Magnitude Response</th><th>Key Characteristic</th></tr>
+    <tr><td>Butterworth</td><td>|H(j&omega;)|<sup>2</sup> = 1/(1 + (&omega;/&omega;<sub>c</sub>)<sup>2N</sup>)</td><td>Maximally flat in passband, monotonic rolloff</td></tr>
+    <tr><td>Chebyshev Type I</td><td>Equiripple in passband, monotonic in stopband</td><td>Sharper cutoff than Butterworth for same order</td></tr>
+    <tr><td>Chebyshev Type II</td><td>Monotonic in passband, equiripple in stopband</td><td>Also called Inverse Chebyshev</td></tr>
+    <tr><td>Elliptic (Cauer)</td><td>Equiripple in both passband and stopband</td><td>Sharpest cutoff for given order, but nonlinear phase</td></tr>
+    <tr><td>Bessel</td><td>Monotonic rolloff (gradual)</td><td>Maximally flat group delay (best phase linearity)</td></tr>
+  </table>
+
+  <h3>7.1 Butterworth Filter Details</h3>
+  <pre><code>|H(j&omega;)|<sup>2</sup> = 1 / (1 + (&omega;/&omega;<sub>c</sub>)<sup>2N</sup>)
+
+At &omega; = &omega;<sub>c</sub>: |H| = 1/&radic;2  (&minus;3 dB point)
+
+Rolloff: 20N dB/decade beyond &omega;<sub>c</sub>
+
+Poles: Equally spaced on a circle of radius &omega;<sub>c</sub> in the s-plane.
+For causal filter, select poles in the left half-plane.
+
+Pole locations: s<sub>k</sub> = &omega;<sub>c</sub> e<sup>j&pi;(2k+N&minus;1)/(2N)</sup>,  k = 1, 2, ..., N
+
+Order determination:
+  N &ge; log(10<sup>A<sub>s</sub>/10</sup> &minus; 1) / (2 log(&omega;<sub>s</sub>/&omega;<sub>c</sub>))
+  where A<sub>s</sub> = stopband attenuation in dB</code></pre>
+
+  <div class="example">
+    <strong>Worked Example 5:</strong> Design a Butterworth LPF with &minus;3 dB at 1 kHz and at least &minus;20 dB at 3 kHz. Find the minimum order.<br><br>
+    <pre><code>&omega;<sub>c</sub> = 2&pi; &times; 1000, &omega;<sub>s</sub> = 2&pi; &times; 3000
+A<sub>s</sub> = 20 dB
+
+N &ge; log(10<sup>20/10</sup> &minus; 1) / (2 log(3000/1000))
+N &ge; log(99) / (2 log(3))
+N &ge; 1.9956 / (2 &times; 0.4771)
+N &ge; 1.9956 / 0.9542
+N &ge; 2.09
+
+Minimum order N = 3 (next integer)
+Rolloff = 60 dB/decade</code></pre>
+  </div>
+
+  <!-- ===== SECTION 8: ADC CHAIN ===== -->
+  <h2>8. Analog-to-Digital Conversion Chain</h2>
+
+  <h3>8.1 Complete ADC System</h3>
+  <pre><code>Analog signal x(t)
+    &darr;
+[Anti-aliasing LPF]  (remove frequencies above f<sub>s</sub>/2)
+    &darr;
+[Sample &amp; Hold]      (sample at rate f<sub>s</sub> &ge; 2f<sub>max</sub>)
+    &darr;
+x[n] = x(nT<sub>s</sub>)      (discrete-time samples)
+    &darr;
+[Quantizer]           (map to finite amplitude levels)
+    &darr;
+[Encoder]             (convert to binary code)
+    &darr;
+Digital signal (binary bitstream)</code></pre>
+
+  <h3>8.2 Sampling Theorem (Nyquist-Shannon)</h3>
+  <pre><code>A bandlimited signal x(t) with maximum frequency f<sub>max</sub> = B
+can be perfectly reconstructed from its samples if:
+
+  f<sub>s</sub> &ge; 2B    (Nyquist rate = 2B)
+
+Sampling period: T<sub>s</sub> = 1/f<sub>s</sub> &le; 1/(2B)
+
+Nyquist interval = 1/(2B)
+Nyquist rate = 2B (minimum sampling frequency)</code></pre>
+
+  <h3>8.3 Aliasing</h3>
+  <pre><code>If f<sub>s</sub> &lt; 2B (undersampling), aliasing occurs:
+  Higher frequency components fold back and appear as lower
+  frequencies in the sampled signal.
+
+Aliased frequency: f<sub>alias</sub> = |f &minus; k&middot;f<sub>s</sub>|  for integer k
+  that brings the result into [0, f<sub>s</sub>/2]
+
+Prevention: Use an anti-aliasing lowpass filter with cutoff
+  f<sub>c</sub> = f<sub>s</sub>/2 BEFORE sampling.</code></pre>
+
+  <h3>8.4 Quantization</h3>
+  <pre><code>For a B-bit quantizer with full-scale range &Delta;V:
+  Number of levels: L = 2<sup>B</sup>
+  Step size: q = &Delta;V / 2<sup>B</sup>
+  Quantization error: &minus;q/2 &le; e &le; q/2
+
+  Quantization noise power: &sigma;<sub>q</sub><sup>2</sup> = q<sup>2</sup>/12
+
+  Signal-to-Quantization-Noise Ratio (for sinusoidal input):
+  SQNR = 6.02B + 1.76  dB
+
+  Each additional bit improves SQNR by approximately 6 dB.</code></pre>
+
+  <table>
+    <tr><th>Bits (B)</th><th>Levels (2<sup>B</sup>)</th><th>SQNR (dB)</th><th>Application</th></tr>
+    <tr><td>8</td><td>256</td><td>49.9</td><td>Audio (telephone), low-res images</td></tr>
+    <tr><td>12</td><td>4096</td><td>74.0</td><td>Data acquisition, sensors</td></tr>
+    <tr><td>16</td><td>65536</td><td>98.1</td><td>CD audio, professional audio</td></tr>
+    <tr><td>24</td><td>16.7 M</td><td>146.2</td><td>High-precision measurements</td></tr>
+  </table>
+
+  <h3>8.5 Reconstruction (DAC)</h3>
+  <pre><code>Ideal reconstruction: pass sampled signal through ideal LPF
+  with cutoff f<sub>c</sub> = f<sub>s</sub>/2 and gain T<sub>s</sub>.
+
+  x(t) = &sum;<sub>n=&minus;&infin;</sub><sup>&infin;</sup> x[n] &middot; sinc((t &minus; nT<sub>s</sub>)/T<sub>s</sub>)
+
+Practical reconstruction: Zero-order hold (ZOH)
+  H<sub>ZOH</sub>(f) = T<sub>s</sub> sinc(fT<sub>s</sub>) e<sup>&minus;j&pi;fT<sub>s</sub></sup>
+
+  The ZOH introduces a sinc-shaped distortion (droop) that
+  must be compensated.</code></pre>
+
+  <div class="important">
+    <strong>ESE Key Point:</strong> The zero-order hold is not an ideal reconstruction filter. It introduces (a) sinc droop in the passband and (b) images at multiples of f<sub>s</sub>. A post-DAC smoothing filter is needed.
+  </div>
+
+  <!-- ===== SECTION 9: IMPORTANT FORMULAS SUMMARY ===== -->
+  <h2>9. Quick Formula Reference</h2>
+  <table>
+    <tr><th>Concept</th><th>Formula</th></tr>
+    <tr><td>Signal Energy</td><td>E = &int;|x(t)|<sup>2</sup>dt = &int;|X(f)|<sup>2</sup>df</td></tr>
+    <tr><td>Signal Power</td><td>P = lim (1/T)&int;|x(t)|<sup>2</sup>dt = &sum;|c<sub>n</sub>|<sup>2</sup></td></tr>
+    <tr><td>Autocorrelation</td><td>R<sub>xx</sub>(&tau;) = x(&minus;&tau;)*x(&tau;)</td></tr>
+    <tr><td>ESD</td><td>&Psi;(f) = |X(f)|<sup>2</sup> = F{R<sub>xx</sub>(&tau;)}</td></tr>
+    <tr><td>PSD</td><td>S(f) = F{R<sub>xx</sub>(&tau;)} (power signals)</td></tr>
+    <tr><td>Wiener-Khinchin</td><td>PSD = Fourier transform of autocorrelation</td></tr>
+    <tr><td>Nyquist rate</td><td>f<sub>s</sub> &ge; 2f<sub>max</sub></td></tr>
+    <tr><td>SQNR</td><td>6.02B + 1.76 dB</td></tr>
+    <tr><td>Butterworth</td><td>|H|<sup>2</sup> = 1/(1 + (&omega;/&omega;<sub>c</sub>)<sup>2N</sup>)</td></tr>
+    <tr><td>Quantization noise</td><td>&sigma;<sup>2</sup> = q<sup>2</sup>/12</td></tr>
+  </table>
+
+  <!-- ===== EXAM TIPS ===== -->
+  <h2>10. Important ESE Exam Tips</h2>
+  <div class="important">
+    <ol>
+      <li><strong>Parseval's theorem</strong> is used extensively to compute energy in frequency domain. Remember: E<sub>x</sub> = &int;|X(f)|<sup>2</sup>df = (1/2&pi;)&int;|X(j&omega;)|<sup>2</sup>d&omega;. The 2&pi; factor depends on the convention.</li>
+      <li><strong>Autocorrelation maximum</strong> is always at &tau; = 0 and equals the total energy (energy signal) or power (power signal).</li>
+      <li><strong>Paley-Wiener</strong> is tested conceptually: ideal filters violate it, practical filters satisfy it.</li>
+      <li><strong>SQNR formula:</strong> 6.02B + 1.76 dB. Each extra bit = 6 dB improvement. This is the most commonly asked quantization formula.</li>
+      <li><strong>Anti-aliasing filter</strong> must be placed BEFORE the sampler, not after. It is an analog filter.</li>
+      <li><strong>Gram-Schmidt</strong> problems: Watch for normalization. The inner product must be computed correctly. Common error is forgetting to subtract ALL previous projections.</li>
+      <li><strong>Butterworth order:</strong> Always round UP to the next integer. A 2.1 order filter requires N = 3.</li>
+    </ol>
+  </div>
+
+  <!-- ===== QUIZ ===== -->
+  <h2>11. Practice Quiz</h2>
+  <script type="application/json" id="quiz-data">
+  [
+    {
+      "question": "The energy of x(t) = 3e^(-5t)u(t) is:",
+      "options": ["0.9 J", "9/10 J", "3/5 J", "9/5 J"],
+      "answer": 1,
+      "explanation": "E = ∫₀^∞ 9e^(-10t)dt = 9/10 = 0.9 J. The square of the amplitude is 9, and the decay rate doubles to 10."
+    },
+    {
+      "question": "A signal is sampled at 8 kHz. If the signal contains a 5 kHz component, the aliased frequency is:",
+      "options": ["3 kHz", "5 kHz", "1 kHz", "13 kHz"],
+      "answer": 0,
+      "explanation": "f_alias = |f - f_s| = |5000 - 8000| = 3000 Hz = 3 kHz. The 5 kHz component folds back to 3 kHz (since f_s/2 = 4 kHz < 5 kHz)."
+    },
+    {
+      "question": "The Paley-Wiener criterion states that a causal filter's magnitude response:",
+      "options": ["Must be strictly positive everywhere", "Cannot be zero over a continuous frequency band", "Must have linear phase", "Must be symmetric about DC"],
+      "answer": 1,
+      "explanation": "The Paley-Wiener criterion requires ∫|ln|H(f)||/(1+f²)df < ∞. This is violated if |H(f)| = 0 over a continuous band, making ideal filters unrealizable."
+    },
+    {
+      "question": "For a 12-bit ADC with a sinusoidal input, the SQNR is approximately:",
+      "options": ["49.9 dB", "74.0 dB", "98.1 dB", "62.0 dB"],
+      "answer": 1,
+      "explanation": "SQNR = 6.02B + 1.76 = 6.02(12) + 1.76 = 72.24 + 1.76 = 74.0 dB."
+    },
+    {
+      "question": "The autocorrelation R_xx(τ) of an energy signal is maximum at:",
+      "options": ["τ = T₀ (signal period)", "τ = ∞", "τ = 0", "τ = 1"],
+      "answer": 2,
+      "explanation": "R_xx(0) = ∫|x(t)|²dt = E_x (total energy). By the Schwarz inequality, |R_xx(τ)| ≤ R_xx(0), so the maximum is always at τ = 0."
+    },
+    {
+      "question": "The Wiener-Khinchin theorem relates:",
+      "options": ["Energy to bandwidth", "PSD to autocorrelation via Fourier transform", "Sampling rate to signal bandwidth", "Filter order to cutoff frequency"],
+      "answer": 1,
+      "explanation": "The Wiener-Khinchin theorem states that the power spectral density S_x(f) is the Fourier transform of the autocorrelation function R_xx(τ)."
+    },
+    {
+      "question": "Which practical filter has maximally flat group delay?",
+      "options": ["Butterworth", "Chebyshev Type I", "Elliptic (Cauer)", "Bessel"],
+      "answer": 3,
+      "explanation": "Bessel filters are designed for maximally flat group delay, providing the best phase linearity and minimal signal distortion in the time domain."
+    },
+    {
+      "question": "In Gram-Schmidt orthogonalization, after computing φ₁, the second basis function g₂(t) is obtained by:",
+      "options": ["g₂ = x₂ + ⟨x₂,φ₁⟩φ₁", "g₂ = x₂ - ⟨x₂,φ₁⟩φ₁", "g₂ = x₂/||x₂||", "g₂ = x₁ - ⟨x₁,φ₁⟩φ₁"],
+      "answer": 1,
+      "explanation": "g₂(t) = x₂(t) - ⟨x₂,φ₁⟩φ₁(t). We subtract the projection of x₂ onto φ₁ to get the orthogonal component, then normalize to get φ₂."
+    }
+  ]
+  </script>
+
+</article>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nagrath &amp; Gopal — Control Systems | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .quiz-section { background: #f3e5f5; border-left: 4px solid #8e24aa; padding: 1rem; border-radius: 4px; margin: 1.5rem 0; }
+    details summary { cursor: pointer; font-weight: 600; margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Nagrath &amp; Gopal &mdash; Control Systems</h1>
+  <p class="article-section-tag">Control Systems &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>This article covers advanced control systems topics as presented in Nagrath &amp; Gopal's <em>Control Systems Engineering</em>: Mason's gain formula, signal flow graphs, steady-state error coefficients, system classification, polar plots, M/N-circles, Nichols chart, and digital control fundamentals. These topics form a significant portion of the ESE (E&amp;T) control systems syllabus.</p>
+
+  <!-- ============ SECTION 1 ============ -->
+  <h2>1. Mason's Gain Formula</h2>
+
+  <h3>1.1 Signal Flow Graph Terminology</h3>
+  <table>
+    <tr><th>Term</th><th>Definition</th></tr>
+    <tr><td>Node</td><td>A point representing a variable (signal)</td></tr>
+    <tr><td>Branch</td><td>A directed line segment connecting two nodes; gain is the transmittance</td></tr>
+    <tr><td>Path</td><td>A traversal of connected branches in the direction of arrows</td></tr>
+    <tr><td>Forward Path</td><td>A path from source to sink that visits no node more than once</td></tr>
+    <tr><td>Loop</td><td>A closed path that originates and terminates at the same node, visiting no other node more than once</td></tr>
+    <tr><td>Loop Gain</td><td>Product of all branch gains along a loop</td></tr>
+    <tr><td>Non-touching Loops</td><td>Loops that share no common node</td></tr>
+  </table>
+
+  <h3>1.2 Mason's Formula</h3>
+  <p>The transfer function from source x<sub>s</sub> to sink x<sub>o</sub> is:</p>
+  <p style="text-align:center; font-size:1.15em;">
+    <strong>T(s) = &Sigma;<sub>k</sub> P<sub>k</sub>&Delta;<sub>k</sub> / &Delta;</strong>
+  </p>
+  <p>where:</p>
+  <ul>
+    <li>P<sub>k</sub> = gain of the k-th forward path</li>
+    <li>&Delta; = 1 &minus; &Sigma;L<sub>i</sub> + &Sigma;L<sub>i</sub>L<sub>j</sub> &minus; &Sigma;L<sub>i</sub>L<sub>j</sub>L<sub>k</sub> + ...</li>
+    <li>&Sigma;L<sub>i</sub> = sum of all individual loop gains</li>
+    <li>&Sigma;L<sub>i</sub>L<sub>j</sub> = sum of products of gains of all pairs of non-touching loops</li>
+    <li>&Sigma;L<sub>i</sub>L<sub>j</sub>L<sub>k</sub> = sum of products of gains of all triplets of non-touching loops</li>
+    <li>&Delta;<sub>k</sub> = cofactor of the k-th forward path = &Delta; evaluated with all loops touching P<sub>k</sub> removed</li>
+  </ul>
+
+  <div class="example">
+    <strong>Worked Example:</strong><br>
+    Consider a signal flow graph with:<br>
+    &bull; Forward paths: P<sub>1</sub> = G<sub>1</sub>G<sub>2</sub>G<sub>3</sub>, P<sub>2</sub> = G<sub>1</sub>G<sub>4</sub><br>
+    &bull; Loops: L<sub>1</sub> = &minus;G<sub>2</sub>H<sub>1</sub>, L<sub>2</sub> = &minus;G<sub>3</sub>H<sub>2</sub>, L<sub>3</sub> = &minus;G<sub>1</sub>G<sub>2</sub>G<sub>3</sub>H<sub>3</sub><br>
+    &bull; Non-touching loop pairs: L<sub>1</sub> and L<sub>2</sub> are non-touching &rarr; L<sub>1</sub>L<sub>2</sub> = G<sub>2</sub>H<sub>1</sub>G<sub>3</sub>H<sub>2</sub><br><br>
+
+    &Delta; = 1 &minus; (L<sub>1</sub> + L<sub>2</sub> + L<sub>3</sub>) + L<sub>1</sub>L<sub>2</sub><br>
+    &Delta; = 1 + G<sub>2</sub>H<sub>1</sub> + G<sub>3</sub>H<sub>2</sub> + G<sub>1</sub>G<sub>2</sub>G<sub>3</sub>H<sub>3</sub> + G<sub>2</sub>H<sub>1</sub>G<sub>3</sub>H<sub>2</sub><br><br>
+
+    P<sub>1</sub> touches all loops &rarr; &Delta;<sub>1</sub> = 1<br>
+    P<sub>2</sub> touches L<sub>3</sub> but not L<sub>1</sub> or L<sub>2</sub>? Check: P<sub>2</sub> uses G<sub>1</sub>, G<sub>4</sub>. L<sub>1</sub> uses G<sub>2</sub> &mdash; if G<sub>4</sub> bypasses G<sub>2</sub>G<sub>3</sub>, then L<sub>1</sub> may not touch P<sub>2</sub>. Suppose L<sub>1</sub> (containing G<sub>2</sub>) does not touch P<sub>2</sub> and L<sub>2</sub> (containing G<sub>3</sub>) does not touch P<sub>2</sub>:<br>
+    &Delta;<sub>2</sub> = 1 + G<sub>2</sub>H<sub>1</sub> + G<sub>3</sub>H<sub>2</sub> + G<sub>2</sub>H<sub>1</sub>G<sub>3</sub>H<sub>2</sub><br><br>
+
+    T(s) = (P<sub>1</sub>&Delta;<sub>1</sub> + P<sub>2</sub>&Delta;<sub>2</sub>) / &Delta;
+  </div>
+
+  <!-- ============ SECTION 2 ============ -->
+  <h2>2. Signal Flow Graph from Block Diagram</h2>
+
+  <h3>2.1 Conversion Rules</h3>
+  <table>
+    <tr><th>Block Diagram Element</th><th>SFG Equivalent</th></tr>
+    <tr><td>Block with gain G</td><td>Branch with transmittance G</td></tr>
+    <tr><td>Summing junction</td><td>Node where branches converge (add gains with signs)</td></tr>
+    <tr><td>Take-off point</td><td>Node from which multiple branches originate</td></tr>
+    <tr><td>Feedback path &minus;H</td><td>Branch with gain &minus;H going backward</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Procedure:</strong> (1) Assign a node to each signal in the block diagram. (2) Connect nodes with branches whose gains equal the block transfer functions. (3) Include unity-gain branches where needed (e.g., between cascaded summing junctions). (4) Apply Mason's formula to find the overall transfer function.
+  </div>
+
+  <!-- ============ SECTION 3 ============ -->
+  <h2>3. Steady-State Error Coefficients</h2>
+
+  <h3>3.1 Error Constants</h3>
+  <p>For a unity-feedback system with open-loop transfer function G(s), the static error coefficients are:</p>
+
+  <table>
+    <tr><th>Coefficient</th><th>Definition</th><th>Physical Meaning</th></tr>
+    <tr><td>K<sub>p</sub> (position)</td><td>lim<sub>s&rarr;0</sub> G(s)</td><td>Determines steady-state error to step input</td></tr>
+    <tr><td>K<sub>v</sub> (velocity)</td><td>lim<sub>s&rarr;0</sub> sG(s)</td><td>Determines steady-state error to ramp input</td></tr>
+    <tr><td>K<sub>a</sub> (acceleration)</td><td>lim<sub>s&rarr;0</sub> s<sup>2</sup>G(s)</td><td>Determines steady-state error to parabolic input</td></tr>
+  </table>
+
+  <h3>3.2 Steady-State Error Formulas</h3>
+  <table>
+    <tr><th>Input</th><th>r(t)</th><th>R(s)</th><th>e<sub>ss</sub></th></tr>
+    <tr><td>Step (position)</td><td>u(t)</td><td>1/s</td><td>1 / (1 + K<sub>p</sub>)</td></tr>
+    <tr><td>Ramp (velocity)</td><td>t &middot; u(t)</td><td>1/s<sup>2</sup></td><td>1 / K<sub>v</sub></td></tr>
+    <tr><td>Parabolic (acceleration)</td><td>t<sup>2</sup>/2 &middot; u(t)</td><td>1/s<sup>3</sup></td><td>1 / K<sub>a</sub></td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Worked Example:</strong> G(s) = 10 / [s(s+2)(s+5)]<br>
+    K<sub>p</sub> = lim<sub>s&rarr;0</sub> G(s) = lim<sub>s&rarr;0</sub> 10/[s(s+2)(s+5)] = &infin; (Type 1 system)<br>
+    K<sub>v</sub> = lim<sub>s&rarr;0</sub> sG(s) = lim<sub>s&rarr;0</sub> 10/[(s+2)(s+5)] = 10/(2&times;5) = 1<br>
+    K<sub>a</sub> = lim<sub>s&rarr;0</sub> s<sup>2</sup>G(s) = lim<sub>s&rarr;0</sub> 10s/[(s+2)(s+5)] = 0<br><br>
+    e<sub>ss</sub> for step = 1/(1+&infin;) = 0<br>
+    e<sub>ss</sub> for ramp = 1/K<sub>v</sub> = 1/1 = 1<br>
+    e<sub>ss</sub> for parabolic = 1/K<sub>a</sub> = 1/0 = &infin;
+  </div>
+
+  <!-- ============ SECTION 4 ============ -->
+  <h2>4. Type and Order of System</h2>
+
+  <h3>4.1 Definitions</h3>
+  <p><strong>Type Number (N):</strong> Number of pure integrators (poles at s = 0) in the open-loop transfer function G(s)H(s).</p>
+  <p><strong>Order:</strong> Highest power of s in the denominator of the closed-loop transfer function (= degree of characteristic equation).</p>
+
+  <h3>4.2 Classification Table</h3>
+  <table>
+    <tr><th>System Type</th><th>K<sub>p</sub></th><th>K<sub>v</sub></th><th>K<sub>a</sub></th><th>e<sub>ss</sub> (step)</th><th>e<sub>ss</sub> (ramp)</th><th>e<sub>ss</sub> (parabolic)</th></tr>
+    <tr><td>Type 0</td><td>K (finite)</td><td>0</td><td>0</td><td>1/(1+K)</td><td>&infin;</td><td>&infin;</td></tr>
+    <tr><td>Type 1</td><td>&infin;</td><td>K (finite)</td><td>0</td><td>0</td><td>1/K</td><td>&infin;</td></tr>
+    <tr><td>Type 2</td><td>&infin;</td><td>&infin;</td><td>K (finite)</td><td>0</td><td>0</td><td>1/K</td></tr>
+    <tr><td>Type 3</td><td>&infin;</td><td>&infin;</td><td>&infin;</td><td>0</td><td>0</td><td>0</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>ESE Tip:</strong> "Type" refers to open-loop integrators; "Order" refers to the closed-loop characteristic polynomial degree. A system can be Type 1, Order 3 (one integrator in open loop, 3rd-degree characteristic equation). Type &ge; 3 systems are rarely practical due to stability concerns.
+  </div>
+
+  <!-- ============ SECTION 5 ============ -->
+  <h2>5. Polar Plot (Nyquist Diagram) Construction</h2>
+
+  <h3>5.1 Procedure</h3>
+  <p>A polar plot is the locus of G(j&omega;) in the complex plane as &omega; varies from 0 to &infin;.</p>
+  <ol>
+    <li>Substitute s = j&omega; in G(s) to get G(j&omega;).</li>
+    <li>Find |G(j&omega;)| (magnitude) and &angle;G(j&omega;) (phase) as functions of &omega;.</li>
+    <li>Evaluate at key frequencies: &omega; = 0, &omega; &rarr; &infin;, and the frequency where phase = &minus;180&deg;.</li>
+    <li>Plot magnitude as radial distance and phase as angle.</li>
+  </ol>
+
+  <h3>5.2 Standard Polar Plot Shapes</h3>
+  <table>
+    <tr><th>Transfer Function</th><th>Start (&omega;=0)</th><th>End (&omega;&rarr;&infin;)</th><th>Shape</th></tr>
+    <tr><td>K/s</td><td>&infin; &angle;&minus;90&deg;</td><td>0 &angle;&minus;90&deg;</td><td>Negative imaginary axis</td></tr>
+    <tr><td>K/(1+sT)</td><td>K &angle;0&deg;</td><td>0 &angle;&minus;90&deg;</td><td>Semicircle in 4th quadrant</td></tr>
+    <tr><td>K/[s(1+sT)]</td><td>&infin; &angle;&minus;90&deg;</td><td>0 &angle;&minus;180&deg;</td><td>Sweeps from &minus;j&infin; to origin along &minus;180&deg;</td></tr>
+    <tr><td>K/[s(1+sT<sub>1</sub>)(1+sT<sub>2</sub>)]</td><td>&infin; &angle;&minus;90&deg;</td><td>0 &angle;&minus;270&deg;</td><td>Crosses negative real axis</td></tr>
+    <tr><td>K/[s<sup>2</sup>(1+sT)]</td><td>&infin; &angle;&minus;180&deg;</td><td>0 &angle;&minus;270&deg;</td><td>Starts along &minus;180&deg;, enters 2nd quadrant</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> G(s) = 10 / [s(s+1)(s+5)]. Plot key points:<br>
+    G(j&omega;) = 10 / [j&omega;(j&omega;+1)(j&omega;+5)]<br>
+    At &omega;=0: |G| &rarr; &infin;, &angle;G = &minus;90&deg;<br>
+    At &omega;&rarr;&infin;: |G| &rarr; 0, &angle;G = &minus;90&deg; &minus; 90&deg; &minus; 90&deg; = &minus;270&deg;<br>
+    Phase crosses &minus;180&deg; at &omega;<sub>pc</sub>: &minus;90&deg; &minus; tan<sup>&minus;1</sup>(&omega;) &minus; tan<sup>&minus;1</sup>(&omega;/5) = &minus;180&deg;<br>
+    &rArr; tan<sup>&minus;1</sup>(&omega;) + tan<sup>&minus;1</sup>(&omega;/5) = 90&deg;<br>
+    Using tan(A+B) identity: &omega;(1 + &omega;/5) / (1 &minus; &omega;<sup>2</sup>/5) &rarr; &infin; &rArr; &omega;<sup>2</sup>/5 = 1 &rArr; &omega;<sub>pc</sub> = &radic;5 &asymp; 2.236 rad/s<br>
+    |G(j&radic;5)| = 10 / [&radic;5 &times; &radic;6 &times; &radic;30] = 10 / (&radic;5 &times; &radic;6 &times; &radic;30) = 10/(&radic;900) = 10/30 = 1/3
+  </div>
+
+  <!-- ============ SECTION 6 ============ -->
+  <h2>6. M-Circles and N-Circles</h2>
+
+  <h3>6.1 Constant M-Circles</h3>
+  <p>For a unity-feedback system, the closed-loop magnitude M = |C(j&omega;)/R(j&omega;)| = |G(j&omega;)| / |1 + G(j&omega;)|.</p>
+  <p>Setting M = constant traces a circle in the G(j&omega;)-plane (Nyquist plane):</p>
+  <ul>
+    <li>Center: (&minus;M<sup>2</sup>/(M<sup>2</sup>&minus;1), 0)</li>
+    <li>Radius: M / |M<sup>2</sup>&minus;1|</li>
+    <li>For M = 1: the locus is a vertical line at Re = &minus;1/2</li>
+    <li>For M &gt; 1: circles in the left half of the G-plane, near the (&minus;1, 0) point</li>
+    <li>For M &lt; 1: circles in the right half</li>
+  </ul>
+
+  <h3>6.2 Constant N-Circles</h3>
+  <p>N represents the closed-loop phase angle: &angle;[C(j&omega;)/R(j&omega;)] = tan<sup>&minus;1</sup>(N), where N = constant.</p>
+  <p>The locus of constant N in the G-plane is also a circle:</p>
+  <ul>
+    <li>Center: (&minus;1/2, 1/(2N))</li>
+    <li>Radius: (1/2)&radic;(1 + 1/N<sup>2</sup>)</li>
+    <li>All N-circles pass through the origin and the (&minus;1, 0) point</li>
+  </ul>
+
+  <div class="note">
+    <strong>Usage:</strong> Superimpose the polar plot of G(j&omega;) on the M-N circle chart. The tangent M-circle to the polar plot gives M<sub>r</sub> (resonant peak). The frequency at tangency gives &omega;<sub>r</sub> (resonant frequency). Closed-loop bandwidth &omega;<sub>BW</sub> is where the polar plot last intersects the M = 0.707 (&minus;3 dB) circle.
+  </div>
+
+  <!-- ============ SECTION 7 ============ -->
+  <h2>7. Nichols Chart</h2>
+
+  <h3>7.1 Concept</h3>
+  <p>The Nichols chart transforms M-circles and N-circles from the polar (Nyquist) plane to the log-magnitude vs. phase plane (Bode coordinates). This allows direct reading of closed-loop frequency response from the open-loop Bode plot.</p>
+
+  <h3>7.2 Key Features</h3>
+  <table>
+    <tr><th>Feature</th><th>Description</th></tr>
+    <tr><td>X-axis</td><td>Open-loop phase &angle;G(j&omega;) in degrees (&minus;360&deg; to 0&deg;)</td></tr>
+    <tr><td>Y-axis</td><td>Open-loop magnitude |G(j&omega;)| in dB</td></tr>
+    <tr><td>Constant-M contours</td><td>Closed curves (not circles in Nichols coordinates) centered around (&minus;180&deg;, 0 dB)</td></tr>
+    <tr><td>Constant-N contours</td><td>Curves representing constant closed-loop phase</td></tr>
+    <tr><td>Critical point</td><td>(&minus;180&deg;, 0 dB) &mdash; corresponds to (&minus;1+j0) in Nyquist plane</td></tr>
+  </table>
+
+  <h3>7.3 Reading the Nichols Chart</h3>
+  <ol>
+    <li>Plot |G(j&omega;)| in dB vs. &angle;G(j&omega;) on the Nichols chart grid.</li>
+    <li>M<sub>r</sub> = value of the M-contour tangent to the plot (closest to critical point).</li>
+    <li>&omega;<sub>r</sub> = frequency at the tangent point.</li>
+    <li>Gain margin = vertical distance from the &minus;180&deg; crossing to 0 dB line.</li>
+    <li>Phase margin = horizontal distance from the 0 dB crossing to the &minus;180&deg; line.</li>
+    <li>Bandwidth = frequency at which the plot intersects the M = &minus;3 dB contour.</li>
+  </ol>
+
+  <div class="important">
+    <strong>Advantage of Nichols chart over polar plot:</strong> Gain changes (e.g., adjusting K) simply shift the entire Nichols plot vertically without changing its shape. This makes gain adjustment for desired M<sub>r</sub> straightforward.
+  </div>
+
+  <!-- ============ SECTION 8 ============ -->
+  <h2>8. Digital Control Basics</h2>
+
+  <h3>8.1 Z-Transform of G(s)</h3>
+  <p>For a continuous-time plant G(s) preceded by a zero-order hold (ZOH), the pulse transfer function is:</p>
+  <p><code>G(z) = (1 &minus; z<sup>&minus;1</sup>) &times; Z{G(s)/s}</code></p>
+  <p>This is often written as: <code>G(z) = Z{(1 &minus; e<sup>&minus;sT</sup>)/s &times; G(s)}</code></p>
+
+  <div class="example">
+    <strong>Example:</strong> G(s) = 1/(s+a) with ZOH, sampling period T.<br>
+    G(s)/s = 1/[s(s+a)] = (1/a)[1/s &minus; 1/(s+a)] (partial fractions)<br>
+    Z{G(s)/s} = (1/a)[z/(z&minus;1) &minus; z/(z&minus;e<sup>&minus;aT</sup>)]<br>
+    G(z) = (1 &minus; z<sup>&minus;1</sup>) &times; (1/a) &times; [z/(z&minus;1) &minus; z/(z&minus;e<sup>&minus;aT</sup>)]<br>
+    G(z) = (1 &minus; e<sup>&minus;aT</sup>) / (z &minus; e<sup>&minus;aT</sup>)
+  </div>
+
+  <h3>8.2 w-Transform (Bilinear Transformation)</h3>
+  <p>The w-transform maps the z-plane to the w-plane using:</p>
+  <p><code>z = (1 + wT/2) / (1 &minus; wT/2)</code> &nbsp; or equivalently &nbsp; <code>w = (2/T)(z &minus; 1)/(z + 1)</code></p>
+  <p>This is analogous to the bilinear (Tustin) approximation. The unit circle in the z-plane maps to the imaginary axis in the w-plane, so frequency-domain techniques (Bode, Nyquist) designed for s-domain can be applied in the w-domain.</p>
+
+  <div class="note">
+    <strong>Frequency warping:</strong> The relationship between actual frequency &omega; and warped frequency &nu; is: &nu; = (2/T) tan(&omega;T/2). At low frequencies (&omega;T &laquo; 1), &nu; &asymp; &omega;. Pre-warping critical frequencies is necessary for accurate filter design.
+  </div>
+
+  <h3>8.3 Jury Stability Test</h3>
+  <p>The Jury stability test is the z-domain equivalent of the Routh-Hurwitz criterion. For a characteristic polynomial:</p>
+  <p><code>P(z) = a<sub>n</sub>z<sup>n</sup> + a<sub>n&minus;1</sub>z<sup>n&minus;1</sup> + ... + a<sub>1</sub>z + a<sub>0</sub></code></p>
+
+  <p><strong>Necessary conditions (quick checks):</strong></p>
+  <ol>
+    <li>P(1) &gt; 0</li>
+    <li>P(&minus;1) &gt; 0 if n is even; P(&minus;1) &lt; 0 if n is odd</li>
+    <li>|a<sub>0</sub>| &lt; a<sub>n</sub></li>
+  </ol>
+
+  <p><strong>Jury array construction:</strong></p>
+  <table>
+    <tr><th>Row</th><th>z<sup>0</sup></th><th>z<sup>1</sup></th><th>z<sup>2</sup></th><th>...</th><th>z<sup>n</sup></th></tr>
+    <tr><td>1</td><td>a<sub>0</sub></td><td>a<sub>1</sub></td><td>a<sub>2</sub></td><td>...</td><td>a<sub>n</sub></td></tr>
+    <tr><td>2</td><td>a<sub>n</sub></td><td>a<sub>n&minus;1</sub></td><td>a<sub>n&minus;2</sub></td><td>...</td><td>a<sub>0</sub></td></tr>
+    <tr><td>3</td><td>b<sub>0</sub></td><td>b<sub>1</sub></td><td>b<sub>2</sub></td><td>...</td><td></td></tr>
+    <tr><td>4</td><td>b<sub>n&minus;1</sub></td><td>b<sub>n&minus;2</sub></td><td>...</td><td></td><td></td></tr>
+    <tr><td>...</td><td colspan="5">Continue until row with 3 elements</td></tr>
+  </table>
+  <p>where b<sub>k</sub> = det[[a<sub>0</sub>, a<sub>n&minus;k</sub>],[a<sub>n</sub>, a<sub>k</sub>]] / a<sub>n</sub> (or equivalently, b<sub>k</sub> = a<sub>0</sub>a<sub>k</sub> &minus; a<sub>n</sub>a<sub>n&minus;k</sub> divided by a<sub>n</sub>... but typically computed as determinants).</p>
+
+  <p><strong>Stability condition:</strong> The system is stable if and only if all the first elements of the odd rows are positive: a<sub>n</sub> &gt; 0, |b<sub>0</sub>| &gt; |b<sub>n&minus;1</sub>|, |c<sub>0</sub>| &gt; |c<sub>n&minus;2</sub>|, etc.</p>
+
+  <div class="example">
+    <strong>Worked Example &mdash; Jury Test:</strong><br>
+    P(z) = z<sup>3</sup> &minus; 1.1z<sup>2</sup> &minus; 0.1z + 0.2<br>
+    Here a<sub>3</sub>=1, a<sub>2</sub>=&minus;1.1, a<sub>1</sub>=&minus;0.1, a<sub>0</sub>=0.2<br><br>
+    Check 1: P(1) = 1 &minus; 1.1 &minus; 0.1 + 0.2 = 0 (marginally stable &mdash; root on unit circle!)<br>
+    Since P(1) = 0, there is a root at z = 1, and the system is at best marginally stable (not BIBO stable).<br><br>
+    If instead P(z) = z<sup>3</sup> &minus; 0.5z<sup>2</sup> &minus; 0.1z + 0.05:<br>
+    P(1) = 1 &minus; 0.5 &minus; 0.1 + 0.05 = 0.45 &gt; 0 &check;<br>
+    P(&minus;1) = &minus;1 &minus; 0.5 + 0.1 + 0.05 = &minus;1.35 &lt; 0 &check; (n=3, odd, need P(&minus;1) &lt; 0)<br>
+    |a<sub>0</sub>| = 0.05 &lt; a<sub>3</sub> = 1 &check;<br>
+    All necessary conditions satisfied; proceed with Jury array for sufficiency.
+  </div>
+
+  <!-- ============ QUIZ ============ -->
+  <h2>9. Practice Quiz</h2>
+  <div class="quiz-section">
+    <details>
+      <summary>Q1: In Mason's gain formula, what is &Delta;<sub>k</sub>?</summary>
+      <p>&Delta;<sub>k</sub> is the cofactor of the k-th forward path. It is obtained from the graph determinant &Delta; by removing all loop gains that share any node with the k-th forward path. If the k-th forward path touches all loops, then &Delta;<sub>k</sub> = 1.</p>
+    </details>
+
+    <details>
+      <summary>Q2: A Type 2 system is subjected to a ramp input. What is the steady-state error?</summary>
+      <p>For a Type 2 system: K<sub>v</sub> = &infin;. Steady-state error for ramp = 1/K<sub>v</sub> = 1/&infin; = 0. A Type 2 system can track both step and ramp inputs with zero steady-state error.</p>
+    </details>
+
+    <details>
+      <summary>Q3: Where is the center of the M = 2 circle in the G(j&omega;)-plane?</summary>
+      <p>Center = (&minus;M<sup>2</sup>/(M<sup>2</sup>&minus;1), 0) = (&minus;4/(4&minus;1), 0) = (&minus;4/3, 0).<br>
+      Radius = M/|M<sup>2</sup>&minus;1| = 2/3.</p>
+    </details>
+
+    <details>
+      <summary>Q4: What is the starting point of the polar plot for G(s) = K/[s<sup>2</sup>(s+1)]?</summary>
+      <p>At &omega; = 0: |G| &rarr; &infin;, &angle;G = &minus;180&deg; (two poles at origin contribute &minus;90&deg; each). The plot starts at infinity along the &minus;180&deg; direction (negative real axis approaching &minus;&infin;). As &omega; &rarr; &infin;: |G| &rarr; 0, &angle;G &rarr; &minus;270&deg;.</p>
+    </details>
+
+    <details>
+      <summary>Q5: What advantage does the Nichols chart offer when adjusting gain K?</summary>
+      <p>Changing gain K shifts the Nichols plot vertically (up for increasing K, down for decreasing K) without changing its shape. This makes it easy to find the value of K that gives a desired resonant peak M<sub>r</sub> or phase/gain margin by simply sliding the plot.</p>
+    </details>
+
+    <details>
+      <summary>Q6: Find the pulse transfer function G(z) for G(s) = 1/s with ZOH, sampling period T.</summary>
+      <p>G(s)/s = 1/s<sup>2</sup>. Z{1/s<sup>2</sup>} = Tz/(z&minus;1)<sup>2</sup>.<br>
+      G(z) = (1 &minus; z<sup>&minus;1</sup>) &times; Tz/(z&minus;1)<sup>2</sup> = T(z&minus;1)/(z(z&minus;1)<sup>2</sup>) &times; z = T/(z&minus;1) = Tz<sup>&minus;1</sup>/(1&minus;z<sup>&minus;1</sup>).<br>
+      More carefully: G(z) = (z&minus;1)/z &times; Tz/(z&minus;1)<sup>2</sup> = T/(z&minus;1).</p>
+    </details>
+
+    <details>
+      <summary>Q7: What are the necessary conditions for stability in the Jury test?</summary>
+      <p>(1) P(1) &gt; 0. (2) (&minus;1)<sup>n</sup>P(&minus;1) &gt; 0 (equivalently: P(&minus;1) &gt; 0 if n even, P(&minus;1) &lt; 0 if n odd). (3) |a<sub>0</sub>| &lt; a<sub>n</sub>. These are necessary but not sufficient; the full Jury array must be checked for sufficiency.</p>
+    </details>
+
+    <details>
+      <summary>Q8: What is the w-transform and why is it useful?</summary>
+      <p>The w-transform is the bilinear mapping w = (2/T)(z&minus;1)/(z+1) that maps the z-plane unit circle to the imaginary axis of the w-plane. This allows use of continuous-time frequency-domain design techniques (Bode plots, Nyquist criterion, root locus) in the discrete-time domain. The main caveat is frequency warping: &nu; = (2/T)tan(&omega;T/2).</p>
+    </details>
+  </div>
+
+</article>
+</body>
+</html>

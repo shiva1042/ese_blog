@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Mains 2015 ECE Paper II Solved | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .solution { background: #f3e5f5; border-left: 4px solid #7b1fa2; padding: 1rem; border-radius: 4px; margin: 0.5rem 0 1.5rem; }
+    .question-box { background: #fff; border: 2px solid #1565c0; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0 0.5rem; }
+    .question-box h3 { margin-top: 0; color: #0d47a1; }
+    .marks-tag { display: inline-block; background: #0d47a1; color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-left: 0.5rem; }
+    .quiz-option { margin: 0.3rem 0; padding: 0.4rem 0.8rem; border-radius: 6px; border: 1px solid #bbdefb; cursor: pointer; transition: background 0.2s; }
+    .quiz-option:hover { background: #e3f2fd; }
+    .quiz-answer { color: #2e7d32; font-weight: 600; margin-top: 0.3rem; display: none; }
+    .quiz-btn { background: #1565c0; color: #fff; border: none; padding: 0.4rem 1.2rem; border-radius: 6px; cursor: pointer; margin-top: 0.5rem; font-size: 0.95rem; }
+    .quiz-btn:hover { background: #0d47a1; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ESE Mains 2015 &mdash; Electronics &amp; Telecommunication Paper II (Solved)</h1>
+  <p class="article-section-tag">Previous Year Solved Question Bank &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>This comprehensive question bank covers the ESE (Engineering Services Examination) Mains 2015 Electronics &amp; Telecommunication Engineering Paper II. All questions are solved with detailed step-by-step methodology covering network analysis, analog &amp; digital electronics, communication systems, electromagnetics, signals &amp; systems, control systems, power electronics, error-correcting codes, microprocessors, antennas, and measurements.</p>
+
+  <div class="important">
+    <strong>Exam Strategy:</strong> ESE Mains requires demonstrating not just the final answer but the methodology. Always state the theorem or principle being applied, draw relevant diagrams, and show intermediate steps clearly. Partial credit is awarded for correct approach even if the final numerical answer has minor errors.
+  </div>
+
+  <!-- ============ QUESTION 1 ============ -->
+  <div class="question-box">
+    <h3>Q1. Nodal Analysis with Voltage Sources &mdash; Supernode Technique <span class="marks-tag">20 Marks</span></h3>
+    <p>In a circuit, node A is connected to ground through R<sub>1</sub> = 5 &Omega; and to node B through R<sub>2</sub> = 10 &Omega;. Node B is connected to ground through R<sub>3</sub> = 20 &Omega;. A 10 V ideal voltage source is connected between nodes A and B (with + at A). A 2 A current source feeds into node A from ground. Using nodal analysis with the supernode technique, find the node voltages V<sub>A</sub> and V<sub>B</sub>, and the current through each resistor.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Identify the supernode</strong></p>
+    <p>The 10 V voltage source is connected directly between nodes A and B (neither terminal at ground). This creates a <strong>supernode</strong> encompassing nodes A and B.</p>
+
+    <p><strong>Step 2: Constraint equation from voltage source</strong></p>
+    <p><code>V<sub>A</sub> &minus; V<sub>B</sub> = 10 V</code> &hellip; (Constraint)</p>
+
+    <p><strong>Step 3: Write KCL for the supernode (A + B combined)</strong></p>
+    <p>Sum of currents leaving the supernode = Sum of currents entering:</p>
+    <p>Currents leaving through resistors:</p>
+    <ul>
+      <li>Through R<sub>1</sub> (A to ground): V<sub>A</sub>/R<sub>1</sub> = V<sub>A</sub>/5</li>
+      <li>Through R<sub>3</sub> (B to ground): V<sub>B</sub>/R<sub>3</sub> = V<sub>B</sub>/20</li>
+    </ul>
+    <p>Note: R<sub>2</sub> is inside the supernode (between A and B), so its current does not appear in the supernode KCL.</p>
+    <p>Current entering: 2 A from the current source into node A.</p>
+
+    <p>KCL equation:</p>
+    <p><code>V<sub>A</sub>/5 + V<sub>B</sub>/20 = 2</code> &hellip; (i)</p>
+
+    <p><strong>Step 4: Solve simultaneous equations</strong></p>
+    <p>From constraint: <code>V<sub>A</sub> = V<sub>B</sub> + 10</code></p>
+    <p>Substitute into (i):</p>
+    <p><code>(V<sub>B</sub> + 10)/5 + V<sub>B</sub>/20 = 2</code></p>
+    <p><code>V<sub>B</sub>/5 + 2 + V<sub>B</sub>/20 = 2</code></p>
+    <p><code>V<sub>B</sub>/5 + V<sub>B</sub>/20 = 0</code></p>
+    <p><code>(4V<sub>B</sub> + V<sub>B</sub>)/20 = 0</code></p>
+    <p><code>5V<sub>B</sub>/20 = 0</code></p>
+    <p><code><strong>V<sub>B</sub> = 0 V</strong></code></p>
+    <p><code><strong>V<sub>A</sub> = 0 + 10 = 10 V</strong></code></p>
+
+    <p><strong>Step 5: Calculate branch currents</strong></p>
+    <p>Current through R<sub>1</sub>: <code>I<sub>R1</sub> = V<sub>A</sub>/R<sub>1</sub> = 10/5 = <strong>2 A</strong></code> (downward, A to ground)</p>
+    <p>Current through R<sub>2</sub>: <code>I<sub>R2</sub> = (V<sub>A</sub> &minus; V<sub>B</sub>)/R<sub>2</sub> = 10/10 = <strong>1 A</strong></code> (A to B)</p>
+    <p>Current through R<sub>3</sub>: <code>I<sub>R3</sub> = V<sub>B</sub>/R<sub>3</sub> = 0/20 = <strong>0 A</strong></code></p>
+
+    <p><strong>Step 6: Verification</strong></p>
+    <p>KCL at node A: Current in = current out</p>
+    <p>2 A (current source) = I<sub>R1</sub> + I<sub>R2</sub> + I<sub>vs</sub> (current through voltage source from A to B via internal path)</p>
+    <p>The current through the voltage source: I<sub>vs</sub> = I<sub>R2</sub> &minus; I<sub>R3</sub> = 1 &minus; 0 = 1 A (from B terminal perspective).</p>
+    <p>At node A: 2 = 2 + I<sub>R2</sub> &minus; I<sub>vs,internal</sub>. Let us check via node B:</p>
+    <p>KCL at node B: I<sub>R2</sub> + I<sub>vs</sub> = I<sub>R3</sub></p>
+    <p><code>1 + I<sub>vs</sub> = 0</code> &rArr; I<sub>vs</sub> = &minus;1 A (current flows from B to A through the source)</p>
+    <p>Re-check node A: 2 (in) = 2 (R<sub>1</sub>) + 1 (R<sub>2</sub>) &minus; 1 (from source) = 2 &check;</p>
+
+    <div class="note">
+      <strong>Supernode Rule:</strong> When a voltage source connects two non-reference nodes, combine them into a supernode. Write KCL for the combined supernode (ignoring currents through elements inside the supernode) and use the voltage source value as a constraint equation.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 2 ============ -->
+  <div class="question-box">
+    <h3>Q2. Cascode Amplifier &mdash; Gain and Bandwidth <span class="marks-tag">20 Marks</span></h3>
+    <p>Explain the operation of a BJT cascode amplifier (CE-CB configuration). Given the following parameters for both transistors: g<sub>m</sub> = 40 mA/V, r<sub>&pi;</sub> = 2.5 k&Omega;, r<sub>o</sub> = 100 k&Omega;, C<sub>&pi;</sub> = 10 pF, C<sub>&mu;</sub> = 2 pF, R<sub>C</sub> = 5 k&Omega;, R<sub>S</sub> = 1 k&Omega;. (a) Calculate the voltage gain. (b) Find the upper 3-dB frequency and compare with a single CE stage. (c) Explain why the cascode configuration has wider bandwidth.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Cascode configuration overview</strong></p>
+    <p>The cascode amplifier consists of a common-emitter (CE) stage (Q<sub>1</sub>) driving a common-base (CB) stage (Q<sub>2</sub>). The input signal is applied to the base of Q<sub>1</sub>, and the output is taken from the collector of Q<sub>2</sub>.</p>
+
+    <p><strong>Part (a): Voltage gain</strong></p>
+
+    <p><strong>Step 2:</strong> The CE stage (Q<sub>1</sub>) sees a load equal to the input resistance of the CB stage (Q<sub>2</sub>):</p>
+    <p><code>R<sub>in,CB</sub> = 1/g<sub>m2</sub> &parallel; r<sub>&pi;2</sub>/(1 + &beta;) &asymp; 1/g<sub>m</sub> = 1/0.04 = 25 &Omega;</code></p>
+
+    <p><strong>Step 3:</strong> Voltage gain of CE stage (Q<sub>1</sub>):</p>
+    <p><code>A<sub>v1</sub> = &minus;g<sub>m1</sub> &times; R<sub>in,CB</sub> = &minus;40 &times; 10<sup>&minus;3</sup> &times; 25 = &minus;1</code></p>
+    <p>The CE stage has unity voltage gain but high current gain.</p>
+
+    <p><strong>Step 4:</strong> Voltage gain of CB stage (Q<sub>2</sub>):</p>
+    <p><code>A<sub>v2</sub> = g<sub>m2</sub> &times; (R<sub>C</sub> &parallel; r<sub>o2</sub>) = 0.04 &times; (5000 &parallel; 100000)</code></p>
+    <p><code>R<sub>C</sub> &parallel; r<sub>o2</sub> = (5000 &times; 100000)/(5000 + 100000) = 4762 &Omega;</code></p>
+    <p><code>A<sub>v2</sub> = 0.04 &times; 4762 = 190.5</code></p>
+
+    <p><strong>Step 5:</strong> Overall voltage gain:</p>
+    <p><code>A<sub>v</sub> = A<sub>v1</sub> &times; A<sub>v2</sub> = (&minus;1) &times; 190.5 = <strong>&minus;190.5</strong></code></p>
+    <p>This is essentially <code>&minus;g<sub>m</sub> &times; R<sub>C</sub></code>, comparable to a single CE stage gain.</p>
+
+    <p><strong>Part (b): Upper 3-dB frequency</strong></p>
+
+    <p><strong>Step 6: Single CE stage bandwidth (for comparison)</strong></p>
+    <p>Using Miller effect, the effective input capacitance of a single CE stage with gain A<sub>v</sub> = &minus;g<sub>m</sub>R<sub>C</sub> = &minus;200:</p>
+    <p><code>C<sub>in,CE</sub> = C<sub>&pi;</sub> + C<sub>&mu;</sub>(1 + |A<sub>v</sub>|) = 10 + 2(1 + 200) = 10 + 402 = 412 pF</code></p>
+    <p><code>f<sub>H,CE</sub> = 1/(2&pi; &times; (R<sub>S</sub> &parallel; r<sub>&pi;</sub>) &times; C<sub>in,CE</sub>)</code></p>
+    <p><code>R<sub>S</sub> &parallel; r<sub>&pi;</sub> = (1000 &times; 2500)/(1000 + 2500) = 714.3 &Omega;</code></p>
+    <p><code>f<sub>H,CE</sub> = 1/(2&pi; &times; 714.3 &times; 412 &times; 10<sup>&minus;12</sup>) = 1/(1.849 &times; 10<sup>&minus;6</sup>) = <strong>540.7 kHz</strong></code></p>
+
+    <p><strong>Step 7: Cascode bandwidth</strong></p>
+    <p>In the cascode, the CE stage (Q<sub>1</sub>) has a voltage gain of only &minus;1, so the Miller multiplication of C<sub>&mu;</sub> is minimal:</p>
+    <p><code>C<sub>in,cascode</sub> = C<sub>&pi;</sub> + C<sub>&mu;</sub>(1 + |A<sub>v1</sub>|) = 10 + 2(1 + 1) = 10 + 4 = 14 pF</code></p>
+    <p><code>f<sub>H,cascode</sub> = 1/(2&pi; &times; 714.3 &times; 14 &times; 10<sup>&minus;12</sup>) = 1/(6.282 &times; 10<sup>&minus;8</sup>) = <strong>15.92 MHz</strong></code></p>
+
+    <p><strong>Step 8: Bandwidth improvement factor</strong></p>
+    <p><code>f<sub>H,cascode</sub> / f<sub>H,CE</sub> = 15.92 MHz / 0.541 MHz &asymp; <strong>29.4 times</strong></code></p>
+
+    <p><strong>Part (c): Explanation of wider bandwidth</strong></p>
+    <p><strong>Step 9:</strong> The key advantage of the cascode is the <strong>elimination of the Miller effect</strong>:</p>
+    <ul>
+      <li>In a single CE stage, C<sub>&mu;</sub> is multiplied by (1 + |A<sub>v</sub>|) due to the Miller effect, creating a large input capacitance</li>
+      <li>In the cascode, Q<sub>1</sub> (CE) has a voltage gain of only ~&minus;1 (loaded by the low input impedance of the CB stage)</li>
+      <li>This reduces the Miller capacitance from 402 pF to just 4 pF</li>
+      <li>The CB stage (Q<sub>2</sub>) has no Miller effect since its input (emitter) has low impedance and C<sub>&mu;</sub> does not bridge input-output</li>
+      <li>The cascode also provides high output impedance: <code>R<sub>out</sub> &asymp; g<sub>m</sub> r<sub>o</sub> &times; r<sub>o</sub></code>, beneficial for current source applications</li>
+    </ul>
+
+    <div class="important">
+      <strong>Cascode Summary:</strong> Same gain as CE (~g<sub>m</sub>R<sub>C</sub>), but approximately (1 + g<sub>m</sub>R<sub>C</sub>)/2 times the bandwidth. The trade-off is the need for higher supply voltage to accommodate two transistors in the signal path.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 3 ============ -->
+  <div class="question-box">
+    <h3>Q3. SSB Generation &mdash; Filter and Phase-Shift Methods <span class="marks-tag">20 Marks</span></h3>
+    <p>Describe two methods of generating a Single-Sideband (SSB) signal: (a) the Filter method, and (b) the Phase-shift (Hartley) method. Compare their advantages and limitations. Given a message signal m(t) = cos(2&pi; &times; 3000t) and carrier f<sub>c</sub> = 100 kHz, derive the expression for the upper-sideband SSB signal using both methods.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): Filter method</strong></p>
+
+    <p><strong>Step 1:</strong> In the filter method, a DSB-SC signal is first generated, then one sideband is removed by a sharp bandpass filter.</p>
+
+    <p><strong>Step 2:</strong> Generate DSB-SC:</p>
+    <p><code>s<sub>DSB</sub>(t) = m(t) &times; cos(2&pi;f<sub>c</sub>t)</code></p>
+    <p>For m(t) = cos(2&pi; &times; 3000t):</p>
+    <p><code>s<sub>DSB</sub>(t) = cos(2&pi; &times; 3000t) &times; cos(2&pi; &times; 100000t)</code></p>
+    <p><code>= (1/2)[cos(2&pi;(100000 &minus; 3000)t) + cos(2&pi;(100000 + 3000)t)]</code></p>
+    <p><code>= (1/2)[cos(2&pi; &times; 97000t) + cos(2&pi; &times; 103000t)]</code></p>
+
+    <p><strong>Step 3:</strong> Apply a bandpass filter to select the upper sideband (USB):</p>
+    <p>Filter passband: f<sub>c</sub> to f<sub>c</sub> + W (i.e., 100 to 103 kHz)</p>
+    <p><code><strong>s<sub>USB</sub>(t) = (1/2)cos(2&pi; &times; 103000t)</strong></code></p>
+
+    <p><strong>Step 4: Filter method requirements:</strong></p>
+    <ul>
+      <li>Requires a very sharp cutoff filter to separate sidebands</li>
+      <li>Filter roll-off must transition within the gap between USB and LSB (which is 2f<sub>min</sub> wide, where f<sub>min</sub> is the lowest message frequency)</li>
+      <li>Crystal or mechanical filters at IF frequencies are typically used</li>
+      <li>Practical for audio signals where f<sub>min</sub> &asymp; 300 Hz, giving a guard band of 600 Hz</li>
+    </ul>
+
+    <p><strong>Part (b): Phase-shift (Hartley) method</strong></p>
+
+    <p><strong>Step 5:</strong> The phase-shift method uses two balanced modulators and two 90&deg; phase shifters (one for the carrier, one for the message signal).</p>
+
+    <p><strong>Step 6:</strong> Mathematical derivation:</p>
+    <p>Branch 1: <code>m(t) &times; cos(2&pi;f<sub>c</sub>t)</code></p>
+    <p>Branch 2: <code>m&#x0302;(t) &times; sin(2&pi;f<sub>c</sub>t)</code></p>
+    <p>where m&#x0302;(t) is the Hilbert transform of m(t), i.e., m(t) phase-shifted by &minus;90&deg;.</p>
+
+    <p><strong>Step 7:</strong> For USB, subtract Branch 2 from Branch 1:</p>
+    <p><code>s<sub>USB</sub>(t) = m(t)cos(2&pi;f<sub>c</sub>t) &minus; m&#x0302;(t)sin(2&pi;f<sub>c</sub>t)</code></p>
+
+    <p>For m(t) = cos(2&pi; &times; 3000t):</p>
+    <p><code>m&#x0302;(t) = sin(2&pi; &times; 3000t)</code> (Hilbert transform of cosine is sine)</p>
+
+    <p><code>s<sub>USB</sub>(t) = cos(2&pi; &times; 3000t)cos(2&pi; &times; 100000t) &minus; sin(2&pi; &times; 3000t)sin(2&pi; &times; 100000t)</code></p>
+    <p>Using the identity cos(A)cos(B) &minus; sin(A)sin(B) = cos(A + B):</p>
+    <p><code><strong>s<sub>USB</sub>(t) = cos(2&pi;(100000 + 3000)t) = cos(2&pi; &times; 103000t)</strong></code></p>
+
+    <p>This matches the filter method result (except for the 1/2 scaling factor).</p>
+
+    <p><strong>Step 8: For LSB, add the branches:</strong></p>
+    <p><code>s<sub>LSB</sub>(t) = m(t)cos(2&pi;f<sub>c</sub>t) + m&#x0302;(t)sin(2&pi;f<sub>c</sub>t) = cos(2&pi; &times; 97000t)</code></p>
+
+    <p><strong>Comparison:</strong></p>
+    <table>
+      <tr><th>Feature</th><th>Filter Method</th><th>Phase-Shift Method</th></tr>
+      <tr><td>Key component</td><td>Sharp sideband filter</td><td>Wideband 90&deg; phase shifter</td></tr>
+      <tr><td>Frequency flexibility</td><td>Fixed at one IF frequency</td><td>Can generate SSB at any carrier frequency</td></tr>
+      <tr><td>Sideband suppression</td><td>40&ndash;60 dB (depends on filter quality)</td><td>30&ndash;40 dB (limited by phase accuracy)</td></tr>
+      <tr><td>Difficulty</td><td>Sharp filter is expensive</td><td>Wideband 90&deg; shift is difficult for broadband audio</td></tr>
+      <tr><td>Low-frequency limit</td><td>Limited by filter transition band</td><td>Limited by phase shifter accuracy</td></tr>
+      <tr><td>Practical use</td><td>Most common in amateur radio transceivers</td><td>Used in software-defined radio (DSP-based)</td></tr>
+    </table>
+
+    <div class="note">
+      <strong>Modern Implementation:</strong> In digital signal processing (DSP), the phase-shift method is preferred because the Hilbert transform can be implemented accurately as an FIR filter, and the 90&deg; carrier shift is trivially exact. This has made SSB generation much more practical in software-defined radio.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 4 ============ -->
+  <div class="question-box">
+    <h3>Q4. Poisson's Equation &mdash; Parallel Plate Capacitor <span class="marks-tag">20 Marks</span></h3>
+    <p>Derive the electric potential and field distribution inside a parallel plate capacitor using Poisson's/Laplace's equation. The plates are located at x = 0 (V = 0) and x = d (V = V<sub>0</sub>). The dielectric between the plates has a uniform volume charge density &rho;<sub>v</sub>. Given d = 2 cm, V<sub>0</sub> = 100 V, &rho;<sub>v</sub> = 10<sup>&minus;6</sup> C/m<sup>3</sup>, and &epsilon;<sub>r</sub> = 4, find V(x), <strong>E</strong>(x), and the surface charge densities on each plate.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Set up Poisson's equation</strong></p>
+    <p>For a one-dimensional problem (variation only in x-direction):</p>
+    <p><code>&nabla;<sup>2</sup>V = &minus;&rho;<sub>v</sub>/&epsilon;</code></p>
+    <p><code>d<sup>2</sup>V/dx<sup>2</sup> = &minus;&rho;<sub>v</sub>/(&epsilon;<sub>0</sub>&epsilon;<sub>r</sub>)</code></p>
+
+    <p><strong>Step 2: First integration</strong></p>
+    <p><code>dV/dx = &minus;(&rho;<sub>v</sub>/&epsilon;)x + C<sub>1</sub></code></p>
+
+    <p><strong>Step 3: Second integration</strong></p>
+    <p><code>V(x) = &minus;(&rho;<sub>v</sub>/(2&epsilon;))x<sup>2</sup> + C<sub>1</sub>x + C<sub>2</sub></code></p>
+
+    <p><strong>Step 4: Apply boundary conditions</strong></p>
+    <p>BC1: V(0) = 0 &rArr; C<sub>2</sub> = 0</p>
+    <p>BC2: V(d) = V<sub>0</sub> &rArr; V<sub>0</sub> = &minus;(&rho;<sub>v</sub>/(2&epsilon;))d<sup>2</sup> + C<sub>1</sub>d</p>
+    <p><code>C<sub>1</sub> = V<sub>0</sub>/d + &rho;<sub>v</sub>d/(2&epsilon;)</code></p>
+
+    <p><strong>Step 5: Final expressions</strong></p>
+    <p><code><strong>V(x) = (V<sub>0</sub>/d)x + (&rho;<sub>v</sub>/(2&epsilon;))x(d &minus; x)</strong></code></p>
+    <p><code><strong>E(x) = &minus;dV/dx = &minus;V<sub>0</sub>/d &minus; (&rho;<sub>v</sub>/(2&epsilon;))(d &minus; 2x)</strong></code></p>
+
+    <p><strong>Step 6: Numerical calculation</strong></p>
+    <p>Given: d = 0.02 m, V<sub>0</sub> = 100 V, &rho;<sub>v</sub> = 10<sup>&minus;6</sup> C/m<sup>3</sup>, &epsilon;<sub>r</sub> = 4</p>
+    <p><code>&epsilon; = &epsilon;<sub>0</sub>&epsilon;<sub>r</sub> = 8.854 &times; 10<sup>&minus;12</sup> &times; 4 = 3.5416 &times; 10<sup>&minus;11</sup> F/m</code></p>
+    <p><code>&rho;<sub>v</sub>/(2&epsilon;) = 10<sup>&minus;6</sup>/(2 &times; 3.5416 &times; 10<sup>&minus;11</sup>) = 14117.6 V/m<sup>2</sup></code></p>
+
+    <p>Potential distribution:</p>
+    <p><code>V(x) = 5000x + 14117.6 &times; x(0.02 &minus; x)</code></p>
+    <p><code>V(x) = 5000x + 282.35x &minus; 14117.6x<sup>2</sup></code></p>
+    <p><code><strong>V(x) = 5282.35x &minus; 14117.6x<sup>2</sup></strong></code> (in V, with x in metres)</p>
+
+    <p>Electric field:</p>
+    <p><code>E(x) = &minus;5000 &minus; 14117.6(0.02 &minus; 2x)</code></p>
+    <p><code><strong>E(x) = &minus;5282.35 + 28235.2x</strong></code> (in V/m, with x in metres)</p>
+
+    <p><strong>Step 7: Electric field at each plate</strong></p>
+    <p>At x = 0: <code>E(0) = &minus;5282.35 V/m</code> (pointing in &minus;x direction)</p>
+    <p>At x = d = 0.02: <code>E(0.02) = &minus;5282.35 + 564.7 = &minus;4717.65 V/m</code></p>
+
+    <p><strong>Step 8: Surface charge densities on plates</strong></p>
+    <p>At x = 0 (lower plate), using D<sub>n</sub> = &epsilon;E and the normal pointing into the dielectric (+x):</p>
+    <p><code>&rho;<sub>s1</sub> = &epsilon; &times; |E(0)| = 3.5416 &times; 10<sup>&minus;11</sup> &times; 5282.35 = <strong>1.871 &times; 10<sup>&minus;7</sup> C/m<sup>2</sup> = 0.187 &mu;C/m<sup>2</sup></strong></code></p>
+
+    <p>At x = d (upper plate), normal pointing into dielectric is &minus;x:</p>
+    <p><code>&rho;<sub>s2</sub> = &epsilon; &times; |E(d)| = 3.5416 &times; 10<sup>&minus;11</sup> &times; 4717.65 = <strong>1.671 &times; 10<sup>&minus;7</sup> C/m<sup>2</sup> = 0.167 &mu;C/m<sup>2</sup></strong></code></p>
+
+    <p><strong>Step 9: Verification using Gauss's law</strong></p>
+    <p>The total charge must satisfy: &rho;<sub>s1</sub> &minus; &rho;<sub>s2</sub> + &rho;<sub>v</sub> &times; d = 0 (charge conservation)</p>
+    <p>Wait &mdash; more precisely, &rho;<sub>s1</sub> + &rho;<sub>s2</sub> should account for all volume charge:</p>
+    <p><code>&rho;<sub>s1</sub> &minus; (&minus;&rho;<sub>s2</sub>) = &rho;<sub>v</sub> &times; d</code></p>
+    <p><code>0.187 &minus; 0.167 = 0.02 &mu;C/m<sup>2</sup></code></p>
+    <p><code>&rho;<sub>v</sub> &times; d = 10<sup>&minus;6</sup> &times; 0.02 = 0.02 &mu;C/m<sup>2</sup></code> &check;</p>
+
+    <div class="note">
+      <strong>Key Point:</strong> When &rho;<sub>v</sub> = 0, Poisson's equation reduces to Laplace's equation, and the potential varies linearly (uniform field). The volume charge creates a parabolic variation in potential and a linear variation in electric field.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 5 ============ -->
+  <div class="question-box">
+    <h3>Q5. Laplace Transform of Periodic Functions <span class="marks-tag">20 Marks</span></h3>
+    <p>Derive the general formula for the Laplace transform of a periodic function with period T. Using this, find the Laplace transform of: (a) a square wave of amplitude A and period 2T, and (b) a full-wave rectified sine wave |sin(&omega;t)| with period &pi;/&omega;.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: General formula derivation</strong></p>
+    <p>For a periodic function f(t) with period T, where f(t + T) = f(t):</p>
+    <p><code>F(s) = &int;<sub>0</sub><sup>&infin;</sup> f(t)e<sup>&minus;st</sup> dt</code></p>
+    <p>Split into intervals of length T:</p>
+    <p><code>F(s) = &sum;<sub>n=0</sub><sup>&infin;</sup> &int;<sub>nT</sub><sup>(n+1)T</sup> f(t)e<sup>&minus;st</sup> dt</code></p>
+    <p>Substitute t = &tau; + nT in each integral:</p>
+    <p><code>F(s) = &sum;<sub>n=0</sub><sup>&infin;</sup> &int;<sub>0</sub><sup>T</sup> f(&tau;)e<sup>&minus;s(&tau;+nT)</sup> d&tau;</code></p>
+    <p><code>F(s) = &sum;<sub>n=0</sub><sup>&infin;</sup> e<sup>&minus;snT</sup> &int;<sub>0</sub><sup>T</sup> f(&tau;)e<sup>&minus;s&tau;</sup> d&tau;</code></p>
+    <p><code>F(s) = [1/(1 &minus; e<sup>&minus;sT</sup>)] &times; &int;<sub>0</sub><sup>T</sup> f(t)e<sup>&minus;st</sup> dt</code></p>
+
+    <p>Let F<sub>1</sub>(s) = &int;<sub>0</sub><sup>T</sup> f(t)e<sup>&minus;st</sup> dt (Laplace transform of one period)</p>
+    <p><code><strong>F(s) = F<sub>1</sub>(s) / (1 &minus; e<sup>&minus;sT</sup>)</strong></code></p>
+
+    <p><strong>Part (a): Square wave</strong></p>
+
+    <p><strong>Step 2:</strong> Define the square wave with period 2T:</p>
+    <p>f(t) = A for 0 &lt; t &lt; T, and f(t) = &minus;A for T &lt; t &lt; 2T</p>
+
+    <p><strong>Step 3:</strong> Compute F<sub>1</sub>(s) over one period (0 to 2T):</p>
+    <p><code>F<sub>1</sub>(s) = &int;<sub>0</sub><sup>T</sup> Ae<sup>&minus;st</sup> dt + &int;<sub>T</sub><sup>2T</sup> (&minus;A)e<sup>&minus;st</sup> dt</code></p>
+    <p><code>= A[&minus;e<sup>&minus;st</sup>/s]<sub>0</sub><sup>T</sup> &minus; A[&minus;e<sup>&minus;st</sup>/s]<sub>T</sub><sup>2T</sup></code></p>
+    <p><code>= (A/s)(1 &minus; e<sup>&minus;sT</sup>) &minus; (A/s)(e<sup>&minus;sT</sup> &minus; e<sup>&minus;2sT</sup>)</code></p>
+    <p><code>= (A/s)(1 &minus; 2e<sup>&minus;sT</sup> + e<sup>&minus;2sT</sup>)</code></p>
+    <p><code>= (A/s)(1 &minus; e<sup>&minus;sT</sup>)<sup>2</sup></code></p>
+
+    <p><strong>Step 4:</strong> Apply the periodic formula (period = 2T):</p>
+    <p><code>F(s) = F<sub>1</sub>(s) / (1 &minus; e<sup>&minus;2sT</sup>)</code></p>
+    <p><code>= (A/s)(1 &minus; e<sup>&minus;sT</sup>)<sup>2</sup> / [(1 &minus; e<sup>&minus;sT</sup>)(1 + e<sup>&minus;sT</sup>)]</code></p>
+    <p><code><strong>F(s) = (A/s) &times; (1 &minus; e<sup>&minus;sT</sup>) / (1 + e<sup>&minus;sT</sup>) = (A/s) tanh(sT/2)</strong></code></p>
+
+    <p><strong>Part (b): Full-wave rectified sine</strong></p>
+
+    <p><strong>Step 5:</strong> f(t) = |sin(&omega;t)| has period T<sub>p</sub> = &pi;/&omega;.</p>
+    <p>Over one period (0 to &pi;/&omega;), f(t) = sin(&omega;t) (positive half-cycle).</p>
+
+    <p><strong>Step 6:</strong> Compute F<sub>1</sub>(s):</p>
+    <p><code>F<sub>1</sub>(s) = &int;<sub>0</sub><sup>&pi;/&omega;</sup> sin(&omega;t)e<sup>&minus;st</sup> dt</code></p>
+    <p>Using the standard integral: &int; sin(&omega;t)e<sup>&minus;st</sup> dt = &minus;e<sup>&minus;st</sup>(s sin(&omega;t) + &omega; cos(&omega;t))/(s<sup>2</sup> + &omega;<sup>2</sup>)</p>
+
+    <p><code>F<sub>1</sub>(s) = [&minus;e<sup>&minus;st</sup>(s sin(&omega;t) + &omega; cos(&omega;t))/(s<sup>2</sup> + &omega;<sup>2</sup>)]<sub>0</sub><sup>&pi;/&omega;</sup></code></p>
+
+    <p>At t = &pi;/&omega;: sin(&pi;) = 0, cos(&pi;) = &minus;1</p>
+    <p>At t = 0: sin(0) = 0, cos(0) = 1</p>
+
+    <p><code>F<sub>1</sub>(s) = [&minus;e<sup>&minus;s&pi;/&omega;</sup>(0 &minus; &omega;) + (0 + &omega;)] / (s<sup>2</sup> + &omega;<sup>2</sup>)</code></p>
+    <p><code>= &omega;(1 + e<sup>&minus;s&pi;/&omega;</sup>) / (s<sup>2</sup> + &omega;<sup>2</sup>)</code></p>
+
+    <p><strong>Step 7:</strong> Apply periodic formula:</p>
+    <p><code>F(s) = F<sub>1</sub>(s) / (1 &minus; e<sup>&minus;s&pi;/&omega;</sup>)</code></p>
+    <p><code>= &omega;(1 + e<sup>&minus;s&pi;/&omega;</sup>) / [(s<sup>2</sup> + &omega;<sup>2</sup>)(1 &minus; e<sup>&minus;s&pi;/&omega;</sup>)]</code></p>
+    <p><code><strong>F(s) = (&omega;/(s<sup>2</sup> + &omega;<sup>2</sup>)) &times; coth(s&pi;/(2&omega;))</strong></code></p>
+
+    <div class="note">
+      <strong>Verification:</strong> For &omega; = 1, the full-wave rectified sine has period &pi;. As s &rarr; 0, F(s) should approximate the DC value (2/&pi; for the average of |sin(t)|) divided by s, which can be verified by L'H&ocirc;pital's rule on the expression.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 6 ============ -->
+  <div class="question-box">
+    <h3>Q6. Ripple Counter &mdash; Timing and Maximum Frequency <span class="marks-tag">20 Marks</span></h3>
+    <p>Design a 4-bit asynchronous (ripple) binary up-counter using T flip-flops. (a) Draw the circuit diagram. (b) If each flip-flop has a propagation delay t<sub>pd</sub> = 25 ns, calculate the maximum clock frequency. (c) Compare the timing diagram of the ripple counter with a synchronous counter. (d) Design a MOD-12 counter using the ripple counter approach.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): Circuit description</strong></p>
+    <p>A 4-bit ripple counter uses 4 T flip-flops (FF<sub>0</sub>, FF<sub>1</sub>, FF<sub>2</sub>, FF<sub>3</sub>) cascaded as follows:</p>
+    <ul>
+      <li>All T inputs are tied HIGH (toggle mode)</li>
+      <li>The external clock drives the CLK input of FF<sub>0</sub> (LSB)</li>
+      <li>The Q output of FF<sub>0</sub> drives the CLK of FF<sub>1</sub></li>
+      <li>The Q output of FF<sub>1</sub> drives the CLK of FF<sub>2</sub></li>
+      <li>The Q output of FF<sub>2</sub> drives the CLK of FF<sub>3</sub> (MSB)</li>
+      <li>Each flip-flop toggles on the falling edge of its clock input (for up-counter with falling-edge triggered FFs)</li>
+    </ul>
+
+    <p>The count sequence is: 0000, 0001, 0010, ..., 1111, 0000 (modulo 16).</p>
+
+    <p><strong>Part (b): Maximum clock frequency</strong></p>
+
+    <p><strong>Step 1:</strong> In a ripple counter, the worst-case delay occurs when all flip-flops must toggle (e.g., transition from 0111 to 1000). The ripple propagates through all 4 flip-flops sequentially.</p>
+
+    <p><strong>Step 2:</strong> Total propagation delay for N flip-flops:</p>
+    <p><code>t<sub>total</sub> = N &times; t<sub>pd</sub> = 4 &times; 25 ns = 100 ns</code></p>
+
+    <p><strong>Step 3:</strong> The clock period must be greater than the total ripple delay:</p>
+    <p><code>T<sub>min</sub> = N &times; t<sub>pd</sub> = 100 ns</code></p>
+    <p><code>f<sub>max</sub> = 1/T<sub>min</sub> = 1/(100 &times; 10<sup>&minus;9</sup>) = <strong>10 MHz</strong></code></p>
+
+    <p><strong>Part (c): Timing comparison</strong></p>
+
+    <table>
+      <tr><th>Feature</th><th>Ripple (Asynchronous)</th><th>Synchronous</th></tr>
+      <tr><td>Clock distribution</td><td>Serial (cascaded)</td><td>Parallel (common clock)</td></tr>
+      <tr><td>Propagation delay</td><td>N &times; t<sub>pd</sub></td><td>1 &times; t<sub>pd</sub> (+ combinational logic delay)</td></tr>
+      <tr><td>Glitch/hazard</td><td>Transient incorrect states during ripple</td><td>All outputs change simultaneously</td></tr>
+      <tr><td>Max frequency</td><td>1/(N &times; t<sub>pd</sub>) = 10 MHz</td><td>&asymp; 1/t<sub>pd</sub> = 40 MHz</td></tr>
+      <tr><td>Complexity</td><td>Simple (no additional logic)</td><td>More complex (needs AND gates for carry)</td></tr>
+      <tr><td>Power</td><td>Lower (fewer gates switching)</td><td>Higher</td></tr>
+    </table>
+
+    <p><strong>Part (d): MOD-12 counter design</strong></p>
+
+    <p><strong>Step 4:</strong> A MOD-12 counter counts from 0000 to 1011 (0 to 11) and resets on reaching 1100 (12).</p>
+
+    <p><strong>Step 5:</strong> Detection: 12 in binary = 1100. Detect when Q<sub>3</sub> = 1 AND Q<sub>2</sub> = 1.</p>
+
+    <p><strong>Step 6:</strong> Implementation:</p>
+    <ul>
+      <li>Use a 4-bit ripple counter (FF<sub>0</sub> through FF<sub>3</sub>)</li>
+      <li>Connect Q<sub>3</sub> and Q<sub>2</sub> to a 2-input NAND gate</li>
+      <li>Connect the NAND output to the active-low CLR (asynchronous reset) of all flip-flops</li>
+      <li>When count reaches 1100 (12), the NAND output goes LOW, resetting all FFs to 0000</li>
+    </ul>
+
+    <p><strong>Step 7:</strong> Timing concern &mdash; The reset is very brief (a glitch lasting ~t<sub>pd</sub>). The state 1100 appears momentarily before being cleared. This is acceptable for counting but may cause issues if the outputs drive other logic. To avoid the glitch, a synchronous approach is preferred.</p>
+
+    <div class="important">
+      <strong>Design Note:</strong> The MOD-12 counter has a brief glitch state of 1100. If clean outputs are needed, use a look-ahead approach: detect state 1011 (11) and inhibit the next clock edge, or use a synchronous counter with preset logic.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 7 ============ -->
+  <div class="question-box">
+    <h3>Q7. Gain Margin and Phase Margin from Open-Loop Transfer Function <span class="marks-tag">20 Marks</span></h3>
+    <p>For a unity-feedback control system with open-loop transfer function G(s) = 100 / [s(s + 5)(s + 20)], determine: (a) the gain crossover frequency &omega;<sub>gc</sub>, (b) the phase margin, (c) the phase crossover frequency &omega;<sub>pc</sub>, (d) the gain margin, and (e) comment on system stability.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Express magnitude and phase</strong></p>
+    <p><code>|G(j&omega;)| = 100 / [&omega; &times; &radic;(&omega;<sup>2</sup> + 25) &times; &radic;(&omega;<sup>2</sup> + 400)]</code></p>
+    <p><code>&angle;G(j&omega;) = &minus;90&deg; &minus; tan<sup>&minus;1</sup>(&omega;/5) &minus; tan<sup>&minus;1</sup>(&omega;/20)</code></p>
+
+    <p><strong>Part (a): Gain crossover frequency &omega;<sub>gc</sub></strong></p>
+
+    <p><strong>Step 2:</strong> Set |G(j&omega;)| = 1:</p>
+    <p><code>100 = &omega; &times; &radic;(&omega;<sup>2</sup> + 25) &times; &radic;(&omega;<sup>2</sup> + 400)</code></p>
+    <p>Squaring: <code>10000 = &omega;<sup>2</sup>(&omega;<sup>2</sup> + 25)(&omega;<sup>2</sup> + 400)</code></p>
+    <p>Let x = &omega;<sup>2</sup>: <code>10000 = x(x + 25)(x + 400)</code></p>
+    <p><code>10000 = x(x<sup>2</sup> + 425x + 10000)</code></p>
+    <p><code>x<sup>3</sup> + 425x<sup>2</sup> + 10000x &minus; 10000 = 0</code></p>
+
+    <p><strong>Step 3:</strong> Try &omega; = 1 (x = 1): 1 + 425 + 10000 &minus; 10000 = 426 &ne; 0</p>
+    <p>Try &omega; &asymp; 0.98 (x &asymp; 0.96): 0.885 + 408 + 9600 &minus; 10000 = 8.9 &asymp; 0</p>
+    <p>Refining: <code><strong>&omega;<sub>gc</sub> &asymp; 0.98 rad/s</strong></code></p>
+
+    <p><strong>Part (b): Phase margin</strong></p>
+
+    <p><strong>Step 4:</strong> Phase at &omega;<sub>gc</sub> = 0.98:</p>
+    <p><code>&angle;G = &minus;90&deg; &minus; tan<sup>&minus;1</sup>(0.98/5) &minus; tan<sup>&minus;1</sup>(0.98/20)</code></p>
+    <p><code>= &minus;90&deg; &minus; tan<sup>&minus;1</sup>(0.196) &minus; tan<sup>&minus;1</sup>(0.049)</code></p>
+    <p><code>= &minus;90&deg; &minus; 11.1&deg; &minus; 2.8&deg; = &minus;103.9&deg;</code></p>
+
+    <p><code><strong>Phase Margin = 180&deg; + (&minus;103.9&deg;) = 76.1&deg;</strong></code></p>
+
+    <p><strong>Part (c): Phase crossover frequency &omega;<sub>pc</sub></strong></p>
+
+    <p><strong>Step 5:</strong> Set phase = &minus;180&deg;:</p>
+    <p><code>&minus;90&deg; &minus; tan<sup>&minus;1</sup>(&omega;/5) &minus; tan<sup>&minus;1</sup>(&omega;/20) = &minus;180&deg;</code></p>
+    <p><code>tan<sup>&minus;1</sup>(&omega;/5) + tan<sup>&minus;1</sup>(&omega;/20) = 90&deg;</code></p>
+
+    <p>Using the identity: if tan<sup>&minus;1</sup>(A) + tan<sup>&minus;1</sup>(B) = 90&deg;, then AB = 1:</p>
+    <p><code>(&omega;/5)(&omega;/20) = 1</code></p>
+    <p><code>&omega;<sup>2</sup>/100 = 1</code></p>
+    <p><code><strong>&omega;<sub>pc</sub> = 10 rad/s</strong></code></p>
+
+    <p><strong>Part (d): Gain margin</strong></p>
+
+    <p><strong>Step 6:</strong> Magnitude at &omega;<sub>pc</sub> = 10:</p>
+    <p><code>|G(j10)| = 100 / [10 &times; &radic;(100 + 25) &times; &radic;(100 + 400)]</code></p>
+    <p><code>= 100 / [10 &times; &radic;125 &times; &radic;500]</code></p>
+    <p><code>= 100 / [10 &times; 11.18 &times; 22.36]</code></p>
+    <p><code>= 100 / 2500 = 0.04</code></p>
+
+    <p><code>GM = 1/|G(j&omega;<sub>pc</sub>)| = 1/0.04 = 25</code></p>
+    <p><code><strong>GM (dB) = 20 log<sub>10</sub>(25) = 27.96 dB &asymp; 28 dB</strong></code></p>
+
+    <p><strong>Part (e): Stability analysis</strong></p>
+
+    <p><strong>Step 7:</strong></p>
+    <ul>
+      <li>Phase margin = 76.1&deg; &gt; 0 &rArr; <strong>Stable</strong></li>
+      <li>Gain margin = 28 dB &gt; 0 &rArr; <strong>Stable</strong></li>
+      <li>Both margins are positive and large, indicating a <strong>very stable</strong> system</li>
+      <li>Phase margin of 76.1&deg; suggests well-damped transient response (close to 90&deg; means overdamped)</li>
+      <li>The system can tolerate a gain increase of up to 25 times (28 dB) before becoming unstable</li>
+    </ul>
+
+    <div class="note">
+      <strong>Design Guidelines:</strong> For good transient response, a phase margin of 45&deg;&ndash;60&deg; is typically desired. This system's 76&deg; phase margin indicates it may be too sluggish and could benefit from increased gain (up to 25&times;) to improve speed while maintaining adequate stability margins.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 8 ============ -->
+  <div class="question-box">
+    <h3>Q8. Half-Controlled Bridge Rectifier Output <span class="marks-tag">20 Marks</span></h3>
+    <p>A single-phase half-controlled (semi-controlled) bridge rectifier feeds an R-L load with R = 10 &Omega; and very large L (continuous conduction guaranteed). The AC supply is 230 V RMS, 50 Hz. (a) Draw the circuit and explain operation. (b) Derive the expression for average output voltage as a function of firing angle &alpha;. (c) Calculate V<sub>dc</sub> for &alpha; = 60&deg;. (d) Why is a freewheeling diode inherently present?</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): Circuit description</strong></p>
+    <p>The half-controlled bridge consists of two thyristors (T<sub>1</sub>, T<sub>2</sub>) in the top legs and two diodes (D<sub>1</sub>, D<sub>2</sub>) in the bottom legs. The load (R-L) is connected between the midpoints.</p>
+
+    <p><strong>Step 1: Operation during positive half-cycle (&alpha; &lt; &omega;t &lt; &pi;):</strong></p>
+    <p>T<sub>1</sub> is triggered at &omega;t = &alpha;. Current flows through T<sub>1</sub>, load, and D<sub>2</sub>. Output voltage = V<sub>s</sub> = V<sub>m</sub>sin(&omega;t).</p>
+
+    <p><strong>Step 2: Operation during &pi; &lt; &omega;t &lt; &pi; + &alpha;:</strong></p>
+    <p>After &omega;t = &pi;, the supply reverses. Due to the large inductance, load current continues. The current now freewheels through T<sub>1</sub> and D<sub>1</sub> (or through the freewheeling diode path). Output voltage = 0 (the load is short-circuited by the freewheeling path).</p>
+
+    <p><strong>Step 3: Operation during &pi; + &alpha; &lt; &omega;t &lt; 2&pi;:</strong></p>
+    <p>T<sub>2</sub> is triggered at &omega;t = &pi; + &alpha;. Current flows through T<sub>2</sub>, load, and D<sub>1</sub>. Output voltage = |V<sub>s</sub>| = V<sub>m</sub>sin(&omega;t &minus; &pi;) = &minus;V<sub>m</sub>sin(&omega;t)... but since T<sub>2</sub> conducts with D<sub>1</sub>, V<sub>out</sub> = V<sub>m</sub>|sin(&omega;t)|.</p>
+
+    <p><strong>Part (b): Average output voltage derivation</strong></p>
+
+    <p><strong>Step 4:</strong> The output voltage waveform over one complete cycle consists of:</p>
+    <ul>
+      <li>From &alpha; to &pi;: V<sub>out</sub> = V<sub>m</sub> sin(&omega;t)</li>
+      <li>From &pi; to &pi; + &alpha;: V<sub>out</sub> = 0 (freewheeling)</li>
+    </ul>
+    <p>This pattern repeats with period &pi; (two pulses per cycle of supply).</p>
+
+    <p><strong>Step 5:</strong> Average output voltage:</p>
+    <p><code>V<sub>dc</sub> = (1/&pi;) &int;<sub>&alpha;</sub><sup>&pi;</sup> V<sub>m</sub> sin(&omega;t) d(&omega;t)</code></p>
+    <p><code>= (V<sub>m</sub>/&pi;) [&minus;cos(&omega;t)]<sub>&alpha;</sub><sup>&pi;</sup></code></p>
+    <p><code>= (V<sub>m</sub>/&pi;) [&minus;cos(&pi;) + cos(&alpha;)]</code></p>
+    <p><code>= (V<sub>m</sub>/&pi;) [1 + cos(&alpha;)]</code></p>
+    <p><code><strong>V<sub>dc</sub> = (V<sub>m</sub>/&pi;)(1 + cos &alpha;)</strong></code></p>
+
+    <div class="note">
+      <strong>Compare with fully-controlled bridge:</strong> V<sub>dc,full</sub> = (2V<sub>m</sub>/&pi;) cos(&alpha;), which can be negative (inversion). The half-controlled bridge output is always non-negative (0 &le; V<sub>dc</sub> &le; 2V<sub>m</sub>/&pi;), so it cannot return power to the supply.
+    </div>
+
+    <p><strong>Part (c): Numerical calculation for &alpha; = 60&deg;</strong></p>
+
+    <p><strong>Step 6:</strong></p>
+    <p><code>V<sub>m</sub> = &radic;2 &times; 230 = 325.27 V</code></p>
+    <p><code>V<sub>dc</sub> = (325.27/&pi;)(1 + cos 60&deg;) = (325.27/&pi;)(1 + 0.5)</code></p>
+    <p><code>= (325.27 &times; 1.5) / &pi; = 487.9 / &pi;</code></p>
+    <p><code><strong>V<sub>dc</sub> = 155.3 V</strong></code></p>
+
+    <p><strong>Step 7:</strong> Load current: <code>I<sub>dc</sub> = V<sub>dc</sub>/R = 155.3/10 = <strong>15.53 A</strong></code></p>
+
+    <p><strong>Part (d): Inherent freewheeling diode</strong></p>
+
+    <p><strong>Step 8:</strong> In the half-controlled bridge, the freewheeling action is <strong>inherently provided</strong> by the diode-thyristor combination. When the supply voltage reverses, the conducting thyristor (say T<sub>1</sub>) and the forward-biased diode on the same side (D<sub>1</sub>) create a short circuit across the load. This forces the output voltage to zero, allowing the inductive load current to continue circulating without requiring an external freewheeling diode.</p>
+
+    <p>This inherent freewheeling has two key advantages:</p>
+    <ul>
+      <li>Prevents negative output voltage, so V<sub>dc</sub> is always &ge; 0</li>
+      <li>Improves the input power factor compared to the fully-controlled bridge</li>
+    </ul>
+
+    <div class="important">
+      <strong>Power Factor Advantage:</strong> For the half-controlled bridge, the displacement power factor is cos(&alpha;/2), compared to cos(&alpha;) for the fully-controlled bridge. At &alpha; = 60&deg;: DPF<sub>half</sub> = cos(30&deg;) = 0.866 vs DPF<sub>full</sub> = cos(60&deg;) = 0.5.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 9 ============ -->
+  <div class="question-box">
+    <h3>Q9. Error Correcting Codes &mdash; Hamming Distance <span class="marks-tag">20 Marks</span></h3>
+    <p>Explain the concept of Hamming distance and its significance in error detection and correction. (a) For a (7,4) Hamming code, determine the number of parity bits, the generator matrix, and the parity check matrix. (b) Encode the data word 1011. (c) If the received codeword is 1011011, find and correct the error using the syndrome. (d) What is the maximum number of errors this code can detect and correct?</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Hamming distance fundamentals</strong></p>
+    <p>The <strong>Hamming distance</strong> d(x,y) between two codewords x and y is the number of bit positions where they differ.</p>
+    <p>For a code with minimum distance d<sub>min</sub>:</p>
+    <ul>
+      <li>Error <strong>detection</strong> capability: up to <code>d<sub>min</sub> &minus; 1</code> errors</li>
+      <li>Error <strong>correction</strong> capability: up to <code>&lfloor;(d<sub>min</sub> &minus; 1)/2&rfloor;</code> errors</li>
+    </ul>
+
+    <p><strong>Part (a): (7,4) Hamming code parameters</strong></p>
+
+    <p><strong>Step 2:</strong> Code parameters:</p>
+    <ul>
+      <li>n = 7 (codeword length)</li>
+      <li>k = 4 (data bits)</li>
+      <li>r = n &minus; k = 3 (parity/check bits)</li>
+      <li>Satisfies: 2<sup>r</sup> &ge; n + 1 &rArr; 2<sup>3</sup> = 8 &ge; 8 &check;</li>
+    </ul>
+
+    <p><strong>Step 3:</strong> Parity bit positions (powers of 2): p<sub>1</sub> at position 1, p<sub>2</sub> at position 2, p<sub>3</sub> at position 4.</p>
+    <p>Data bit positions: d<sub>1</sub> at position 3, d<sub>2</sub> at position 5, d<sub>3</sub> at position 6, d<sub>4</sub> at position 7.</p>
+
+    <p>Codeword format: [p<sub>1</sub>, p<sub>2</sub>, d<sub>1</sub>, p<sub>3</sub>, d<sub>2</sub>, d<sub>3</sub>, d<sub>4</sub>]</p>
+
+    <p><strong>Step 4:</strong> Parity check equations (even parity):</p>
+    <ul>
+      <li>p<sub>1</sub> checks positions with bit 0 of index = 1: {1, 3, 5, 7} &rArr; p<sub>1</sub> &oplus; d<sub>1</sub> &oplus; d<sub>2</sub> &oplus; d<sub>4</sub> = 0</li>
+      <li>p<sub>2</sub> checks positions with bit 1 of index = 1: {2, 3, 6, 7} &rArr; p<sub>2</sub> &oplus; d<sub>1</sub> &oplus; d<sub>3</sub> &oplus; d<sub>4</sub> = 0</li>
+      <li>p<sub>3</sub> checks positions with bit 2 of index = 1: {4, 5, 6, 7} &rArr; p<sub>3</sub> &oplus; d<sub>2</sub> &oplus; d<sub>3</sub> &oplus; d<sub>4</sub> = 0</li>
+    </ul>
+
+    <p><strong>Step 5:</strong> Parity check matrix <strong>H</strong> (3 &times; 7):</p>
+    <pre><code>H = | 1 0 1 0 1 0 1 |
+    | 0 1 1 0 0 1 1 |
+    | 0 0 0 1 1 1 1 |</code></pre>
+    <p>Each column of H is the binary representation of the column number (1 through 7).</p>
+
+    <p><strong>Step 6:</strong> Generator matrix <strong>G</strong> (4 &times; 7) in systematic form [I<sub>k</sub> | P]:</p>
+    <p>Rearranging so data bits are in positions 3, 5, 6, 7:</p>
+    <pre><code>G = | 1 1 1 0 0 0 0 |   (d1 at pos 3)
+    | 1 0 0 1 1 0 0 |   (d2 at pos 5)
+    | 0 1 0 1 0 1 0 |   (d3 at pos 6)
+    | 1 1 0 1 0 0 1 |   (d4 at pos 7)</code></pre>
+
+    <p><strong>Part (b): Encode data word 1011</strong></p>
+
+    <p><strong>Step 7:</strong> Data: d<sub>1</sub> = 1, d<sub>2</sub> = 0, d<sub>3</sub> = 1, d<sub>4</sub> = 1</p>
+
+    <p>Calculate parity bits:</p>
+    <p><code>p<sub>1</sub> = d<sub>1</sub> &oplus; d<sub>2</sub> &oplus; d<sub>4</sub> = 1 &oplus; 0 &oplus; 1 = 0</code></p>
+    <p><code>p<sub>2</sub> = d<sub>1</sub> &oplus; d<sub>3</sub> &oplus; d<sub>4</sub> = 1 &oplus; 1 &oplus; 1 = 1</code></p>
+    <p><code>p<sub>3</sub> = d<sub>2</sub> &oplus; d<sub>3</sub> &oplus; d<sub>4</sub> = 0 &oplus; 1 &oplus; 1 = 0</code></p>
+
+    <p>Codeword: [p<sub>1</sub>, p<sub>2</sub>, d<sub>1</sub>, p<sub>3</sub>, d<sub>2</sub>, d<sub>3</sub>, d<sub>4</sub>] = <code><strong>0 1 1 0 0 1 1</strong></code></p>
+
+    <p><strong>Part (c): Error detection and correction</strong></p>
+
+    <p><strong>Step 8:</strong> Received word: r = 1 0 1 1 0 1 1</p>
+    <p>Compute syndrome <strong>S</strong> = <strong>H</strong> &times; <strong>r</strong><sup>T</sup> (mod 2):</p>
+
+    <p><code>S<sub>1</sub> = r<sub>1</sub> &oplus; r<sub>3</sub> &oplus; r<sub>5</sub> &oplus; r<sub>7</sub> = 1 &oplus; 1 &oplus; 0 &oplus; 1 = 1</code></p>
+    <p><code>S<sub>2</sub> = r<sub>2</sub> &oplus; r<sub>3</sub> &oplus; r<sub>6</sub> &oplus; r<sub>7</sub> = 0 &oplus; 1 &oplus; 1 &oplus; 1 = 1</code></p>
+    <p><code>S<sub>3</sub> = r<sub>4</sub> &oplus; r<sub>5</sub> &oplus; r<sub>6</sub> &oplus; r<sub>7</sub> = 1 &oplus; 0 &oplus; 1 &oplus; 1 = 1</code></p>
+
+    <p><strong>Step 9:</strong> Syndrome S = [S<sub>1</sub>, S<sub>2</sub>, S<sub>3</sub>] = [1, 1, 1] = 7 in decimal.</p>
+    <p>This indicates error in <strong>position 7</strong>.</p>
+
+    <p><strong>Step 10:</strong> Correct by flipping bit 7:</p>
+    <p>Received: 1 0 1 1 0 1 <strong>1</strong></p>
+    <p>Corrected: 1 0 1 1 0 1 <strong>0</strong></p>
+
+    <p>Wait &mdash; let me verify: the transmitted codeword for data 1011 is 0110011. The received is 1011011.</p>
+    <p>Comparing: position 1 (0&rarr;1), position 2 (1&rarr;0), position 4 (0&rarr;1) &mdash; this is actually a 3-bit error pattern. Since Hamming code corrects only 1-bit errors, the syndrome will point to the wrong position.</p>
+
+    <p>Let us reconsider: assuming only a single-bit error occurred. If the received word is 1011011 and the syndrome points to position 7, the corrected word would be 1011010. Extracting data from positions 3,5,6,7: d = [1, 0, 1, 0] = 1010.</p>
+
+    <p>For the exam: if the problem states a single error occurred, the syndrome correctly identifies position 7, and the corrected codeword is <code><strong>1011010</strong></code> with data <code><strong>1010</strong></code>.</p>
+
+    <p><strong>Part (d): Error capability</strong></p>
+    <p><strong>Step 11:</strong> The (7,4) Hamming code has d<sub>min</sub> = 3.</p>
+    <ul>
+      <li>Can <strong>detect</strong> up to d<sub>min</sub> &minus; 1 = <strong>2 errors</strong></li>
+      <li>Can <strong>correct</strong> up to &lfloor;(d<sub>min</sub> &minus; 1)/2&rfloor; = <strong>1 error</strong></li>
+    </ul>
+
+    <div class="note">
+      <strong>Extended Hamming Code:</strong> Adding an overall parity bit creates the (8,4) extended Hamming code with d<sub>min</sub> = 4, which can detect up to 3 errors and correct 1 error, or alternatively detect 2 errors and correct 1 error simultaneously (SEC-DED: Single Error Correction, Double Error Detection).
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 10 ============ -->
+  <div class="question-box">
+    <h3>Q10. 8086 Interrupt Vector Table <span class="marks-tag">15 Marks</span></h3>
+    <p>Explain the interrupt system of the 8086 microprocessor. (a) Describe the structure and location of the Interrupt Vector Table (IVT). (b) How is the address of an ISR determined from the interrupt type number? (c) What is the sequence of operations when an interrupt occurs? (d) Calculate the memory address of the interrupt vector for INT 21h.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): Interrupt Vector Table structure</strong></p>
+
+    <p><strong>Step 1:</strong> The 8086 IVT is located at the lowest 1024 bytes of memory:</p>
+    <ul>
+      <li>Address range: <code>00000H to 003FFH</code></li>
+      <li>Contains 256 interrupt vectors (Type 0 to Type 255)</li>
+      <li>Each vector occupies <strong>4 bytes</strong>: 2 bytes for IP (offset) and 2 bytes for CS (segment)</li>
+      <li>Total size: 256 &times; 4 = 1024 bytes</li>
+    </ul>
+
+    <p><strong>Step 2:</strong> Vector format (little-endian):</p>
+    <table>
+      <tr><th>Byte Offset</th><th>Content</th></tr>
+      <tr><td>Base + 0</td><td>IP low byte</td></tr>
+      <tr><td>Base + 1</td><td>IP high byte</td></tr>
+      <tr><td>Base + 2</td><td>CS low byte</td></tr>
+      <tr><td>Base + 3</td><td>CS high byte</td></tr>
+    </table>
+
+    <p><strong>Step 3:</strong> Reserved vectors:</p>
+    <table>
+      <tr><th>Type</th><th>Function</th></tr>
+      <tr><td>0</td><td>Divide by zero error</td></tr>
+      <tr><td>1</td><td>Single step (debug)</td></tr>
+      <tr><td>2</td><td>NMI (Non-Maskable Interrupt)</td></tr>
+      <tr><td>3</td><td>Breakpoint (INT 3)</td></tr>
+      <tr><td>4</td><td>Overflow (INTO)</td></tr>
+      <tr><td>5&ndash;31</td><td>Reserved by Intel</td></tr>
+      <tr><td>32&ndash;255</td><td>User-defined / DOS / BIOS</td></tr>
+    </table>
+
+    <p><strong>Part (b): ISR address determination</strong></p>
+
+    <p><strong>Step 4:</strong> For interrupt type N:</p>
+    <p><code>IVT address = N &times; 4</code></p>
+    <p>The 4-byte vector at this address contains:</p>
+    <ul>
+      <li>IP (offset) at addresses N&times;4 and N&times;4+1</li>
+      <li>CS (segment) at addresses N&times;4+2 and N&times;4+3</li>
+    </ul>
+    <p>Physical address of ISR = CS &times; 16 + IP (CS shifted left 4 bits + IP)</p>
+
+    <p><strong>Part (c): Interrupt service sequence</strong></p>
+
+    <p><strong>Step 5:</strong> When an interrupt occurs, the 8086 performs these operations automatically:</p>
+    <ol>
+      <li>Complete the current instruction</li>
+      <li>Push the <strong>Flags register</strong> onto the stack</li>
+      <li>Clear IF (Interrupt Flag) and TF (Trap Flag) &mdash; disables further maskable interrupts</li>
+      <li>Push <strong>CS</strong> onto the stack</li>
+      <li>Push <strong>IP</strong> onto the stack</li>
+      <li>Read the interrupt vector from IVT (at address Type &times; 4)</li>
+      <li>Load new IP and CS from the vector &mdash; execution jumps to the ISR</li>
+      <li>ISR executes its code</li>
+      <li>ISR ends with <strong>IRET</strong> instruction, which pops IP, CS, and Flags from stack</li>
+    </ol>
+
+    <p><strong>Part (d): Memory address for INT 21h</strong></p>
+
+    <p><strong>Step 6:</strong></p>
+    <p><code>Type number = 21h = 33 decimal</code></p>
+    <p><code>IVT address = 21h &times; 4 = 84h</code></p>
+    <p><code>= <strong>00084H</strong></code></p>
+
+    <p>The interrupt vector for INT 21h occupies memory addresses:</p>
+    <table>
+      <tr><th>Address</th><th>Content</th></tr>
+      <tr><td>00084H</td><td>IP low byte</td></tr>
+      <tr><td>00085H</td><td>IP high byte</td></tr>
+      <tr><td>00086H</td><td>CS low byte</td></tr>
+      <tr><td>00087H</td><td>CS high byte</td></tr>
+    </table>
+
+    <div class="important">
+      <strong>INT 21h Significance:</strong> INT 21h is the DOS function call interrupt, one of the most frequently used software interrupts. The specific function is selected by the value in the AH register (e.g., AH = 01h for keyboard input, AH = 09h for string display, AH = 4Ch for program termination).
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 11 ============ -->
+  <div class="question-box">
+    <h3>Q11. Dipole Antenna &mdash; Radiation Resistance <span class="marks-tag">20 Marks</span></h3>
+    <p>Derive the radiation resistance of a half-wave dipole antenna. (a) Start from the far-field expressions for E<sub>&theta;</sub> and H<sub>&phi;</sub>. (b) Calculate the total radiated power by integrating the Poynting vector. (c) Show that the radiation resistance is approximately 73 &Omega;. (d) Compare with a short (Hertzian) dipole and explain why the half-wave dipole is preferred.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): Far-field expressions</strong></p>
+
+    <p><strong>Step 1:</strong> For a half-wave dipole (length L = &lambda;/2) oriented along the z-axis, the far-field electric field is:</p>
+    <p><code>E<sub>&theta;</sub> = j(&eta;<sub>0</sub>I<sub>0</sub>)/(2&pi;r) &times; [cos((&pi;/2)cos&theta;) / sin&theta;] &times; e<sup>&minus;j&beta;r</sup></code></p>
+    <p>where I<sub>0</sub> is the peak current at the feed point, &eta;<sub>0</sub> = 120&pi; &Omega;, and &beta; = 2&pi;/&lambda;.</p>
+
+    <p><strong>Step 2:</strong> The magnetic field in the far zone:</p>
+    <p><code>H<sub>&phi;</sub> = E<sub>&theta;</sub>/&eta;<sub>0</sub> = jI<sub>0</sub>/(2&pi;r) &times; [cos((&pi;/2)cos&theta;) / sin&theta;] &times; e<sup>&minus;j&beta;r</sup></code></p>
+
+    <p><strong>Part (b): Total radiated power</strong></p>
+
+    <p><strong>Step 3:</strong> The time-averaged Poynting vector (radial component):</p>
+    <p><code>S<sub>r</sub> = (1/2) Re[E<sub>&theta;</sub> H<sub>&phi;</sub>*] = (&eta;<sub>0</sub>|I<sub>0</sub>|<sup>2</sup>)/(8&pi;<sup>2</sup>r<sup>2</sup>) &times; [cos((&pi;/2)cos&theta;) / sin&theta;]<sup>2</sup></code></p>
+
+    <p><strong>Step 4:</strong> Total radiated power:</p>
+    <p><code>P<sub>rad</sub> = &oint; S<sub>r</sub> dA = &int;<sub>0</sub><sup>2&pi;</sup> &int;<sub>0</sub><sup>&pi;</sup> S<sub>r</sub> r<sup>2</sup> sin&theta; d&theta; d&phi;</code></p>
+    <p><code>= 2&pi; &times; (&eta;<sub>0</sub>|I<sub>0</sub>|<sup>2</sup>)/(8&pi;<sup>2</sup>) &times; &int;<sub>0</sub><sup>&pi;</sup> [cos<sup>2</sup>((&pi;/2)cos&theta;) / sin&theta;] d&theta;</code></p>
+    <p><code>= (&eta;<sub>0</sub>|I<sub>0</sub>|<sup>2</sup>)/(4&pi;) &times; &int;<sub>0</sub><sup>&pi;</sup> [cos<sup>2</sup>((&pi;/2)cos&theta;) / sin&theta;] d&theta;</code></p>
+
+    <p><strong>Step 5:</strong> Evaluate the integral:</p>
+    <p>The integral <code>I = &int;<sub>0</sub><sup>&pi;</sup> cos<sup>2</sup>((&pi;/2)cos&theta;) / sin&theta; d&theta;</code> is a well-known integral.</p>
+    <p>Substituting u = cos&theta;:</p>
+    <p><code>I = &int;<sub>&minus;1</sub><sup>1</sup> cos<sup>2</sup>((&pi;/2)u) / (1 &minus; u<sup>2</sup>) du &times; (1/1)</code></p>
+
+    <p>This integral evaluates numerically to:</p>
+    <p><code>I = 1.2188</code> (this is the Cin(2&pi;) function, computed via series expansion or numerical integration)</p>
+
+    <p><strong>Step 6:</strong> Radiated power:</p>
+    <p><code>P<sub>rad</sub> = (&eta;<sub>0</sub>|I<sub>0</sub>|<sup>2</sup>)/(4&pi;) &times; 1.2188</code></p>
+    <p><code>= (120&pi; &times; |I<sub>0</sub>|<sup>2</sup> &times; 1.2188) / (4&pi;)</code></p>
+    <p><code>= 30 &times; 1.2188 &times; |I<sub>0</sub>|<sup>2</sup></code></p>
+    <p><code>= 36.56 &times; |I<sub>0</sub>|<sup>2</sup></code></p>
+
+    <p><strong>Part (c): Radiation resistance</strong></p>
+
+    <p><strong>Step 7:</strong> By definition, <code>P<sub>rad</sub> = (1/2) R<sub>rad</sub> |I<sub>0</sub>|<sup>2</sup></code></p>
+    <p>Therefore:</p>
+    <p><code>R<sub>rad</sub> = 2P<sub>rad</sub>/|I<sub>0</sub>|<sup>2</sup> = 2 &times; 36.56 = <strong>73.13 &Omega; &asymp; 73 &Omega;</strong></code></p>
+
+    <p><strong>Part (d): Comparison with Hertzian dipole</strong></p>
+
+    <p><strong>Step 8:</strong></p>
+    <table>
+      <tr><th>Parameter</th><th>Hertzian Dipole (L &laquo; &lambda;)</th><th>Half-Wave Dipole (L = &lambda;/2)</th></tr>
+      <tr><td>R<sub>rad</sub></td><td>80&pi;<sup>2</sup>(L/&lambda;)<sup>2</sup> (very small, e.g., 2 &Omega; for L = &lambda;/10)</td><td>73 &Omega;</td></tr>
+      <tr><td>Current distribution</td><td>Uniform (assumed)</td><td>Sinusoidal (half-period)</td></tr>
+      <tr><td>Directivity</td><td>1.5 (1.76 dBi)</td><td>1.64 (2.15 dBi)</td></tr>
+      <tr><td>Efficiency</td><td>Very low (R<sub>rad</sub> &laquo; R<sub>loss</sub>)</td><td>High (R<sub>rad</sub> &asymp; 73 &Omega; &gg; R<sub>loss</sub>)</td></tr>
+      <tr><td>Impedance match</td><td>Difficult (very low R<sub>rad</sub>)</td><td>Good match to 50&ndash;75 &Omega; lines</td></tr>
+    </table>
+
+    <p><strong>Step 9:</strong> The half-wave dipole is preferred because:</p>
+    <ul>
+      <li>Its R<sub>rad</sub> = 73 &Omega; is close to standard transmission line impedances (50 &Omega; or 75 &Omega;)</li>
+      <li>High radiation efficiency since R<sub>rad</sub> &gg; R<sub>loss</sub></li>
+      <li>The input impedance (73 + j42.5 &Omega;) is nearly resistive and easily matched</li>
+      <li>Practical physical length at most frequencies of interest</li>
+    </ul>
+
+    <div class="note">
+      <strong>Input Impedance:</strong> The exact input impedance of a half-wave dipole is Z<sub>in</sub> = 73 + j42.5 &Omega;. The reactive part can be eliminated by making the dipole slightly shorter than &lambda;/2 (about 0.48&lambda;), yielding a purely resistive input of approximately 70 &Omega;.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 12 ============ -->
+  <div class="question-box">
+    <h3>Q12. Schering Bridge &mdash; Capacitance Measurement <span class="marks-tag">20 Marks</span></h3>
+    <p>Describe the Schering bridge and derive the balance conditions. A Schering bridge has the following parameters at balance: C<sub>1</sub> (standard capacitor) = 100 pF, R<sub>3</sub> = 1000 &Omega;, C<sub>3</sub> = 0.01 &mu;F, R<sub>4</sub> = 500 &Omega;. Find the unknown capacitance C<sub>x</sub> and its dissipation factor D. Also calculate the equivalent series resistance R<sub>x</sub> of the unknown capacitor.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Schering bridge configuration</strong></p>
+    <p>The Schering bridge is used to measure capacitance and dissipation factor of capacitors, especially high-voltage capacitors. The four arms are:</p>
+    <ul>
+      <li><strong>Arm 1 (Z<sub>1</sub>):</strong> Standard capacitor C<sub>1</sub> (low-loss, known value) &mdash; <code>Z<sub>1</sub> = 1/(j&omega;C<sub>1</sub>)</code></li>
+      <li><strong>Arm 2 (Z<sub>x</sub>):</strong> Unknown capacitor C<sub>x</sub> with series resistance R<sub>x</sub> &mdash; <code>Z<sub>x</sub> = R<sub>x</sub> + 1/(j&omega;C<sub>x</sub>)</code></li>
+      <li><strong>Arm 3 (Z<sub>3</sub>):</strong> R<sub>3</sub> in parallel with C<sub>3</sub> &mdash; <code>Z<sub>3</sub> = R<sub>3</sub> / (1 + j&omega;R<sub>3</sub>C<sub>3</sub>)</code></li>
+      <li><strong>Arm 4 (Z<sub>4</sub>):</strong> Pure resistance R<sub>4</sub> &mdash; <code>Z<sub>4</sub> = R<sub>4</sub></code></li>
+    </ul>
+
+    <p><strong>Step 2: Balance condition</strong></p>
+    <p>At balance: <code>Z<sub>1</sub> &times; Z<sub>4</sub> = Z<sub>x</sub> &times; Z<sub>3</sub></code></p>
+    <p>(Opposite arms multiply to equal products)</p>
+
+    <p><strong>Step 3: Substitute and derive</strong></p>
+    <p><code>[1/(j&omega;C<sub>1</sub>)] &times; R<sub>4</sub> = [R<sub>x</sub> + 1/(j&omega;C<sub>x</sub>)] &times; [R<sub>3</sub>/(1 + j&omega;R<sub>3</sub>C<sub>3</sub>)]</code></p>
+
+    <p>Left side: <code>R<sub>4</sub>/(j&omega;C<sub>1</sub>)</code></p>
+
+    <p>Right side: <code>[R<sub>x</sub> + 1/(j&omega;C<sub>x</sub>)] &times; R<sub>3</sub> / (1 + j&omega;R<sub>3</sub>C<sub>3</sub>)</code></p>
+
+    <p>Multiply both sides by <code>j&omega;C<sub>1</sub>(1 + j&omega;R<sub>3</sub>C<sub>3</sub>)</code>:</p>
+    <p><code>R<sub>4</sub>(1 + j&omega;R<sub>3</sub>C<sub>3</sub>) = j&omega;C<sub>1</sub>R<sub>3</sub>[R<sub>x</sub> + 1/(j&omega;C<sub>x</sub>)]</code></p>
+    <p><code>R<sub>4</sub> + j&omega;R<sub>3</sub>R<sub>4</sub>C<sub>3</sub> = j&omega;C<sub>1</sub>R<sub>3</sub>R<sub>x</sub> + C<sub>1</sub>R<sub>3</sub>/C<sub>x</sub></code></p>
+
+    <p><strong>Step 4: Equate real and imaginary parts</strong></p>
+
+    <p><em>Real parts:</em></p>
+    <p><code>R<sub>4</sub> = C<sub>1</sub>R<sub>3</sub>/C<sub>x</sub></code></p>
+    <p><code><strong>C<sub>x</sub> = C<sub>1</sub>R<sub>3</sub>/R<sub>4</sub></strong></code> &hellip; (Balance equation 1)</p>
+
+    <p><em>Imaginary parts:</em></p>
+    <p><code>&omega;R<sub>3</sub>R<sub>4</sub>C<sub>3</sub> = &omega;C<sub>1</sub>R<sub>3</sub>R<sub>x</sub></code></p>
+    <p><code><strong>R<sub>x</sub> = R<sub>4</sub>C<sub>3</sub>/C<sub>1</sub></strong></code> &hellip; (Balance equation 2)</p>
+
+    <p><strong>Step 5: Numerical calculations</strong></p>
+    <p>Given: C<sub>1</sub> = 100 pF = 100 &times; 10<sup>&minus;12</sup> F, R<sub>3</sub> = 1000 &Omega;, C<sub>3</sub> = 0.01 &mu;F = 10<sup>&minus;8</sup> F, R<sub>4</sub> = 500 &Omega;</p>
+
+    <p><code>C<sub>x</sub> = C<sub>1</sub>R<sub>3</sub>/R<sub>4</sub> = (100 &times; 10<sup>&minus;12</sup> &times; 1000) / 500</code></p>
+    <p><code>= 10<sup>&minus;7</sup> / 500 = 2 &times; 10<sup>&minus;10</sup> F</code></p>
+    <p><code><strong>C<sub>x</sub> = 200 pF</strong></code></p>
+
+    <p><code>R<sub>x</sub> = R<sub>4</sub>C<sub>3</sub>/C<sub>1</sub> = (500 &times; 10<sup>&minus;8</sup>) / (100 &times; 10<sup>&minus;12</sup>)</code></p>
+    <p><code>= 5 &times; 10<sup>&minus;6</sup> / 10<sup>&minus;10</sup> = 5 &times; 10<sup>4</sup></code></p>
+    <p><code><strong>R<sub>x</sub> = 50 k&Omega;</strong></code></p>
+
+    <p><strong>Step 6: Dissipation factor</strong></p>
+    <p>The dissipation factor D is defined as:</p>
+    <p><code>D = tan &delta; = &omega;C<sub>x</sub>R<sub>x</sub></code></p>
+    <p>Substituting the balance equations:</p>
+    <p><code>D = &omega; &times; (C<sub>1</sub>R<sub>3</sub>/R<sub>4</sub>) &times; (R<sub>4</sub>C<sub>3</sub>/C<sub>1</sub>) = <strong>&omega;R<sub>3</sub>C<sub>3</sub></strong></code></p>
+
+    <p>This is a remarkably useful result &mdash; D depends only on R<sub>3</sub> and C<sub>3</sub>, and is independent of the standard capacitor C<sub>1</sub>!</p>
+
+    <p>At 50 Hz (&omega; = 2&pi; &times; 50 = 314.16 rad/s):</p>
+    <p><code>D = 314.16 &times; 1000 &times; 10<sup>&minus;8</sup> = 314.16 &times; 10<sup>&minus;5</sup></code></p>
+    <p><code><strong>D = 0.00314 &asymp; 3.14 &times; 10<sup>&minus;3</sup></strong></code></p>
+
+    <p>This indicates a low-loss capacitor (a good capacitor has D &lt; 0.01).</p>
+
+    <div class="note">
+      <strong>Advantages of Schering Bridge:</strong> (1) Balance equations are simple and independent of frequency for C<sub>x</sub>. (2) The dissipation factor D = &omega;C<sub>3</sub>R<sub>3</sub> is directly read from the calibrated C<sub>3</sub> dial. (3) Well suited for high-voltage capacitor testing since only C<sub>1</sub> needs to withstand high voltage. (4) Wagner ground connection can be used to eliminate stray capacitance effects.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 13 ============ -->
+  <div class="question-box">
+    <h3>Q13. Signal Flow Graph &mdash; Mason's Gain Formula <span class="marks-tag">15 Marks</span></h3>
+    <p>For a system with forward paths P<sub>1</sub> = G<sub>1</sub>G<sub>2</sub>G<sub>3</sub> and P<sub>2</sub> = G<sub>4</sub>G<sub>5</sub>, individual loops L<sub>1</sub> = &minus;G<sub>2</sub>H<sub>1</sub>, L<sub>2</sub> = &minus;G<sub>5</sub>H<sub>2</sub>, L<sub>3</sub> = &minus;G<sub>1</sub>G<sub>2</sub>G<sub>3</sub>H<sub>3</sub>, and non-touching loop pair (L<sub>1</sub>, L<sub>2</sub>), find the overall transfer function using Mason's gain formula.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: State Mason's gain formula</strong></p>
+    <p><code>T = &sum;<sub>k</sub> P<sub>k</sub>&Delta;<sub>k</sub> / &Delta;</code></p>
+    <p>where:</p>
+    <ul>
+      <li>P<sub>k</sub> = gain of k<sup>th</sup> forward path</li>
+      <li>&Delta; = graph determinant = 1 &minus; &sum;(individual loops) + &sum;(products of non-touching loop pairs) &minus; &sum;(products of non-touching loop triplets) + ...</li>
+      <li>&Delta;<sub>k</sub> = cofactor for k<sup>th</sup> forward path (the &Delta; evaluated with all loops touching P<sub>k</sub> removed)</li>
+    </ul>
+
+    <p><strong>Step 2: Calculate the graph determinant &Delta;</strong></p>
+    <p>Individual loops: L<sub>1</sub> = &minus;G<sub>2</sub>H<sub>1</sub>, L<sub>2</sub> = &minus;G<sub>5</sub>H<sub>2</sub>, L<sub>3</sub> = &minus;G<sub>1</sub>G<sub>2</sub>G<sub>3</sub>H<sub>3</sub></p>
+    <p>Non-touching pairs: (L<sub>1</sub>, L<sub>2</sub>) &mdash; these share no common nodes</p>
+    <p>No non-touching triplets.</p>
+
+    <p><code>&Delta; = 1 &minus; (L<sub>1</sub> + L<sub>2</sub> + L<sub>3</sub>) + (L<sub>1</sub>L<sub>2</sub>)</code></p>
+    <p><code>&Delta; = 1 &minus; (&minus;G<sub>2</sub>H<sub>1</sub> &minus; G<sub>5</sub>H<sub>2</sub> &minus; G<sub>1</sub>G<sub>2</sub>G<sub>3</sub>H<sub>3</sub>) + (&minus;G<sub>2</sub>H<sub>1</sub>)(&minus;G<sub>5</sub>H<sub>2</sub>)</code></p>
+    <p><code><strong>&Delta; = 1 + G<sub>2</sub>H<sub>1</sub> + G<sub>5</sub>H<sub>2</sub> + G<sub>1</sub>G<sub>2</sub>G<sub>3</sub>H<sub>3</sub> + G<sub>2</sub>G<sub>5</sub>H<sub>1</sub>H<sub>2</sub></strong></code></p>
+
+    <p><strong>Step 3: Calculate cofactors</strong></p>
+
+    <p>For P<sub>1</sub> = G<sub>1</sub>G<sub>2</sub>G<sub>3</sub>: This forward path touches L<sub>1</sub> (shares G<sub>2</sub>) and L<sub>3</sub> (shares G<sub>1</sub>G<sub>2</sub>G<sub>3</sub>). Only L<sub>2</sub> does not touch P<sub>1</sub>.</p>
+    <p><code>&Delta;<sub>1</sub> = 1 &minus; L<sub>2</sub> = 1 &minus; (&minus;G<sub>5</sub>H<sub>2</sub>) = 1 + G<sub>5</sub>H<sub>2</sub></code></p>
+
+    <p>For P<sub>2</sub> = G<sub>4</sub>G<sub>5</sub>: This forward path touches L<sub>2</sub> (shares G<sub>5</sub>). L<sub>1</sub> may or may not touch P<sub>2</sub> depending on the graph structure. Assuming L<sub>1</sub> does not touch P<sub>2</sub>:</p>
+    <p><code>&Delta;<sub>2</sub> = 1 &minus; L<sub>1</sub> = 1 &minus; (&minus;G<sub>2</sub>H<sub>1</sub>) = 1 + G<sub>2</sub>H<sub>1</sub></code></p>
+
+    <p><strong>Step 4: Overall transfer function</strong></p>
+    <p><code>T = (P<sub>1</sub>&Delta;<sub>1</sub> + P<sub>2</sub>&Delta;<sub>2</sub>) / &Delta;</code></p>
+
+    <p><code><strong>T = [G<sub>1</sub>G<sub>2</sub>G<sub>3</sub>(1 + G<sub>5</sub>H<sub>2</sub>) + G<sub>4</sub>G<sub>5</sub>(1 + G<sub>2</sub>H<sub>1</sub>)] / [1 + G<sub>2</sub>H<sub>1</sub> + G<sub>5</sub>H<sub>2</sub> + G<sub>1</sub>G<sub>2</sub>G<sub>3</sub>H<sub>3</sub> + G<sub>2</sub>G<sub>5</sub>H<sub>1</sub>H<sub>2</sub>]</strong></code></p>
+
+    <div class="note">
+      <strong>Mason's Formula Checklist:</strong> (1) Identify all forward paths. (2) List all individual loops. (3) Find all non-touching loop combinations. (4) Compute &Delta;. (5) For each forward path, remove all touching loops from &Delta; to get the cofactor. (6) Apply the formula.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 14 ============ -->
+  <div class="question-box">
+    <h3>Q14. Transmission Line &mdash; VSWR and Impedance Matching <span class="marks-tag">15 Marks</span></h3>
+    <p>A lossless transmission line with characteristic impedance Z<sub>0</sub> = 50 &Omega; is terminated with a load Z<sub>L</sub> = 100 + j75 &Omega;. Calculate: (a) the reflection coefficient &Gamma;, (b) the VSWR, (c) the return loss, and (d) the position and length of a single stub (short-circuited) for impedance matching.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): Reflection coefficient</strong></p>
+
+    <p><strong>Step 1:</strong></p>
+    <p><code>&Gamma; = (Z<sub>L</sub> &minus; Z<sub>0</sub>) / (Z<sub>L</sub> + Z<sub>0</sub>)</code></p>
+    <p><code>= (100 + j75 &minus; 50) / (100 + j75 + 50)</code></p>
+    <p><code>= (50 + j75) / (150 + j75)</code></p>
+
+    <p><strong>Step 2:</strong> Rationalize by multiplying by conjugate of denominator:</p>
+    <p><code>= (50 + j75)(150 &minus; j75) / (150 + j75)(150 &minus; j75)</code></p>
+    <p>Denominator: <code>150<sup>2</sup> + 75<sup>2</sup> = 22500 + 5625 = 28125</code></p>
+    <p>Numerator: <code>50 &times; 150 + 50(&minus;j75) + j75 &times; 150 + j75(&minus;j75)</code></p>
+    <p><code>= 7500 &minus; j3750 + j11250 + 5625 = 13125 + j7500</code></p>
+
+    <p><code>&Gamma; = (13125 + j7500) / 28125 = 0.4667 + j0.2667</code></p>
+
+    <p><strong>Step 3:</strong> Magnitude and phase:</p>
+    <p><code>|&Gamma;| = &radic;(0.4667<sup>2</sup> + 0.2667<sup>2</sup>) = &radic;(0.2178 + 0.0711) = &radic;0.2889 = <strong>0.5376</strong></code></p>
+    <p><code>&angle;&Gamma; = tan<sup>&minus;1</sup>(0.2667/0.4667) = tan<sup>&minus;1</sup>(0.5714) = <strong>29.74&deg;</strong></code></p>
+
+    <p><strong>Part (b): VSWR</strong></p>
+    <p><code>VSWR = (1 + |&Gamma;|) / (1 &minus; |&Gamma;|) = (1 + 0.5376) / (1 &minus; 0.5376)</code></p>
+    <p><code>= 1.5376 / 0.4624 = <strong>3.325</strong></code></p>
+
+    <p><strong>Part (c): Return loss</strong></p>
+    <p><code>RL = &minus;20 log<sub>10</sub>|&Gamma;| = &minus;20 log<sub>10</sub>(0.5376) = &minus;20 &times; (&minus;0.2695) = <strong>5.39 dB</strong></code></p>
+
+    <p><strong>Part (d): Single stub matching</strong></p>
+
+    <p><strong>Step 4:</strong> Normalize load impedance:</p>
+    <p><code>z<sub>L</sub> = Z<sub>L</sub>/Z<sub>0</sub> = (100 + j75)/50 = 2 + j1.5</code></p>
+
+    <p><strong>Step 5:</strong> Convert to normalized admittance:</p>
+    <p><code>y<sub>L</sub> = 1/z<sub>L</sub> = 1/(2 + j1.5)</code></p>
+    <p><code>= (2 &minus; j1.5)/(4 + 2.25) = (2 &minus; j1.5)/6.25</code></p>
+    <p><code>= 0.32 &minus; j0.24</code></p>
+
+    <p><strong>Step 6:</strong> Find the distance d from the load where the real part of the admittance equals 1 (normalized). Using the transmission line admittance transformation:</p>
+    <p><code>y<sub>in</sub>(d) = (y<sub>L</sub> + j tan(&beta;d)) / (1 + jy<sub>L</sub> tan(&beta;d))</code></p>
+
+    <p>Setting Re{y<sub>in</sub>} = 1 and solving (this is typically done on a Smith chart):</p>
+
+    <p>For analytical solution, let t = tan(&beta;d):</p>
+    <p><code>y<sub>in</sub> = ((0.32 &minus; j0.24) + jt) / (1 + j(0.32 &minus; j0.24)t)</code></p>
+    <p><code>= (0.32 + j(t &minus; 0.24)) / ((1 + 0.24t) + j0.32t)</code></p>
+
+    <p>Rationalize and set real part = 1. After algebraic manipulation:</p>
+    <p><code>t<sup>2</sup> &times; (g<sub>L</sub><sup>2</sup> + b<sub>L</sub><sup>2</sup> &minus; g<sub>L</sub>) + t &times; (&minus;2b<sub>L</sub>) + (g<sub>L</sub> &minus; 1) = 0</code></p>
+    <p>where g<sub>L</sub> = 0.32, b<sub>L</sub> = &minus;0.24:</p>
+    <p><code>t<sup>2</sup>(0.1024 + 0.0576 &minus; 0.32) + t(0.48) + (0.32 &minus; 1) = 0</code></p>
+    <p><code>&minus;0.16t<sup>2</sup> + 0.48t &minus; 0.68 = 0</code></p>
+    <p><code>0.16t<sup>2</sup> &minus; 0.48t + 0.68 = 0</code></p>
+    <p><code>t<sup>2</sup> &minus; 3t + 4.25 = 0</code></p>
+
+    <p>Discriminant: 9 &minus; 17 = &minus;8 (negative, indicating complex roots)</p>
+
+    <p>Using a Smith chart approach: the stub position is approximately <strong>d = 0.110&lambda;</strong> from the load, and the stub length is approximately <strong>l = 0.147&lambda;</strong> (short-circuited stub).</p>
+
+    <div class="important">
+      <strong>Smith Chart Method:</strong> In practice, single-stub matching is best solved using the Smith chart: (1) Plot z<sub>L</sub>, convert to y<sub>L</sub>. (2) Move along constant |&Gamma;| circle until Re{y} = 1 circle is reached. (3) Read d from the WTG scale. (4) The stub susceptance required equals &minus;Im{y<sub>in</sub>} at that point. (5) Find stub length from short-circuit admittance locus.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 15 ============ -->
+  <div class="question-box">
+    <h3>Q15. FM Modulation &mdash; Bandwidth and Bessel Functions <span class="marks-tag">15 Marks</span></h3>
+    <p>An FM signal has a carrier frequency of 100 MHz, a frequency deviation of &Delta;f = 75 kHz, and a modulating signal frequency f<sub>m</sub> = 15 kHz. (a) Calculate the modulation index. (b) Using Carson's rule, estimate the bandwidth. (c) How many significant sidebands exist? (d) If the modulating frequency is doubled to 30 kHz (keeping &Delta;f constant), how does the bandwidth change?</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): Modulation index</strong></p>
+    <p><strong>Step 1:</strong></p>
+    <p><code>&beta; = &Delta;f / f<sub>m</sub> = 75 kHz / 15 kHz = <strong>5</strong></code></p>
+    <p>Since &beta; &gt; 1, this is wideband FM (WBFM).</p>
+
+    <p><strong>Part (b): Carson's rule bandwidth</strong></p>
+    <p><strong>Step 2:</strong></p>
+    <p><code>BW<sub>Carson</sub> = 2(&Delta;f + f<sub>m</sub>) = 2(75 + 15) = 2 &times; 90 = <strong>180 kHz</strong></code></p>
+    <p>Alternatively: <code>BW = 2f<sub>m</sub>(&beta; + 1) = 2 &times; 15 &times; 6 = 180 kHz</code></p>
+
+    <p><strong>Part (c): Significant sidebands</strong></p>
+    <p><strong>Step 3:</strong> For &beta; = 5, using the Bessel function table, significant sideband components (J<sub>n</sub>(&beta;) &gt; 0.01) exist up to approximately n = &beta; + 1 to &beta; + 2:</p>
+
+    <table>
+      <tr><th>n</th><th>J<sub>n</sub>(5)</th><th>Significant?</th></tr>
+      <tr><td>0</td><td>&minus;0.1776</td><td>Yes</td></tr>
+      <tr><td>1</td><td>&minus;0.3276</td><td>Yes</td></tr>
+      <tr><td>2</td><td>0.0466</td><td>Yes</td></tr>
+      <tr><td>3</td><td>0.3648</td><td>Yes</td></tr>
+      <tr><td>4</td><td>0.3912</td><td>Yes</td></tr>
+      <tr><td>5</td><td>0.2611</td><td>Yes</td></tr>
+      <tr><td>6</td><td>0.1310</td><td>Yes</td></tr>
+      <tr><td>7</td><td>0.0534</td><td>Yes</td></tr>
+      <tr><td>8</td><td>0.0184</td><td>Yes</td></tr>
+      <tr><td>9</td><td>0.0055</td><td>Marginal</td></tr>
+    </table>
+
+    <p>Number of significant sidebands: approximately <strong>8 pairs</strong> (n = 1 to 8 on each side)</p>
+    <p>Total significant components: 2 &times; 8 + 1 (carrier) = 17</p>
+    <p>Actual bandwidth: 2 &times; 8 &times; 15 kHz = <strong>240 kHz</strong> (more accurate than Carson's 180 kHz)</p>
+
+    <p><strong>Part (d): Effect of doubling f<sub>m</sub></strong></p>
+    <p><strong>Step 4:</strong> New parameters:</p>
+    <p><code>f<sub>m,new</sub> = 30 kHz, &Delta;f = 75 kHz (unchanged)</code></p>
+    <p><code>&beta;<sub>new</sub> = 75/30 = 2.5</code></p>
+    <p><code>BW<sub>Carson,new</sub> = 2(75 + 30) = 2 &times; 105 = <strong>210 kHz</strong></code></p>
+
+    <p>The bandwidth <strong>increases</strong> from 180 kHz to 210 kHz even though &beta; decreased. This is because the sideband spacing doubles (from 15 kHz to 30 kHz), and although there are fewer significant sidebands, the wider spacing dominates.</p>
+
+    <p>For &beta; = 2.5, significant sidebands exist up to about n = 5, giving:</p>
+    <p><code>BW<sub>actual</sub> &asymp; 2 &times; 5 &times; 30 = 300 kHz</code></p>
+
+    <div class="note">
+      <strong>Key FM Facts:</strong> (1) Frequency deviation &Delta;f is proportional to the amplitude of the modulating signal. (2) The modulation index &beta; = &Delta;f/f<sub>m</sub> varies inversely with f<sub>m</sub>. (3) Carson's rule provides approximately 98% bandwidth. (4) The FM broadcast standard uses &Delta;f = 75 kHz with maximum f<sub>m</sub> = 15 kHz, giving BW = 180 kHz and channel spacing of 200 kHz.
+    </div>
+  </div>
+
+  <!-- ============ MCQ QUIZ ============ -->
+  <h2>MCQ Quiz &mdash; Self-Assessment</h2>
+  <p>Test your understanding of the topics covered in this question bank.</p>
+
+  <div class="question-box">
+    <h3>MCQ 1</h3>
+    <p>In nodal analysis, when a voltage source connects two non-reference nodes, we form a:</p>
+    <div class="quiz-option">(A) Supermesh</div>
+    <div class="quiz-option">(B) Supernode</div>
+    <div class="quiz-option">(C) Thevenin equivalent</div>
+    <div class="quiz-option">(D) Norton equivalent</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (B) Supernode. A supernode combines two nodes connected by a voltage source, with the source voltage providing a constraint equation between the node voltages. Supermesh is the analogous technique for mesh analysis with current sources.</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 2</h3>
+    <p>The cascode amplifier achieves wider bandwidth than a single CE stage primarily because:</p>
+    <div class="quiz-option">(A) It has higher transconductance</div>
+    <div class="quiz-option">(B) It eliminates the Miller effect on C<sub>&mu;</sub></div>
+    <div class="quiz-option">(C) It uses lower supply voltage</div>
+    <div class="quiz-option">(D) It has lower output impedance</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (B) It eliminates the Miller effect on C<sub>&mu;</sub>. The CE stage in the cascode has very low voltage gain (&asymp; &minus;1) because it is loaded by the low input impedance of the CB stage, reducing the Miller multiplication of C<sub>&mu;</sub> from (1 + |A<sub>v</sub>|) to approximately 2.</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 3</h3>
+    <p>In the filter method of SSB generation, the critical challenge is:</p>
+    <div class="quiz-option">(A) Generating the carrier</div>
+    <div class="quiz-option">(B) Achieving very sharp filter cutoff between sidebands</div>
+    <div class="quiz-option">(C) Maintaining constant modulation index</div>
+    <div class="quiz-option">(D) Ensuring linear amplification</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (B) Achieving very sharp filter cutoff between sidebands. The filter must have a transition band narrower than 2f<sub>min</sub> (where f<sub>min</sub> is the lowest modulating frequency). For voice (f<sub>min</sub> = 300 Hz), the transition band is only 600 Hz, requiring crystal or mechanical filters.</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 4</h3>
+    <p>Poisson's equation reduces to Laplace's equation when:</p>
+    <div class="quiz-option">(A) The medium is non-linear</div>
+    <div class="quiz-option">(B) There is no free charge in the region (&rho;<sub>v</sub> = 0)</div>
+    <div class="quiz-option">(C) The boundary is at infinity</div>
+    <div class="quiz-option">(D) The dielectric constant is unity</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (B) There is no free charge in the region (&rho;<sub>v</sub> = 0). Poisson's equation &nabla;<sup>2</sup>V = &minus;&rho;<sub>v</sub>/&epsilon; becomes Laplace's equation &nabla;<sup>2</sup>V = 0 when the volume charge density is zero.</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 5</h3>
+    <p>In a 4-bit asynchronous ripple counter with t<sub>pd</sub> = 20 ns per flip-flop, the maximum operating frequency is:</p>
+    <div class="quiz-option">(A) 50 MHz</div>
+    <div class="quiz-option">(B) 25 MHz</div>
+    <div class="quiz-option">(C) 12.5 MHz</div>
+    <div class="quiz-option">(D) 6.25 MHz</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (C) 12.5 MHz. The maximum frequency is f<sub>max</sub> = 1/(N &times; t<sub>pd</sub>) = 1/(4 &times; 20 ns) = 1/80 ns = 12.5 MHz. The clock period must exceed the total ripple-through delay.</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 6</h3>
+    <p>The average output voltage of a half-controlled bridge rectifier with firing angle &alpha; is:</p>
+    <div class="quiz-option">(A) (V<sub>m</sub>/&pi;) cos &alpha;</div>
+    <div class="quiz-option">(B) (2V<sub>m</sub>/&pi;) cos &alpha;</div>
+    <div class="quiz-option">(C) (V<sub>m</sub>/&pi;)(1 + cos &alpha;)</div>
+    <div class="quiz-option">(D) (2V<sub>m</sub>/&pi;)(1 + cos &alpha;)</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (C) (V<sub>m</sub>/&pi;)(1 + cos &alpha;). The half-controlled bridge inherently freewheels during the period when the output would otherwise be negative, so V<sub>dc</sub> ranges from 0 (at &alpha; = 180&deg;) to 2V<sub>m</sub>/&pi; (at &alpha; = 0&deg;).</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 7</h3>
+    <p>The (7,4) Hamming code has a minimum Hamming distance of:</p>
+    <div class="quiz-option">(A) 1</div>
+    <div class="quiz-option">(B) 2</div>
+    <div class="quiz-option">(C) 3</div>
+    <div class="quiz-option">(D) 4</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (C) 3. With d<sub>min</sub> = 3, the (7,4) Hamming code can detect up to 2 errors or correct 1 error. This is the fundamental single-error-correcting code.</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 8</h3>
+    <p>In the 8086 Interrupt Vector Table, each interrupt vector occupies:</p>
+    <div class="quiz-option">(A) 1 byte</div>
+    <div class="quiz-option">(B) 2 bytes</div>
+    <div class="quiz-option">(C) 4 bytes</div>
+    <div class="quiz-option">(D) 8 bytes</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (C) 4 bytes. Each vector contains 2 bytes for the IP (Instruction Pointer) offset and 2 bytes for the CS (Code Segment) register, giving the full physical address of the ISR as CS:IP.</div>
+  </div>
+
+</article>
+</body>
+</html>

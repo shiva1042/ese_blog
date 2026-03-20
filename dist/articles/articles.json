@@ -901,5 +901,243 @@
     "description": "Oldest in the 10-year set — ESE 2015 E&T Mains fully solved with topic-wise analysis and difficulty rating.",
     "date": "2026-03-16",
     "section": "ESE Previous Years"
+  },
+  {
+    "slug": "van-valkenburg-network-synthesis-theorems",
+    "title": "Van Valkenburg — Network Synthesis, Graph Theory & Theorems",
+    "description": "Key topics from Van Valkenburg's Network Analysis: network graph theory, incidence matrix, tie-set, network synthesis (Foster/Cauer forms), positive real functions.",
+    "date": "2026-03-20",
+    "section": "Network Theory"
+  },
+  {
+    "slug": "hayt-kemmerly-circuit-analysis-techniques",
+    "title": "Hayt & Kemmerly — Advanced Circuit Analysis Techniques",
+    "description": "From Engineering Circuit Analysis: source-free circuits, forced response, complete response, mutual inductance, coupled circuits, frequency response, three-phase circuits.",
+    "date": "2026-03-20",
+    "section": "Network Theory"
+  },
+  {
+    "slug": "chakrabarti-network-exam-numericals",
+    "title": "A. Chakrabarti — Network Theory Exam-Style Numericals",
+    "description": "Indian exam-style practice problems from Chakrabarti: mesh/nodal with dependent sources, dual networks, Tellegen's theorem, network topology, graph matrices.",
+    "date": "2026-03-20",
+    "section": "Network Theory"
+  },
+  {
+    "slug": "oppenheim-willsky-signals-systems-concepts",
+    "title": "Oppenheim & Willsky — Signals & Systems Core Concepts",
+    "description": "Essential concepts from the gold-standard textbook: signal classification, LTI system properties, DTFT, frequency response, bilateral Laplace/Z-transform, state-variable description.",
+    "date": "2026-03-20",
+    "section": "Signals & Systems"
+  },
+  {
+    "slug": "bp-lathi-signals-revision-guide",
+    "title": "B.P. Lathi — Signals & Systems Revision Guide",
+    "description": "Simplified revision from Lathi: signal energy/power, orthogonal signal decomposition, correlation, spectral density, filter design, analog-to-digital conversion.",
+    "date": "2026-03-20",
+    "section": "Signals & Systems"
+  },
+  {
+    "slug": "sedra-smith-microelectronic-circuits",
+    "title": "Sedra & Smith — Microelectronic Circuits Key Topics",
+    "description": "Core concepts from Sedra/Smith: MOSFET/BJT amplifier analysis, current mirrors, differential pairs, frequency response, feedback, output stages, op-amp design.",
+    "date": "2026-03-20",
+    "section": "Analog Circuits"
+  },
+  {
+    "slug": "millman-halkias-analog-fundamentals",
+    "title": "Millman & Halkias — Analog Electronics Fundamentals",
+    "description": "Classic topics: diode circuits (clipping, clamping), transistor biasing, multistage amplifiers, power amplifiers (Class A/B/AB/C), tuned amplifiers, voltage regulators.",
+    "date": "2026-03-20",
+    "section": "Analog Circuits"
+  },
+  {
+    "slug": "boylestad-nashelsky-exam-revision",
+    "title": "Boylestad & Nashelsky — Exam-Oriented Analog Revision",
+    "description": "Quick revision from Boylestad: DC biasing (all configurations), small-signal models, FET amplifiers, frequency response analysis, Miller effect, high-frequency hybrid-π model.",
+    "date": "2026-03-20",
+    "section": "Analog Circuits"
+  },
+  {
+    "slug": "boylestad-electronic-devices-theory",
+    "title": "Boylestad — Electronic Devices & Circuit Theory Essentials",
+    "description": "From Boylestad's devices text: diode models, BJT CE/CB/CC analysis, JFET/MOSFET biasing, photo devices, thyristors, UJT, PUT, power supply design.",
+    "date": "2026-03-20",
+    "section": "Electronic Devices & Circuits"
+  },
+  {
+    "slug": "sm-sze-semiconductor-device-physics",
+    "title": "S.M. Sze — Semiconductor Device Physics Deep Dive",
+    "description": "Advanced topics from Sze: carrier transport, PN junction theory, metal-semiconductor contacts, MOS capacitor, MOSFET scaling, heterojunctions, quantum effects.",
+    "date": "2026-03-20",
+    "section": "Electronic Devices & Circuits"
+  },
+  {
+    "slug": "morris-mano-digital-design",
+    "title": "M. Morris Mano — Digital Design Comprehensive Guide",
+    "description": "From Mano's textbook: canonical forms, multi-level NAND/NOR implementation, hazards/glitches, register transfer, ASM charts, HDL basics, programmable logic (PLA/PAL/FPGA).",
+    "date": "2026-03-20",
+    "section": "Digital Electronics"
+  },
+  {
+    "slug": "rp-jain-digital-competitive-problems",
+    "title": "R.P. Jain — Digital Electronics Competitive Exam Problems",
+    "description": "Exam-focused topics from R.P. Jain: code converters, arithmetic circuits, shift registers, ring/Johnson counters, ADC/DAC interfacing, logic families (TTL, CMOS, ECL) comparison.",
+    "date": "2026-03-20",
+    "section": "Digital Electronics"
+  },
+  {
+    "slug": "nagrath-gopal-control-systems",
+    "title": "Nagrath & Gopal — Control Systems Exam-Friendly Guide",
+    "description": "Popular ESE reference: Mason's gain formula, signal flow graphs, error coefficients, type/order of system, polar plots, M-N circles, Nichols chart, digital control basics.",
+    "date": "2026-03-20",
+    "section": "Control Systems"
+  },
+  {
+    "slug": "ogata-modern-control-engineering",
+    "title": "Ogata — Modern Control Engineering Concepts",
+    "description": "From Ogata's standard reference: mathematical modeling, PID tuning rules, frequency-domain design, Lyapunov stability, discrete-time control systems, observer design.",
+    "date": "2026-03-20",
+    "section": "Control Systems"
+  },
+  {
+    "slug": "bc-kuo-automatic-control-concepts",
+    "title": "B.C. Kuo — Automatic Control Systems Key Concepts",
+    "description": "Essential topics from Kuo: phase-variable forms, Jordan canonical form, controllable/observable decomposition, sensitivity analysis, robust control introduction.",
+    "date": "2026-03-20",
+    "section": "Control Systems"
+  },
+  {
+    "slug": "haykin-communication-systems-guide",
+    "title": "Simon Haykin — Communication Systems Comprehensive Guide",
+    "description": "From Haykin's classic: random processes in communication, noise in AM/FM, superheterodyne receiver, digital baseband transmission, ISI and Nyquist criterion, equalization.",
+    "date": "2026-03-20",
+    "section": "Communication Systems"
+  },
+  {
+    "slug": "bp-lathi-communication-revision",
+    "title": "B.P. Lathi — Communication Systems Simplified Revision",
+    "description": "Easier revision from Lathi: signal bandwidth, power spectral density, AM/FM generation and detection, pulse modulation comparison, noise performance of analog systems.",
+    "date": "2026-03-20",
+    "section": "Communication Systems"
+  },
+  {
+    "slug": "kennedy-electronic-communication",
+    "title": "Kennedy — Electronic Communication Systems Classical Topics",
+    "description": "From Kennedy's classical text: radio transmitters, receiver characteristics, antenna matching, SSB/DSB/ISB systems, TDM/FDM multiplexing, TV and radar systems basics.",
+    "date": "2026-03-20",
+    "section": "Communication Systems"
+  },
+  {
+    "slug": "haykin-digital-communication-systems",
+    "title": "Simon Haykin — Digital Communications Advanced Topics",
+    "description": "From Haykin's digital comm text: matched filter, MAP/ML detection, error probability analysis, convolutional codes, Viterbi decoder, turbo codes, MIMO basics.",
+    "date": "2026-03-20",
+    "section": "Communication Systems"
+  },
+  {
+    "slug": "taub-schilling-digital-communication",
+    "title": "Taub & Schilling — Digital Communication Principles",
+    "description": "Key topics: baseband binary transmission, correlator/matched filter receiver, M-ary signaling, error control coding (block codes, cyclic codes), synchronization techniques.",
+    "date": "2026-03-20",
+    "section": "Communication Systems"
+  },
+  {
+    "slug": "sklar-digital-communication-standard",
+    "title": "Sklar — Digital Communications Fundamentals & Applications",
+    "description": "From Sklar's standard text: link analysis, channel coding and interleaving, spread spectrum, multipath fading channels, diversity techniques, OFDM and multicarrier modulation.",
+    "date": "2026-03-20",
+    "section": "Communication Systems"
+  },
+  {
+    "slug": "sadiku-electromagnetics-elements",
+    "title": "Sadiku — Elements of Electromagnetics Comprehensive Guide",
+    "description": "From Sadiku's textbook: coordinate systems, vector calculus review, electrostatic/magnetostatic fields, Maxwell's equations, EM wave propagation, transmission lines, antennas.",
+    "date": "2026-03-20",
+    "section": "Electromagnetic Theory"
+  },
+  {
+    "slug": "kraus-electromagnetics-antenna",
+    "title": "Kraus — Electromagnetics with Applications (Antenna Focus)",
+    "description": "Key topics from Kraus: field mapping, radiation mechanism, antenna effective length, Friis equation derivations, reflector antenna design, EMC and shielding concepts.",
+    "date": "2026-03-20",
+    "section": "Electromagnetic Theory"
+  },
+  {
+    "slug": "hayt-engineering-electromagnetics",
+    "title": "William Hayt — Engineering Electromagnetics Standard Topics",
+    "description": "From Hayt's standard reference: Coulomb force, Gauss law applications, Laplace/Poisson in 2D/3D, Stokes theorem, Faraday's law applications, plane wave in lossy media.",
+    "date": "2026-03-20",
+    "section": "Electromagnetic Theory"
+  },
+  {
+    "slug": "gaonkar-8085-microprocessor-guide",
+    "title": "Ramesh Gaonkar — 8085 Microprocessor Complete Guide",
+    "description": "From Gaonkar's classic: 8085 programming examples, stack operations, subroutine techniques, interrupt-driven I/O, DMA, serial communication, counter/timer interfacing.",
+    "date": "2026-03-20",
+    "section": "Microprocessors & Microcontrollers"
+  },
+  {
+    "slug": "douglas-hall-microprocessor-interfacing",
+    "title": "Douglas Hall — Microprocessor Interfacing Techniques",
+    "description": "Key interfacing concepts: memory-mapped I/O, port-mapped I/O, ADC/DAC interfacing, keyboard/display interfacing, stepper motor control, real-time clock, bus standards.",
+    "date": "2026-03-20",
+    "section": "Microprocessors & Microcontrollers"
+  },
+  {
+    "slug": "mazidi-8051-microcontroller-guide",
+    "title": "Mazidi — 8051 Microcontroller & Embedded Systems Guide",
+    "description": "From Mazidi's text: 8051 timer modes, serial port programming, external interrupts, LCD/keypad interfacing, ADC0804, sensor interfacing, embedded C programming basics.",
+    "date": "2026-03-20",
+    "section": "Microprocessors & Microcontrollers"
+  },
+  {
+    "slug": "sawhney-measurements-instrumentation",
+    "title": "A.K. Sawhney — Measurements & Instrumentation Complete Guide",
+    "description": "From Sawhney's important text: standards of measurement, PMMC/MI instruments, potentiometers, AC bridges, signal conditioning, data acquisition, magnetic measurements.",
+    "date": "2026-03-20",
+    "section": "Measurements & Instrumentation"
+  },
+  {
+    "slug": "kalsi-electronic-instrumentation",
+    "title": "H.S. Kalsi — Electronic Instrumentation Exam Guide",
+    "description": "Competitive exam topics from Kalsi: digital instruments, signal generators, wave analyzers, logic analyzers, IEEE-488 bus, virtual instrumentation, smart sensors.",
+    "date": "2026-03-20",
+    "section": "Measurements & Instrumentation"
+  },
+  {
+    "slug": "bimbhra-power-electronics-guide",
+    "title": "P.S. Bimbhra — Power Electronics Exam-Friendly Guide",
+    "description": "From Bimbhra's standard text: thyristor commutation methods, single/three-phase converters, dual converters, cycloconverters, resonant converters, motor drive applications.",
+    "date": "2026-03-20",
+    "section": "Power Electronics"
+  },
+  {
+    "slug": "rashid-power-electronics-reference",
+    "title": "M.H. Rashid — Power Electronics Deep Reference Topics",
+    "description": "From Rashid's deeper reference: converter analysis with non-ideal components, EMI in power converters, thermal design, magnetics design, digital control of power converters.",
+    "date": "2026-03-20",
+    "section": "Power Electronics"
+  },
+  {
+    "slug": "roy-choudhury-linear-integrated-circuits",
+    "title": "D. Roy Choudhury — Linear Integrated Circuits Guide",
+    "description": "Key IC topics: 555 timer (monostable/astable), PLL (565), VCO, analog multiplier, voltage regulators (78xx/79xx/317), active filters with IC design, DAC/ADC ICs.",
+    "date": "2026-03-20",
+    "section": "Analog Circuits"
+  },
+  {
+    "slug": "gayakwad-opamp-ic-applications",
+    "title": "Gayakwad — Op-Amps & Linear Integrated Circuits Applications",
+    "description": "From Gayakwad's text: op-amp AC/DC specifications, frequency compensation, log/antilog amplifier, instrumentation amplifier, sample-and-hold, V-to-I and I-to-V converters.",
+    "date": "2026-03-20",
+    "section": "Analog Circuits"
+  },
+  {
+    "slug": "kasap-electronic-materials-devices",
+    "title": "S.O. Kasap — Electronic Materials & Devices Concepts",
+    "description": "From Kasap's text: crystal bonding, free electron theory, band theory of solids, semiconductor doping, optical properties of materials, magnetic materials, dielectric properties.",
+    "date": "2026-03-20",
+    "section": "Electronic Devices & Circuits"
   }
 ]

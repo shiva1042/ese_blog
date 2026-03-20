@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalsi Electronic Instrumentation - ESE Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Measurements &amp; Instrumentation</span>
+<h1>Kalsi: Electronic Instrumentation &mdash; Modern Techniques</h1>
+<p>Based on <em>Electronic Instrumentation</em> by H.S. Kalsi. Covers digital instruments, signal generators, analyzers (wave, spectrum, logic), GPIB bus, virtual instrumentation, and smart sensors.</p>
+
+<h2>1. Digital Instruments</h2>
+
+<h3>1.1 Digital Voltmeter (DVM) Architectures</h3>
+
+<table>
+    <tr><th>Type</th><th>Principle</th><th>Speed</th><th>Accuracy</th></tr>
+    <tr><td>Ramp (single slope)</td><td>Time for ramp to equal input voltage</td><td>Fast</td><td>Moderate</td></tr>
+    <tr><td>Dual slope integrating</td><td>Integrate V<sub>in</sub> for fixed time, then de-integrate with V<sub>ref</sub></td><td>Slow</td><td>Very high</td></tr>
+    <tr><td>Successive approximation</td><td>Binary search using DAC comparison</td><td>Medium</td><td>High</td></tr>
+    <tr><td>Flash (parallel)</td><td>2<sup>n</sup>&minus;1 comparators simultaneously</td><td>Very fast</td><td>Moderate</td></tr>
+    <tr><td>Sigma-delta (&Sigma;&Delta;)</td><td>Oversampled 1-bit ADC + digital filter</td><td>Slow</td><td>Very high</td></tr>
+</table>
+
+<h3>1.2 Dual Slope ADC (Detailed)</h3>
+<pre>
+Phase 1: Integrate V<sub>in</sub> for fixed time T<sub>1</sub> (= 2<sup>n</sup> clock cycles)
+  V<sub>int</sub> = V<sub>in</sub> &times; T<sub>1</sub> / RC
+
+Phase 2: Integrate &minus;V<sub>ref</sub> until output returns to zero
+  Time T<sub>2</sub> = (V<sub>in</sub>/V<sub>ref</sub>) &times; T<sub>1</sub>
+
+Digital output = T<sub>2</sub> count = (V<sub>in</sub>/V<sub>ref</sub>) &times; 2<sup>n</sup>
+
+Advantages:
+  - Insensitive to R, C, and clock frequency drift
+  - Excellent noise rejection (integrates noise over T<sub>1</sub>)
+  - If T<sub>1</sub> = multiple of power line period: complete 50/60 Hz rejection
+  - No zero-offset error (auto-zeroing)
+
+For 50 Hz rejection: T<sub>1</sub> = 20 ms (or multiple)
+For 60 Hz rejection: T<sub>1</sub> = 16.67 ms
+For both: T<sub>1</sub> = 100 ms (LCM of 20 and 16.67)
+</pre>
+
+<h3>1.3 Resolution</h3>
+<pre>
+Resolution = 1/10<sup>n</sup>
+
+where n = number of full digits displayed
+
+Example: 3&frac12; digit DVM
+  Displays: 0000 to 1999 (half digit is either 0 or 1)
+  Resolution: 1/2000 = 0.05%
+  For 2V range: smallest readable change = 2V/2000 = 1 mV
+
+4&frac12; digit DVM:
+  Displays: 00000 to 19999
+  Resolution: 1/20000 = 0.005%
+  For 2V range: resolution = 0.1 mV
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> A 3&frac12; digit DVM on the 20V range reads 15.73V. What is the resolution and the maximum possible error due to the last digit?
+    <br><br>
+    Resolution = 20V / 2000 = 10 mV (0.01V)
+    <br>Last digit uncertainty = &plusmn;1 count = &plusmn;10 mV
+    <br>Reading: 15.73 &plusmn; 0.01V
+    <br>Percentage error = 0.01/15.73 &times; 100 = 0.064%
+</div>
+
+<h2>2. Signal Generators</h2>
+
+<h3>2.1 Function Generator</h3>
+<pre>
+Generates: sine, square, triangle, sawtooth waveforms
+Frequency range: 0.01 Hz to 20 MHz (typical)
+
+Block diagram:
+  Frequency control &rarr; Integrator &rarr; Triangle wave
+                                        &darr;
+                        Comparator &rarr; Square wave
+                                        &darr;
+                     Sine shaper &rarr; Sine wave
+
+Triangle-to-sine conversion:
+  - Piecewise linear approximation (diode shaping network)
+  - Distortion: 1&ndash;3% THD typical
+  - For lower distortion: DDS (Direct Digital Synthesis) &lt;0.01% THD
+</pre>
+
+<h3>2.2 Sweep Generator</h3>
+<pre>
+Produces frequency-swept (chirp) signal:
+  f(t) = f<sub>start</sub> + (f<sub>stop</sub> &minus; f<sub>start</sub>) &times; t/T<sub>sweep</sub>
+
+Used for: frequency response testing, filter characterization
+Sweep modes: linear, logarithmic
+Marker: provides frequency reference points on display
+
+Application: With tracking generator + spectrum analyzer,
+  forms a scalar network analyzer for frequency response measurement
+</pre>
+
+<h3>2.3 Pulse Generator</h3>
+<pre>
+Parameters:
+  Amplitude: 0 to 10V (into 50 &Omega;)
+  PRF (Pulse Repetition Frequency): 1 Hz to 50 MHz
+  Pulse width: 10 ns to 1 s
+  Rise/fall time: 2&ndash;5 ns
+  Duty cycle: 0.01% to 99.99%
+  Delay: adjustable from trigger to output
+
+Double-pulse mode: generates pairs of pulses
+  Used for testing digital circuits, triggering oscilloscopes
+</pre>
+
+<h2>3. Wave Analyzer</h2>
+
+<h3>3.1 Heterodyne Wave Analyzer</h3>
+<pre>
+Measures individual frequency components of a complex signal.
+
+Block diagram:
+  Input &rarr; Attenuator &rarr; Mixer &rarr; IF Filter &rarr; Amplifier &rarr; Detector &rarr; Display
+                            &uarr;
+                     Local Oscillator (tunable)
+
+Operation:
+  1. LO frequency sweeps across range
+  2. When f<sub>LO</sub> = f<sub>signal</sub> + f<sub>IF</sub>, that component passes through IF filter
+  3. Narrow IF filter (10&ndash;50 Hz bandwidth) provides frequency resolution
+  4. Output meter reads amplitude of each component
+
+Frequency range: 10 Hz to 20 MHz (audio + low RF)
+Selectivity: determined by IF filter bandwidth
+Dynamic range: typically 80&ndash;100 dB
+</pre>
+
+<h2>4. Spectrum Analyzer</h2>
+
+<h3>4.1 Swept-Tuned Spectrum Analyzer</h3>
+<pre>
+Block diagram:
+  Input &rarr; RF Atten &rarr; Mixer &rarr; IF Filter (RBW) &rarr; Log Amp &rarr; Envelope
+                          &uarr;                                        Detector &rarr; Display
+                   Swept LO    &larr;&mdash;&mdash; Sweep Generator &mdash;&rarr; Horizontal
+
+Key parameters:
+  Frequency range: 9 kHz to 26 GHz+ (depends on model)
+  Resolution Bandwidth (RBW): determines ability to separate close signals
+    Narrower RBW &rarr; better resolution but slower sweep
+  Video Bandwidth (VBW): smooths displayed noise
+  Sweep time: T<sub>sweep</sub> &ge; k &times; Span / RBW<sup>2</sup>
+  Sensitivity (DANL): &minus;130 to &minus;170 dBm/Hz
+
+Display:
+  X-axis: frequency (linear or log)
+  Y-axis: amplitude (log, typically 10 dB/div)
+</pre>
+
+<div class="note">
+    <strong>Sweep Time Constraint:</strong> If the sweep is too fast relative to the RBW, the IF filter cannot respond correctly, causing amplitude errors and apparent frequency shift. The minimum sweep time is T<sub>min</sub> = k &times; Span/RBW<sup>2</sup>, where k depends on filter shape (typically k = 2&ndash;3 for Gaussian filters).
+</div>
+
+<h2>5. Logic Analyzer</h2>
+
+<h3>5.1 Timing Mode vs State Mode</h3>
+<table>
+    <tr><th>Feature</th><th>Timing Mode</th><th>State Mode</th></tr>
+    <tr><td>Clock source</td><td>Internal (asynchronous)</td><td>External (system clock)</td></tr>
+    <tr><td>Display</td><td>Waveform (like oscilloscope)</td><td>State listing (table)</td></tr>
+    <tr><td>Purpose</td><td>Timing relationships, glitches, setup/hold</td><td>Data flow, bus transactions</td></tr>
+    <tr><td>Sample rate</td><td>Up to GHz (oversample for glitch capture)</td><td>Equals system clock rate</td></tr>
+    <tr><td>Channel count</td><td>Lower (each channel needs more memory)</td><td>Higher (1 bit per sample)</td></tr>
+    <tr><td>Trigger</td><td>Edge, pattern, duration</td><td>Pattern, sequence, range</td></tr>
+</table>
+
+<h3>5.2 Key Specifications</h3>
+<pre>
+Channel count: 16, 32, 64, 128+ channels
+Memory depth: 1K to 64M samples per channel
+Timing resolution: 250 ps to 2 ns
+State clock rate: up to 600 MHz+
+Trigger types: simple edge, pattern, sequential, conditional
+
+Transitional storage: only stores samples when data changes
+  Dramatically increases effective memory depth for slow-changing signals
+</pre>
+
+<h2>6. IEEE-488 (GPIB) Bus</h2>
+
+<h3>6.1 Bus Structure</h3>
+<pre>
+8 Data lines:    DIO1&ndash;DIO8 (bidirectional)
+3 Handshake:     DAV (Data Valid), NRFD (Not Ready For Data), NDAC (Not Data Accepted)
+5 Management:    ATN, IFC, REN, SRQ, EOI
+
+Maximum: 15 devices on bus, 20 m total cable length
+Data rate: up to 1 MB/s (original), 8 MB/s (HS488)
+
+Device roles:
+  Controller: manages bus (sends addresses, commands)
+  Talker: sends data (only one at a time)
+  Listener: receives data (multiple allowed)
+</pre>
+
+<h3>6.2 Three-Wire Handshake</h3>
+<pre>
+1. Talker places data on DIO lines
+2. Talker asserts DAV (Data Valid)
+3. All listeners read data
+4. Each listener releases NDAC when it has accepted data
+5. When all listeners have accepted (NDAC high):
+6. Talker releases DAV
+7. Listeners assert NRFD when ready for next byte
+
+Speed limited by the slowest listener (NDAC is wired-OR).
+</pre>
+
+<h2>7. Virtual Instrumentation</h2>
+
+<h3>7.1 LabVIEW Concept</h3>
+<pre>
+Virtual instrument = Software + Generic hardware
+
+LabVIEW programming:
+  Front Panel: user interface (controls + indicators)
+  Block Diagram: graphical program (G language)
+  Dataflow execution: node executes when all inputs available
+
+Components:
+  DAQ hardware: NI DAQ cards (analog I/O, digital I/O, counters)
+  GPIB interface: control external instruments
+  Software: LabVIEW, MATLAB, Python
+
+Advantages:
+  - Flexible: same hardware, different software = different instrument
+  - Updatable: software upgrade without hardware change
+  - Cost-effective: replaces multiple dedicated instruments
+  - Customizable: tailored to specific application
+
+Virtual instruments in LabVIEW:
+  Virtual oscilloscope, spectrum analyzer, multimeter
+  Custom test sequences, automated measurements
+  Data logging and reporting
+</pre>
+
+<h2>8. Smart Sensors and Sensor Networks</h2>
+
+<h3>8.1 Smart Sensor Architecture</h3>
+<pre>
+Sensing    &rarr; Signal      &rarr; ADC &rarr; Microprocessor &rarr; Communication
+Element      Conditioning                                  Interface
+
+IEEE 1451 standard for smart sensor interface:
+  TEDS (Transducer Electronic Data Sheet): self-identification
+  Contains: sensor type, range, calibration data, manufacturer
+
+Smart sensor features:
+  - Self-calibration: adjusts gain/offset using stored coefficients
+  - Self-diagnosis: detects sensor faults (open wire, short, drift)
+  - Data processing: linearization, filtering, averaging on-chip
+  - Communication: digital output (I2C, SPI, UART, wireless)
+  - TEDS: plug-and-play identification
+</pre>
+
+<h3>8.2 Sensor Networks</h3>
+<pre>
+Wireless Sensor Networks (WSN):
+  Nodes: sensor + processor + radio + battery
+  Topology: star, mesh, tree, hybrid
+  Protocols: ZigBee (IEEE 802.15.4), Bluetooth Low Energy, LoRa
+  Applications: industrial monitoring, environmental sensing, structural health
+
+Key challenges:
+  - Power management (energy harvesting, sleep modes)
+  - Data fusion (combining multiple sensor readings)
+  - Routing (multi-hop, energy-aware)
+  - Security (encryption, authentication)
+
+Industrial protocols:
+  HART: 4&ndash;20 mA + digital overlay (FSK at 1200/2200 Hz)
+  Foundation Fieldbus: replaces 4&ndash;20 mA with all-digital
+  Profibus: process and factory automation
+  IO-Link: point-to-point sensor/actuator connection
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> A 4&frac12; digit DVM has accuracy specification of &plusmn;(0.05% of reading + 2 counts) on the 2V range. For a reading of 1.5000V, find the total uncertainty.
+    <br><br>
+    Reading error = 0.05% &times; 1.5000 = 0.00075V = 0.75 mV
+    <br>Resolution = 2V/20000 = 0.1 mV per count
+    <br>Count error = 2 &times; 0.1 = 0.2 mV
+    <br>Total uncertainty = 0.75 + 0.2 = 0.95 mV
+    <br>Reading: 1.5000 &plusmn; 0.00095V (or 1.4991V to 1.5010V)
+</div>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> What is the resolution of a 3&frac12; digit DVM?
+        <br><em>Answer: 1/10<sup>n</sup> where n = 3.5 &rArr; 1/10<sup>3.5</sup> = 1/3162. Practically, it displays 0000 to 1999, so resolution = 1/2000 = 0.05%.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> Why is the dual-slope ADC preferred for DVM applications?
+        <br><em>Answer: It rejects noise by integration, is insensitive to component drift (R, C, clock), provides auto-zero, and can reject power line interference completely when integration time equals the line period. Its only disadvantage is low speed.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> A function generator produces a triangle wave. How is the sine wave obtained?
+        <br><em>Answer: By passing the triangle wave through a diode shaping network (piecewise linear approximation to sine). The diode network clips the peaks of the triangle progressively, rounding it into an approximate sine wave with 1&ndash;3% THD.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> A spectrum analyzer has RBW = 1 kHz and span = 100 MHz. What is the minimum sweep time?
+        <br><em>Answer: T<sub>min</sub> = k &times; Span/RBW<sup>2</sup> = 3 &times; 10<sup>8</sup>/(10<sup>3</sup>)<sup>2</sup> = 300 seconds = 5 minutes. This is why wide spans with narrow RBW take very long!</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> In a logic analyzer, what is the advantage of state mode over timing mode?
+        <br><em>Answer: State mode uses the system clock to sample data synchronously, capturing exactly what the system sees at each clock edge. It shows the data flow and bus transactions accurately, while timing mode may miss valid data states due to asynchronous sampling.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> On a GPIB bus, what limits the maximum data transfer rate?
+        <br><em>Answer: The three-wire handshake is limited by the slowest listener on the bus (NDAC is wired-OR). Also, the 20 m cable length and capacitive loading limit the maximum rate to about 1 MB/s (standard) or 8 MB/s (HS488).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> What is TEDS in the context of smart sensors?
+        <br><em>Answer: Transducer Electronic Data Sheet (IEEE 1451). It is a standardized electronic memory embedded in the sensor containing identification, calibration, range, and manufacturer data, enabling plug-and-play operation.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> A virtual oscilloscope using a 12-bit DAQ card sampling at 1 MHz has what vertical resolution and Nyquist frequency?
+        <br><em>Answer: Vertical resolution = 1/2<sup>12</sup> = 1/4096 = 0.024% of full scale. Nyquist frequency = 500 kHz (maximum signal frequency that can be accurately captured).</em>
+    </div>
+</div>
+
+</body>
+</html>

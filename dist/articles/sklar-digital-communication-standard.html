@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sklar Digital Communication - ESE Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Communication Systems</span>
+<h1>Sklar: Digital Communication &mdash; Fundamentals &amp; Applications</h1>
+<p>Based on <em>Digital Communications: Fundamentals and Applications</em> by Bernard Sklar. Covers link budget analysis, channel coding gain, interleaving, spread spectrum, multipath fading, diversity techniques, RAKE receiver, and OFDM.</p>
+
+<h2>1. Link Analysis &mdash; E<sub>b</sub>/N<sub>0</sub> Budget</h2>
+
+<h3>1.1 Link Budget Equation</h3>
+<pre>
+E<sub>b</sub>/N<sub>0</sub> (dB) = EIRP &minus; Path Loss + G<sub>r</sub>/T &minus; k &minus; R<sub>b</sub> &minus; Losses + Gains
+
+where:
+  EIRP = P<sub>t</sub> + G<sub>t</sub> &minus; L<sub>t</sub>  (dBW) [Effective Isotropic Radiated Power]
+  Path Loss = 20log<sub>10</sub>(4&pi;d/&lambda;) dB (free space)
+  G<sub>r</sub>/T = receive antenna gain-to-noise-temperature ratio (dB/K)
+  k = Boltzmann constant = &minus;228.6 dBW/K/Hz
+  R<sub>b</sub> = 10log<sub>10</sub>(bit rate) dBHz
+  Losses = atmospheric, rain, pointing, cable, etc.
+</pre>
+
+<h3>1.2 Link Margin</h3>
+<pre>
+Link Margin = (E<sub>b</sub>/N<sub>0</sub>)<sub>received</sub> &minus; (E<sub>b</sub>/N<sub>0</sub>)<sub>required</sub>
+
+Required E<sub>b</sub>/N<sub>0</sub> depends on:
+  - Modulation scheme (BPSK, QPSK, 16-QAM, etc.)
+  - Target BER (typically 10<sup>&minus;3</sup> to 10<sup>&minus;9</sup>)
+  - Coding scheme and coding gain
+  - Implementation loss (typically 1&ndash;2 dB)
+
+Typical margin: 3&ndash;6 dB for fixed links, 10&ndash;20 dB for fading channels
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Satellite link budget: P<sub>t</sub> = 10 W (10 dBW), G<sub>t</sub> = 40 dBi, frequency = 12 GHz, distance = 36,000 km, G<sub>r</sub> = 30 dBi, T<sub>sys</sub> = 500 K, R<sub>b</sub> = 2 Mbps.
+    <br><br>
+    EIRP = 10 + 40 = 50 dBW
+    <br>&lambda; = 0.025 m; Path Loss = 20log(4&pi; &times; 3.6&times;10<sup>7</sup>/0.025) = 205.8 dB
+    <br>G<sub>r</sub>/T = 30 &minus; 10log(500) = 30 &minus; 27 = 3 dB/K
+    <br>R<sub>b</sub> = 10log(2&times;10<sup>6</sup>) = 63 dBHz
+    <br><br>
+    E<sub>b</sub>/N<sub>0</sub> = 50 &minus; 205.8 + 3 + 228.6 &minus; 63 = 12.8 dB
+    <br><br>
+    For QPSK with BER = 10<sup>&minus;6</sup>, required E<sub>b</sub>/N<sub>0</sub> &asymp; 10.5 dB.
+    <br>Link margin = 12.8 &minus; 10.5 = 2.3 dB.
+</div>
+
+<h2>2. Channel Coding Gain</h2>
+
+<h3>2.1 Definition</h3>
+<pre>
+Coding gain (dB) = (E<sub>b</sub>/N<sub>0</sub>)<sub>uncoded</sub> &minus; (E<sub>b</sub>/N<sub>0</sub>)<sub>coded</sub>
+
+at the same target BER
+
+Asymptotic coding gain = 10 log<sub>10</sub>(R &times; d<sub>free</sub>) dB
+
+where R = code rate, d<sub>free</sub> = free distance (convolutional) or d<sub>min</sub> (block)
+</pre>
+
+<h3>2.2 Typical Coding Gains</h3>
+<table>
+    <tr><th>Code</th><th>Rate</th><th>Coding Gain (at 10<sup>&minus;5</sup>)</th></tr>
+    <tr><td>(7,4) Hamming</td><td>4/7</td><td>0.5&ndash;1.0 dB</td></tr>
+    <tr><td>(23,12) Golay</td><td>12/23</td><td>2.0&ndash;2.5 dB</td></tr>
+    <tr><td>Conv (2,1,7) soft Viterbi</td><td>1/2</td><td>5.0&ndash;5.5 dB</td></tr>
+    <tr><td>Conv (2,1,7) hard Viterbi</td><td>1/2</td><td>3.0&ndash;3.5 dB</td></tr>
+    <tr><td>RS(255,223) + Conv(2,1,7)</td><td>&asymp;1/2 &times; 223/255</td><td>7.0&ndash;8.0 dB</td></tr>
+    <tr><td>Turbo code (rate 1/3)</td><td>1/3</td><td>9.0&ndash;10.0 dB</td></tr>
+    <tr><td>LDPC (long block)</td><td>1/2</td><td>9.5&ndash;10.5 dB</td></tr>
+</table>
+
+<h2>3. Interleaving</h2>
+
+<h3>3.1 Block Interleaver</h3>
+<pre>
+Write data into rows, read out by columns:
+
+Write (rows):    [a<sub>1</sub> a<sub>2</sub> a<sub>3</sub> a<sub>4</sub>]
+                 [b<sub>1</sub> b<sub>2</sub> b<sub>3</sub> b<sub>4</sub>]
+                 [c<sub>1</sub> c<sub>2</sub> c<sub>3</sub> c<sub>4</sub>]
+
+Read (columns):  a<sub>1</sub> b<sub>1</sub> c<sub>1</sub> a<sub>2</sub> b<sub>2</sub> c<sub>2</sub> a<sub>3</sub> b<sub>3</sub> c<sub>3</sub> a<sub>4</sub> b<sub>4</sub> c<sub>4</sub>
+
+Parameters: D rows &times; B columns
+  Interleaving depth = D (burst separation)
+  Interleaving span = D &times; B symbols
+  Burst error of length &le; D symbols is spread across D codewords
+  Latency = 2 &times; D &times; B symbol periods (encoder + decoder)
+</pre>
+
+<h3>3.2 Convolutional Interleaver</h3>
+<pre>
+More memory-efficient than block interleaver:
+  B branches, each with incremental delay of M symbols
+  Total delay: B &times; M &times; (B&minus;1) symbols (half of block interleaver)
+  Interleaving depth = B &times; M
+
+Advantage: 50% less latency than block interleaver for same depth
+Disadvantage: Error propagation at boundaries during sync loss
+</pre>
+
+<div class="note">
+    <strong>Note:</strong> Interleaving does not add redundancy &mdash; it simply rearranges the coded symbols so that burst errors are dispersed into random-like errors that the code can correct. The interleaving depth must exceed the expected burst length.
+</div>
+
+<h2>4. Spread Spectrum</h2>
+
+<h3>4.1 Direct Sequence Spread Spectrum (DSSS)</h3>
+<pre>
+Transmitter: s(t) = d(t) &times; c(t) &times; cos(2&pi;f<sub>c</sub>t)
+  d(t) = data at rate R<sub>b</sub>
+  c(t) = PN code at chip rate R<sub>c</sub>
+
+Processing Gain: PG = BW<sub>ss</sub>/R<sub>b</sub> = R<sub>c</sub>/R<sub>b</sub> = T<sub>b</sub>/T<sub>c</sub>
+
+In dB: PG<sub>dB</sub> = 10 log<sub>10</sub>(R<sub>c</sub>/R<sub>b</sub>)
+
+Jamming margin: M<sub>j</sub> = PG &minus; SNR<sub>out,min</sub> &minus; L<sub>impl</sub>
+  where L<sub>impl</sub> = implementation losses
+</pre>
+
+<h3>4.2 Frequency Hopping Spread Spectrum (FHSS)</h3>
+<pre>
+Carrier frequency hops across N frequencies in pseudorandom pattern.
+
+Slow hopping: multiple data symbols per hop (R<sub>hop</sub> &lt; R<sub>s</sub>)
+Fast hopping: multiple hops per data symbol (R<sub>hop</sub> &gt; R<sub>s</sub>)
+
+Processing gain: PG = total bandwidth / data bandwidth = N
+Advantage over DSSS: can hop over wider bandwidth (GHz)
+Disadvantage: does not provide processing gain per hop in slow FHSS
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> A DSSS system has chip rate 10 Mchips/s and data rate 10 kbps. Calculate processing gain and jamming margin for required output SNR of 10 dB and 2 dB implementation loss.
+    <br><br>
+    PG = R<sub>c</sub>/R<sub>b</sub> = 10<sup>7</sup>/10<sup>4</sup> = 1000 = 30 dB
+    <br>Jamming margin = 30 &minus; 10 &minus; 2 = 18 dB
+    <br>The system can operate with jammer power up to 18 dB above signal power.
+</div>
+
+<h2>5. Multipath Fading Channels</h2>
+
+<h3>5.1 Rayleigh and Rician Fading</h3>
+<pre>
+Rayleigh fading: No direct line-of-sight (NLOS)
+  Envelope: f(r) = (2r/&Omega;) exp(&minus;r<sup>2</sup>/&Omega;)  where &Omega; = E[r<sup>2</sup>]
+  Phase: uniformly distributed [0, 2&pi;)
+  Severe fading: deep nulls (&gt;30 dB) are common
+
+Rician fading: Direct path + scattered components (LOS)
+  Rician K-factor: K = (direct power) / (scattered power)
+  K = 0: Rayleigh fading
+  K &rarr; &infin;: No fading (AWGN)
+  Typical K: 4&ndash;12 dB for LOS links
+</pre>
+
+<h3>5.2 Channel Parameters</h3>
+<table>
+    <tr><th>Parameter</th><th>Definition</th><th>Relation</th></tr>
+    <tr><td>Delay spread (&sigma;<sub>&tau;</sub>)</td><td>RMS spread of multipath delays</td><td>&sigma;<sub>&tau;</sub> = RMS(excess delay)</td></tr>
+    <tr><td>Coherence bandwidth (B<sub>c</sub>)</td><td>Bandwidth over which channel is approximately flat</td><td>B<sub>c</sub> &asymp; 1/(5&sigma;<sub>&tau;</sub>)</td></tr>
+    <tr><td>Doppler spread (f<sub>d</sub>)</td><td>Spread of frequencies due to motion</td><td>f<sub>d</sub> = v/&lambda; = v&times;f<sub>c</sub>/c</td></tr>
+    <tr><td>Coherence time (T<sub>c</sub>)</td><td>Time over which channel is approximately constant</td><td>T<sub>c</sub> &asymp; 1/(2f<sub>d</sub>) or 0.423/f<sub>d</sub></td></tr>
+</table>
+
+<h3>5.3 Fading Classification</h3>
+<pre>
+Based on signal bandwidth vs coherence bandwidth:
+  B<sub>s</sub> &lt;&lt; B<sub>c</sub>: Flat fading (all frequency components fade together)
+  B<sub>s</sub> &gt;&gt; B<sub>c</sub>: Frequency-selective fading (ISI)
+
+Based on symbol duration vs coherence time:
+  T<sub>s</sub> &lt;&lt; T<sub>c</sub>: Slow fading (channel constant over many symbols)
+  T<sub>s</sub> &gt;&gt; T<sub>c</sub>: Fast fading (channel changes within a symbol)
+</pre>
+
+<h2>6. Diversity Techniques</h2>
+
+<h3>6.1 Types of Diversity</h3>
+<table>
+    <tr><th>Type</th><th>Implementation</th><th>Requirement</th></tr>
+    <tr><td>Space diversity</td><td>Multiple antennas separated by &ge; &lambda;/2 (mobile) or 10&lambda; (base station)</td><td>Independent fading on branches</td></tr>
+    <tr><td>Frequency diversity</td><td>Transmit on frequencies separated by &gt; B<sub>c</sub></td><td>BW &gt; coherence bandwidth</td></tr>
+    <tr><td>Time diversity</td><td>Repeat transmission with separation &gt; T<sub>c</sub></td><td>Delay &gt; coherence time</td></tr>
+    <tr><td>Polarization diversity</td><td>Vertical and horizontal polarization</td><td>2 branches maximum</td></tr>
+    <tr><td>Angle diversity</td><td>Directional antennas pointing at different scatterers</td><td>Rich scattering environment</td></tr>
+</table>
+
+<h3>6.2 Combining Techniques</h3>
+<pre>
+Selection Combining (SC):
+  Output = max(r<sub>1</sub>, r<sub>2</sub>, ..., r<sub>L</sub>)
+  SNR gain: &sum;<sub>k=1</sub><sup>L</sup> 1/k (harmonic sum)
+  For L = 2: gain &asymp; 1.5 (1.76 dB)
+
+Equal Gain Combining (EGC):
+  Output = &sum; r<sub>i</sub> e<sup>&minus;j&theta;<sub>i</sub></sup> (co-phase and add)
+  Within 1 dB of MRC for independent Rayleigh fading
+
+Maximum Ratio Combining (MRC):
+  Output = &sum; a<sub>i</sub><sup>*</sup> r<sub>i</sub> (weight by conjugate of channel)
+  SNR<sub>out</sub> = &sum; SNR<sub>i</sub> (optimal)
+  Average SNR gain = L &times; &gamma;&#772; (L branches)
+  BER &asymp; [1/(4&gamma;&#772;)]<sup>L</sup> &times; C(2L&minus;1, L) at high SNR
+</pre>
+
+<h2>7. RAKE Receiver</h2>
+
+<h3>7.1 Principle</h3>
+<pre>
+In DSSS, multipath components arrive at different delays.
+If delay spread &gt; T<sub>c</sub> (chip period), components are resolvable.
+
+RAKE receiver: Multiple "fingers," each locked to one multipath component.
+
+Finger 1: correlate with c(t &minus; &tau;<sub>1</sub>) &rarr; weight a<sub>1</sub><sup>*</sup> &rarr;
+Finger 2: correlate with c(t &minus; &tau;<sub>2</sub>) &rarr; weight a<sub>2</sub><sup>*</sup> &rarr; &sum; &rarr; Decision
+Finger 3: correlate with c(t &minus; &tau;<sub>3</sub>) &rarr; weight a<sub>3</sub><sup>*</sup> &rarr;
+
+Combining: MRC (maximum ratio) using channel estimates
+Number of fingers: L (practical limit 3&ndash;6)
+</pre>
+
+<div class="note">
+    <strong>Key Insight:</strong> The RAKE receiver converts multipath (normally a problem) into diversity (a benefit). Each resolvable path provides an independent diversity branch, so diversity order equals the number of resolvable paths.
+</div>
+
+<h2>8. OFDM (Orthogonal Frequency Division Multiplexing)</h2>
+
+<h3>8.1 Subcarrier Orthogonality</h3>
+<pre>
+N subcarriers with spacing &Delta;f = 1/T<sub>s</sub> (T<sub>s</sub> = symbol duration)
+
+s(t) = &sum;<sub>k=0</sub><sup>N&minus;1</sup> X<sub>k</sub> e<sup>j2&pi;k&Delta;ft</sup>,  0 &le; t &lt; T<sub>s</sub>
+
+Orthogonality: &int;<sub>0</sub><sup>T<sub>s</sub></sup> e<sup>j2&pi;m&Delta;ft</sup> &times; e<sup>&minus;j2&pi;n&Delta;ft</sup> dt = { T<sub>s</sub>, m=n; 0, m&ne;n }
+
+IFFT/FFT implementation:
+  Transmitter: IFFT maps frequency domain data to time samples
+  Receiver: FFT recovers frequency domain data from time samples
+  Total bandwidth: N &times; &Delta;f = N/T<sub>s</sub>
+</pre>
+
+<h3>8.2 Cyclic Prefix</h3>
+<pre>
+Cyclic prefix (CP) = copy last N<sub>cp</sub> samples to the beginning:
+
+[... last N<sub>cp</sub> samples | N useful samples ]
+|&larr;&mdash; CP (guard) &mdash;&rarr;|&larr;&mdash; OFDM symbol &mdash;&rarr;|
+
+Requirements:
+  T<sub>cp</sub> &ge; &tau;<sub>max</sub> (maximum excess delay)
+  This eliminates ISI between OFDM symbols
+  Also converts linear convolution to circular &rarr; preserves orthogonality
+
+Spectral efficiency loss: N/(N + N<sub>cp</sub>)
+Typical: N<sub>cp</sub> = N/4 &rArr; 80% efficiency
+</pre>
+
+<h3>8.3 PAPR Problem</h3>
+<pre>
+PAPR = Peak Power / Average Power = max|s(t)|<sup>2</sup> / E[|s(t)|<sup>2</sup>]
+
+Maximum PAPR = N (when all subcarriers add in phase)
+PAPR in dB = 10 log<sub>10</sub>(N)
+
+For N = 1024: max PAPR = 30 dB (very high!)
+
+Impact: Requires highly linear power amplifier with large back-off
+  &rArr; Poor power efficiency
+
+PAPR Reduction Techniques:
+  - Clipping and filtering (simple but causes distortion)
+  - Selected mapping (SLM): try multiple phase rotations, pick lowest PAPR
+  - Partial transmit sequences (PTS)
+  - Tone reservation: reserve some subcarriers for PAPR reduction
+  - Companding (mu-law/A-law on time-domain signal)
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> An OFDM system has N = 256 subcarriers, &Delta;f = 15 kHz, CP length = 64 samples. Find total bandwidth, symbol duration, and spectral efficiency.
+    <br><br>
+    Total bandwidth = N &times; &Delta;f = 256 &times; 15 = 3.84 MHz
+    <br>Useful symbol duration T<sub>s</sub> = 1/&Delta;f = 66.67 &mu;s
+    <br>CP duration T<sub>cp</sub> = (64/256) &times; 66.67 = 16.67 &mu;s
+    <br>Total symbol duration = 66.67 + 16.67 = 83.33 &mu;s
+    <br>Spectral efficiency factor = 256/320 = 80%
+    <br><br>
+    If each subcarrier carries QPSK (2 bits):
+    <br>Useful bit rate = 256 &times; 2 / 83.33 &mu;s = 6.144 Mbps
+    <br>Spectral efficiency = 6.144/3.84 = 1.6 bps/Hz
+</div>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> A satellite link has EIRP = 55 dBW, path loss = 200 dB, G<sub>r</sub>/T = 5 dB/K, and data rate = 1 Mbps. Find E<sub>b</sub>/N<sub>0</sub>.
+        <br><em>Answer: E<sub>b</sub>/N<sub>0</sub> = 55 &minus; 200 + 5 + 228.6 &minus; 10log(10<sup>6</sup>) = 55 &minus; 200 + 5 + 228.6 &minus; 60 = 28.6 dB.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> A convolutional code with rate 1/2 and d<sub>free</sub> = 10 provides what asymptotic coding gain?
+        <br><em>Answer: Coding gain = 10 log<sub>10</sub>(0.5 &times; 10) = 10 log<sub>10</sub>(5) = 6.99 dB.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> A block interleaver of size 10 &times; 20 can handle burst errors of up to what length?
+        <br><em>Answer: Up to 10 symbols (the interleaving depth = number of rows). The burst is spread across 10 different codewords.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> A DSSS system with chip rate 1.2288 Mchips/s carries voice at 9.6 kbps. What is the processing gain?
+        <br><em>Answer: PG = 1228800/9600 = 128 = 21.07 dB. (This is the IS-95 CDMA system.)</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> A mobile at 60 km/h operates at 900 MHz. Find the maximum Doppler spread and coherence time.
+        <br><em>Answer: v = 16.67 m/s; &lambda; = 0.333 m; f<sub>d</sub> = 16.67/0.333 = 50 Hz. T<sub>c</sub> &asymp; 0.423/50 = 8.46 ms.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> An urban channel has RMS delay spread of 2 &mu;s. What is the coherence bandwidth and will a 5 MHz signal experience flat or frequency-selective fading?
+        <br><em>Answer: B<sub>c</sub> &asymp; 1/(5 &times; 2 &times; 10<sup>&minus;6</sup>) = 100 kHz. Since 5 MHz &gt;&gt; 100 kHz, the signal experiences frequency-selective fading.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> A RAKE receiver with 3 fingers achieves what diversity order in Rayleigh fading?
+        <br><em>Answer: Diversity order = 3 (one per resolvable multipath component). BER falls as SNR<sup>&minus;3</sup> at high SNR.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> An OFDM system with 512 subcarriers has maximum PAPR of how many dB?
+        <br><em>Answer: Max PAPR = 10 log<sub>10</sub>(512) = 27.1 dB. In practice, the probability of this maximum occurring is extremely low.</em>
+    </div>
+</div>
+
+</body>
+</html>

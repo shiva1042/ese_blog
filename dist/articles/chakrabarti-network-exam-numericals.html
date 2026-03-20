@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Theory Exam Numericals (Chakrabarti) | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Network Theory Exam Numericals (Chakrabarti Style)</h1>
+  <p class="article-section-tag">Network Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>This article presents 15 detailed practice problems in the style of Indian competitive exams (ESE, GATE), covering mesh/nodal analysis with dependent sources, network theorems, topology, and dual networks. Each problem has a complete, step-by-step solution based on Chakrabarti's approach.</p>
+
+  <div class="important">
+    <strong>Exam Strategy:</strong> Network numericals in ESE typically carry 3&ndash;5 marks. Practice systematic equation writing. Label node voltages and mesh currents clearly before writing equations. Verify answers by substitution.
+  </div>
+
+  <!-- ===== THEOREM REFERENCE TABLE ===== -->
+  <h2>Quick Theorem Reference</h2>
+  <table>
+    <tr><th>Theorem</th><th>Statement (One-liner)</th><th>Key Condition</th></tr>
+    <tr><td>Tellegen's</td><td>&sum; v<sub>k</sub>i<sub>k</sub> = 0 for all branches</td><td>Applies to ANY two networks with same topology</td></tr>
+    <tr><td>Reciprocity</td><td>Transfer impedance Z<sub>12</sub> = Z<sub>21</sub> in linear bilateral networks</td><td>No dependent sources, single source</td></tr>
+    <tr><td>Compensation</td><td>Change in impedance &Delta;Z can be replaced by voltage source &Delta;Z &times; I</td><td>Linear network</td></tr>
+    <tr><td>Supernode</td><td>Combine two nodes connected by a voltage source</td><td>Voltage source between non-reference nodes</td></tr>
+    <tr><td>Supermesh</td><td>Combine two meshes sharing a current source</td><td>Current source in shared branch</td></tr>
+  </table>
+
+  <h2>Topology Formulas Quick Reference</h2>
+  <pre><code>For a connected graph with n nodes and b branches:
+  Tree branches (twigs) = n &minus; 1
+  Links (chords)        = b &minus; n + 1 = l (number of independent loops)
+  Rank of graph         = n &minus; 1
+  Nullity               = b &minus; n + 1
+
+KCL independent equations: n &minus; 1
+KVL independent equations: b &minus; n + 1</code></pre>
+
+  <!-- ===== PROBLEM 1 ===== -->
+  <h2>Problem 1: Nodal Analysis with Dependent Current Source</h2>
+  <div class="example">
+    <strong>Problem:</strong> In the circuit below, find V<sub>1</sub> and V<sub>2</sub>. A 2 A current source feeds node 1. Between node 1 and ground: 4 &Omega; resistor. Between nodes 1 and 2: 2 &Omega; resistor. Between node 2 and ground: 8 &Omega; resistor. A dependent current source 0.5V<sub>1</sub> flows from ground into node 2.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>Node 1: (V<sub>1</sub>/4) + (V<sub>1</sub> &minus; V<sub>2</sub>)/2 = 2
+  V<sub>1</sub>/4 + V<sub>1</sub>/2 &minus; V<sub>2</sub>/2 = 2
+  3V<sub>1</sub>/4 &minus; V<sub>2</sub>/2 = 2  ... (i)
+
+Node 2: (V<sub>2</sub> &minus; V<sub>1</sub>)/2 + V<sub>2</sub>/8 = 0.5V<sub>1</sub>
+  &minus;V<sub>1</sub>/2 + V<sub>2</sub>/2 + V<sub>2</sub>/8 = 0.5V<sub>1</sub>
+  &minus;V<sub>1</sub> + 5V<sub>2</sub>/8 = 0  ... rearranging
+  &minus;V<sub>1</sub>/2 &minus; 0.5V<sub>1</sub> + 5V<sub>2</sub>/8 = 0
+  &minus;V<sub>1</sub> + 5V<sub>2</sub>/8 = 0
+  V<sub>1</sub> = 5V<sub>2</sub>/8  ... (ii)
+
+Substitute (ii) in (i):
+  3(5V<sub>2</sub>/8)/4 &minus; V<sub>2</sub>/2 = 2
+  15V<sub>2</sub>/32 &minus; V<sub>2</sub>/2 = 2
+  15V<sub>2</sub>/32 &minus; 16V<sub>2</sub>/32 = 2
+  &minus;V<sub>2</sub>/32 = 2
+  V<sub>2</sub> = &minus;64 V
+
+V<sub>1</sub> = 5(&minus;64)/8 = &minus;40 V
+
+Verify Node 1: (&minus;40)/4 + (&minus;40&minus;(&minus;64))/2 = &minus;10 + 12 = 2 ✓</code></pre>
+    <strong>Answer:</strong> V<sub>1</sub> = &minus;40 V, V<sub>2</sub> = &minus;64 V
+  </div>
+
+  <!-- ===== PROBLEM 2 ===== -->
+  <h2>Problem 2: Mesh Analysis with Dependent Voltage Source</h2>
+  <div class="example">
+    <strong>Problem:</strong> A circuit has two meshes. Mesh 1: 10 V source, 2 &Omega;, and 4 &Omega; (shared). Mesh 2: 4 &Omega; (shared), 6 &Omega;, and dependent source 3I<sub>1</sub> (voltage, aiding I<sub>2</sub>). Find mesh currents I<sub>1</sub>, I<sub>2</sub>.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>Mesh 1: 2I<sub>1</sub> + 4(I<sub>1</sub> &minus; I<sub>2</sub>) = 10
+  6I<sub>1</sub> &minus; 4I<sub>2</sub> = 10  ... (i)
+
+Mesh 2: 4(I<sub>2</sub> &minus; I<sub>1</sub>) + 6I<sub>2</sub> = 3I<sub>1</sub>
+  &minus;4I<sub>1</sub> + 10I<sub>2</sub> = 3I<sub>1</sub>
+  &minus;7I<sub>1</sub> + 10I<sub>2</sub> = 0  ... (ii)
+
+From (ii): I<sub>1</sub> = 10I<sub>2</sub>/7
+
+Substitute in (i): 6(10I<sub>2</sub>/7) &minus; 4I<sub>2</sub> = 10
+  60I<sub>2</sub>/7 &minus; 4I<sub>2</sub> = 10
+  (60 &minus; 28)I<sub>2</sub>/7 = 10
+  32I<sub>2</sub>/7 = 10
+  I<sub>2</sub> = 70/32 = 2.1875 A
+
+I<sub>1</sub> = 10 &times; 2.1875/7 = 3.125 A</code></pre>
+    <strong>Answer:</strong> I<sub>1</sub> = 3.125 A, I<sub>2</sub> = 2.1875 A
+  </div>
+
+  <!-- ===== PROBLEM 3 ===== -->
+  <h2>Problem 3: Supernode Analysis</h2>
+  <div class="example">
+    <strong>Problem:</strong> Three nodes (1, 2, 3) with ground reference. A 6 V source is connected between nodes 1 and 2 (V<sub>1</sub> &minus; V<sub>2</sub> = 6). A 3 A source enters node 3. Resistors: 2 &Omega; from node 1 to ground, 4 &Omega; from node 2 to ground, 3 &Omega; from node 2 to node 3, 6 &Omega; from node 3 to ground. Find all node voltages.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>Supernode constraint (nodes 1 &amp; 2):
+  V<sub>1</sub> &minus; V<sub>2</sub> = 6  ... (i)
+
+Supernode KCL (combined for nodes 1 and 2):
+  V<sub>1</sub>/2 + V<sub>2</sub>/4 + (V<sub>2</sub> &minus; V<sub>3</sub>)/3 = 0  ... (ii)
+
+Node 3 KCL:
+  (V<sub>3</sub> &minus; V<sub>2</sub>)/3 + V<sub>3</sub>/6 = 3  ... (iii)
+
+From (iii): 2(V<sub>3</sub> &minus; V<sub>2</sub>)/6 + V<sub>3</sub>/6 = 3
+  (2V<sub>3</sub> &minus; 2V<sub>2</sub> + V<sub>3</sub>)/6 = 3
+  3V<sub>3</sub> &minus; 2V<sub>2</sub> = 18  ... (iii')
+
+From (i): V<sub>1</sub> = V<sub>2</sub> + 6
+
+Substitute in (ii):
+  (V<sub>2</sub> + 6)/2 + V<sub>2</sub>/4 + (V<sub>2</sub> &minus; V<sub>3</sub>)/3 = 0
+  Multiply by 12:
+  6(V<sub>2</sub> + 6) + 3V<sub>2</sub> + 4(V<sub>2</sub> &minus; V<sub>3</sub>) = 0
+  6V<sub>2</sub> + 36 + 3V<sub>2</sub> + 4V<sub>2</sub> &minus; 4V<sub>3</sub> = 0
+  13V<sub>2</sub> &minus; 4V<sub>3</sub> = &minus;36  ... (ii')
+
+From (iii'): V<sub>3</sub> = (18 + 2V<sub>2</sub>)/3
+
+Substitute in (ii'):
+  13V<sub>2</sub> &minus; 4(18 + 2V<sub>2</sub>)/3 = &minus;36
+  39V<sub>2</sub> &minus; 4(18 + 2V<sub>2</sub>) = &minus;108
+  39V<sub>2</sub> &minus; 72 &minus; 8V<sub>2</sub> = &minus;108
+  31V<sub>2</sub> = &minus;36
+  V<sub>2</sub> = &minus;36/31 &asymp; &minus;1.161 V
+
+V<sub>1</sub> = &minus;36/31 + 6 = 150/31 &asymp; 4.839 V
+V<sub>3</sub> = (18 + 2(&minus;36/31))/3 = (18 &minus; 72/31)/3
+    = (558/31 &minus; 72/31)/3 = (486/31)/3 = 162/31 &asymp; 5.226 V</code></pre>
+    <strong>Answer:</strong> V<sub>1</sub> &asymp; 4.84 V, V<sub>2</sub> &asymp; &minus;1.16 V, V<sub>3</sub> &asymp; 5.23 V
+  </div>
+
+  <!-- ===== PROBLEM 4 ===== -->
+  <h2>Problem 4: Supermesh Analysis</h2>
+  <div class="example">
+    <strong>Problem:</strong> Two meshes share a branch containing a 5 A current source (directed from mesh 2 to mesh 1). Mesh 1 has a 10 V source and 3 &Omega; resistor. Mesh 2 has 6 &Omega; and 2 &Omega; resistors. Find mesh currents.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>Current source constraint: I<sub>1</sub> &minus; I<sub>2</sub> = 5  ... (i)
+
+Supermesh equation (KVL around combined boundary):
+  3I<sub>1</sub> + 6I<sub>2</sub> + 2I<sub>2</sub> = 10
+  3I<sub>1</sub> + 8I<sub>2</sub> = 10  ... (ii)
+
+From (i): I<sub>1</sub> = I<sub>2</sub> + 5
+
+Substitute in (ii):
+  3(I<sub>2</sub> + 5) + 8I<sub>2</sub> = 10
+  3I<sub>2</sub> + 15 + 8I<sub>2</sub> = 10
+  11I<sub>2</sub> = &minus;5
+  I<sub>2</sub> = &minus;5/11 &asymp; &minus;0.4545 A
+
+I<sub>1</sub> = &minus;5/11 + 5 = 50/11 &asymp; 4.545 A</code></pre>
+    <strong>Answer:</strong> I<sub>1</sub> &asymp; 4.55 A, I<sub>2</sub> &asymp; &minus;0.45 A
+  </div>
+
+  <!-- ===== PROBLEM 5 ===== -->
+  <h2>Problem 5: Tellegen's Theorem Verification</h2>
+  <div class="example">
+    <strong>Problem:</strong> A network has 4 branches with the following voltages and currents (using associated reference direction): Branch 1: V<sub>1</sub> = 8 V, I<sub>1</sub> = 2 A; Branch 2: V<sub>2</sub> = 4 V, I<sub>2</sub> = &minus;3 A; Branch 3: V<sub>3</sub> = 6 V, I<sub>3</sub> = 1 A; Branch 4: V<sub>4</sub> = 2 V, I<sub>4</sub> = 4 A. Verify Tellegen's theorem.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>Tellegen's theorem: &sum;<sub>k=1</sub><sup>b</sup> V<sub>k</sub>I<sub>k</sub> = 0
+
+&sum; V<sub>k</sub>I<sub>k</sub> = V<sub>1</sub>I<sub>1</sub> + V<sub>2</sub>I<sub>2</sub> + V<sub>3</sub>I<sub>3</sub> + V<sub>4</sub>I<sub>4</sub>
+            = (8)(2) + (4)(&minus;3) + (6)(1) + (2)(4)
+            = 16 &minus; 12 + 6 + 8
+            = 18 &ne; 0
+
+This means the given V-I data is NOT consistent with a valid network
+topology (KVL and KCL are not simultaneously satisfied).
+
+For Tellegen's theorem to hold, we need proper KVL and KCL compliance.
+If V<sub>4</sub> = &minus;10 V instead:
+  &sum; = 16 &minus; 12 + 6 &minus; 40 ... still doesn't work.
+
+The data must satisfy both KVL and KCL. Tellegen's theorem is an
+identity that is automatically satisfied for any valid network &mdash;
+it cannot be "verified" with arbitrary numbers.</code></pre>
+
+    <strong>Key Insight:</strong> Tellegen's theorem states that for any network satisfying KVL and KCL, the sum &sum;v<sub>k</sub>i<sub>k</sub> = 0 is guaranteed. It can also be applied across two different networks with the same graph topology: &sum;v<sub>k</sub><sup>(1)</sup>i<sub>k</sub><sup>(2)</sup> = 0.
+  </div>
+
+  <!-- ===== PROBLEM 6 ===== -->
+  <h2>Problem 6: Reciprocity Theorem</h2>
+  <div class="example">
+    <strong>Problem:</strong> In a T-network with Z<sub>1</sub> = 3 &Omega; (series left), Z<sub>2</sub> = 6 &Omega; (shunt), Z<sub>3</sub> = 3 &Omega; (series right), a voltage source V<sub>s</sub> = 12 V is placed in the input branch. Find I<sub>2</sub> (current in Z<sub>3</sub>). Then move the source to the output and verify reciprocity.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>Case 1: V<sub>s</sub> = 12 V at input
+  Z<sub>in</sub> = Z<sub>1</sub> + Z<sub>2</sub> || Z<sub>3</sub> = 3 + (6 &times; 3)/(6 + 3) = 3 + 2 = 5 &Omega;
+  I<sub>total</sub> = 12/5 = 2.4 A
+  By current divider:
+  I<sub>output</sub> = 2.4 &times; 6/(6+3) = 2.4 &times; 2/3 = 1.6 A
+
+Case 2: V<sub>s</sub> = 12 V at output (source moved)
+  Z<sub>in</sub>' = Z<sub>3</sub> + Z<sub>2</sub> || Z<sub>1</sub> = 3 + (6 &times; 3)/(6 + 3) = 3 + 2 = 5 &Omega;
+  I<sub>total</sub>' = 12/5 = 2.4 A
+  I<sub>input branch</sub> = 2.4 &times; 6/(6+3) = 1.6 A
+
+Both cases: I = 1.6 A  ✓ Reciprocity verified!
+
+Transfer impedance: Z<sub>12</sub> = V<sub>s</sub>/I = 12/1.6 = 7.5 &Omega; = Z<sub>21</sub></code></pre>
+    <strong>Answer:</strong> I = 1.6 A in both cases. Z<sub>12</sub> = Z<sub>21</sub> = 7.5 &Omega;
+  </div>
+
+  <!-- ===== PROBLEM 7 ===== -->
+  <h2>Problem 7: Compensation Theorem</h2>
+  <div class="example">
+    <strong>Problem:</strong> In a series circuit with V<sub>s</sub> = 20 V, R<sub>1</sub> = 4 &Omega;, R<sub>2</sub> = 6 &Omega;, find the change in current through R<sub>1</sub> if R<sub>2</sub> changes to 8 &Omega;.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>Original current: I = 20/(4+6) = 2 A
+
+New current: I' = 20/(4+8) = 20/12 = 5/3 A
+
+&Delta;I = I' &minus; I = 5/3 &minus; 2 = &minus;1/3 A
+
+Using Compensation Theorem:
+  &Delta;R<sub>2</sub> = 8 &minus; 6 = 2 &Omega;
+  Compensating voltage source: V<sub>c</sub> = &Delta;R<sub>2</sub> &times; I' = 2 &times; 5/3 = 10/3 V
+  (This source is placed in series with the changed element,
+   opposing the current, with original source killed)
+
+Alternatively, using original current approximation:
+  V<sub>c</sub> = &Delta;R &times; I = 2 &times; 2 = 4 V  (first approximation)
+  &Delta;I = &minus;V<sub>c</sub>/(R<sub>1</sub> + R<sub>2new</sub>) = &minus;4/12 = &minus;1/3 A
+
+Wait &mdash; more precisely, the compensation theorem states:
+  Kill original source, insert V<sub>c</sub> = &Delta;R &times; I<sub>original</sub> = 2 &times; 2 = 4 V
+  into the branch where R changed.
+  &Delta;I = &minus;V<sub>c</sub>/(R<sub>1</sub> + R<sub>2</sub> + &Delta;R) = &minus;4/(4+6+2) = &minus;4/12 = &minus;1/3 A ✓</code></pre>
+    <strong>Answer:</strong> &Delta;I = &minus;1/3 A (current decreases by 0.333 A)
+  </div>
+
+  <!-- ===== PROBLEM 8 ===== -->
+  <h2>Problem 8: Dual Network Construction</h2>
+  <div class="example">
+    <strong>Problem:</strong> Find the dual of a series RLC circuit driven by a voltage source V<sub>s</sub>.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>Duality replacements:
+  Voltage source V<sub>s</sub>  &harr;  Current source I<sub>s</sub>
+  Series connection    &harr;  Parallel connection
+  R (resistance)       &harr;  G (conductance) = 1/R
+  L (inductance)       &harr;  C (capacitance)
+  C (capacitance)      &harr;  L (inductance)
+  KVL                  &harr;  KCL
+  Mesh current         &harr;  Node voltage
+
+Original (Series RLC):
+  V<sub>s</sub> = RI + L(dI/dt) + (1/C)&int;I dt
+
+Dual (Parallel GCL):
+  I<sub>s</sub> = GV + C(dV/dt) + (1/L)&int;V dt
+
+The dual is a parallel combination of:
+  Conductance G = 1/R
+  Capacitance C (dual of L)
+  Inductance L (dual of C)
+  driven by a current source I<sub>s</sub></code></pre>
+  </div>
+
+  <div class="note">
+    <strong>Duality rules for ESE:</strong> Replace each quantity by its dual. Open circuit &harr; Short circuit. Thevenin &harr; Norton. Tree &harr; Co-tree. Impedance &harr; Admittance.
+  </div>
+
+  <!-- ===== PROBLEM 9 ===== -->
+  <h2>Problem 9: Network Topology &mdash; Number of Trees</h2>
+  <div class="example">
+    <strong>Problem:</strong> A graph has 4 nodes and 6 branches. Find (a) number of twigs, (b) number of links, (c) number of independent KCL equations, (d) number of independent KVL equations.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>Given: n = 4, b = 6
+
+(a) Twigs = n &minus; 1 = 4 &minus; 1 = 3
+(b) Links = b &minus; n + 1 = 6 &minus; 4 + 1 = 3
+(c) Independent KCL equations = n &minus; 1 = 3
+(d) Independent KVL equations = b &minus; n + 1 = 3</code></pre>
+    <strong>Answer:</strong> Twigs = 3, Links = 3, KCL = 3, KVL = 3
+  </div>
+
+  <!-- ===== PROBLEM 10 ===== -->
+  <h2>Problem 10: Incidence Matrix to Tie-Set/Cut-Set</h2>
+  <div class="example">
+    <strong>Problem:</strong> For a graph with reduced incidence matrix (choosing tree branches 1,2,3 and links 4,5):
+    <pre><code>     b1  b2  b3  b4  b5
+A = [ 1   0  -1   1   0 ]
+    [ 0   1   1   0  -1 ]
+    [-1   0   0  -1   1 ]</code></pre>
+    Find the fundamental tie-set matrix B<sub>f</sub>.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>Partition A = [A<sub>t</sub> | A<sub>l</sub>] where tree = {b1,b2,b3}, links = {b4,b5}
+
+A<sub>t</sub> = [ 1   0  -1]    A<sub>l</sub> = [ 1   0]
+      [ 0   1   1]          [ 0  -1]
+      [-1   0   0]          [-1   1]
+
+B<sub>f</sub> = [I<sub>l</sub> | B<sub>t</sub>] where B<sub>t</sub> = &minus;(A<sub>t</sub><sup>&minus;1</sup> &middot; A<sub>l</sub>)<sup>T</sup>
+
+First find A<sub>t</sub><sup>&minus;1</sup>:
+det(A<sub>t</sub>) = 1(0&minus;0) &minus; 0 + (&minus;1)(0&minus;(&minus;1)) = 0 &minus; 1 = &minus;1
+
+A<sub>t</sub><sup>&minus;1</sup> = (1/&minus;1) &times; adj(A<sub>t</sub>)
+
+Cofactors of A<sub>t</sub>:
+C<sub>11</sub>=0, C<sub>12</sub>=&minus;(0+1)=&minus;1, C<sub>13</sub>=0&minus;(&minus;1)=1
+C<sub>21</sub>=&minus;(0&minus;0)=0, C<sub>22</sub>=0&minus;1=&minus;1, C<sub>23</sub>=&minus;(0&minus;0)=0
+C<sub>31</sub>=0&minus;(&minus;1)=1, C<sub>32</sub>=&minus;(1&minus;0)=&minus;1, C<sub>33</sub>=1&minus;0=1
+
+adj(A<sub>t</sub>) = [0  0  1]<sup>T</sup>  = [ 0  0  1]
+             [-1 -1 -1]      [-1 -1 -1]
+             [1  0  1]       [ 1  0  1]
+
+A<sub>t</sub><sup>&minus;1</sup> = &minus;1 &times; adj = [0  0  -1]
+                       [1  1   1]
+                       [-1 0  -1]
+
+A<sub>t</sub><sup>&minus;1</sup> &middot; A<sub>l</sub>:
+= [0  0  -1] [1   0]   [1  -1]
+  [1  1   1] [0  -1] = [0   0]
+  [-1 0  -1] [-1  1]   [0  -1]
+
+B<sub>t</sub> = &minus;(A<sub>t</sub><sup>&minus;1</sup> &middot; A<sub>l</sub>)<sup>T</sup> = &minus;[1  0  0] = [-1  0  0]
+                                    [-1 0 -1]   [ 1  0  1]
+
+B<sub>f</sub> = [I | B<sub>t</sub>]
+     b4  b5  b1  b2  b3
+= [  1   0  -1   0   0 ]
+  [  0   1   1   0   1 ]</code></pre>
+    <strong>Verification:</strong> B<sub>f</sub> &middot; A<sup>T</sup> should equal zero (orthogonality check).
+  </div>
+
+  <!-- ===== PROBLEM 11 ===== -->
+  <h2>Problem 11: Mesh Analysis &mdash; Three Mesh Circuit</h2>
+  <div class="example">
+    <strong>Problem:</strong> Three meshes. Mesh 1 has 20 V source, 5 &Omega; (own), shares 2 &Omega; with Mesh 2. Mesh 2 has 3 &Omega; (own), shares 2 &Omega; with Mesh 1 and 4 &Omega; with Mesh 3. Mesh 3 has 10 V source and 6 &Omega; (own), shares 4 &Omega; with Mesh 2. Find I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub>.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>Mesh 1: (5 + 2)I<sub>1</sub> &minus; 2I<sub>2</sub> = 20
+  7I<sub>1</sub> &minus; 2I<sub>2</sub> = 20  ... (i)
+
+Mesh 2: &minus;2I<sub>1</sub> + (2 + 3 + 4)I<sub>2</sub> &minus; 4I<sub>3</sub> = 0
+  &minus;2I<sub>1</sub> + 9I<sub>2</sub> &minus; 4I<sub>3</sub> = 0  ... (ii)
+
+Mesh 3: &minus;4I<sub>2</sub> + (4 + 6)I<sub>3</sub> = &minus;10
+  &minus;4I<sub>2</sub> + 10I<sub>3</sub> = &minus;10  ... (iii)
+
+Using Cramer's rule or substitution:
+From (iii): I<sub>3</sub> = (4I<sub>2</sub> &minus; 10)/10 = 0.4I<sub>2</sub> &minus; 1
+
+Substitute in (ii):
+  &minus;2I<sub>1</sub> + 9I<sub>2</sub> &minus; 4(0.4I<sub>2</sub> &minus; 1) = 0
+  &minus;2I<sub>1</sub> + 9I<sub>2</sub> &minus; 1.6I<sub>2</sub> + 4 = 0
+  &minus;2I<sub>1</sub> + 7.4I<sub>2</sub> = &minus;4  ... (iv)
+
+From (i): I<sub>1</sub> = (20 + 2I<sub>2</sub>)/7
+
+Substitute in (iv):
+  &minus;2(20 + 2I<sub>2</sub>)/7 + 7.4I<sub>2</sub> = &minus;4
+  &minus;40/7 &minus; 4I<sub>2</sub>/7 + 7.4I<sub>2</sub> = &minus;4
+  (&minus;4/7 + 7.4)I<sub>2</sub> = &minus;4 + 40/7
+  (47.8/7)I<sub>2</sub> = &minus;28/7 + 40/7 = 12/7
+  I<sub>2</sub> = 12/47.8 = 0.251 A
+
+I<sub>1</sub> = (20 + 0.502)/7 = 2.929 A
+I<sub>3</sub> = 0.4(0.251) &minus; 1 = &minus;0.9 A</code></pre>
+    <strong>Answer:</strong> I<sub>1</sub> &asymp; 2.93 A, I<sub>2</sub> &asymp; 0.25 A, I<sub>3</sub> &asymp; &minus;0.90 A
+  </div>
+
+  <!-- ===== PROBLEM 12 ===== -->
+  <h2>Problem 12: Dependent Source &mdash; Find V<sub>x</sub></h2>
+  <div class="example">
+    <strong>Problem:</strong> A circuit has a 2 A current source entering node A. R<sub>1</sub> = 4 &Omega; from A to ground, R<sub>2</sub> = 2 &Omega; from A to B, R<sub>3</sub> = 8 &Omega; from B to ground. A CCVS (current-controlled voltage source) of value 3I<sub>x</sub> is in series with R<sub>3</sub>, where I<sub>x</sub> is the current through R<sub>1</sub>. Find V<sub>A</sub>.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>Let V<sub>A</sub> = voltage at node A, V<sub>B</sub> = voltage at node B
+
+I<sub>x</sub> = V<sub>A</sub>/4  (current through R<sub>1</sub>)
+
+Node A: V<sub>A</sub>/4 + (V<sub>A</sub> &minus; V<sub>B</sub>)/2 = 2
+  V<sub>A</sub>/4 + V<sub>A</sub>/2 &minus; V<sub>B</sub>/2 = 2
+  3V<sub>A</sub>/4 &minus; V<sub>B</sub>/2 = 2  ... (i)
+
+Node B (KVL through R<sub>3</sub> and CCVS):
+  V<sub>B</sub> = 3I<sub>x</sub> + 0 (if CCVS aids current through R<sub>3</sub>)
+
+Actually, V across R<sub>3</sub> branch = V<sub>B</sub>, with CCVS:
+  Current through R<sub>2</sub> into B: (V<sub>A</sub> &minus; V<sub>B</sub>)/2
+  At node B: (V<sub>A</sub> &minus; V<sub>B</sub>)/2 = (V<sub>B</sub> &minus; 3I<sub>x</sub>)/8
+
+  (V<sub>A</sub> &minus; V<sub>B</sub>)/2 = (V<sub>B</sub> &minus; 3V<sub>A</sub>/4)/8  ... (ii)
+
+From (ii): 4(V<sub>A</sub> &minus; V<sub>B</sub>) = V<sub>B</sub> &minus; 3V<sub>A</sub>/4
+  4V<sub>A</sub> &minus; 4V<sub>B</sub> = V<sub>B</sub> &minus; 3V<sub>A</sub>/4
+  4V<sub>A</sub> + 3V<sub>A</sub>/4 = 5V<sub>B</sub>
+  19V<sub>A</sub>/4 = 5V<sub>B</sub>
+  V<sub>B</sub> = 19V<sub>A</sub>/20  ... (ii')
+
+Substitute in (i):
+  3V<sub>A</sub>/4 &minus; 19V<sub>A</sub>/40 = 2
+  (30V<sub>A</sub> &minus; 19V<sub>A</sub>)/40 = 2
+  11V<sub>A</sub>/40 = 2
+  V<sub>A</sub> = 80/11 &asymp; 7.27 V</code></pre>
+    <strong>Answer:</strong> V<sub>A</sub> = 80/11 &asymp; 7.27 V
+  </div>
+
+  <!-- ===== PROBLEM 13 ===== -->
+  <h2>Problem 13: Graph Theory &mdash; Tree Enumeration</h2>
+  <div class="example">
+    <strong>Problem:</strong> A graph has the following reduced incidence matrix. Find the number of trees using det(AA<sup>T</sup>).
+    <pre><code>     b1  b2  b3  b4
+A = [ 1   1   0  -1]
+    [ 0  -1   1   0]
+    [-1   0  -1   1]</code></pre>
+    <strong>Solution:</strong>
+    <pre><code>AA<sup>T</sup> = [1  1  0  -1] [1   0  -1]
+       [0 -1  1   0] [1  -1   0]
+       [-1 0 -1   1] [0   1  -1]
+                      [-1  0   1]
+
+AA<sup>T</sup><sub>11</sub> = 1+1+0+1 = 3
+AA<sup>T</sup><sub>12</sub> = 0&minus;1+0+0 = &minus;1
+AA<sup>T</sup><sub>13</sub> = &minus;1+0+0&minus;1 = &minus;2
+AA<sup>T</sup><sub>22</sub> = 0+1+1+0 = 2
+AA<sup>T</sup><sub>23</sub> = 0+0&minus;1+0 = &minus;1
+AA<sup>T</sup><sub>33</sub> = 1+0+1+1 = 3
+
+AA<sup>T</sup> = [ 3  -1  -2]
+        [-1   2  -1]
+        [-2  -1   3]
+
+det(AA<sup>T</sup>) = 3(6&minus;1) &minus; (&minus;1)(&minus;3&minus;2) + (&minus;2)(1+4)
+           = 3(5) + 1(&minus;5) + (&minus;2)(5)
+           = 15 &minus; 5 &minus; 10
+           = 0
+
+Hmm, let me recompute:
+det = 3(2&times;3 &minus; (&minus;1)(&minus;1)) &minus; (&minus;1)((&minus;1)(3) &minus; (&minus;1)(&minus;2)) + (&minus;2)((&minus;1)(&minus;1) &minus; 2(&minus;2))
+    = 3(6 &minus; 1) + 1(&minus;3 &minus; 2) + (&minus;2)(1 + 4)
+    = 15 &minus; 5 &minus; 10 = 0
+
+This indicates the graph may be disconnected or the matrix has
+an error. For a connected graph, det(AA<sup>T</sup>) &gt; 0.
+
+Note: Actually rows should sum to 0 only in the COMPLETE incidence
+matrix. The reduced matrix (one row deleted) need not have this.
+Let me recheck: row 1+2+3 = (1+0-1, 1-1+0, 0+1-1, -1+0+1) = (0,0,0,0)
+This means all 4 rows sum to zero &rarr; the rows are dependent &rarr;
+we actually included all nodes! This is A<sub>a</sub> not A.
+
+If we use any 2 rows (delete one):
+A' = [1  1  0  -1]    &rarr; n&minus;1 = 2, so n=3 nodes, b=4 branches
+     [0 -1  1   0]
+
+A'A'<sup>T</sup> = [3  -1]
+          [-1  2]
+det = 6 &minus; 1 = 5
+
+Number of trees = 5</code></pre>
+    <strong>Answer:</strong> The graph has <strong>5 possible trees</strong>.
+  </div>
+
+  <!-- ===== PROBLEM 14 ===== -->
+  <h2>Problem 14: Nodal Analysis with VCCS</h2>
+  <div class="example">
+    <strong>Problem:</strong> Two nodes. 10 V source through 5 &Omega; to node 1. 2 &Omega; from node 1 to node 2. 4 &Omega; from node 2 to ground. A VCCS of 0.25V<sub>1</sub> from ground to node 2. Find V<sub>1</sub> and V<sub>2</sub>.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>Node 1: (V<sub>1</sub> &minus; 10)/5 + (V<sub>1</sub> &minus; V<sub>2</sub>)/2 = 0
+  V<sub>1</sub>/5 &minus; 2 + V<sub>1</sub>/2 &minus; V<sub>2</sub>/2 = 0
+  7V<sub>1</sub>/10 &minus; V<sub>2</sub>/2 = 2  ... (i)
+
+Node 2: (V<sub>2</sub> &minus; V<sub>1</sub>)/2 + V<sub>2</sub>/4 = 0.25V<sub>1</sub>
+  &minus;V<sub>1</sub>/2 + V<sub>2</sub>/2 + V<sub>2</sub>/4 = V<sub>1</sub>/4
+  &minus;V<sub>1</sub>/2 &minus; V<sub>1</sub>/4 + 3V<sub>2</sub>/4 = 0
+  &minus;3V<sub>1</sub>/4 + 3V<sub>2</sub>/4 = 0
+  V<sub>2</sub> = V<sub>1</sub>  ... (ii)
+
+Substitute in (i):
+  7V<sub>1</sub>/10 &minus; V<sub>1</sub>/2 = 2
+  (7V<sub>1</sub> &minus; 5V<sub>1</sub>)/10 = 2
+  2V<sub>1</sub>/10 = 2
+  V<sub>1</sub> = 10 V,  V<sub>2</sub> = 10 V</code></pre>
+    <strong>Answer:</strong> V<sub>1</sub> = V<sub>2</sub> = 10 V
+  </div>
+
+  <!-- ===== PROBLEM 15 ===== -->
+  <h2>Problem 15: Cut-Set and Tie-Set Relationship</h2>
+  <div class="example">
+    <strong>Problem:</strong> A network has n = 4 nodes, b = 6 branches. The fundamental tie-set matrix is:
+    <pre><code>          b1  b2  b3  b4  b5  b6
+          (twigs)    (links)
+B<sub>f</sub> = [ 1   0  -1   1   0   0 ]   (link b4)
+      [ 0  -1   1   0   1   0 ]   (link b5)
+      [-1   1   0   0   0   1 ]   (link b6)</code></pre>
+    Find the fundamental cut-set matrix Q<sub>f</sub>.<br><br>
+    <strong>Solution:</strong>
+    <pre><code>B<sub>f</sub> = [B<sub>t</sub> | I<sub>l</sub>]
+
+where B<sub>t</sub> = [ 1   0  -1]    I<sub>l</sub> = [1  0  0]
+             [ 0  -1   1]          [0  1  0]
+             [-1   1   0]          [0  0  1]
+
+Using orthogonality: Q<sub>f</sub> = [I<sub>t</sub> | &minus;B<sub>t</sub><sup>T</sup>]
+
+&minus;B<sub>t</sub><sup>T</sup> = &minus;[ 1   0  -1]<sup>T</sup> = [-1   0   1]
+          [ 0  -1   1]       [ 0   1  -1]
+          [-1   1   0]       [ 1  -1   0]
+
+         b1  b2  b3  b4  b5  b6
+Q<sub>f</sub> = [ 1   0   0  -1   0   1 ]  (twig b1)
+      [ 0   1   0   0   1  -1 ]  (twig b2)
+      [ 0   0   1   1  -1   0 ]  (twig b3)
+
+Verify: B<sub>f</sub> &middot; Q<sub>f</sub><sup>T</sup> = 0?
+Row 1 of B<sub>f</sub> &middot; Col 1 of Q<sub>f</sub><sup>T</sup>: 1(1)+0(0)+(&minus;1)(0)+1(&minus;1)+0(0)+0(1) = 1&minus;1 = 0 ✓</code></pre>
+    <strong>Answer:</strong> Q<sub>f</sub> shown above. The orthogonality relation B<sub>f</sub>Q<sub>f</sub><sup>T</sup> = 0 is satisfied.
+  </div>
+
+  <!-- ===== EXAM TIPS ===== -->
+  <h2>Key Exam Tips for Network Numericals</h2>
+  <div class="important">
+    <ol>
+      <li><strong>Always count unknowns</strong> before starting. For n nodes, you have n&minus;1 nodal equations. For b branches with l = b&minus;n+1 loops, you have l mesh equations.</li>
+      <li><strong>Dependent sources</strong> do NOT reduce the number of equations &mdash; they add constraint equations.</li>
+      <li><strong>Supernodes:</strong> Form when a voltage source connects two non-reference nodes. Write the constraint V<sub>i</sub> &minus; V<sub>j</sub> = V<sub>source</sub> and KCL for the combined supernode.</li>
+      <li><strong>Supermesh:</strong> Form when a current source is in a branch shared by two meshes. Write I<sub>i</sub> &minus; I<sub>j</sub> = I<sub>source</sub> and KVL around the combined path.</li>
+      <li><strong>Tellegen's theorem:</strong> Works for ANY network (linear/nonlinear, time-varying). It is the most general network theorem.</li>
+      <li><strong>Reciprocity fails</strong> with dependent sources. Always check for bilateral, linear, single-source conditions.</li>
+      <li><strong>Tree enumeration:</strong> det(AA<sup>T</sup>) = det(any cofactor of nodal admittance matrix) = number of trees.</li>
+    </ol>
+  </div>
+
+  <!-- ===== QUIZ ===== -->
+  <h2>Practice Quiz</h2>
+  <script type="application/json" id="quiz-data">
+  [
+    {
+      "question": "A supernode is formed when:",
+      "options": ["A current source is connected between two non-reference nodes", "A voltage source is connected between two non-reference nodes", "A resistor is connected to the reference node", "Two mesh currents are equal"],
+      "answer": 1,
+      "explanation": "A supernode is formed when a voltage source connects two non-reference nodes. It combines both nodes for KCL and adds the voltage constraint equation."
+    },
+    {
+      "question": "Tellegen's theorem is valid for:",
+      "options": ["Only linear networks", "Only bilateral networks", "Only networks with independent sources", "Any network satisfying KVL and KCL"],
+      "answer": 3,
+      "explanation": "Tellegen's theorem is the most general network theorem. It holds for any network (linear/nonlinear, time-varying/time-invariant, passive/active) as long as KVL and KCL are satisfied."
+    },
+    {
+      "question": "The reciprocity theorem CANNOT be applied to a circuit containing:",
+      "options": ["Only resistors", "Independent voltage sources", "Dependent sources", "Only passive elements"],
+      "answer": 2,
+      "explanation": "Reciprocity theorem requires the network to be linear, bilateral, and contain NO dependent sources. The presence of dependent sources makes the network non-bilateral."
+    },
+    {
+      "question": "For a connected graph with n = 5 nodes and b = 8 branches, the number of fundamental cut-sets is:",
+      "options": ["3", "4", "5", "8"],
+      "answer": 1,
+      "explanation": "Fundamental cut-sets = number of twigs = n - 1 = 5 - 1 = 4."
+    },
+    {
+      "question": "The dual of a series RL circuit is:",
+      "options": ["A series RC circuit", "A parallel RC circuit", "A parallel GC circuit", "A series GC circuit"],
+      "answer": 2,
+      "explanation": "Duality: series ↔ parallel, R ↔ G, L ↔ C. So series RL becomes parallel GC (or equivalently parallel RC with G = 1/R)."
+    },
+    {
+      "question": "In the compensation theorem, a change ΔZ in an impedance is replaced by:",
+      "options": ["A current source ΔZ × V", "A voltage source ΔZ × I (original current)", "A parallel impedance ΔZ", "A series impedance ΔZ"],
+      "answer": 1,
+      "explanation": "The compensation theorem replaces the change ΔZ with a voltage source V_c = ΔZ × I (where I is the current before the change), with the original sources killed."
+    },
+    {
+      "question": "The orthogonality relation between tie-set and cut-set matrices is:",
+      "options": ["B_f + Q_f = I", "B_f × Q_f = I", "B_f × Q_f^T = 0", "B_f^T × Q_f = I"],
+      "answer": 2,
+      "explanation": "The fundamental relation is B_f · Q_f^T = 0. This connects loop (KVL) and cut-set (KCL) equations and allows computation of one matrix from the other."
+    },
+    {
+      "question": "If a mesh equation yields 7I₁ - 2I₂ = 20 and -2I₁ + 9I₂ = 0, then I₁ equals:",
+      "options": ["2.93 A", "3.05 A", "20/7 A", "180/59 A"],
+      "answer": 3,
+      "explanation": "From equation 2: I₂ = 2I₁/9. Substituting: 7I₁ - 2(2I₁/9) = 20 → 7I₁ - 4I₁/9 = 20 → (63-4)I₁/9 = 20 → 59I₁/9 = 20 → I₁ = 180/59 ≈ 3.05 A."
+    }
+  ]
+  </script>
+
+</article>
+</body>
+</html>

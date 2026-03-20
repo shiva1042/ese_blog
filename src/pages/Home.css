@@ -1,3 +1,8 @@
+/* ── Home Page ── */
+.home {
+  width: 100%;
+}
+
 /* ── Hero Section ── */
 .home-hero {
   text-align: center;
@@ -70,7 +75,7 @@
 }
 
 .home-hero-progress {
-  max-width: 320px;
+  max-width: 400px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -101,7 +106,7 @@
 
 /* ── Search Area ── */
 .home-search-area {
-  max-width: 560px;
+  max-width: 700px;
   margin: 0 auto 1.5rem;
   display: flex;
   flex-direction: column;
@@ -344,8 +349,9 @@
 /* ── Section Grid ── */
 .home-sections-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
   gap: 1rem;
+  width: 100%;
 }
 
 .home-section-card {
@@ -437,8 +443,9 @@
 /* ── Article Grid (shared) ── */
 .article-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  width: 100%;
 }
 
 /* ── Result count / no results ── */

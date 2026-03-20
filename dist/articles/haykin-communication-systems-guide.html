@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haykin Communication Systems - ESE E&T Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Communication Systems</span>
+<h1>Haykin: Communication Systems &mdash; Comprehensive Guide</h1>
+<p>Based on <em>Communication Systems</em> by Simon Haykin. This guide covers random processes, noise analysis in analog modulation, superheterodyne receivers, digital baseband transmission, and equalization techniques essential for ESE E&amp;T preparation.</p>
+
+<h2>1. Random Processes in Communication</h2>
+
+<h3>1.1 Definitions and Classifications</h3>
+<p>A <strong>random process</strong> X(t) is an ensemble of time functions, where each sample function corresponds to one outcome of the underlying random experiment. The key classifications are:</p>
+
+<table>
+    <tr><th>Property</th><th>Definition</th><th>Significance</th></tr>
+    <tr><td>Stationary (SSS)</td><td>All joint PDFs invariant under time shift</td><td>Statistical properties independent of time origin</td></tr>
+    <tr><td>Wide-Sense Stationary (WSS)</td><td>Mean &mu;(t) = constant; R<sub>X</sub>(t<sub>1</sub>,t<sub>2</sub>) = R<sub>X</sub>(&tau;) where &tau; = t<sub>1</sub> &minus; t<sub>2</sub></td><td>Most useful class; sufficient for linear system analysis</td></tr>
+    <tr><td>Ergodic</td><td>Time averages = ensemble averages</td><td>Can estimate statistics from single realization</td></tr>
+    <tr><td>Cyclostationary</td><td>Statistics periodic in time</td><td>Common in digital communications (symbol-rate periodicity)</td></tr>
+</table>
+
+<h3>1.2 Power Spectral Density</h3>
+<p>For a WSS process X(t), the <strong>Wiener-Khintchine theorem</strong> states:</p>
+<pre>
+S<sub>X</sub>(f) = F{R<sub>X</sub>(&tau;)} = &int; R<sub>X</sub>(&tau;) e<sup>&minus;j2&pi;f&tau;</sup> d&tau;
+
+R<sub>X</sub>(&tau;) = F<sup>&minus;1</sup>{S<sub>X</sub>(f)} = &int; S<sub>X</sub>(f) e<sup>j2&pi;f&tau;</sup> df
+</pre>
+<p>Total average power: P<sub>X</sub> = R<sub>X</sub>(0) = &int; S<sub>X</sub>(f) df</p>
+
+<h3>1.3 Linear Systems with Random Inputs</h3>
+<p>For a WSS input X(t) through LTI system with transfer function H(f):</p>
+<pre>
+S<sub>Y</sub>(f) = |H(f)|<sup>2</sup> S<sub>X</sub>(f)
+
+R<sub>Y</sub>(&tau;) = &int; |H(f)|<sup>2</sup> S<sub>X</sub>(f) e<sup>j2&pi;f&tau;</sup> df
+</pre>
+
+<div class="note">
+    <strong>Note:</strong> Ergodicity implies WSS, and SSS implies WSS, but not vice versa. For ESE, most problems assume WSS and ergodic processes.
+</div>
+
+<h2>2. Noise in Amplitude Modulation Systems</h2>
+
+<h3>2.1 Noise Model</h3>
+<p>Channel noise is modeled as additive white Gaussian noise (AWGN) with power spectral density S<sub>n</sub>(f) = N<sub>0</sub>/2 (watts/Hz). The noise power in bandwidth W is:</p>
+<pre>P<sub>n</sub> = N<sub>0</sub> &times; W</pre>
+
+<h3>2.2 DSB-SC Receiver Noise Performance</h3>
+<p>The received signal is r(t) = s(t) + n(t) = A<sub>c</sub> m(t) cos(2&pi;f<sub>c</sub>t) + n(t).</p>
+<p>After coherent demodulation (multiplication by cos(2&pi;f<sub>c</sub>t) and LPF):</p>
+<pre>
+SNR<sub>o,DSB-SC</sub> = S<sub>i</sub> / (N<sub>0</sub> W)
+
+where S<sub>i</sub> = (A<sub>c</sub><sup>2</sup>/2) &lt;m<sup>2</sup>(t)&gt;
+
+Figure of merit: (SNR<sub>o</sub>)/(SNR<sub>baseband</sub>) = 1
+</pre>
+
+<div class="important">
+    <strong>Key Result:</strong> DSB-SC achieves the same SNR as baseband transmission using the same power and bandwidth &mdash; its figure of merit is exactly 1, making it the reference for comparing other modulation schemes.
+</div>
+
+<h3>2.3 SSB Receiver Noise Performance</h3>
+<pre>
+SNR<sub>o,SSB</sub> = S<sub>i</sub> / (N<sub>0</sub> W)
+
+Figure of merit = 1 (same as DSB-SC)
+</pre>
+<p>SSB uses half the bandwidth of DSB-SC but transmits half the noise power, so the SNR remains the same. The advantage is bandwidth efficiency, not SNR improvement.</p>
+
+<h3>2.4 Conventional AM with Envelope Detector</h3>
+<p>For AM signal s(t) = A<sub>c</sub>[1 + &mu;m<sub>n</sub>(t)]cos(2&pi;f<sub>c</sub>t) where &mu; is modulation index:</p>
+<pre>
+SNR<sub>o,AM</sub> = &mu;<sup>2</sup>&lt;m<sub>n</sub><sup>2</sup>(t)&gt; / [1 + &mu;<sup>2</sup>&lt;m<sub>n</sub><sup>2</sup>(t)&gt;] &times; SNR<sub>baseband</sub>
+
+For single-tone modulation (&mu; = 1):
+  &eta; = &mu;<sup>2</sup>/2 / (1 + &mu;<sup>2</sup>/2) = 1/3
+
+Figure of merit = &eta; = 1/3 (for &mu;=1, single tone)
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> An AM transmitter radiates 10 kW with modulation index &mu; = 0.8 and single-tone modulation. Find carrier power and sideband power.
+    <br><br>
+    P<sub>total</sub> = P<sub>c</sub>(1 + &mu;<sup>2</sup>/2) = P<sub>c</sub>(1 + 0.64/2) = 1.32 P<sub>c</sub>
+    <br>
+    P<sub>c</sub> = 10000/1.32 = 7575.76 W
+    <br>
+    P<sub>sideband</sub> = P<sub>c</sub> &times; &mu;<sup>2</sup>/2 = 7575.76 &times; 0.32 = 2424.24 W
+    <br>
+    Efficiency &eta; = &mu;<sup>2</sup>/2 / (1 + &mu;<sup>2</sup>/2) = 0.32/1.32 = 24.24%
+</div>
+
+<h2>3. Noise in Frequency Modulation</h2>
+
+<h3>3.1 FM Discriminator Output Noise</h3>
+<p>The output noise PSD of an FM discriminator has a parabolic shape:</p>
+<pre>
+S<sub>no</sub>(f) = (2&pi;f)<sup>2</sup> &times; (N<sub>0</sub> / A<sub>c</sub><sup>2</sup>),   |f| &le; W
+</pre>
+<p>This means noise power increases with frequency &mdash; higher baseband frequencies experience more noise.</p>
+
+<h3>3.2 FM Output SNR</h3>
+<pre>
+SNR<sub>o,FM</sub> = 3 &beta;<sup>2</sup> (&beta; + 1) &times; SNR<sub>baseband</sub>   (for single-tone)
+
+where &beta; = &Delta;f / f<sub>m</sub> (modulation index)
+</pre>
+
+<h3>3.3 FM Threshold Effect</h3>
+<p>When input SNR falls below a threshold (typically around 10 dB), the FM demodulator exhibits a <strong>threshold effect</strong> &mdash; output SNR drops sharply due to spike noise (impulse clicks). This occurs when noise peaks exceed the carrier amplitude, causing 2&pi; phase jumps.</p>
+
+<div class="important">
+    <strong>Threshold Extension:</strong> The FM threshold can be lowered by 3&ndash;5 dB using:
+    <ul>
+        <li>FM demodulator with feedback (FMFB) &mdash; reduces effective deviation</li>
+        <li>Phase-locked loop (PLL) demodulator &mdash; tracks frequency with narrow bandwidth</li>
+    </ul>
+</div>
+
+<h3>3.4 Pre-emphasis and De-emphasis</h3>
+<p>Since FM noise PSD rises as f<sup>2</sup>, pre-emphasis boosts high-frequency message components before modulation, and de-emphasis restores flat spectrum at receiver:</p>
+<pre>
+Pre-emphasis filter: H<sub>pe</sub>(f) = 1 + j(f/f<sub>1</sub>)
+De-emphasis filter:  H<sub>de</sub>(f) = 1 / [1 + j(f/f<sub>1</sub>)]
+
+For broadcast FM: f<sub>1</sub> = 1/(2&pi; &times; 75&mu;s) &asymp; 2.12 kHz (US)
+                   f<sub>1</sub> = 1/(2&pi; &times; 50&mu;s) &asymp; 3.18 kHz (Europe)
+
+SNR improvement &asymp; 13 dB (for W/f<sub>1</sub> = 15/2.12 &asymp; 7)
+</pre>
+
+<h2>4. Superheterodyne Receiver</h2>
+
+<h3>4.1 Architecture</h3>
+<p>The superheterodyne receiver converts the incoming RF signal to a fixed intermediate frequency (IF) for easier amplification and filtering:</p>
+<pre>
+Antenna &rarr; RF Amplifier &rarr; Mixer &rarr; IF Amplifier &rarr; Detector &rarr; Audio
+                             &uarr;
+                    Local Oscillator (f<sub>LO</sub>)
+
+f<sub>IF</sub> = f<sub>LO</sub> &minus; f<sub>s</sub>  (high-side injection)
+or f<sub>IF</sub> = f<sub>s</sub> &minus; f<sub>LO</sub>  (low-side injection)
+</pre>
+
+<h3>4.2 Image Frequency and Rejection</h3>
+<p>The <strong>image frequency</strong> f<sub>image</sub> = f<sub>s</sub> + 2f<sub>IF</sub> (for high-side injection) also produces the IF frequency after mixing, causing interference.</p>
+<pre>
+Image Rejection Ratio (IRR):
+&rho; = &radic;(1 + Q<sup>2</sup> &delta;<sup>2</sup>)
+
+where &delta; = (f<sub>image</sub>/f<sub>s</sub>) &minus; (f<sub>s</sub>/f<sub>image</sub>)
+Q = quality factor of RF tuned circuit
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> A superheterodyne receiver tunes to f<sub>s</sub> = 1 MHz with f<sub>IF</sub> = 455 kHz and Q = 100 (high-side injection).
+    <br><br>
+    f<sub>LO</sub> = 1000 + 455 = 1455 kHz
+    <br>f<sub>image</sub> = 1000 + 2 &times; 455 = 1910 kHz
+    <br>&delta; = 1910/1000 &minus; 1000/1910 = 1.91 &minus; 0.5236 = 1.3864
+    <br>&rho; = &radic;(1 + 100<sup>2</sup> &times; 1.3864<sup>2</sup>) = &radic;(1 + 19221) &asymp; 138.6 (42.8 dB)
+</div>
+
+<h3>4.3 IF Selection Trade-offs</h3>
+<table>
+    <tr><th>Parameter</th><th>High IF</th><th>Low IF</th></tr>
+    <tr><td>Image rejection</td><td>Better (image farther from signal)</td><td>Worse</td></tr>
+    <tr><td>Selectivity (adjacent channel)</td><td>Harder to achieve</td><td>Better (narrower % bandwidth)</td></tr>
+    <tr><td>IF amplifier stability</td><td>More difficult</td><td>Easier</td></tr>
+    <tr><td>Tracking</td><td>More complex</td><td>Simpler</td></tr>
+</table>
+<p>Standard IF values: AM broadcast = 455 kHz; FM broadcast = 10.7 MHz; TV = 44 MHz.</p>
+
+<h2>5. Digital Baseband Transmission</h2>
+
+<h3>5.1 Intersymbol Interference (ISI)</h3>
+<p>When digital pulses are transmitted through a band-limited channel, each pulse spreads in time and overlaps with neighboring symbols, causing ISI. The received signal at sample time kT<sub>b</sub> is:</p>
+<pre>
+y(kT<sub>b</sub>) = a<sub>k</sub> p(0) + &sum;<sub>n&ne;k</sub> a<sub>n</sub> p(kT<sub>b</sub> &minus; nT<sub>b</sub>)
+                        |______________|
+                          ISI component
+</pre>
+
+<h3>5.2 Nyquist Criterion for Zero ISI</h3>
+<p>The Nyquist criterion states that zero ISI is achievable if and only if:</p>
+<pre>
+&sum;<sub>n</sub> P(f &minus; n/T<sub>b</sub>) = T<sub>b</sub>,   for all f
+
+Equivalently in time domain: p(nT<sub>b</sub>) = {1, n=0; 0, n&ne;0}
+</pre>
+<p>The minimum bandwidth for zero ISI is the <strong>Nyquist bandwidth</strong> B<sub>min</sub> = 1/(2T<sub>b</sub>) = R<sub>b</sub>/2.</p>
+
+<h3>5.3 Raised Cosine Filter</h3>
+<p>The raised cosine pulse shaping filter satisfies the Nyquist criterion with controlled roll-off:</p>
+<pre>
+P<sub>RC</sub>(f) = { T<sub>b</sub>,                                         |f| &le; (1&minus;&alpha;)/(2T<sub>b</sub>)
+           { (T<sub>b</sub>/2)[1 + cos(&pi;T<sub>b</sub>/&alpha;(|f| &minus; (1&minus;&alpha;)/(2T<sub>b</sub>)))],  (1&minus;&alpha;)/(2T<sub>b</sub>) &lt; |f| &le; (1+&alpha;)/(2T<sub>b</sub>)
+           { 0,                                         |f| &gt; (1+&alpha;)/(2T<sub>b</sub>)
+
+where &alpha; = roll-off factor (0 &le; &alpha; &le; 1)
+Bandwidth: B = (1+&alpha;)/(2T<sub>b</sub>) = (1+&alpha;) R<sub>b</sub>/2
+</pre>
+
+<table>
+    <tr><th>Roll-off &alpha;</th><th>Bandwidth</th><th>Time-domain decay</th><th>Timing sensitivity</th></tr>
+    <tr><td>0 (ideal sinc)</td><td>R<sub>b</sub>/2</td><td>Slowest (1/t)</td><td>Very high</td></tr>
+    <tr><td>0.5</td><td>0.75 R<sub>b</sub></td><td>Moderate (1/t<sup>2</sup>)</td><td>Moderate</td></tr>
+    <tr><td>1.0</td><td>R<sub>b</sub></td><td>Fastest (1/t<sup>3</sup>)</td><td>Low</td></tr>
+</table>
+
+<h3>5.4 Eye Diagram</h3>
+<p>The eye diagram is formed by superimposing segments of the received signal, each one symbol period long. It reveals:</p>
+<ul>
+    <li><strong>Eye opening (vertical):</strong> Noise margin &mdash; larger opening means more noise tolerance</li>
+    <li><strong>Eye opening (horizontal):</strong> Timing margin &mdash; wider opening means less sensitivity to jitter</li>
+    <li><strong>Slope at zero crossing:</strong> Timing sensitivity &mdash; steeper slope means more jitter sensitivity</li>
+    <li><strong>ISI:</strong> Spread of traces at the sampling instant indicates ISI severity</li>
+</ul>
+
+<h2>6. Equalization</h2>
+
+<h3>6.1 Zero-Forcing (ZF) Equalizer</h3>
+<p>The ZF equalizer forces ISI to zero at the sample instants by inverting the channel:</p>
+<pre>
+H<sub>eq</sub>(f) = 1 / H<sub>ch</sub>(f)
+
+Tap coefficients c<sub>n</sub> satisfy:
+&sum;<sub>n</sub> c<sub>n</sub> p(kT<sub>b</sub> &minus; nT<sub>b</sub>) = &delta;<sub>k</sub>
+</pre>
+<p>Advantage: Completely eliminates ISI. Disadvantage: May amplify noise at frequencies where |H<sub>ch</sub>(f)| is small (noise enhancement).</p>
+
+<h3>6.2 MMSE (Minimum Mean Square Error) Equalizer</h3>
+<p>The MMSE equalizer minimizes the total error (ISI + noise):</p>
+<pre>
+H<sub>eq,MMSE</sub>(f) = H<sub>ch</sub><sup>*</sup>(f) / [|H<sub>ch</sub>(f)|<sup>2</sup> + N<sub>0</sub>/E<sub>b</sub>]
+</pre>
+<p>When SNR is high, MMSE approaches ZF. When SNR is low, it balances ISI cancellation against noise enhancement.</p>
+
+<div class="example">
+    <strong>Worked Example:</strong> A 3-tap ZF equalizer for a channel with impulse response h = [0.2, 1.0, 0.3].
+    <br><br>
+    We need: [0.2, 1.0, 0.3] * [c<sub>&minus;1</sub>, c<sub>0</sub>, c<sub>1</sub>] = [0, 0, 1, 0, 0]
+    <br>
+    Setting up the system of equations (central 3 of 5 outputs):
+    <br>0.2c<sub>0</sub> + 1.0c<sub>&minus;1</sub> = 0
+    <br>0.2c<sub>1</sub> + 1.0c<sub>0</sub> + 0.3c<sub>&minus;1</sub> = 1
+    <br>1.0c<sub>1</sub> + 0.3c<sub>0</sub> = 0
+    <br>
+    Solving: c<sub>&minus;1</sub> = &minus;0.2094, c<sub>0</sub> = 1.0471, c<sub>1</sub> = &minus;0.3141
+</div>
+
+<h3>6.3 Adaptive Equalization</h3>
+<p>In practice, the channel is unknown and time-varying. The <strong>LMS algorithm</strong> adapts tap weights iteratively:</p>
+<pre>
+c<sub>n</sub>(k+1) = c<sub>n</sub>(k) + &mu; &times; e(k) &times; x(k&minus;n)
+
+where e(k) = d(k) &minus; y(k) is the error
+      &mu; = step size (0 &lt; &mu; &lt; 2/(&lambda;<sub>max</sub>))
+      d(k) = desired output (from training sequence)
+</pre>
+
+<div class="note">
+    <strong>Decision-Directed Mode:</strong> After training, the equalizer switches to using detected symbols as the reference (decision-directed). This works as long as the error rate is low (typically &lt; 10<sup>&minus;2</sup>).
+</div>
+
+<h2>7. Summary Comparison Table</h2>
+<table>
+    <tr><th>Scheme</th><th>Bandwidth</th><th>SNR<sub>o</sub> Figure of Merit</th><th>Threshold?</th></tr>
+    <tr><td>DSB-SC</td><td>2W</td><td>1</td><td>No</td></tr>
+    <tr><td>SSB</td><td>W</td><td>1</td><td>No</td></tr>
+    <tr><td>AM (envelope det.)</td><td>2W</td><td>&mu;<sup>2</sup>&lt;m<sub>n</sub><sup>2</sup>&gt;/(1+&mu;<sup>2</sup>&lt;m<sub>n</sub><sup>2</sup>&gt;) &le; 1/3</td><td>Yes (small signal suppression)</td></tr>
+    <tr><td>FM (wideband)</td><td>2(&Delta;f+W)</td><td>3&beta;<sup>2</sup>(&beta;+1) &Gt; 1</td><td>Yes (~10 dB)</td></tr>
+    <tr><td>FM + pre-emphasis</td><td>2(&Delta;f+W)</td><td>Much greater</td><td>Yes</td></tr>
+</table>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> A WSS random process has R<sub>X</sub>(&tau;) = 5e<sup>&minus;2|&tau;|</sup>. What is the total average power?
+        <br><em>Answer: P<sub>X</sub> = R<sub>X</sub>(0) = 5 watts.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> For DSB-SC with coherent detection, what is the output SNR improvement over baseband?
+        <br><em>Answer: Figure of merit = 1, so no improvement. DSB-SC gives exactly the same SNR as baseband for the same transmitted power.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> An AM signal with &mu; = 0.5 and single-tone modulation has total power 15 kW. Find the carrier power.
+        <br><em>Answer: P<sub>total</sub> = P<sub>c</sub>(1 + 0.25/2) = 1.125 P<sub>c</sub>. P<sub>c</sub> = 15000/1.125 = 13,333 W.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> Why does FM exhibit a threshold effect but DSB-SC does not?
+        <br><em>Answer: In FM, when noise peaks exceed carrier amplitude, they cause 2&pi; phase jumps (clicks/spikes) that sharply degrade output SNR. DSB-SC demodulation is linear, so output SNR degrades gracefully.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> A superheterodyne receiver has f<sub>IF</sub> = 455 kHz and tunes to 900 kHz (high-side injection). What is the image frequency?
+        <br><em>Answer: f<sub>image</sub> = f<sub>s</sub> + 2f<sub>IF</sub> = 900 + 910 = 1810 kHz.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> What is the minimum bandwidth for transmitting 100 kbps binary data with zero ISI?
+        <br><em>Answer: B<sub>min</sub> = R<sub>b</sub>/2 = 50 kHz (Nyquist bandwidth).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> A raised cosine filter with &alpha; = 0.35 is used for 1 Mbps transmission. What is the required bandwidth?
+        <br><em>Answer: B = (1 + &alpha;)R<sub>b</sub>/2 = 1.35 &times; 500 kHz = 675 kHz.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> What is the key advantage of MMSE equalizer over ZF equalizer?
+        <br><em>Answer: MMSE balances ISI elimination against noise enhancement, avoiding the excessive noise amplification that ZF causes at channel spectral nulls. MMSE minimizes total MSE (ISI + noise) rather than just ISI.</em>
+    </div>
+</div>
+
+</body>
+</html>

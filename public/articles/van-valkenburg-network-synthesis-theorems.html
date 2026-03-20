@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Synthesis &amp; Graph Theory (Van Valkenburg) | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Network Synthesis &amp; Graph Theory (Van Valkenburg)</h1>
+  <p class="article-section-tag">Network Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>This article covers two major pillars from Van Valkenburg's classic text: <strong>network graph theory</strong> (topological analysis) and <strong>network synthesis</strong> (realizing a given impedance function as a physical circuit). These topics appear frequently in ESE prelims and mains, demanding both conceptual clarity and numerical proficiency.</p>
+
+  <!-- ===== SECTION 1: GRAPH THEORY ===== -->
+  <h2>1. Network Graph Theory &mdash; Fundamentals</h2>
+
+  <p>A <strong>network graph</strong> is obtained by replacing every element in a circuit with a line segment (branch). The resulting structure retains the topology but discards element values.</p>
+
+  <h3>1.1 Key Definitions</h3>
+  <table>
+    <tr><th>Term</th><th>Symbol</th><th>Definition</th></tr>
+    <tr><td>Node (Vertex)</td><td>n</td><td>A point where two or more branches meet</td></tr>
+    <tr><td>Branch (Edge)</td><td>b</td><td>A line segment connecting two nodes; represents one element</td></tr>
+    <tr><td>Graph</td><td>G</td><td>Collection of nodes and branches</td></tr>
+    <tr><td>Subgraph</td><td>&mdash;</td><td>A subset of the graph that is itself a graph</td></tr>
+    <tr><td>Connected graph</td><td>&mdash;</td><td>There exists at least one path between every pair of nodes</td></tr>
+    <tr><td>Planar graph</td><td>&mdash;</td><td>Can be drawn on a plane without branch crossings</td></tr>
+    <tr><td>Rank of graph</td><td>r = n &minus; 1</td><td>Number of independent node equations (for connected graph)</td></tr>
+  </table>
+
+  <h3>1.2 Trees, Co-trees, and Links</h3>
+  <p>A <strong>tree</strong> of a connected graph with <em>n</em> nodes is a connected subgraph that:</p>
+  <ul>
+    <li>Contains all <em>n</em> nodes</li>
+    <li>Contains exactly <strong>n &minus; 1</strong> branches (called <strong>twigs</strong>)</li>
+    <li>Has <strong>no closed loops</strong></li>
+  </ul>
+
+  <p>The remaining branches form the <strong>co-tree</strong>. Each co-tree branch is called a <strong>link</strong> (or <strong>chord</strong>).</p>
+
+  <pre><code>Number of twigs (tree branches) = n &minus; 1
+Number of links                  = b &minus; (n &minus; 1) = b &minus; n + 1
+
+where b = total branches, n = total nodes</code></pre>
+
+  <div class="important">
+    <strong>ESE Key Fact:</strong> Adding any single link to the tree creates exactly one unique closed loop called a <strong>fundamental loop</strong> (tie-set). The total number of independent loops = b &minus; n + 1.
+  </div>
+
+  <h3>1.3 Fundamental Tie-Sets and Cut-Sets</h3>
+  <p><strong>Fundamental Tie-Set:</strong> Each link, when added to the tree, forms a unique loop. This loop is the fundamental tie-set corresponding to that link. The number of fundamental tie-sets = number of links = b &minus; n + 1.</p>
+
+  <p><strong>Fundamental Cut-Set:</strong> Each twig, when removed from the tree, divides the tree into exactly two parts. The cut-set consists of that twig plus all links connecting the two parts. The number of fundamental cut-sets = number of twigs = n &minus; 1.</p>
+
+  <!-- ===== SECTION 2: GRAPH MATRICES ===== -->
+  <h2>2. Graph Matrices</h2>
+
+  <h3>2.1 Incidence Matrix A</h3>
+  <p>The <strong>complete incidence matrix</strong> A<sub>a</sub> is an n &times; b matrix where:</p>
+  <pre><code>a<sub>ij</sub> =  +1  if branch j is incident at node i and oriented away from it
+a<sub>ij</sub> =  &minus;1  if branch j is incident at node i and oriented toward it
+a<sub>ij</sub> =   0  if branch j is not incident at node i</code></pre>
+
+  <p>The <strong>reduced incidence matrix</strong> A is obtained by deleting any one row (usually the reference/datum node). It has dimensions (n &minus; 1) &times; b.</p>
+
+  <div class="note">
+    <strong>Property:</strong> The sum of each column of A<sub>a</sub> is zero (each branch connects exactly two nodes). Hence rank(A<sub>a</sub>) = n &minus; 1.
+  </div>
+
+  <h3>2.2 Fundamental Tie-Set Matrix B<sub>f</sub></h3>
+  <p>B<sub>f</sub> is an (b &minus; n + 1) &times; b matrix. Each row corresponds to one fundamental loop.</p>
+  <pre><code>b<sub>ij</sub> =  +1  if branch j is in tie-set i, same orientation as link
+b<sub>ij</sub> =  &minus;1  if branch j is in tie-set i, opposite orientation
+b<sub>ij</sub> =   0  if branch j is not in tie-set i
+
+Partitioned form: B<sub>f</sub> = [ I<sub>l</sub> | B<sub>t</sub> ]
+where I<sub>l</sub> is the identity matrix for links,
+B<sub>t</sub> corresponds to tree branches.</code></pre>
+
+  <h3>2.3 Fundamental Cut-Set Matrix Q<sub>f</sub></h3>
+  <p>Q<sub>f</sub> is an (n &minus; 1) &times; b matrix. Each row corresponds to one fundamental cut-set.</p>
+  <pre><code>q<sub>ij</sub> =  +1  if branch j is in cut-set i, same orientation as twig
+q<sub>ij</sub> =  &minus;1  if branch j is in cut-set i, opposite orientation
+q<sub>ij</sub> =   0  if branch j is not in cut-set i
+
+Partitioned form: Q<sub>f</sub> = [ Q<sub>l</sub> | I<sub>t</sub> ]
+where I<sub>t</sub> is the identity matrix for twigs.</code></pre>
+
+  <h3>2.4 Orthogonality Relation</h3>
+  <pre><code>B<sub>f</sub> &middot; Q<sub>f</sub><sup>T</sup> = 0     (fundamental relationship)
+
+This implies: B<sub>t</sub> = &minus;Q<sub>l</sub><sup>T</sup></code></pre>
+
+  <div class="important">
+    <strong>ESE Exam Tip:</strong> If you know B<sub>f</sub>, you can find Q<sub>f</sub> directly using B<sub>t</sub> = &minus;Q<sub>l</sub><sup>T</sup>, and vice versa. This saves significant calculation time.
+  </div>
+
+  <h3>2.5 KCL and KVL in Matrix Form</h3>
+  <table>
+    <tr><th>Law</th><th>Matrix Equation</th><th>Meaning</th></tr>
+    <tr><td>KCL (node)</td><td>A &middot; I<sub>b</sub> = 0</td><td>Sum of branch currents at each node = 0</td></tr>
+    <tr><td>KVL (loop)</td><td>B<sub>f</sub> &middot; V<sub>b</sub> = 0</td><td>Sum of branch voltages around each fundamental loop = 0</td></tr>
+    <tr><td>KCL (cut-set)</td><td>Q<sub>f</sub> &middot; I<sub>b</sub> = 0</td><td>Sum of branch currents through each cut-set = 0</td></tr>
+  </table>
+
+  <!-- ===== SECTION 3: POSITIVE REAL FUNCTIONS ===== -->
+  <h2>3. Positive Real Functions &amp; Hurwitz Polynomials</h2>
+
+  <h3>3.1 Hurwitz Polynomial</h3>
+  <p>A polynomial P(s) is <strong>Hurwitz</strong> if all its roots lie in the open left half of the s-plane (Re(s) &lt; 0). Equivalently:</p>
+  <ul>
+    <li>All coefficients of P(s) must be positive (necessary condition)</li>
+    <li>No coefficient can be missing (necessary for degree &ge; 3)</li>
+    <li>Routh array must have all elements in the first column positive</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> Test if P(s) = s<sup>3</sup> + 4s<sup>2</sup> + 5s + 2 is Hurwitz.<br>
+    All coefficients positive &rarr; necessary condition met.<br>
+    Routh array:
+    <pre><code>s&sup3;:  1    5
+s&sup2;:  4    2
+s&sup1;:  (4&times;5 &minus; 1&times;2)/4 = 18/4 = 4.5
+s&sup0;:  2</code></pre>
+    All first-column elements (1, 4, 4.5, 2) are positive &rarr; P(s) is Hurwitz.
+  </div>
+
+  <h3>3.2 Positive Real (PR) Function</h3>
+  <p>A rational function F(s) = N(s)/D(s) is <strong>positive real</strong> if:</p>
+  <ol>
+    <li>F(s) is real when s is real</li>
+    <li>Re[F(s)] &ge; 0 for all Re(s) &ge; 0 (right half-plane including j&omega; axis)</li>
+  </ol>
+
+  <p><strong>Necessary and sufficient conditions for PR:</strong></p>
+  <ul>
+    <li>N(s) and D(s) are Hurwitz polynomials (or modified Hurwitz for j&omega; axis poles)</li>
+    <li>Poles and zeros on the j&omega; axis must be simple with positive real residues</li>
+    <li>The degrees of N(s) and D(s) can differ by at most 1</li>
+    <li>The lowest powers of N(s) and D(s) can differ by at most 1</li>
+  </ul>
+
+  <div class="note">
+    <strong>Physical significance:</strong> A driving-point impedance Z(s) or admittance Y(s) of a passive network is always a positive real function. This is the foundation of network synthesis.
+  </div>
+
+  <!-- ===== SECTION 4: LC, RC, RL IMPEDANCE PROPERTIES ===== -->
+  <h2>4. Properties of Driving-Point Impedances</h2>
+
+  <h3>4.1 LC Impedance (Reactance Function)</h3>
+  <table>
+    <tr><th>Property</th><th>Description</th></tr>
+    <tr><td>Form</td><td>Z<sub>LC</sub>(s) = H &middot; (s<sup>2</sup> + &omega;<sub>z1</sub><sup>2</sup>)(s<sup>2</sup> + &omega;<sub>z2</sub><sup>2</sup>)&hellip; / (s<sup>2</sup> + &omega;<sub>p1</sub><sup>2</sup>)(s<sup>2</sup> + &omega;<sub>p2</sub><sup>2</sup>)&hellip;</td></tr>
+    <tr><td>Poles and zeros</td><td>All on the j&omega; axis, purely imaginary, in conjugate pairs</td></tr>
+    <tr><td>Alternation</td><td>Poles and zeros alternate on the j&omega; axis</td></tr>
+    <tr><td>Slope of reactance</td><td>dX/d&omega; &gt; 0 always (reactance slope is always positive)</td></tr>
+    <tr><td>Highest/lowest power</td><td>Must be a pole or zero at s = 0 and s = &infin;</td></tr>
+    <tr><td>Residues</td><td>Residues at all poles are real and positive</td></tr>
+    <tr><td>Degree difference</td><td>|deg N &minus; deg D| = 1 always</td></tr>
+  </table>
+
+  <h3>4.2 RC Impedance</h3>
+  <table>
+    <tr><th>Property</th><th>Z<sub>RC</sub>(s)</th><th>Y<sub>RC</sub>(s) = 1/Z<sub>RC</sub>(s)</th></tr>
+    <tr><td>Pole/zero locations</td><td>On negative real axis only</td><td>On negative real axis only</td></tr>
+    <tr><td>Alternation</td><td>Poles and zeros alternate on &minus;&sigma; axis</td><td>Poles and zeros alternate</td></tr>
+    <tr><td>Nearest to origin</td><td>Must be a pole (1/sC term at low freq)</td><td>Must be a zero</td></tr>
+    <tr><td>Nearest to &minus;&infin;</td><td>Must be a zero</td><td>Must be a pole</td></tr>
+    <tr><td>Residues</td><td>All residues real and negative</td><td>All residues real and positive</td></tr>
+    <tr><td>DC value vs &infin; value</td><td>Z<sub>RC</sub>(0) &gt; Z<sub>RC</sub>(&infin;)</td><td>Y(0) &lt; Y(&infin;)</td></tr>
+  </table>
+
+  <h3>4.3 RL Impedance</h3>
+  <table>
+    <tr><th>Property</th><th>Z<sub>RL</sub>(s)</th><th>Y<sub>RL</sub>(s) = 1/Z<sub>RL</sub>(s)</th></tr>
+    <tr><td>Pole/zero locations</td><td>On negative real axis only</td><td>On negative real axis only</td></tr>
+    <tr><td>Nearest to origin</td><td>Must be a zero (sL term at low freq)</td><td>Must be a pole</td></tr>
+    <tr><td>Nearest to &minus;&infin;</td><td>Must be a pole</td><td>Must be a zero</td></tr>
+    <tr><td>Residues</td><td>All residues real and positive</td><td>All residues real and negative</td></tr>
+    <tr><td>DC value vs &infin; value</td><td>Z<sub>RL</sub>(0) &lt; Z<sub>RL</sub>(&infin;)</td><td>Y(0) &gt; Y(&infin;)</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Quick Memory Trick (ESE):</strong> Z<sub>RC</sub>(s) behaves like Z<sub>RL</sub>(1/s). Also, Y<sub>RC</sub>(s) has the same properties as Z<sub>RL</sub>(s) &mdash; both have positive residues and the nearest singularity to the origin is a pole.
+  </div>
+
+  <!-- ===== SECTION 5: FOSTER AND CAUER FORMS ===== -->
+  <h2>5. Network Synthesis: Foster and Cauer Forms</h2>
+
+  <h3>5.1 Foster Form I (Partial Fraction Expansion of Z(s))</h3>
+  <p>Expand Z(s) into partial fractions:</p>
+  <pre><code>Z(s) = K<sub>&infin;</sub> &middot; s + K<sub>0</sub>/s + &sum; 2K<sub>i</sub>s/(s&sup2; + &omega;<sub>i</sub>&sup2;)
+
+For LC network:
+&bull; K<sub>&infin;</sub> &middot; s  &rarr;  Inductor L = K<sub>&infin;</sub> in series
+&bull; K<sub>0</sub>/s   &rarr;  Capacitor C = 1/K<sub>0</sub> in series
+&bull; 2K<sub>i</sub>s/(s&sup2; + &omega;<sub>i</sub>&sup2;)  &rarr;  Parallel LC tank in series
+    L<sub>i</sub> = 2K<sub>i</sub>,  C<sub>i</sub> = 1/(2K<sub>i</sub>&omega;<sub>i</sub>&sup2;)</code></pre>
+
+  <p>The Foster I form is a <strong>series connection of impedance blocks</strong> obtained from each partial fraction term.</p>
+
+  <h3>5.2 Foster Form II (Partial Fraction Expansion of Y(s))</h3>
+  <p>Expand Y(s) = 1/Z(s) into partial fractions:</p>
+  <pre><code>Y(s) = K<sub>&infin;</sub>&prime; &middot; s + K<sub>0</sub>&prime;/s + &sum; 2K<sub>i</sub>&prime;s/(s&sup2; + &omega;<sub>i</sub>&sup2;)
+
+For LC network:
+&bull; K<sub>&infin;</sub>&prime; &middot; s  &rarr;  Capacitor C = K<sub>&infin;</sub>&prime; in parallel
+&bull; K<sub>0</sub>&prime;/s   &rarr;  Inductor L = 1/K<sub>0</sub>&prime; in parallel
+&bull; Each resonant term  &rarr;  Series LC in parallel path</code></pre>
+
+  <p>The Foster II form is a <strong>parallel connection of admittance blocks</strong>.</p>
+
+  <h3>5.3 Cauer Form I (Continued Fraction &mdash; Remove Poles at s = &infin;)</h3>
+  <p>Repeatedly divide numerator by denominator (highest powers first) to extract the element at s = &infin;. This yields a <strong>ladder network</strong>.</p>
+  <pre><code>Z(s) = s&middot;L<sub>1</sub> + 1/(s&middot;C<sub>2</sub> + 1/(s&middot;L<sub>3</sub> + ...))
+
+Procedure:
+1. Divide N(s) by D(s) &rarr; quotient = sL<sub>1</sub>, remainder R<sub>1</sub>(s)
+2. Divide D(s) by R<sub>1</sub>(s) &rarr; quotient = sC<sub>2</sub>, remainder R<sub>2</sub>(s)
+3. Continue until remainder = 0</code></pre>
+
+  <h3>5.4 Cauer Form II (Continued Fraction &mdash; Remove Poles at s = 0)</h3>
+  <p>Same procedure but arrange polynomials in <strong>ascending powers of s</strong> and divide lowest powers first.</p>
+  <pre><code>Z(s) = 1/(s&middot;C<sub>1</sub>) + 1/(1/(s&middot;L<sub>2</sub>) + ...)
+
+Procedure:
+1. Arrange N(s) and D(s) in ascending powers of s
+2. Divide to extract pole at s = 0 first
+3. Continue the continued fraction expansion</code></pre>
+
+  <div class="note">
+    <strong>Summary of Synthesis Forms:</strong><br>
+    Foster I &rarr; Partial fractions of Z(s), series connection<br>
+    Foster II &rarr; Partial fractions of Y(s), parallel connection<br>
+    Cauer I &rarr; Continued fraction (highest power first), ladder from &infin;<br>
+    Cauer II &rarr; Continued fraction (lowest power first), ladder from 0
+  </div>
+
+  <!-- ===== SECTION 6: WORKED SYNTHESIS EXAMPLE ===== -->
+  <h2>6. Worked Example: Synthesize an LC Impedance</h2>
+
+  <div class="example">
+    <strong>Problem:</strong> Synthesize Z(s) = (s<sup>2</sup> + 1)(s<sup>2</sup> + 9) / [s(s<sup>2</sup> + 4)] using Foster I, Foster II, Cauer I, and Cauer II forms.
+
+    <h3>Step 0: Verify PR and LC properties</h3>
+    <p>Poles at s = 0, s = &plusmn;j2; Zeros at s = &plusmn;j1, s = &plusmn;j3. All on j&omega; axis, alternating: 0, &plusmn;j1, &plusmn;j2, &plusmn;j3. Degree of numerator = 4, denominator = 3, difference = 1. Valid LC function.</p>
+
+    <h3>Foster Form I (Partial fractions of Z(s))</h3>
+    <pre><code>Z(s) = (s&sup4; + 10s&sup2; + 9) / (s&sup3; + 4s)
+
+Since deg N = deg D + 1, first extract the s&middot;L<sub>&infin;</sub> term:
+Divide: s&sup4; + 10s&sup2; + 9 by s&sup3; + 4s
+  s&sup4; + 10s&sup2; + 9 = s &middot; (s&sup3; + 4s) + 6s&sup2; + 9
+
+So Z(s) = s + (6s&sup2; + 9)/(s&sup3; + 4s)
+        = s + (6s&sup2; + 9)/[s(s&sup2; + 4)]
+
+Partial fraction of remainder:
+(6s&sup2; + 9)/[s(s&sup2; + 4)] = A/s + Bs/(s&sup2; + 4)
+
+A = [s &middot; (6s&sup2; + 9)/(s(s&sup2; + 4))]<sub>s=0</sub> = 9/4
+Bs = [(s&sup2;+4) &middot; (6s&sup2;+9)/(s(s&sup2;+4))]<sub>s&sup2;=&minus;4</sub>
+   = (6(&minus;4)+9)/(&plusmn;j2) &rarr; using 2Ks/(s&sup2;+&omega;&sup2;) form:
+   2K = [(s&sup2;+4)&middot;(6s&sup2;+9)/(s(s&sup2;+4))]&middot;(s/1)<sub>s&sup2;=&minus;4</sub>
+   At s&sup2; = &minus;4: (6(&minus;4)+9)/1 &times; s/s = (&minus;15)/(&minus;4) ...
+
+Let me use residue at s&sup2; = &minus;4 directly:
+K<sub>1</sub> = [(s&sup2;+4) &middot; (6s&sup2;+9)/(s(s&sup2;+4))]<sub>s&sup2;=&minus;4</sub>
+     = (6(&minus;4) + 9)/(&minus;4) ...
+
+Better approach:
+(6s&sup2; + 9)/[s(s&sup2; + 4)] = (9/4)/s + (15/4)s/(s&sup2; + 4)
+
+Check: (9/4)(s&sup2;+4)/[s(s&sup2;+4)] + (15/4)s&sup2;/[s(s&sup2;+4)]
+     = [(9/4)s&sup2; + 9 + (15/4)s&sup2;] / [s(s&sup2;+4)]
+     = [(24/4)s&sup2; + 9] / [s(s&sup2;+4)]
+     = [6s&sup2; + 9] / [s(s&sup2;+4)]  ✓
+
+Z(s) = s + (9/4)/s + (15/4)s/(s&sup2; + 4)
+
+Elements:
+&bull; sL<sub>&infin;</sub> = s     &rarr;  L<sub>&infin;</sub> = 1 H (series inductor)
+&bull; K<sub>0</sub>/s = (9/4)/s  &rarr;  C<sub>0</sub> = 4/9 F (series capacitor)
+&bull; 2Ks/(s&sup2;+4): L<sub>1</sub> = 15/4 H, C<sub>1</sub> = 1/(15/4 &times; 4) = 1/15 F
+  (parallel LC with &omega;&sup2; = 4)</code></pre>
+
+    <h3>Foster Form II (Partial fractions of Y(s))</h3>
+    <pre><code>Y(s) = s(s&sup2; + 4) / [(s&sup2; + 1)(s&sup2; + 9)]
+
+Poles at s = &plusmn;j1, s = &plusmn;j3 (no pole at 0 or &infin;)
+
+Y(s) = K<sub>1</sub>s/(s&sup2; + 1) + K<sub>2</sub>s/(s&sup2; + 9)
+
+K<sub>1</sub> = [(s&sup2;+1) &middot; Y(s)/s]<sub>s&sup2;=&minus;1</sub>
+     = (&minus;1+4)/[(&minus;1+9)] = 3/8
+
+K<sub>2</sub> = [(s&sup2;+9) &middot; Y(s)/s]<sub>s&sup2;=&minus;9</sub>
+     = (&minus;9+4)/[(&minus;9+1)] = (&minus;5)/(&minus;8) = 5/8
+
+Y(s) = (3/8)s/(s&sup2;+1) + (5/8)s/(s&sup2;+9)
+
+Elements (each term = series LC in parallel):
+&bull; Branch 1: C<sub>1</sub> = 3/8 F, L<sub>1</sub> = 1/((3/8)&times;1) = 8/3 H
+&bull; Branch 2: C<sub>2</sub> = 5/8 F, L<sub>2</sub> = 1/((5/8)&times;9) = 8/45 H</code></pre>
+
+    <h3>Cauer Form I (Continued fraction, descending powers)</h3>
+    <pre><code>Z(s) = (s&sup4; + 10s&sup2; + 9) / (s&sup3; + 4s)
+
+Step 1: s&sup4;/s&sup3; = s  &rarr;  L<sub>1</sub> = 1 H
+  Remainder: (s&sup4;+10s&sup2;+9) &minus; s(s&sup3;+4s) = 6s&sup2; + 9
+
+Step 2: Invert, divide s&sup3;+4s by 6s&sup2;+9
+  s&sup3;/(6s&sup2;) = s/6  &rarr;  C<sub>2</sub> = 1/6 F
+  Remainder: (s&sup3;+4s) &minus; (s/6)(6s&sup2;+9) = 4s &minus; 3s/2 = 5s/2
+
+Step 3: Invert, divide 6s&sup2;+9 by 5s/2
+  6s&sup2;/(5s/2) = 12s/5  &rarr;  L<sub>3</sub> = 12/5 H
+  Remainder: 6s&sup2;+9 &minus; (12s/5)(5s/2) = 6s&sup2;+9 &minus; 6s&sup2; = 9
+
+Step 4: Invert, divide 5s/2 by 9
+  (5s/2)/9 = 5s/18  &rarr;  C<sub>4</sub> = 5/18 F
+  Remainder: 0
+
+Ladder: L<sub>1</sub>=1H (series) &rarr; C<sub>2</sub>=1/6F (shunt) &rarr; L<sub>3</sub>=12/5H (series) &rarr; C<sub>4</sub>=5/18F (shunt)</code></pre>
+
+    <h3>Cauer Form II (Continued fraction, ascending powers)</h3>
+    <pre><code>Arrange in ascending powers:
+N(s) = 9 + 10s&sup2; + s&sup4;
+D(s) = 4s + s&sup3;
+
+Step 1: 9/(4s) = 9/(4s)  &rarr;  element is 1/(9/(4) &middot; 1/s) so C<sub>1</sub> = 4/9 F (series capacitor)
+  Remainder: 9+10s&sup2;+s&sup4; &minus; (9/4s)(4s+s&sup3;) = 9+10s&sup2;+s&sup4; &minus; 9 &minus; 9s&sup2;/4
+           = s&sup2;(10 &minus; 9/4) + s&sup4; = (31/4)s&sup2; + s&sup4;
+
+Step 2: Invert. Divide 4s+s&sup3; by (31/4)s&sup2;+s&sup4;
+  4s/((31/4)s&sup2;) = 16/(31s)  &rarr;  L<sub>2</sub> = 31/16 H (shunt inductor... via 1/Y)
+  Remainder: 4s+s&sup3; &minus; (16/(31s))((31/4)s&sup2;+s&sup4;) = 4s+s&sup3; &minus; 4s &minus; 16s&sup3;/31
+           = s&sup3;(1&minus;16/31) = (15/31)s&sup3;
+
+Step 3: Divide (31/4)s&sup2;+s&sup4; by (15/31)s&sup3;
+  (31/4)s&sup2;/((15/31)s&sup3;) = (31&sup2;)/(4&times;15&times;s) = 961/(60s)
+  &rarr; C<sub>3</sub> = 60/961 F
+  Remainder after check... (process continues)
+
+The Cauer II form yields a ladder starting from a series capacitor.</code></pre>
+  </div>
+
+  <!-- ===== SECTION 7: BRUNE'S METHOD ===== -->
+  <h2>7. Brune's Synthesis Method (Overview)</h2>
+
+  <p>Brune's method handles the synthesis of <strong>general RLC</strong> driving-point impedances that are positive real but not necessarily LC, RC, or RL.</p>
+
+  <h3>7.1 Basic Steps</h3>
+  <ol>
+    <li>Find the minimum of Re[Z(j&omega;)] over all &omega;. Let this minimum be R<sub>min</sub> at &omega; = &omega;<sub>0</sub>.</li>
+    <li>If R<sub>min</sub> &gt; 0: extract a series resistor R<sub>min</sub>. The remainder Z<sub>1</sub>(s) = Z(s) &minus; R<sub>min</sub> has Re[Z<sub>1</sub>(j&omega;<sub>0</sub>)] = 0.</li>
+    <li>Z<sub>1</sub>(s) has a pair of j&omega; axis zeros at &plusmn;j&omega;<sub>0</sub>. Extract the corresponding reactive element to reduce the degree.</li>
+    <li>The extraction may require a <strong>Brune section</strong> involving an ideal transformer (with turns ratio n) and mutually coupled coils.</li>
+    <li>Repeat the process on the reduced impedance until the remainder is a simple resistor.</li>
+  </ol>
+
+  <div class="note">
+    <strong>Key point:</strong> Brune's method guarantees synthesis of any PR function as a lossless two-port terminated in a resistor. The ideal transformers can be eliminated by using Bott-Duffin synthesis, but at the cost of more elements.
+  </div>
+
+  <!-- ===== SECTION 8: SUMMARY TABLE ===== -->
+  <h2>8. Comparison of Synthesis Methods</h2>
+  <table>
+    <tr><th>Method</th><th>Approach</th><th>Network Structure</th><th>Applicable To</th></tr>
+    <tr><td>Foster I</td><td>Partial fractions of Z(s)</td><td>Series connection of parallel branches</td><td>LC, RC, RL</td></tr>
+    <tr><td>Foster II</td><td>Partial fractions of Y(s)</td><td>Parallel connection of series branches</td><td>LC, RC, RL</td></tr>
+    <tr><td>Cauer I</td><td>Continued fraction (descending)</td><td>Ladder (starts from high-freq end)</td><td>LC, RC, RL</td></tr>
+    <tr><td>Cauer II</td><td>Continued fraction (ascending)</td><td>Ladder (starts from low-freq end)</td><td>LC, RC, RL</td></tr>
+    <tr><td>Brune</td><td>Minimum resistance extraction</td><td>Sections with ideal transformers</td><td>General RLC</td></tr>
+  </table>
+
+  <!-- ===== EXAM TIPS ===== -->
+  <h2>9. Important ESE Exam Tips</h2>
+  <div class="important">
+    <ol>
+      <li><strong>Topology formula:</strong> Always remember b = (n&minus;1) + l where l = number of independent loops. Many questions test this directly.</li>
+      <li><strong>Number of possible trees</strong> of a complete graph K<sub>n</sub> = n<sup>n&minus;2</sup> (Cayley's formula). For K<sub>4</sub>, trees = 4<sup>2</sup> = 16.</li>
+      <li><strong>Determinant of AA<sup>T</sup></strong> gives the number of trees (any cofactor of the node-admittance matrix).</li>
+      <li><strong>To identify LC/RC/RL:</strong> Check pole-zero locations, alternation, and residue signs. RC impedance has nearest pole to origin; RL impedance has nearest zero to origin.</li>
+      <li><strong>Quick PR test:</strong> Check (a) all coefficients positive, (b) no missing terms, (c) highest and lowest degree differ by &le;1, (d) perform even-odd test.</li>
+      <li><strong>Foster forms</strong> always give unique element values. Cauer forms may give different ladders depending on whether you use Cauer I or II.</li>
+      <li><strong>For RC synthesis:</strong> In Foster I form, you get series R-C pairs in series plus a lone resistor. In Cauer I, you get R-C ladder with series R and shunt C.</li>
+    </ol>
+  </div>
+
+  <!-- ===== QUIZ ===== -->
+  <h2>10. Practice Quiz</h2>
+  <script type="application/json" id="quiz-data">
+  [
+    {
+      "question": "A connected graph has 6 nodes and 10 branches. How many fundamental tie-sets (independent loops) does it have?",
+      "options": ["4", "5", "6", "10"],
+      "answer": 1,
+      "explanation": "Number of links = b - n + 1 = 10 - 6 + 1 = 5. Each link defines one fundamental tie-set."
+    },
+    {
+      "question": "Which matrix satisfies the orthogonality relation B_f * Q_f^T = 0?",
+      "options": ["Incidence matrix and admittance matrix", "Tie-set matrix and cut-set matrix", "Impedance matrix and admittance matrix", "Incidence matrix and tie-set matrix"],
+      "answer": 1,
+      "explanation": "The fundamental tie-set matrix B_f and fundamental cut-set matrix Q_f satisfy B_f * Q_f^T = 0, which connects KVL (loop) and KCL (cut-set) constraints."
+    },
+    {
+      "question": "For an LC driving-point impedance, which statement is TRUE?",
+      "options": ["Poles and zeros can be on the negative real axis", "Poles and zeros must alternate on the jω axis", "Residues can be negative", "Degree of numerator and denominator must be equal"],
+      "answer": 1,
+      "explanation": "LC impedance is a reactance function with all poles and zeros on the jω axis, strictly alternating. Residues at poles are always real and positive."
+    },
+    {
+      "question": "In Foster Form I synthesis of Z(s), a term K₀/s corresponds to which element?",
+      "options": ["Inductor in series", "Capacitor in series with value C = 1/K₀", "Resistor", "Parallel LC tank"],
+      "answer": 1,
+      "explanation": "The impedance of a capacitor is 1/(sC). Comparing with K₀/s gives C = 1/K₀ Farads, connected in series."
+    },
+    {
+      "question": "Cauer Form I synthesis extracts elements by removing poles at which location first?",
+      "options": ["s = 0", "s = ∞", "s = jω₀", "s = -σ"],
+      "answer": 1,
+      "explanation": "Cauer I performs continued fraction expansion starting with the highest power of s (descending order), effectively removing the pole at s = ∞ first."
+    },
+    {
+      "question": "Which of the following is NOT a necessary condition for a polynomial to be Hurwitz?",
+      "options": ["All coefficients must be positive", "No coefficient can be zero (for degree ≥ 3)", "All roots must lie in the left half-plane", "The polynomial must have only real coefficients"],
+      "answer": 3,
+      "explanation": "Having real coefficients is a general property of the polynomial but not specifically a 'Hurwitz' condition. The Hurwitz conditions are: positive coefficients, no missing terms, and all roots in the open LHP."
+    },
+    {
+      "question": "For an RC driving-point impedance Z_RC(s), which is correct?",
+      "options": ["Z_RC(0) < Z_RC(∞)", "The nearest singularity to the origin is a zero", "Poles and zeros alternate on the negative real axis with the nearest singularity being a pole", "Residues at all poles are positive"],
+      "answer": 2,
+      "explanation": "For Z_RC(s), the singularity nearest to the origin must be a pole (capacitor dominates at DC giving high impedance). Poles and zeros alternate on the negative real axis. Residues are negative (a unique property of RC impedance)."
+    },
+    {
+      "question": "In Brune's synthesis, what is extracted first after finding ω₀ where Re[Z(jω)] is minimum?",
+      "options": ["A shunt capacitor", "A series resistor equal to R_min", "A parallel LC tank", "An ideal transformer"],
+      "answer": 1,
+      "explanation": "Brune's method first extracts a series resistor R_min so that the remainder Z₁(s) = Z(s) - R_min has Re[Z₁(jω₀)] = 0, creating jω-axis zeros for further extraction."
+    }
+  ]
+  </script>
+
+</article>
+</body>
+</html>

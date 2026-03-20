@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roy Choudhury — Linear Integrated Circuits | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .quiz-section { background: #f3e5f5; border-left: 4px solid #8e24aa; padding: 1rem; border-radius: 4px; margin: 1rem 0; }
+    details summary { cursor: pointer; font-weight: 600; margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Roy Choudhury &mdash; Linear Integrated Circuits: Key ICs for ESE</h1>
+  <div class="article-section-tag">Analog Circuits &mdash; ESE Electronics &amp; Telecom</div>
+
+  <!-- ============================================================ -->
+  <h2>1. 555 Timer IC</h2>
+
+  <h3>1.1 Internal Block Diagram</h3>
+  <pre><code>555 Timer consists of:
+  - Two comparators (upper threshold: 2V<sub>CC</sub>/3, lower trigger: V<sub>CC</sub>/3)
+  - SR flip-flop
+  - Discharge transistor (open collector)
+  - Output buffer (push-pull, can source/sink ~200 mA)
+
+Pin Configuration (8-pin DIP):
+  Pin 1: GND           Pin 5: Control voltage
+  Pin 2: Trigger        Pin 6: Threshold
+  Pin 3: Output         Pin 7: Discharge
+  Pin 4: Reset          Pin 8: V<sub>CC</sub> (4.5&ndash;16 V)</code></pre>
+
+  <h3>1.2 Monostable Mode (One-Shot)</h3>
+  <pre><code>         V<sub>CC</sub>
+          │
+        [R<sub>A</sub>]──┬── Pin 7 (Discharge)
+              │
+              C ── Pin 6 (Threshold) &amp; Pin 2 (Trigger via input)
+              │
+             GND
+
+Triggered by negative-going pulse on Pin 2 (below V<sub>CC</sub>/3).
+
+Output pulse width:
+
+  T = 1.1 R<sub>A</sub> C
+
+The capacitor charges through R<sub>A</sub> until it reaches 2V<sub>CC</sub>/3,
+then the discharge transistor activates and resets the output.
+
+Output: HIGH for duration T, then returns to LOW.</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Design a monostable with T = 5 ms. Choose C = 0.1 &mu;F.<br>
+    R<sub>A</sub> = T / (1.1 C) = 5 &times; 10<sup>&minus;3</sup> / (1.1 &times; 0.1 &times; 10<sup>&minus;6</sup>) = 45.45 k&Omega;<br>
+    Use standard value: R<sub>A</sub> = 47 k&Omega;<br>
+    Actual T = 1.1 &times; 47 &times; 10<sup>3</sup> &times; 0.1 &times; 10<sup>&minus;6</sup> = 5.17 ms
+  </div>
+
+  <h3>1.3 Astable Mode (Free-Running Oscillator)</h3>
+  <pre><code>         V<sub>CC</sub>
+          │
+        [R<sub>A</sub>]──┬── Pin 7 (Discharge)
+              │
+            [R<sub>B</sub>]──┬── Pin 6 (Threshold) = Pin 2 (Trigger)
+                  │
+                  C
+                  │
+                 GND
+
+Capacitor charges through (R<sub>A</sub> + R<sub>B</sub>) and discharges through R<sub>B</sub>.
+
+Frequency:
+  f = 1.44 / ((R<sub>A</sub> + 2R<sub>B</sub>) C)
+
+Duty cycle:
+  D = (R<sub>A</sub> + R<sub>B</sub>) / (R<sub>A</sub> + 2R<sub>B</sub>)    (always &gt; 50%)
+
+T<sub>HIGH</sub> = 0.693 (R<sub>A</sub> + R<sub>B</sub>) C
+T<sub>LOW</sub>  = 0.693 R<sub>B</sub> C
+Period: T = T<sub>HIGH</sub> + T<sub>LOW</sub> = 0.693 (R<sub>A</sub> + 2R<sub>B</sub>) C</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Design a 1 kHz astable with ~60% duty cycle. Choose C = 0.1 &mu;F.<br>
+    T = 1 ms, D = 0.6 &rarr; T<sub>HIGH</sub> = 0.6 ms, T<sub>LOW</sub> = 0.4 ms<br>
+    R<sub>B</sub> = T<sub>LOW</sub>/(0.693 C) = 0.4 &times; 10<sup>&minus;3</sup>/(0.693 &times; 10<sup>&minus;7</sup>) = 5.77 k&Omega; &asymp; 5.6 k&Omega;<br>
+    R<sub>A</sub> = T<sub>HIGH</sub>/(0.693 C) &minus; R<sub>B</sub> = 5.77 &minus; 5.77 = 0 (not practical!)<br>
+    Revise: Use R<sub>A</sub> = 2.7 k&Omega;, R<sub>B</sub> = 5.6 k&Omega;, C = 0.1 &mu;F<br>
+    f = 1.44/((2.7k + 11.2k) &times; 0.1&mu;) = 1.44/(1.39 &times; 10<sup>&minus;3</sup>) = 1036 Hz<br>
+    D = (2.7 + 5.6)/(2.7 + 11.2) = 59.7%
+  </div>
+
+  <div class="note">
+    <strong>50% Duty Cycle Trick:</strong> Connect the discharge pin directly to R<sub>A</sub>/R<sub>B</sub> junction and add a diode across R<sub>B</sub>. The diode bypasses R<sub>B</sub> during charging, so charge path = R<sub>A</sub>, discharge path = R<sub>B</sub>. Set R<sub>A</sub> = R<sub>B</sub> for 50% duty cycle.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>2. PLL 565 IC</h2>
+
+  <h3>2.1 PLL Block Diagram</h3>
+  <pre><code>Input ──┬── Phase Detector ── Loop Filter ── VCO ──┬── Output
+        │         (PD)           (LPF)       │       │
+        └─────────────────────────────────────┘       │
+                                                      │
+                                              Demodulated output</code></pre>
+
+  <h3>2.2 Key Parameters of NE565</h3>
+  <pre><code>Free-running frequency: f<sub>0</sub> = 0.3 / (R<sub>1</sub> C<sub>1</sub>)
+  where R<sub>1</sub>: 2&ndash;20 k&Omega;, C<sub>1</sub>: external timing capacitor
+
+Lock range (frequency range over which PLL maintains lock):
+  &Delta;f<sub>L</sub> = &plusmn; 8 f<sub>0</sub> / V<sub>CC</sub>   (approximate, in Hz)
+
+Capture range (frequency range where PLL can acquire lock):
+  &Delta;f<sub>C</sub> = &plusmn; &radic;(&Delta;f<sub>L</sub> / (2&pi; &tau;<sub>LPF</sub>))
+  where &tau;<sub>LPF</sub> = R<sub>2</sub> C<sub>2</sub> (loop filter time constant)
+
+Always: &Delta;f<sub>C</sub> &le; &Delta;f<sub>L</sub> (capture range &le; lock range)</code></pre>
+
+  <table>
+    <tr><th>Parameter</th><th>Expression</th><th>Typical Range</th></tr>
+    <tr><td>Free-running freq f<sub>0</sub></td><td>0.3/(R<sub>1</sub>C<sub>1</sub>)</td><td>0.001 Hz to 500 kHz</td></tr>
+    <tr><td>Lock range &Delta;f<sub>L</sub></td><td>&plusmn;8f<sub>0</sub>/V<sub>CC</sub></td><td>&plusmn;(10&ndash;60)% of f<sub>0</sub></td></tr>
+    <tr><td>Capture range &Delta;f<sub>C</sub></td><td>&le; &Delta;f<sub>L</sub></td><td>&plusmn;(5&ndash;30)% of f<sub>0</sub></td></tr>
+    <tr><td>Supply voltage</td><td>&mdash;</td><td>&plusmn;6 to &plusmn;12 V</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> Design PLL with f<sub>0</sub> = 10 kHz using NE565. Choose R<sub>1</sub> = 10 k&Omega;.<br>
+    C<sub>1</sub> = 0.3/(R<sub>1</sub> f<sub>0</sub>) = 0.3/(10<sup>4</sup> &times; 10<sup>4</sup>) = 3 nF<br>
+    At V<sub>CC</sub> = &plusmn;6 V (total 12 V): &Delta;f<sub>L</sub> = &plusmn;8 &times; 10k/12 = &plusmn;6.67 kHz<br>
+    For &Delta;f<sub>C</sub> = &plusmn;2 kHz: &tau; = &Delta;f<sub>L</sub>/(2&pi; &Delta;f<sub>C</sub><sup>2</sup>) = 6670/(2&pi; &times; 4 &times; 10<sup>6</sup>) = 265 &mu;s<br>
+    Choose R<sub>2</sub> = 10 k&Omega;, C<sub>2</sub> = 27 nF
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>3. Analog Multiplier Applications</h2>
+
+  <pre><code>Analog multiplier output: V<sub>out</sub> = K V<sub>X</sub> V<sub>Y</sub>
+  where K = scale factor (typically 0.1 V<sup>&minus;1</sup> for AD633)
+
+Applications:
+  1. Frequency doubler: V<sub>X</sub> = V<sub>Y</sub> = V<sub>m</sub>sin(&omega;t)
+     V<sub>out</sub> = K V<sub>m</sub><sup>2</sup> sin<sup>2</sup>(&omega;t) = KV<sub>m</sub><sup>2</sup>/2 (1 &minus; cos(2&omega;t))
+
+  2. AM modulator: V<sub>X</sub> = carrier, V<sub>Y</sub> = (1 + m&middot;signal)
+     V<sub>out</sub> = AM signal
+
+  3. Phase detector: V<sub>X</sub> = sin(&omega;t), V<sub>Y</sub> = sin(&omega;t + &phi;)
+     DC component of output &prop; cos(&phi;)
+
+  4. Divider: Use in feedback: V<sub>out</sub> = V<sub>Z</sub>/(K V<sub>X</sub>)
+
+  5. Square rooter: Connect output to both inputs
+     V<sub>out</sub><sup>2</sup> K = V<sub>in</sub> &rarr; V<sub>out</sub> = &radic;(V<sub>in</sub>/K)</code></pre>
+
+  <!-- ============================================================ -->
+  <h2>4. Voltage Regulators: 78xx/79xx/LM317</h2>
+
+  <h3>4.1 Fixed Regulators</h3>
+  <table>
+    <tr><th>IC</th><th>Output</th><th>Type</th><th>I<sub>max</sub></th><th>Dropout</th></tr>
+    <tr><td>7805</td><td>+5 V</td><td>Positive</td><td>1 A</td><td>~2 V</td></tr>
+    <tr><td>7812</td><td>+12 V</td><td>Positive</td><td>1 A</td><td>~2 V</td></tr>
+    <tr><td>7905</td><td>&minus;5 V</td><td>Negative</td><td>1 A</td><td>~2 V</td></tr>
+    <tr><td>7912</td><td>&minus;12 V</td><td>Negative</td><td>1 A</td><td>~2 V</td></tr>
+  </table>
+
+  <pre><code>78xx connection:
+  V<sub>in</sub> (Pin 1) ── [78xx] ── V<sub>out</sub> (Pin 3)
+                     │
+                   GND (Pin 2)
+
+Requirements:
+  V<sub>in</sub> &ge; V<sub>out</sub> + V<sub>dropout</sub>  (e.g., V<sub>in</sub> &ge; 7 V for 7805)
+  Decoupling: C<sub>in</sub> = 0.33 &mu;F, C<sub>out</sub> = 0.1 &mu;F</code></pre>
+
+  <h3>4.2 LM317 Adjustable Regulator</h3>
+  <pre><code>V<sub>in</sub> ── [LM317] ── V<sub>out</sub>
+            │
+          [R<sub>1</sub>] (240 &Omega; standard)
+            │
+            ├── ADJ pin
+            │
+          [R<sub>2</sub>]
+            │
+           GND
+
+V<sub>out</sub> = V<sub>ref</sub> (1 + R<sub>2</sub>/R<sub>1</sub>) + I<sub>ADJ</sub> R<sub>2</sub>
+
+where V<sub>ref</sub> = 1.25 V (internal reference)
+      I<sub>ADJ</sub> &asymp; 50 &mu;A (negligible for most designs)
+
+Simplified: V<sub>out</sub> &asymp; 1.25 (1 + R<sub>2</sub>/R<sub>1</sub>)
+
+Range: 1.25 V to 37 V, up to 1.5 A</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Design LM317 circuit for V<sub>out</sub> = 9 V.<br>
+    R<sub>1</sub> = 240 &Omega; (standard)<br>
+    R<sub>2</sub> = R<sub>1</sub>(V<sub>out</sub>/V<sub>ref</sub> &minus; 1) = 240(9/1.25 &minus; 1) = 240 &times; 6.2 = 1488 &Omega;<br>
+    Use R<sub>2</sub> = 1.5 k&Omega; &rarr; V<sub>out</sub> = 1.25(1 + 1500/240) = 1.25 &times; 7.25 = 9.06 V<br>
+    V<sub>in</sub> &ge; 9 + 3 = 12 V (minimum input with 3 V dropout)
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>5. Active Filter Design</h2>
+
+  <h3>5.1 Butterworth Filter (Maximally Flat)</h3>
+  <pre><code>Magnitude response: |H(j&omega;)| = 1 / &radic;(1 + (&omega;/&omega;<sub>c</sub>)<sup>2n</sup>)
+
+where n = filter order, &omega;<sub>c</sub> = cutoff frequency
+
+Roll-off: &minus;20n dB/decade beyond &omega;<sub>c</sub>
+
+2nd-order Sallen-Key low-pass (unity gain):
+  &omega;<sub>c</sub> = 1 / (R<sub>1</sub>R<sub>2</sub>C<sub>1</sub>C<sub>2</sub>)<sup>0.5</sup>
+  Q = &radic;(R<sub>1</sub>R<sub>2</sub>C<sub>1</sub>C<sub>2</sub>) / (C<sub>2</sub>(R<sub>1</sub>+R<sub>2</sub>))
+
+For Butterworth: Q = 1/&radic;2 = 0.707 (for 2nd order)
+
+With R<sub>1</sub> = R<sub>2</sub> = R: C<sub>1</sub>/C<sub>2</sub> = 2 for Butterworth response</code></pre>
+
+  <h3>5.2 State-Variable Filter</h3>
+  <pre><code>Uses 3 op-amps to provide simultaneous LP, HP, and BP outputs.
+
+         V<sub>in</sub> ──[Summing Amp]── HP ──[Integrator 1]── BP ──[Integrator 2]── LP
+                    │                                                     │
+                    └─────────── Feedback ────────────────────────────────┘
+
+Transfer functions:
+  HP: V<sub>HP</sub>/V<sub>in</sub> = s<sup>2</sup> / (s<sup>2</sup> + s&omega;<sub>0</sub>/Q + &omega;<sub>0</sub><sup>2</sup>)
+  BP: V<sub>BP</sub>/V<sub>in</sub> = s&omega;<sub>0</sub>/Q / (s<sup>2</sup> + s&omega;<sub>0</sub>/Q + &omega;<sub>0</sub><sup>2</sup>)
+  LP: V<sub>LP</sub>/V<sub>in</sub> = &omega;<sub>0</sub><sup>2</sup> / (s<sup>2</sup> + s&omega;<sub>0</sub>/Q + &omega;<sub>0</sub><sup>2</sup>)
+
+  &omega;<sub>0</sub> = 1/RC  (centre frequency, set by integrator R and C)
+  Q = adjustable independently via summing resistors
+
+Advantage: Independent tuning of &omega;<sub>0</sub> and Q.</code></pre>
+
+  <!-- ============================================================ -->
+  <h2>6. DAC/ADC IC Specifications</h2>
+
+  <table>
+    <tr><th>Parameter</th><th>DAC</th><th>ADC</th></tr>
+    <tr><td>Resolution</td><td>n bits &rarr; 2<sup>n</sup> levels</td><td>n bits &rarr; 2<sup>n</sup> levels</td></tr>
+    <tr><td>LSB size</td><td>V<sub>FS</sub> / 2<sup>n</sup></td><td>V<sub>FS</sub> / 2<sup>n</sup></td></tr>
+    <tr><td>Settling time</td><td>Time to reach final value within &frac12; LSB</td><td>&mdash;</td></tr>
+    <tr><td>Conversion time</td><td>&mdash;</td><td>Time for one complete conversion</td></tr>
+    <tr><td>INL</td><td>Max deviation from ideal transfer line</td><td>Same</td></tr>
+    <tr><td>DNL</td><td>Max deviation of step size from 1 LSB</td><td>Same (|DNL| &lt; 1 ensures monotonicity)</td></tr>
+    <tr><td>SNR</td><td>6.02n + 1.76 dB (ideal)</td><td>6.02n + 1.76 dB (ideal)</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>ESE Formula:</strong> For an n-bit ADC/DAC with full-scale voltage V<sub>FS</sub>:<br>
+    Resolution (LSB) = V<sub>FS</sub>/2<sup>n</sup><br>
+    SNR<sub>max</sub> = 6.02n + 1.76 dB<br>
+    For 8-bit: SNR = 49.92 dB, LSB = V<sub>FS</sub>/256<br>
+    For 12-bit: SNR = 74 dB, LSB = V<sub>FS</sub>/4096
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>7. Precision Rectifier Circuits</h2>
+
+  <pre><code>Half-wave precision rectifier (superdiode):
+
+  V<sub>in</sub> ──(&minus;)Op-Amp──[D]──┬── V<sub>out</sub>
+           │                [R<sub>L</sub>]
+         [R<sub>f</sub>]               │
+           │               GND
+           └── from V<sub>out</sub>
+
+For V<sub>in</sub> &gt; 0: Op-amp output goes positive, D conducts
+  V<sub>out</sub> = V<sub>in</sub>  (or &minus;V<sub>in</sub> depending on configuration)
+  Effective diode drop &asymp; 0.7/A<sub>OL</sub> &asymp; 0 V  (microvolts!)
+
+For V<sub>in</sub> &lt; 0: Op-amp output goes negative, D is reverse biased
+  V<sub>out</sub> = 0 V  (op-amp saturates, but output is disconnected)
+
+Full-wave precision rectifier:
+  Use two half-wave stages or a summing configuration.
+  Second stage adds V<sub>in</sub> and 2 &times; |half-wave output| to produce |V<sub>in</sub>|.
+
+Applications:
+  - AC-to-DC conversion for low-level signals (mV range)
+  - Average/RMS measurement circuits
+  - Demodulation of AM signals</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> A precision rectifier processes V<sub>in</sub> = 50 mV<sub>pp</sub> sine wave. With a standard diode rectifier, the 0.7 V drop would completely obscure the signal. The precision rectifier effectively reduces the diode drop to 0.7/10<sup>5</sup> = 7 &mu;V, enabling accurate rectification of millivolt-level signals.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>8. Practice Quiz</h2>
+  <div class="quiz-section">
+    <p><strong>Q1.</strong> A 555 monostable has R<sub>A</sub> = 100 k&Omega; and C = 10 &mu;F. Find the output pulse width.</p>
+    <details><summary>Answer</summary>T = 1.1 R<sub>A</sub> C = 1.1 &times; 100 &times; 10<sup>3</sup> &times; 10 &times; 10<sup>&minus;6</sup> = 1.1 s.</details>
+
+    <p><strong>Q2.</strong> A 555 astable has R<sub>A</sub> = 10 k&Omega;, R<sub>B</sub> = 22 k&Omega;, C = 0.01 &mu;F. Find frequency and duty cycle.</p>
+    <details><summary>Answer</summary>f = 1.44/((10k + 44k) &times; 0.01&mu;) = 1.44/(54k &times; 10<sup>&minus;8</sup>) = 1.44/5.4&times;10<sup>&minus;4</sup> = 2667 Hz. D = (10+22)/(10+44) = 32/54 = 59.3%.</details>
+
+    <p><strong>Q3.</strong> In a PLL, what is the difference between lock range and capture range?</p>
+    <details><summary>Answer</summary>Lock range: frequency range over which PLL maintains lock once acquired (wider). Capture range: frequency range within which PLL can initially acquire lock (narrower). Always &Delta;f<sub>C</sub> &le; &Delta;f<sub>L</sub>. Capture range depends on loop filter bandwidth.</details>
+
+    <p><strong>Q4.</strong> Design an LM317 circuit for V<sub>out</sub> = 5 V with R<sub>1</sub> = 240 &Omega;.</p>
+    <details><summary>Answer</summary>R<sub>2</sub> = R<sub>1</sub>(V<sub>out</sub>/V<sub>ref</sub> &minus; 1) = 240(5/1.25 &minus; 1) = 240 &times; 3 = 720 &Omega;. Use 750 &Omega; standard value &rarr; V<sub>out</sub> = 1.25(1 + 750/240) = 5.16 V.</details>
+
+    <p><strong>Q5.</strong> What is the roll-off of a 4th-order Butterworth filter?</p>
+    <details><summary>Answer</summary>&minus;80 dB/decade (or &minus;24 dB/octave). Each order contributes &minus;20 dB/decade.</details>
+
+    <p><strong>Q6.</strong> A 10-bit DAC has V<sub>FS</sub> = 10 V. Find the resolution and maximum SNR.</p>
+    <details><summary>Answer</summary>Resolution = 10/2<sup>10</sup> = 10/1024 = 9.77 mV/LSB. SNR = 6.02 &times; 10 + 1.76 = 61.96 dB.</details>
+
+    <p><strong>Q7.</strong> Why is a precision rectifier needed for signals below 1 V?</p>
+    <details><summary>Answer</summary>A standard diode has V<sub>&gamma;</sub> &asymp; 0.7 V, which is comparable to or larger than the signal. The precision rectifier places the diode inside an op-amp feedback loop, reducing the effective threshold to V<sub>&gamma;</sub>/A<sub>OL</sub> (microvolts), enabling accurate rectification of millivolt signals.</details>
+
+    <p><strong>Q8.</strong> What advantage does a state-variable filter have over a Sallen-Key filter?</p>
+    <details><summary>Answer</summary>The state-variable filter provides simultaneous LP, HP, and BP outputs from a single circuit, and allows independent tuning of centre frequency (&omega;<sub>0</sub>) and quality factor (Q). Sallen-Key provides only one output type, and &omega;<sub>0</sub> and Q are interdependent.</details>
+  </div>
+
+</article>
+</body>
+</html>

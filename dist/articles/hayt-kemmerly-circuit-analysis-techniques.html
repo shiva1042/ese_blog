@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circuit Analysis Techniques (Hayt &amp; Kemmerly) | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Circuit Analysis Techniques (Hayt &amp; Kemmerly)</h1>
+  <p class="article-section-tag">Network Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>This article covers the essential circuit analysis techniques from Hayt &amp; Kemmerly's "Engineering Circuit Analysis," focusing on transient analysis, sinusoidal steady-state, coupled circuits, and three-phase systems. These topics form the backbone of ESE Network Theory questions.</p>
+
+  <!-- ===== SECTION 1: SOURCE-FREE CIRCUITS ===== -->
+  <h2>1. Source-Free RL and RC Circuits</h2>
+
+  <h3>1.1 Source-Free RL Circuit</h3>
+  <p>An inductor L with initial current I<sub>0</sub> connected to a resistor R. No external source.</p>
+  <pre><code>Governing equation: L(di/dt) + Ri = 0
+Solution: i(t) = I<sub>0</sub> &middot; e<sup>&minus;t/&tau;</sup>    for t &ge; 0
+
+Time constant: &tau; = L/R  (seconds)
+
+Energy stored initially: W<sub>0</sub> = &frac12;LI<sub>0</sub><sup>2</sup>
+Energy dissipated in R: W<sub>R</sub>(t) = &frac12;LI<sub>0</sub><sup>2</sup>(1 &minus; e<sup>&minus;2t/&tau;</sup>)</code></pre>
+
+  <h3>1.2 Source-Free RC Circuit</h3>
+  <p>A capacitor C with initial voltage V<sub>0</sub> connected to a resistor R.</p>
+  <pre><code>Governing equation: RC(dv/dt) + v = 0
+Solution: v(t) = V<sub>0</sub> &middot; e<sup>&minus;t/&tau;</sup>    for t &ge; 0
+
+Time constant: &tau; = RC  (seconds)
+
+Energy stored initially: W<sub>0</sub> = &frac12;CV<sub>0</sub><sup>2</sup></code></pre>
+
+  <div class="note">
+    <strong>Key fact:</strong> After 5 time constants (5&tau;), the response decays to less than 1% of its initial value (e<sup>&minus;5</sup> &asymp; 0.0067). For practical purposes, the transient is considered to have died out.
+  </div>
+
+  <h3>1.3 Source-Free Series RLC Circuit</h3>
+  <pre><code>Governing equation: L(d&sup2;i/dt&sup2;) + R(di/dt) + i/C = 0
+
+Characteristic equation: s&sup2; + (R/L)s + 1/(LC) = 0
+
+Define: &alpha; = R/(2L)  (neper frequency / damping coefficient)
+        &omega;<sub>0</sub> = 1/&radic;(LC)  (undamped natural frequency)
+
+Roots: s<sub>1,2</sub> = &minus;&alpha; &plusmn; &radic;(&alpha;&sup2; &minus; &omega;<sub>0</sub>&sup2;)</code></pre>
+
+  <table>
+    <tr><th>Condition</th><th>Type</th><th>Response Form</th></tr>
+    <tr><td>&alpha; &gt; &omega;<sub>0</sub></td><td>Overdamped</td><td>i(t) = A<sub>1</sub>e<sup>s<sub>1</sub>t</sup> + A<sub>2</sub>e<sup>s<sub>2</sub>t</sup></td></tr>
+    <tr><td>&alpha; = &omega;<sub>0</sub></td><td>Critically damped</td><td>i(t) = (A<sub>1</sub> + A<sub>2</sub>t)e<sup>&minus;&alpha;t</sup></td></tr>
+    <tr><td>&alpha; &lt; &omega;<sub>0</sub></td><td>Underdamped</td><td>i(t) = e<sup>&minus;&alpha;t</sup>(A<sub>1</sub>cos&omega;<sub>d</sub>t + A<sub>2</sub>sin&omega;<sub>d</sub>t)</td></tr>
+  </table>
+  <p>where &omega;<sub>d</sub> = &radic;(&omega;<sub>0</sub><sup>2</sup> &minus; &alpha;<sup>2</sup>) is the damped natural frequency.</p>
+
+  <div class="example">
+    <strong>Worked Example 1:</strong> A series RLC circuit has R = 4 &Omega;, L = 1 H, C = 1/4 F. The capacitor is initially charged to 10 V, and i(0) = 0. Find i(t) for t &gt; 0.<br><br>
+    <strong>Solution:</strong><br>
+    &alpha; = R/(2L) = 4/2 = 2 Np/s<br>
+    &omega;<sub>0</sub> = 1/&radic;(LC) = 1/&radic;(1 &times; 0.25) = 2 rad/s<br>
+    Since &alpha; = &omega;<sub>0</sub> = 2, this is <strong>critically damped</strong>.<br>
+    <pre><code>i(t) = (A<sub>1</sub> + A<sub>2</sub>t)e<sup>&minus;2t</sup>
+
+Initial conditions: i(0) = 0  &rarr;  A<sub>1</sub> = 0
+di/dt at t=0: from KVL, L(di/dt)|<sub>t=0</sub> + Ri(0) + V<sub>0</sub> = 0
+  (di/dt)|<sub>t=0</sub> = &minus;V<sub>0</sub>/L = &minus;10/1 = &minus;10 A/s
+
+Wait &mdash; current flows to discharge capacitor:
+Actually: L(di/dt) + Ri + v<sub>C</sub> = 0, v<sub>C</sub>(0) = 10V
+(di/dt)|<sub>t=0</sub> = &minus;[Ri(0) + v<sub>C</sub>(0)]/L = &minus;[0 + 10]/1 = &minus;10
+
+With i(t) = A<sub>2</sub>t &middot; e<sup>&minus;2t</sup>:
+di/dt = A<sub>2</sub>(1 &minus; 2t)e<sup>&minus;2t</sup>
+At t=0: A<sub>2</sub> = &minus;10
+
+i(t) = &minus;10t &middot; e<sup>&minus;2t</sup> A    for t &ge; 0</code></pre>
+  </div>
+
+  <!-- ===== SECTION 2: FORCED AND COMPLETE RESPONSE ===== -->
+  <h2>2. Forced Response and Complete Response</h2>
+
+  <h3>2.1 General Approach</h3>
+  <pre><code>Complete response = Natural response + Forced response
+                  = Transient response + Steady-state response
+
+For a first-order circuit with DC source:
+v(t) = v(&infin;) + [v(0<sup>+</sup>) &minus; v(&infin;)] &middot; e<sup>&minus;t/&tau;</sup>
+
+where:
+  v(0<sup>+</sup>) = initial value (just after switching)
+  v(&infin;) = final steady-state value
+  &tau; = R<sub>Th</sub> &middot; C  (for RC) or L/R<sub>Th</sub>  (for RL)</code></pre>
+
+  <div class="important">
+    <strong>Shortcut for ESE:</strong> For any first-order circuit with a DC source, use the formula: x(t) = x<sub>final</sub> + (x<sub>initial</sub> &minus; x<sub>final</sub>)e<sup>&minus;t/&tau;</sup>. Find R<sub>Th</sub> by looking into the terminals of L or C with independent sources killed.
+  </div>
+
+  <div class="example">
+    <strong>Worked Example 2:</strong> In a circuit, a 12 V source is switched into a series RC circuit with R = 3 k&Omega; and C = 2 &mu;F. The capacitor has initial voltage 4 V. Find v<sub>C</sub>(t).<br><br>
+    <strong>Solution:</strong><br>
+    v<sub>C</sub>(0<sup>+</sup>) = 4 V (capacitor voltage cannot change instantaneously)<br>
+    v<sub>C</sub>(&infin;) = 12 V (capacitor fully charges to source voltage)<br>
+    &tau; = RC = 3 &times; 10<sup>3</sup> &times; 2 &times; 10<sup>&minus;6</sup> = 6 ms<br><br>
+    v<sub>C</sub>(t) = 12 + (4 &minus; 12)e<sup>&minus;t/0.006</sup> = 12 &minus; 8e<sup>&minus;t/6ms</sup> V
+  </div>
+
+  <!-- ===== SECTION 3: SINUSOIDAL STEADY STATE ===== -->
+  <h2>3. Sinusoidal Steady-State Analysis</h2>
+
+  <h3>3.1 Phasor Representation</h3>
+  <pre><code>Time domain:  v(t) = V<sub>m</sub> cos(&omega;t + &phi;)
+Phasor:       V = V<sub>m</sub>&ang;&phi;   or   V = V<sub>m</sub>e<sup>j&phi;</sup>
+
+Element impedances in phasor domain:
+  Resistor:   Z<sub>R</sub> = R
+  Inductor:   Z<sub>L</sub> = j&omega;L
+  Capacitor:  Z<sub>C</sub> = 1/(j&omega;C) = &minus;j/(&omega;C)</code></pre>
+
+  <h3>3.2 Impedance and Admittance</h3>
+  <table>
+    <tr><th>Element</th><th>Impedance Z</th><th>Admittance Y = 1/Z</th><th>Phase of current</th></tr>
+    <tr><td>R</td><td>R</td><td>G = 1/R</td><td>In phase with V</td></tr>
+    <tr><td>L</td><td>j&omega;L</td><td>&minus;j/(&omega;L)</td><td>Lags V by 90&deg;</td></tr>
+    <tr><td>C</td><td>&minus;j/(&omega;C)</td><td>j&omega;C</td><td>Leads V by 90&deg;</td></tr>
+  </table>
+
+  <h3>3.3 Power in AC Circuits</h3>
+  <pre><code>Instantaneous power:  p(t) = v(t) &middot; i(t)
+
+Average (real) power:  P = V<sub>rms</sub>I<sub>rms</sub>cos&phi;  (watts)
+Reactive power:        Q = V<sub>rms</sub>I<sub>rms</sub>sin&phi;  (VAR)
+Apparent power:        S = V<sub>rms</sub>I<sub>rms</sub>  (VA)
+Complex power:         S = P + jQ = V<sub>rms</sub>I<sub>rms</sub><sup>*</sup>
+
+Power factor: pf = cos&phi; = P/S
+  Leading pf &rarr; capacitive load (&phi; &lt; 0)
+  Lagging pf &rarr; inductive load (&phi; &gt; 0)</code></pre>
+
+  <div class="example">
+    <strong>Worked Example 3:</strong> A load draws 5 kW at 0.8 pf lagging from a 230 V, 50 Hz supply. Find the capacitance needed to improve pf to 0.95 lagging.<br><br>
+    <strong>Solution:</strong><br>
+    <pre><code>P = 5000 W, V = 230 V, pf<sub>1</sub> = 0.8, pf<sub>2</sub> = 0.95
+
+&phi;<sub>1</sub> = cos<sup>&minus;1</sup>(0.8) = 36.87&deg;,  tan&phi;<sub>1</sub> = 0.75
+&phi;<sub>2</sub> = cos<sup>&minus;1</sup>(0.95) = 18.19&deg;, tan&phi;<sub>2</sub> = 0.3287
+
+Q<sub>1</sub> = P &middot; tan&phi;<sub>1</sub> = 5000 &times; 0.75 = 3750 VAR
+Q<sub>2</sub> = P &middot; tan&phi;<sub>2</sub> = 5000 &times; 0.3287 = 1643.6 VAR
+
+Q<sub>C</sub> = Q<sub>1</sub> &minus; Q<sub>2</sub> = 3750 &minus; 1643.6 = 2106.4 VAR
+
+C = Q<sub>C</sub> / (&omega;V&sup2;) = 2106.4 / (2&pi; &times; 50 &times; 230&sup2;)
+  = 2106.4 / 16,619,025 &asymp; 126.7 &mu;F</code></pre>
+  </div>
+
+  <!-- ===== SECTION 4: MUTUAL INDUCTANCE ===== -->
+  <h2>4. Mutual Inductance and Coupled Circuits</h2>
+
+  <h3>4.1 Mutual Inductance</h3>
+  <pre><code>Flux linkage: &lambda;<sub>1</sub> = L<sub>1</sub>i<sub>1</sub> + Mi<sub>2</sub>
+              &lambda;<sub>2</sub> = Mi<sub>1</sub> + L<sub>2</sub>i<sub>2</sub>
+
+Voltages: v<sub>1</sub> = L<sub>1</sub>(di<sub>1</sub>/dt) &plusmn; M(di<sub>2</sub>/dt)
+          v<sub>2</sub> = &plusmn;M(di<sub>1</sub>/dt) + L<sub>2</sub>(di<sub>2</sub>/dt)
+
+Coupling coefficient: k = M / &radic;(L<sub>1</sub>L<sub>2</sub>)    where 0 &le; k &le; 1
+Maximum mutual inductance: M<sub>max</sub> = &radic;(L<sub>1</sub>L<sub>2</sub>)  when k = 1</code></pre>
+
+  <h3>4.2 Dot Convention</h3>
+  <p>The dot convention determines the sign of the mutual inductance term:</p>
+  <ul>
+    <li>If both currents <strong>enter</strong> (or both <strong>leave</strong>) dotted terminals &rarr; use <strong>+M</strong></li>
+    <li>If one current enters and the other leaves a dotted terminal &rarr; use <strong>&minus;M</strong></li>
+  </ul>
+
+  <div class="note">
+    <strong>Dot Convention Rule (Hayt):</strong> When the reference current for one coil enters the dotted terminal, the reference polarity of the mutual voltage in the <em>other</em> coil is positive at <em>its</em> dotted terminal.
+  </div>
+
+  <h3>4.3 Energy Stored in Coupled Coils</h3>
+  <pre><code>W = &frac12;L<sub>1</sub>i<sub>1</sub><sup>2</sup> + &frac12;L<sub>2</sub>i<sub>2</sub><sup>2</sup> &plusmn; Mi<sub>1</sub>i<sub>2</sub>
+
+For W &ge; 0 always:  M &le; &radic;(L<sub>1</sub>L<sub>2</sub>)  &rarr;  k &le; 1</code></pre>
+
+  <h3>4.4 Equivalent Circuits for Coupled Coils</h3>
+  <table>
+    <tr><th>Connection</th><th>Series Aiding (dots same side)</th><th>Series Opposing (dots opposite)</th></tr>
+    <tr><td>Total inductance</td><td>L<sub>eq</sub> = L<sub>1</sub> + L<sub>2</sub> + 2M</td><td>L<sub>eq</sub> = L<sub>1</sub> + L<sub>2</sub> &minus; 2M</td></tr>
+  </table>
+  <pre><code>M can be found experimentally:
+M = (L<sub>aiding</sub> &minus; L<sub>opposing</sub>) / 4</code></pre>
+
+  <div class="example">
+    <strong>Worked Example 4:</strong> Two coils with L<sub>1</sub> = 0.5 H and L<sub>2</sub> = 2 H have k = 0.6. When connected in series aiding, find L<sub>eq</sub>.<br><br>
+    <strong>Solution:</strong><br>
+    M = k&radic;(L<sub>1</sub>L<sub>2</sub>) = 0.6 &times; &radic;(0.5 &times; 2) = 0.6 &times; 1 = 0.6 H<br>
+    L<sub>eq</sub> = L<sub>1</sub> + L<sub>2</sub> + 2M = 0.5 + 2 + 1.2 = <strong>3.7 H</strong>
+  </div>
+
+  <!-- ===== SECTION 5: IDEAL TRANSFORMER ===== -->
+  <h2>5. Ideal Transformer</h2>
+  <pre><code>Turns ratio: n = N<sub>2</sub>/N<sub>1</sub>
+
+V<sub>2</sub>/V<sub>1</sub> = n    (voltage transformation)
+I<sub>2</sub>/I<sub>1</sub> = 1/n  (current transformation)
+
+Impedance reflection: Z<sub>in</sub> = V<sub>1</sub>/I<sub>1</sub> = Z<sub>L</sub>/n&sup2;
+
+Power: P<sub>1</sub> = P<sub>2</sub>  (lossless, no energy storage)</code></pre>
+
+  <div class="important">
+    <strong>ESE Trap:</strong> An ideal transformer has k = 1 AND L<sub>1</sub>, L<sub>2</sub> &rarr; &infin; with L<sub>2</sub>/L<sub>1</sub> = n<sup>2</sup>. A perfectly coupled transformer (k = 1) is NOT the same as an ideal transformer unless the inductances are also infinite.
+  </div>
+
+  <!-- ===== SECTION 6: THREE-PHASE CIRCUITS ===== -->
+  <h2>6. Three-Phase Circuits</h2>
+
+  <h3>6.1 Y and &Delta; Connections</h3>
+  <table>
+    <tr><th>Property</th><th>Star (Y)</th><th>Delta (&Delta;)</th></tr>
+    <tr><td>Line voltage V<sub>L</sub></td><td>V<sub>L</sub> = &radic;3 &times; V<sub>ph</sub></td><td>V<sub>L</sub> = V<sub>ph</sub></td></tr>
+    <tr><td>Line current I<sub>L</sub></td><td>I<sub>L</sub> = I<sub>ph</sub></td><td>I<sub>L</sub> = &radic;3 &times; I<sub>ph</sub></td></tr>
+    <tr><td>Neutral wire</td><td>Available</td><td>Not available</td></tr>
+    <tr><td>Phase angle (V<sub>L</sub> leads V<sub>ph</sub>)</td><td>30&deg;</td><td>N/A (same)</td></tr>
+  </table>
+
+  <h3>6.2 Y-&Delta; Conversion</h3>
+  <pre><code>&Delta; to Y conversion:
+  Z<sub>1</sub> = Z<sub>ab</sub>Z<sub>ca</sub> / (Z<sub>ab</sub> + Z<sub>bc</sub> + Z<sub>ca</sub>)
+  Z<sub>2</sub> = Z<sub>ab</sub>Z<sub>bc</sub> / (Z<sub>ab</sub> + Z<sub>bc</sub> + Z<sub>ca</sub>)
+  Z<sub>3</sub> = Z<sub>bc</sub>Z<sub>ca</sub> / (Z<sub>ab</sub> + Z<sub>bc</sub> + Z<sub>ca</sub>)
+
+For balanced loads: Z<sub>Y</sub> = Z<sub>&Delta;</sub>/3
+
+Y to &Delta; conversion:
+  Z<sub>ab</sub> = (Z<sub>1</sub>Z<sub>2</sub> + Z<sub>2</sub>Z<sub>3</sub> + Z<sub>3</sub>Z<sub>1</sub>) / Z<sub>3</sub>
+  (and cyclic permutations)</code></pre>
+
+  <h3>6.3 Power in Three-Phase Systems</h3>
+  <pre><code>Balanced three-phase power (both Y and &Delta;):
+  P<sub>3&phi;</sub> = &radic;3 &middot; V<sub>L</sub> &middot; I<sub>L</sub> &middot; cos&phi;
+  Q<sub>3&phi;</sub> = &radic;3 &middot; V<sub>L</sub> &middot; I<sub>L</sub> &middot; sin&phi;
+  S<sub>3&phi;</sub> = &radic;3 &middot; V<sub>L</sub> &middot; I<sub>L</sub></code></pre>
+
+  <h3>6.4 Two-Wattmeter Method</h3>
+  <p>For measuring power in any three-phase system (balanced or unbalanced, 3-wire):</p>
+  <pre><code>W<sub>1</sub> = V<sub>L</sub>I<sub>L</sub>cos(30&deg; &minus; &phi;)
+W<sub>2</sub> = V<sub>L</sub>I<sub>L</sub>cos(30&deg; + &phi;)
+
+Total power: P = W<sub>1</sub> + W<sub>2</sub>
+Reactive power: Q = &radic;3(W<sub>1</sub> &minus; W<sub>2</sub>)
+Power factor: tan&phi; = &radic;3(W<sub>1</sub> &minus; W<sub>2</sub>)/(W<sub>1</sub> + W<sub>2</sub>)</code></pre>
+
+  <table>
+    <tr><th>Load pf</th><th>&phi;</th><th>W<sub>1</sub></th><th>W<sub>2</sub></th><th>Observation</th></tr>
+    <tr><td>1.0 (unity)</td><td>0&deg;</td><td>Equal</td><td>Equal</td><td>W<sub>1</sub> = W<sub>2</sub></td></tr>
+    <tr><td>0.866</td><td>30&deg;</td><td>Positive</td><td>Zero</td><td>One wattmeter reads zero</td></tr>
+    <tr><td>0.5</td><td>60&deg;</td><td>Positive</td><td>Negative</td><td>One reading is negative</td></tr>
+    <tr><td>0 (pure reactive)</td><td>90&deg;</td><td>+W</td><td>&minus;W</td><td>Equal and opposite</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Worked Example 5:</strong> Two wattmeters connected to a balanced 3-phase load read W<sub>1</sub> = 5000 W and W<sub>2</sub> = 1500 W. Find the power factor and total power.<br><br>
+    <strong>Solution:</strong><br>
+    P = W<sub>1</sub> + W<sub>2</sub> = 5000 + 1500 = <strong>6500 W</strong><br>
+    tan&phi; = &radic;3(W<sub>1</sub> &minus; W<sub>2</sub>)/(W<sub>1</sub> + W<sub>2</sub>) = &radic;3 &times; 3500/6500 = 0.9317<br>
+    &phi; = 42.95&deg;<br>
+    pf = cos(42.95&deg;) &asymp; <strong>0.732 lagging</strong>
+  </div>
+
+  <div class="example">
+    <strong>Worked Example 6:</strong> A balanced Y-connected load with Z<sub>ph</sub> = 10 + j10 &Omega; is supplied by a 400 V (line), 50 Hz, 3-phase source. Find line current, power consumed, and wattmeter readings.<br><br>
+    <strong>Solution:</strong><br>
+    <pre><code>V<sub>ph</sub> = V<sub>L</sub>/&radic;3 = 400/&radic;3 = 230.94 V
+|Z<sub>ph</sub>| = &radic;(10&sup2; + 10&sup2;) = 14.14 &Omega;
+&phi; = tan<sup>&minus;1</sup>(10/10) = 45&deg;
+
+I<sub>ph</sub> = I<sub>L</sub> = V<sub>ph</sub>/|Z<sub>ph</sub>| = 230.94/14.14 = 16.33 A
+
+P = &radic;3 &middot; V<sub>L</sub> &middot; I<sub>L</sub> &middot; cos&phi;
+  = &radic;3 &times; 400 &times; 16.33 &times; cos45&deg;
+  = &radic;3 &times; 400 &times; 16.33 &times; 0.7071
+  = 7998 W &asymp; 8 kW
+
+W<sub>1</sub> = V<sub>L</sub>I<sub>L</sub>cos(30&deg;&minus;45&deg;) = 400 &times; 16.33 &times; cos(&minus;15&deg;) = 6308 W
+W<sub>2</sub> = V<sub>L</sub>I<sub>L</sub>cos(30&deg;+45&deg;) = 400 &times; 16.33 &times; cos(75&deg;) = 1690 W
+Check: W<sub>1</sub> + W<sub>2</sub> = 6308 + 1690 = 7998 W ✓</code></pre>
+  </div>
+
+  <!-- ===== SECTION 7: PHASOR DIAGRAMS ===== -->
+  <h2>7. Phasor Diagrams &mdash; Construction Guidelines</h2>
+  <ol>
+    <li>Choose a reference phasor (usually the common voltage or current).</li>
+    <li>For series circuits, current is common &rarr; use I as reference.</li>
+    <li>For parallel circuits, voltage is common &rarr; use V as reference.</li>
+    <li>V<sub>R</sub> is in phase with I; V<sub>L</sub> leads I by 90&deg;; V<sub>C</sub> lags I by 90&deg;.</li>
+    <li>In Y system: V<sub>L</sub> leads V<sub>ph</sub> by 30&deg; for positive sequence (abc).</li>
+  </ol>
+
+  <div class="note">
+    <strong>ESE Tip:</strong> Always label the phase angle &phi; between total voltage and current clearly. Many ESE questions ask for phasor diagram construction and identification of the power factor angle.
+  </div>
+
+  <!-- ===== SECTION 8: SUMMARY ===== -->
+  <h2>8. Quick Reference Summary</h2>
+  <table>
+    <tr><th>Circuit</th><th>Time constant &tau;</th><th>Damping</th><th>Key formula</th></tr>
+    <tr><td>RL (source-free)</td><td>L/R</td><td>&mdash;</td><td>i(t) = I<sub>0</sub>e<sup>&minus;Rt/L</sup></td></tr>
+    <tr><td>RC (source-free)</td><td>RC</td><td>&mdash;</td><td>v(t) = V<sub>0</sub>e<sup>&minus;t/RC</sup></td></tr>
+    <tr><td>Series RLC</td><td>&mdash;</td><td>&alpha; = R/2L</td><td>&omega;<sub>0</sub> = 1/&radic;(LC)</td></tr>
+    <tr><td>Parallel RLC</td><td>&mdash;</td><td>&alpha; = 1/(2RC)</td><td>&omega;<sub>0</sub> = 1/&radic;(LC)</td></tr>
+    <tr><td>Coupled coils</td><td>&mdash;</td><td>&mdash;</td><td>k = M/&radic;(L<sub>1</sub>L<sub>2</sub>)</td></tr>
+    <tr><td>Ideal transformer</td><td>&mdash;</td><td>&mdash;</td><td>Z<sub>in</sub> = Z<sub>L</sub>/n<sup>2</sup></td></tr>
+  </table>
+
+  <!-- ===== EXAM TIPS ===== -->
+  <h2>9. Important ESE Exam Tips</h2>
+  <div class="important">
+    <ol>
+      <li>For <strong>initial conditions:</strong> v<sub>C</sub>(0<sup>+</sup>) = v<sub>C</sub>(0<sup>&minus;</sup>) and i<sub>L</sub>(0<sup>+</sup>) = i<sub>L</sub>(0<sup>&minus;</sup>). These are the two continuity conditions.</li>
+      <li>For second-order circuits, always calculate &alpha; and &omega;<sub>0</sub> first to determine the damping type. Do NOT assume underdamped.</li>
+      <li>In the two-wattmeter method, if pf &lt; 0.5, one wattmeter reads <strong>negative</strong>. Reverse its connections and subtract.</li>
+      <li>For coupled circuit problems, systematically apply the dot convention. A common error is wrong sign of M.</li>
+      <li>&radic;3 &asymp; 1.732 &mdash; memorize this for quick three-phase calculations.</li>
+      <li>Series RLC: &alpha; = R/2L. Parallel RLC: &alpha; = 1/(2RC). Do not mix these up.</li>
+      <li>The maximum power transfer in AC circuits requires Z<sub>L</sub> = Z<sub>S</sub><sup>*</sup> (complex conjugate), not Z<sub>L</sub> = Z<sub>S</sub>.</li>
+    </ol>
+  </div>
+
+  <!-- ===== QUIZ ===== -->
+  <h2>10. Practice Quiz</h2>
+  <script type="application/json" id="quiz-data">
+  [
+    {
+      "question": "A source-free series RLC circuit has R = 10 Ω, L = 0.5 H, C = 1/50 F. What type of response does it exhibit?",
+      "options": ["Overdamped", "Critically damped", "Underdamped", "Undamped"],
+      "answer": 1,
+      "explanation": "α = R/(2L) = 10/1 = 10 Np/s. ω₀ = 1/√(LC) = 1/√(0.5 × 0.02) = 1/0.1 = 10 rad/s. Since α = ω₀, the circuit is critically damped."
+    },
+    {
+      "question": "In a balanced 3-phase system, if V_L = 415 V and I_L = 10 A with pf = 0.8 lagging, what is the total real power?",
+      "options": ["3320 W", "5748 W", "4150 W", "6640 W"],
+      "answer": 1,
+      "explanation": "P = √3 × V_L × I_L × cos φ = 1.732 × 415 × 10 × 0.8 = 5748.5 W ≈ 5748 W."
+    },
+    {
+      "question": "Two coupled coils have L₁ = 4 H, L₂ = 9 H, M = 5 H. What is the coupling coefficient k?",
+      "options": ["0.72", "0.83", "0.56", "0.95"],
+      "answer": 1,
+      "explanation": "k = M/√(L₁L₂) = 5/√(4×9) = 5/√36 = 5/6 ≈ 0.833."
+    },
+    {
+      "question": "In a two-wattmeter method, if both readings are equal and positive, the load power factor is:",
+      "options": ["0.5", "1.0 (unity)", "0.866", "0 (purely reactive)"],
+      "answer": 1,
+      "explanation": "When W₁ = W₂, tan φ = √3(W₁ - W₂)/(W₁ + W₂) = 0, so φ = 0° and pf = cos 0° = 1.0 (unity)."
+    },
+    {
+      "question": "An ideal transformer with turns ratio n = 5 has a load Z_L = 100 Ω. What impedance is seen at the primary?",
+      "options": ["500 Ω", "4 Ω", "20 Ω", "2500 Ω"],
+      "answer": 1,
+      "explanation": "Z_in = Z_L/n² = 100/25 = 4 Ω. The impedance is divided by the square of the turns ratio."
+    },
+    {
+      "question": "For a source-free RC circuit with R = 2 kΩ and C = 5 μF, the time constant is:",
+      "options": ["10 ms", "2.5 ms", "0.4 ms", "100 ms"],
+      "answer": 0,
+      "explanation": "τ = RC = 2×10³ × 5×10⁻⁶ = 10×10⁻³ = 10 ms."
+    },
+    {
+      "question": "The dot convention states that if current enters the dotted terminal of coil 1, the mutual voltage in coil 2 is:",
+      "options": ["Negative at the dotted terminal of coil 2", "Positive at the dotted terminal of coil 2", "Zero", "Depends on the frequency"],
+      "answer": 1,
+      "explanation": "When current enters a dotted terminal, the induced mutual voltage in the other coil is positive at its dotted terminal. This is the standard dot convention rule."
+    },
+    {
+      "question": "In Y-Δ conversion of balanced loads, Z_Y equals:",
+      "options": ["3Z_Δ", "Z_Δ/3", "Z_Δ/√3", "√3 × Z_Δ"],
+      "answer": 1,
+      "explanation": "For balanced loads, Z_Y = Z_Δ/3. This is the standard conversion formula."
+    }
+  ]
+  </script>
+
+</article>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taub &amp; Schilling Digital Communication - ESE Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Communication Systems</span>
+<h1>Taub &amp; Schilling: Digital Communication &mdash; Principles</h1>
+<p>Based on <em>Principles of Communication Systems</em> by Taub and Schilling. Covers baseband binary transmission, correlator vs matched filter receivers, M-ary signaling, error control coding, bit synchronization, and carrier recovery.</p>
+
+<h2>1. Baseband Binary Transmission</h2>
+
+<h3>1.1 Line Coding Formats</h3>
+<table>
+    <tr><th>Format</th><th>Binary 1</th><th>Binary 0</th><th>DC Content</th><th>Clock Recovery</th><th>BW (null-to-null)</th></tr>
+    <tr><td>Unipolar NRZ</td><td>+V for T<sub>b</sub></td><td>0 for T<sub>b</sub></td><td>Yes</td><td>Difficult</td><td>R<sub>b</sub></td></tr>
+    <tr><td>Polar NRZ</td><td>+V for T<sub>b</sub></td><td>&minus;V for T<sub>b</sub></td><td>No (balanced data)</td><td>Difficult</td><td>R<sub>b</sub></td></tr>
+    <tr><td>Unipolar RZ</td><td>+V for T<sub>b</sub>/2, 0 for T<sub>b</sub>/2</td><td>0 for T<sub>b</sub></td><td>Yes</td><td>Has component at R<sub>b</sub></td><td>2R<sub>b</sub></td></tr>
+    <tr><td>Bipolar NRZ (AMI)</td><td>Alternating &plusmn;V</td><td>0 for T<sub>b</sub></td><td>No</td><td>Moderate</td><td>R<sub>b</sub></td></tr>
+    <tr><td>Bipolar RZ (AMI)</td><td>Alternating &plusmn;V for T<sub>b</sub>/2</td><td>0 for T<sub>b</sub></td><td>No</td><td>Good</td><td>2R<sub>b</sub></td></tr>
+    <tr><td>Manchester (Bi-phase)</td><td>+V then &minus;V</td><td>&minus;V then +V</td><td>No (guaranteed)</td><td>Excellent</td><td>2R<sub>b</sub></td></tr>
+</table>
+
+<h3>1.2 BER Performance</h3>
+<pre>
+Unipolar NRZ:     P<sub>e</sub> = Q(&radic;(E<sub>b</sub>/N<sub>0</sub>))
+
+Polar NRZ:        P<sub>e</sub> = Q(&radic;(2E<sub>b</sub>/N<sub>0</sub>))  [3 dB better than unipolar]
+
+Bipolar (AMI):    P<sub>e</sub> = (3/2) Q(&radic;(E<sub>b</sub>/N<sub>0</sub>))  [penalty due to 3-level detection]
+
+Manchester:       P<sub>e</sub> = Q(&radic;(2E<sub>b</sub>/N<sub>0</sub>))  [same as polar NRZ]
+</pre>
+
+<div class="important">
+    <strong>Key Comparison:</strong> Polar NRZ is 3 dB better than unipolar NRZ because the signal distance is doubled (from V to 2V) for the same average power. Bipolar (AMI) pays a penalty for its three-level structure but gains DC balance and error detection capability.
+</div>
+
+<h2>2. Correlator Receiver vs Matched Filter</h2>
+
+<h3>2.1 Correlator Receiver</h3>
+<pre>
+         &times;[s<sub>1</sub>(t)]
+r(t) &rarr;  -----  &rarr; &int;<sub>0</sub><sup>T</sup> &rarr; r<sub>1</sub> &rarr;
+         &times;[s<sub>2</sub>(t)]               Compare  &rarr; Decision
+r(t) &rarr;  -----  &rarr; &int;<sub>0</sub><sup>T</sup> &rarr; r<sub>2</sub> &rarr;
+
+r<sub>i</sub> = &int;<sub>0</sub><sup>T</sup> r(t) s<sub>i</sub>(t) dt
+
+Decision: Choose s<sub>1</sub> if r<sub>1</sub> &minus; E<sub>1</sub>/2 &gt; r<sub>2</sub> &minus; E<sub>2</sub>/2
+          (for equal energies: choose largest r<sub>i</sub>)
+</pre>
+
+<h3>2.2 Matched Filter Receiver</h3>
+<pre>
+r(t) &rarr; h<sub>1</sub>(t) = s<sub>1</sub>(T&minus;t) &rarr; sample at T &rarr; z<sub>1</sub> &rarr;
+                                                   Compare &rarr; Decision
+r(t) &rarr; h<sub>2</sub>(t) = s<sub>2</sub>(T&minus;t) &rarr; sample at T &rarr; z<sub>2</sub> &rarr;
+
+z<sub>i</sub>(T) = &int;<sub>0</sub><sup>T</sup> r(&tau;) s<sub>i</sub>(T&minus;(T&minus;&tau;)) d&tau; = &int;<sub>0</sub><sup>T</sup> r(&tau;) s<sub>i</sub>(&tau;) d&tau; = r<sub>i</sub>
+</pre>
+
+<h3>2.3 Equivalence and Differences</h3>
+<table>
+    <tr><th>Aspect</th><th>Correlator</th><th>Matched Filter</th></tr>
+    <tr><td>Output at t=T</td><td>Identical</td><td>Identical</td></tr>
+    <tr><td>Performance (BER)</td><td>Same</td><td>Same</td></tr>
+    <tr><td>Implementation</td><td>Multiplier + integrator</td><td>Linear filter</td></tr>
+    <tr><td>Requires signal knowledge</td><td>Yes (reference signal)</td><td>Yes (to design filter)</td></tr>
+    <tr><td>Reset required</td><td>Yes (integrator each T<sub>b</sub>)</td><td>No (continuous operation)</td></tr>
+    <tr><td>Sensitivity to timing</td><td>Integration limits</td><td>Sampling instant</td></tr>
+    <tr><td>Analog implementation</td><td>Multiplier is imperfect</td><td>Filter is easier to build</td></tr>
+</table>
+
+<h2>3. M-ary Signaling</h2>
+
+<h3>3.1 Orthogonal Signals</h3>
+<pre>
+M orthogonal signals: &int; s<sub>i</sub>(t) s<sub>j</sub>(t) dt = { E, i=j; 0, i&ne;j }
+
+Signal space: M points at distance d = &radic;(2E) from each other
+Dimensionality: N = M (each signal is a basis vector)
+
+P<sub>e</sub> &asymp; (M&minus;1) Q(&radic;(E/N<sub>0</sub>)) = (M&minus;1) Q(&radic;(E<sub>b</sub> log<sub>2</sub>M / N<sub>0</sub>))
+
+As M &rarr; &infin;: E<sub>b</sub>/N<sub>0</sub> &rarr; ln(2) = &minus;1.59 dB (Shannon limit)
+
+Example: M-ary FSK (M orthogonal tones)
+  Bandwidth: M &times; R<sub>b</sub>/log<sub>2</sub>(M) [bandwidth inefficient but power efficient]
+</pre>
+
+<h3>3.2 Simplex Signals</h3>
+<p>Simplex signals are obtained by removing the mean from orthogonal signals:</p>
+<pre>
+s<sub>i,simplex</sub> = s<sub>i,orthogonal</sub> &minus; (1/M) &sum;<sub>j</sub> s<sub>j,orthogonal</sub>
+
+Properties:
+  - Signal energy: E<sub>s</sub> = E(1 &minus; 1/M) [slightly less than orthogonal]
+  - Dimensionality: M &minus; 1 (one less than orthogonal)
+  - Correlation: &rho;<sub>ij</sub> = &minus;1/(M&minus;1) for all i &ne; j
+  - Performance: slightly better than orthogonal for same E<sub>b</sub>
+</pre>
+
+<h3>3.3 Biorthogonal Signals</h3>
+<pre>
+Start with M/2 orthogonal signals, then add their negatives:
+  {s<sub>1</sub>, &minus;s<sub>1</sub>, s<sub>2</sub>, &minus;s<sub>2</sub>, ..., s<sub>M/2</sub>, &minus;s<sub>M/2</sub>}
+
+Dimensionality: M/2 (half of orthogonal)
+Performance: better than orthogonal for same M
+  min distance = &radic;(2E) (between orthogonal pairs)
+  min distance = 2&radic;E (between antipodal pairs)
+
+Example: M = 8 biorthogonal uses only 4 dimensions
+         vs. M = 8 orthogonal needs 8 dimensions
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Compare BER for M = 8 orthogonal, simplex, and biorthogonal signals at E<sub>b</sub>/N<sub>0</sub> = 10 dB.
+    <br><br>
+    E<sub>b</sub>/N<sub>0</sub> = 10 (linear). E<sub>s</sub> = E<sub>b</sub> log<sub>2</sub>(8) = 3E<sub>b</sub>.
+    <br><br>
+    <strong>Orthogonal:</strong> P<sub>e</sub> &asymp; 7 &times; Q(&radic;(3 &times; 10)) = 7 &times; Q(5.48) &asymp; 7 &times; 2.1 &times; 10<sup>&minus;8</sup> &asymp; 1.5 &times; 10<sup>&minus;7</sup>
+    <br>
+    <strong>Biorthogonal:</strong> Slightly better due to larger minimum distance among subsets.
+    <br>
+    <strong>Simplex:</strong> Marginal improvement over orthogonal.
+</div>
+
+<h2>4. Error Control Coding</h2>
+
+<h3>4.1 Linear Block Codes</h3>
+<pre>
+An (n, k) linear block code maps k information bits to n code bits.
+  Rate: R = k/n
+  Redundancy: n &minus; k parity bits
+  Minimum distance: d<sub>min</sub>
+  Error detection: d<sub>min</sub> &minus; 1 errors
+  Error correction: t = &lfloor;(d<sub>min</sub> &minus; 1)/2&rfloor; errors
+
+Generator matrix G (k &times; n): c = mG
+  Systematic form: G = [I<sub>k</sub> | P]
+
+Parity check matrix H (n&minus;k) &times; n: Hc<sup>T</sup> = 0
+  Systematic form: H = [P<sup>T</sup> | I<sub>n&minus;k</sub>]
+
+  GH<sup>T</sup> = 0 (fundamental relationship)
+</pre>
+
+<h3>4.2 Syndrome Decoding</h3>
+<pre>
+Received word: r = c + e (codeword + error pattern)
+
+Syndrome: s = rH<sup>T</sup> = (c + e)H<sup>T</sup> = eH<sup>T</sup>
+
+Decoding steps:
+1. Compute s = rH<sup>T</sup>
+2. Look up syndrome in standard array table
+3. Find coset leader (most likely error pattern) for that syndrome
+4. Corrected codeword: c&#770; = r &minus; e&#770;
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> (7,4) Hamming code. Generator polynomial g(x) = 1 + x + x<sup>3</sup>.
+    <br><br>
+    k = 4, n = 7, d<sub>min</sub> = 3, corrects t = 1 error.
+    <br><br>
+    Encode m = (1011): m(x) = 1 + x<sup>2</sup> + x<sup>3</sup>
+    <br>x<sup>3</sup>m(x) = x<sup>3</sup> + x<sup>5</sup> + x<sup>6</sup>
+    <br>Remainder of x<sup>3</sup>m(x)/g(x): r(x) = x<sup>2</sup> + x = (0,1,1)
+    <br>Codeword: c(x) = r(x) + x<sup>3</sup>m(x) = x + x<sup>2</sup> + x<sup>3</sup> + x<sup>5</sup> + x<sup>6</sup> = (0,1,1,1,0,1,1)
+    <br><br>
+    If received r = (0,1,0,1,0,1,1) (error in bit 3):
+    <br>Syndrome s = rH<sup>T</sup> = (1,1,0) &rarr; points to position 3
+    <br>Correct: flip bit 3 &rarr; (0,1,1,1,0,1,1)
+</div>
+
+<h3>4.3 Cyclic Codes</h3>
+<pre>
+A cyclic code is a linear block code where every cyclic shift of a codeword is also a codeword.
+
+Generator polynomial g(x): degree n &minus; k, divides x<sup>n</sup> + 1
+
+Encoding (systematic):
+1. Multiply m(x) by x<sup>n&minus;k</sup>
+2. Divide by g(x), get remainder r(x)
+3. Codeword: c(x) = r(x) + x<sup>n&minus;k</sup> m(x)
+
+Error detection: s(x) = r(x) mod g(x)
+  If s(x) = 0: no error detected
+  If s(x) &ne; 0: error detected
+
+Common cyclic codes:
+  Hamming codes: d<sub>min</sub> = 3, single error correction
+  BCH codes: multiple error correction, designed d<sub>min</sub>
+  Reed-Solomon: symbol-level correction, burst error capability
+  CRC: error detection standard (CRC-16, CRC-32)
+</pre>
+
+<h2>5. Bit Synchronization</h2>
+
+<h3>5.1 Early-Late Gate Synchronizer</h3>
+<pre>
+                  Early (&delta;/2 early)
+                 &darr;
+r(t) &rarr; Correlate at (kT &minus; &delta;/2) &rarr; |&middot;|<sup>2</sup> &rarr; (&minus;)
+                                                        &rarr; Error &rarr; Loop &rarr; VCC
+r(t) &rarr; Correlate at (kT + &delta;/2) &rarr; |&middot;|<sup>2</sup> &rarr; (+)    signal   Filter   (clock)
+                 &uarr;
+                  Late (&delta;/2 late)
+
+Operation:
+- If clock is early: late correlator output &gt; early &rarr; error &gt; 0 &rarr; slow down
+- If clock is late: early correlator output &gt; late &rarr; error &lt; 0 &rarr; speed up
+- At correct timing: both outputs equal, error = 0
+
+&delta; = early-late spacing (typically T/2 to T)
+S-curve: error signal vs timing offset has zero crossing at correct timing
+</pre>
+
+<h3>5.2 Timing Error Detector Performance</h3>
+<table>
+    <tr><th>Parameter</th><th>Early-Late Gate</th><th>Mueller-Muller</th><th>Gardner</th></tr>
+    <tr><td>Samples per symbol</td><td>2 (or more)</td><td>1</td><td>2</td></tr>
+    <tr><td>Self-noise</td><td>Data-dependent</td><td>Low</td><td>Moderate</td></tr>
+    <tr><td>Acquisition range</td><td>Good</td><td>Narrow</td><td>Good</td></tr>
+    <tr><td>Works with</td><td>Any pulse shape</td><td>Nyquist pulse</td><td>Any pulse shape</td></tr>
+</table>
+
+<h2>6. Carrier Recovery</h2>
+
+<h3>6.1 Costas Loop</h3>
+<pre>
+             &times;[cos(2&pi;f&#770;<sub>c</sub>t)] &rarr; LPF &rarr; I (in-phase)
+            /                                    \
+r(t) &rarr; ---                                      &times; &rarr; Loop Filter &rarr; VCO
+            \                                    /
+             &times;[sin(2&pi;f&#770;<sub>c</sub>t)] &rarr; LPF &rarr; Q (quadrature)
+
+Error signal: e = I &times; Q
+
+For BPSK: e = (A<sup>2</sup>/4)sin(2&Delta;&phi;) &asymp; (A<sup>2</sup>/2)&Delta;&phi; for small &Delta;&phi;
+  Tracks carrier with 180&deg; ambiguity (&pi; radians)
+
+For QPSK: Modified Costas loop with decision-directed error
+  e = I&times;sgn(Q) &minus; Q&times;sgn(I)
+  Has &pi;/2 phase ambiguity
+</pre>
+
+<h3>6.2 Squaring Loop</h3>
+<pre>
+r(t) = d(t)cos(2&pi;f<sub>c</sub>t + &theta;) + n(t)
+
+Step 1: Square the signal
+  r<sup>2</sup>(t) = d<sup>2</sup>(t)cos<sup>2</sup>(2&pi;f<sub>c</sub>t + &theta;) + ...
+        = (d<sup>2</sup>(t)/2)[1 + cos(4&pi;f<sub>c</sub>t + 2&theta;)] + noise terms
+
+Step 2: BPF at 2f<sub>c</sub>
+  Extracts: cos(4&pi;f<sub>c</sub>t + 2&theta;)
+
+Step 3: PLL locks to 2f<sub>c</sub> component
+
+Step 4: Frequency divider (&divide;2) gives cos(2&pi;f<sub>c</sub>t + &theta;)
+
+Squaring removes data modulation (d<sup>2</sup>(t) = constant for BPSK)
+Limitation: 180&deg; phase ambiguity (resolved by differential encoding)
+</pre>
+
+<div class="note">
+    <strong>Note:</strong> For M-PSK, the M<sup>th</sup>-power loop is used (raises signal to M<sup>th</sup> power to remove modulation). The phase ambiguity is 2&pi;/M radians, resolved by differential encoding/decoding.
+</div>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> Which line code guarantees no DC component regardless of data pattern?
+        <br><em>Answer: Manchester (bi-phase) encoding, because every bit period has equal positive and negative durations, ensuring zero DC component regardless of the data sequence.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> Why is polar NRZ 3 dB better than unipolar NRZ in BER performance?
+        <br><em>Answer: For the same average bit energy E<sub>b</sub>, polar NRZ has signal distance 2&radic;E<sub>b</sub> while unipolar NRZ has distance &radic;(2E<sub>b</sub>). The squared distance ratio is 4E<sub>b</sub>/(2E<sub>b</sub>) = 2 = 3 dB.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> A correlator receiver and matched filter receiver are mathematically equivalent at the sampling instant. In what practical situation might you prefer one over the other?
+        <br><em>Answer: The matched filter is preferred when the signal is fixed (known waveform) as it requires no integrator reset. The correlator is preferred when the reference signal changes (e.g., adaptive systems) as it is easier to update the reference.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> For M = 16 biorthogonal signals, how many dimensions are needed?
+        <br><em>Answer: M/2 = 8 dimensions (8 orthogonal signals plus their 8 negatives).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> A (15, 11) Hamming code has what error correcting capability?
+        <br><em>Answer: d<sub>min</sub> = 3 for all Hamming codes, so t = &lfloor;(3&minus;1)/2&rfloor; = 1. It can correct 1 error and detect 2 errors.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> What is the syndrome for a correctly received codeword?
+        <br><em>Answer: The syndrome s = rH<sup>T</sup> = cH<sup>T</sup> = 0 (all-zero vector), since every valid codeword satisfies the parity check equations.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> In an early-late gate synchronizer, what happens if the clock is running too fast?
+        <br><em>Answer: The early sample correlates better (higher output) than the late sample, producing a negative error signal that slows down the VCC (voltage-controlled clock).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> Why does the squaring loop for BPSK carrier recovery have a 180-degree phase ambiguity?
+        <br><em>Answer: Squaring removes the data modulation but produces a component at 2f<sub>c</sub>. The frequency divider (&divide;2) can lock to either 0 or &pi; phase, giving two possible carrier phases separated by 180&deg;. Differential encoding resolves this.</em>
+    </div>
+</div>
+
+</body>
+</html>

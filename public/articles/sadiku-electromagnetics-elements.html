@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadiku Elements of Electromagnetics - ESE Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Electromagnetic Theory</span>
+<h1>Sadiku: Elements of Electromagnetics &mdash; Comprehensive Guide</h1>
+<p>Based on <em>Elements of Electromagnetics</em> by Matthew N.O. Sadiku. Covers coordinate systems, vector calculus, electrostatics, magnetostatics, time-varying fields, plane waves, transmission lines (Smith chart), and antenna basics.</p>
+
+<h2>1. Coordinate Systems</h2>
+
+<h3>1.1 Three Orthogonal Systems</h3>
+<table>
+    <tr><th>System</th><th>Coordinates</th><th>Unit Vectors</th><th>Differential Volume</th></tr>
+    <tr><td>Cartesian</td><td>(x, y, z)</td><td>a&#770;<sub>x</sub>, a&#770;<sub>y</sub>, a&#770;<sub>z</sub></td><td>dx dy dz</td></tr>
+    <tr><td>Cylindrical</td><td>(&rho;, &phi;, z)</td><td>a&#770;<sub>&rho;</sub>, a&#770;<sub>&phi;</sub>, a&#770;<sub>z</sub></td><td>&rho; d&rho; d&phi; dz</td></tr>
+    <tr><td>Spherical</td><td>(r, &theta;, &phi;)</td><td>a&#770;<sub>r</sub>, a&#770;<sub>&theta;</sub>, a&#770;<sub>&phi;</sub></td><td>r<sup>2</sup> sin&theta; dr d&theta; d&phi;</td></tr>
+</table>
+
+<h3>1.2 Coordinate Transformations</h3>
+<pre>
+Cylindrical &harr; Cartesian:
+  x = &rho; cos&phi;,  y = &rho; sin&phi;,  z = z
+  &rho; = &radic;(x<sup>2</sup> + y<sup>2</sup>),  &phi; = tan<sup>&minus;1</sup>(y/x)
+
+Spherical &harr; Cartesian:
+  x = r sin&theta; cos&phi;,  y = r sin&theta; sin&phi;,  z = r cos&theta;
+  r = &radic;(x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup>),  &theta; = cos<sup>&minus;1</sup>(z/r),  &phi; = tan<sup>&minus;1</sup>(y/x)
+
+Vector transformation (cylindrical &harr; Cartesian):
+  [A<sub>&rho;</sub>]     [cos&phi;   sin&phi;   0] [A<sub>x</sub>]
+  [A<sub>&phi;</sub>]  =  [&minus;sin&phi;  cos&phi;   0] [A<sub>y</sub>]
+  [A<sub>z</sub>]     [0        0       1] [A<sub>z</sub>]
+</pre>
+
+<h2>2. Vector Calculus</h2>
+
+<h3>2.1 Gradient</h3>
+<pre>
+Cartesian:    &nabla;V = (&part;V/&part;x)a&#770;<sub>x</sub> + (&part;V/&part;y)a&#770;<sub>y</sub> + (&part;V/&part;z)a&#770;<sub>z</sub>
+
+Cylindrical:  &nabla;V = (&part;V/&part;&rho;)a&#770;<sub>&rho;</sub> + (1/&rho;)(&part;V/&part;&phi;)a&#770;<sub>&phi;</sub> + (&part;V/&part;z)a&#770;<sub>z</sub>
+
+Spherical:    &nabla;V = (&part;V/&part;r)a&#770;<sub>r</sub> + (1/r)(&part;V/&part;&theta;)a&#770;<sub>&theta;</sub> + (1/r sin&theta;)(&part;V/&part;&phi;)a&#770;<sub>&phi;</sub>
+
+Physical meaning: Points in direction of maximum rate of change of V.
+Magnitude: |&nabla;V| = maximum rate of change per unit distance.
+</pre>
+
+<h3>2.2 Divergence</h3>
+<pre>
+Cartesian:    &nabla;&middot;A = &part;A<sub>x</sub>/&part;x + &part;A<sub>y</sub>/&part;y + &part;A<sub>z</sub>/&part;z
+
+Cylindrical:  &nabla;&middot;A = (1/&rho;)&part;(&rho;A<sub>&rho;</sub>)/&part;&rho; + (1/&rho;)&part;A<sub>&phi;</sub>/&part;&phi; + &part;A<sub>z</sub>/&part;z
+
+Spherical:    &nabla;&middot;A = (1/r<sup>2</sup>)&part;(r<sup>2</sup>A<sub>r</sub>)/&part;r + (1/r sin&theta;)&part;(sin&theta; A<sub>&theta;</sub>)/&part;&theta; + (1/r sin&theta;)&part;A<sub>&phi;</sub>/&part;&phi;
+
+Physical meaning: Net outward flux per unit volume. Source (&gt;0) or sink (&lt;0).
+</pre>
+
+<h3>2.3 Curl</h3>
+<pre>
+Cartesian:
+&nabla;&times;A = | a&#770;<sub>x</sub>       a&#770;<sub>y</sub>       a&#770;<sub>z</sub> |
+         | &part;/&part;x     &part;/&part;y     &part;/&part;z |
+         | A<sub>x</sub>       A<sub>y</sub>       A<sub>z</sub> |
+
+= (&part;A<sub>z</sub>/&part;y &minus; &part;A<sub>y</sub>/&part;z)a&#770;<sub>x</sub> + (&part;A<sub>x</sub>/&part;z &minus; &part;A<sub>z</sub>/&part;x)a&#770;<sub>y</sub> + (&part;A<sub>y</sub>/&part;x &minus; &part;A<sub>x</sub>/&part;y)a&#770;<sub>z</sub>
+
+Physical meaning: Circulation per unit area. Measures tendency of field to "rotate."
+</pre>
+
+<h3>2.4 Laplacian</h3>
+<pre>
+Scalar: &nabla;<sup>2</sup>V = &nabla;&middot;(&nabla;V)
+
+Cartesian: &nabla;<sup>2</sup>V = &part;<sup>2</sup>V/&part;x<sup>2</sup> + &part;<sup>2</sup>V/&part;y<sup>2</sup> + &part;<sup>2</sup>V/&part;z<sup>2</sup>
+
+Vector: &nabla;<sup>2</sup>A = &nabla;(&nabla;&middot;A) &minus; &nabla;&times;(&nabla;&times;A)
+  In Cartesian: &nabla;<sup>2</sup>A = &nabla;<sup>2</sup>A<sub>x</sub> a&#770;<sub>x</sub> + &nabla;<sup>2</sup>A<sub>y</sub> a&#770;<sub>y</sub> + &nabla;<sup>2</sup>A<sub>z</sub> a&#770;<sub>z</sub>
+</pre>
+
+<h2>3. Electrostatic Problems</h2>
+
+<h3>3.1 Method of Images</h3>
+<p>Replace a grounded conducting plane with an image charge to maintain boundary conditions:</p>
+<pre>
+Point charge Q at height h above infinite ground plane:
+  Image: charge &minus;Q at depth h below the plane
+
+Force on original charge: F = Q<sup>2</sup> / (4&pi;&epsilon;<sub>0</sub>(2h)<sup>2</sup>)  (toward plane)
+
+Induced surface charge density:
+  &rho;<sub>s</sub> = &minus;Qh / (2&pi;(x<sup>2</sup> + y<sup>2</sup> + h<sup>2</sup>)<sup>3/2</sup>)
+
+Total induced charge: Q<sub>induced</sub> = &minus;Q
+</pre>
+
+<h3>3.2 Laplace Equation in 2D</h3>
+<pre>
+&nabla;<sup>2</sup>V = 0
+
+Cartesian (2D): &part;<sup>2</sup>V/&part;x<sup>2</sup> + &part;<sup>2</sup>V/&part;y<sup>2</sup> = 0
+  Separation of variables: V(x,y) = X(x)Y(y)
+  Solutions: sinh, cosh, sin, cos combinations
+
+Cylindrical (2D, &rho; and &phi; only):
+  V(&rho;,&phi;) = &sum;(&rho;<sup>n</sup> or &rho;<sup>&minus;n</sup>)(A<sub>n</sub>cos(n&phi;) + B<sub>n</sub>sin(n&phi;))
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Two parallel plates at x = 0 (V = 0) and x = d (V = V<sub>0</sub>), infinite extent in y and z.
+    <br><br>
+    &nabla;<sup>2</sup>V = d<sup>2</sup>V/dx<sup>2</sup> = 0
+    <br>V(x) = Ax + B
+    <br>BC: V(0) = 0 &rArr; B = 0; V(d) = V<sub>0</sub> &rArr; A = V<sub>0</sub>/d
+    <br>V(x) = V<sub>0</sub>x/d
+    <br>E = &minus;&nabla;V = &minus;(V<sub>0</sub>/d) a&#770;<sub>x</sub> (uniform field)
+    <br>Capacitance: C = &epsilon;A/d  (per unit area: C/A = &epsilon;/d)
+</div>
+
+<h2>4. Magnetostatic Problems &mdash; Ampere's Law</h2>
+
+<h3>4.1 Ampere's Circuital Law</h3>
+<pre>
+&oint; H &middot; dl = I<sub>enc</sub>
+
+Applications (using symmetry):
+</pre>
+
+<table>
+    <tr><th>Geometry</th><th>H field</th><th>Amperian Path</th></tr>
+    <tr><td>Infinite line current I</td><td>H = I/(2&pi;&rho;) a&#770;<sub>&phi;</sub></td><td>Circle of radius &rho;</td></tr>
+    <tr><td>Infinite sheet (K A/m)</td><td>H = K/2 (tangential)</td><td>Rectangular loop</td></tr>
+    <tr><td>Solenoid (n turns/m)</td><td>H = nI (inside), 0 (outside)</td><td>Rectangular loop through wall</td></tr>
+    <tr><td>Toroid (N turns)</td><td>H = NI/(2&pi;&rho;) (inside)</td><td>Circle within toroid</td></tr>
+    <tr><td>Coaxial cable</td><td>H = I/(2&pi;&rho;) (a &lt; &rho; &lt; b)</td><td>Circle between conductors</td></tr>
+</table>
+
+<h2>5. Time-Varying Fields &mdash; Maxwell's Equations</h2>
+
+<pre>
+Differential form:
+
+  &nabla;&times;E = &minus;&part;B/&part;t          (Faraday's law)
+  &nabla;&times;H = J + &part;D/&part;t      (Ampere's law + displacement current)
+  &nabla;&middot;D = &rho;<sub>v</sub>              (Gauss's law for E)
+  &nabla;&middot;B = 0                 (Gauss's law for B &mdash; no magnetic monopoles)
+
+Integral form:
+  &oint; E &middot; dl = &minus;d/dt &int; B &middot; dS
+  &oint; H &middot; dl = I + d/dt &int; D &middot; dS
+  &oint; D &middot; dS = Q<sub>enc</sub>
+  &oint; B &middot; dS = 0
+</pre>
+
+<h2>6. Uniform Plane Waves</h2>
+
+<h3>6.1 In Lossless Media</h3>
+<pre>
+Wave equation: &nabla;<sup>2</sup>E = &mu;&epsilon; &part;<sup>2</sup>E/&part;t<sup>2</sup>
+
+Solution: E = E<sub>0</sub> e<sup>j(&omega;t &minus; &beta;z)</sup>
+
+Phase constant: &beta; = &omega;&radic;(&mu;&epsilon;) = 2&pi;/&lambda;
+Phase velocity: v<sub>p</sub> = &omega;/&beta; = 1/&radic;(&mu;&epsilon;)
+Intrinsic impedance: &eta; = &radic;(&mu;/&epsilon;)
+  Free space: &eta;<sub>0</sub> = &radic;(&mu;<sub>0</sub>/&epsilon;<sub>0</sub>) = 377 &Omega; &asymp; 120&pi; &Omega;
+</pre>
+
+<h3>6.2 In Lossy Media</h3>
+<pre>
+Propagation constant: &gamma; = &alpha; + j&beta; = j&omega;&radic;(&mu;&epsilon;<sub>c</sub>)
+  where &epsilon;<sub>c</sub> = &epsilon;' &minus; j&epsilon;" = &epsilon;(1 &minus; j&sigma;/(&omega;&epsilon;))
+
+Attenuation constant: &alpha; = &omega;&radic;(&mu;&epsilon;/2) [&radic;(1 + (&sigma;/&omega;&epsilon;)<sup>2</sup>) &minus; 1]<sup>1/2</sup>
+
+Phase constant: &beta; = &omega;&radic;(&mu;&epsilon;/2) [&radic;(1 + (&sigma;/&omega;&epsilon;)<sup>2</sup>) + 1]<sup>1/2</sup>
+
+Skin depth: &delta; = 1/&alpha;
+
+Good conductor (&sigma; &gt;&gt; &omega;&epsilon;):
+  &alpha; &asymp; &beta; &asymp; &radic;(&pi;f&mu;&sigma;)
+  &delta; = 1/&radic;(&pi;f&mu;&sigma;)
+  &eta; = (1+j)/(&sigma;&delta;) = (1+j)&radic;(&pi;f&mu;/&sigma;)
+</pre>
+
+<h2>7. Transmission Lines &mdash; Smith Chart</h2>
+
+<h3>7.1 Smith Chart Step-by-Step</h3>
+<pre>
+Step 1: Normalize load impedance
+  z<sub>L</sub> = Z<sub>L</sub>/Z<sub>0</sub> = r + jx
+
+Step 2: Plot z<sub>L</sub> on Smith chart
+  Locate intersection of r-circle and x-arc
+
+Step 3: Read reflection coefficient
+  &Gamma; = distance from center / radius
+  Phase of &Gamma; = angle from positive real axis
+
+Step 4: Move toward generator (clockwise)
+  Distance in wavelengths on outer scale
+  One full rotation = &lambda;/2
+
+Step 5: Read impedance at any point
+  z(d) = (1 + &Gamma;e<sup>&minus;j2&beta;d</sup>) / (1 &minus; &Gamma;e<sup>&minus;j2&beta;d</sup>)
+
+Key points on chart:
+  Center: z = 1 + j0 (matched)
+  Rightmost: z = r<sub>max</sub> = VSWR (voltage maximum)
+  Leftmost: z = 1/VSWR (voltage minimum)
+  Top semicircle: inductive (x &gt; 0)
+  Bottom semicircle: capacitive (x &lt; 0)
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Z<sub>L</sub> = 100 + j50 &Omega;, Z<sub>0</sub> = 50 &Omega;, line length = 0.2&lambda;. Find input impedance.
+    <br><br>
+    z<sub>L</sub> = (100 + j50)/50 = 2 + j1
+    <br>&Gamma;<sub>L</sub> = (z<sub>L</sub> &minus; 1)/(z<sub>L</sub> + 1) = (1 + j1)/(3 + j1) = (1+j)(3&minus;j)/10 = (4+j2)/10
+    <br>|&Gamma;| = &radic;(16+4)/10 = 0.447
+    <br>VSWR = (1 + 0.447)/(1 &minus; 0.447) = 2.62
+    <br><br>
+    On Smith chart: plot z<sub>L</sub> = 2 + j1, rotate 0.2&lambda; toward generator.
+    <br>Read: z<sub>in</sub> &asymp; 0.55 &minus; j0.11
+    <br>Z<sub>in</sub> = 50(0.55 &minus; j0.11) = 27.5 &minus; j5.5 &Omega;
+</div>
+
+<h2>8. Antenna Radiation Basics</h2>
+
+<h3>8.1 Key Antenna Parameters</h3>
+<pre>
+Radiation pattern: U(&theta;, &phi;) = r<sup>2</sup> |E(&theta;,&phi;)|<sup>2</sup> / (2&eta;)
+
+Directivity: D = U<sub>max</sub> / U<sub>avg</sub> = 4&pi;U<sub>max</sub> / P<sub>rad</sub>
+
+Gain: G = &eta;<sub>rad</sub> &times; D  where &eta;<sub>rad</sub> = radiation efficiency
+
+Half-power beamwidth: angle between &minus;3 dB points
+
+Hertzian dipole (dl &lt;&lt; &lambda;):
+  E<sub>&theta;</sub> = j&eta;&beta;I<sub>0</sub>dl sin&theta; e<sup>&minus;j&beta;r</sup> / (4&pi;r)
+  D = 1.5 (1.76 dBi)
+
+Half-wave dipole:
+  E<sub>&theta;</sub> &prop; cos(&pi;cos&theta;/2) / sin&theta;
+  D = 1.64 (2.15 dBi)
+  R<sub>rad</sub> = 73 &Omega;
+</pre>
+
+<div class="note">
+    <strong>Note:</strong> dBi = decibels relative to isotropic radiator. dBd = decibels relative to half-wave dipole. Conversion: dBi = dBd + 2.15.
+</div>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> Convert point P(3, 4, 5) in Cartesian to cylindrical coordinates.
+        <br><em>Answer: &rho; = &radic;(9+16) = 5, &phi; = tan<sup>&minus;1</sup>(4/3) = 53.13&deg;, z = 5. So P = (5, 53.13&deg;, 5).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> Find &nabla;&middot;A for A = &rho;<sup>2</sup> a&#770;<sub>&rho;</sub> + z sin&phi; a&#770;<sub>&phi;</sub>.
+        <br><em>Answer: &nabla;&middot;A = (1/&rho;)&part;(&rho;<sup>3</sup>)/&part;&rho; + (1/&rho;)&part;(z sin&phi;)/&part;&phi; = 3&rho; + (z cos&phi;)/&rho;.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> A point charge Q = 10 nC is 30 cm above a grounded plane. Find the force on Q.
+        <br><em>Answer: F = Q<sup>2</sup>/(4&pi;&epsilon;<sub>0</sub>(2h)<sup>2</sup>) = (10<sup>&minus;8</sup>)<sup>2</sup>/(4&pi; &times; 8.854&times;10<sup>&minus;12</sup> &times; 0.36) = 2.5 &mu;N (attractive).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> Find H inside and outside a coaxial cable with inner radius a, outer radius b, carrying current I.
+        <br><em>Answer: Inside (a &lt; &rho; &lt; b): H = I/(2&pi;&rho;) a&#770;<sub>&phi;</sub>. Outside (&rho; &gt; b): H = 0 (equal and opposite currents cancel). Inside inner conductor (&rho; &lt; a): H = I&rho;/(2&pi;a<sup>2</sup>) a&#770;<sub>&phi;</sub>.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> What is the skin depth in copper (&sigma; = 5.8 &times; 10<sup>7</sup> S/m) at 1 GHz?
+        <br><em>Answer: &delta; = 1/&radic;(&pi; &times; 10<sup>9</sup> &times; 4&pi;&times;10<sup>&minus;7</sup> &times; 5.8&times;10<sup>7</sup>) = 1/&radic;(2.29&times;10<sup>8</sup>) &asymp; 2.09 &mu;m.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> On a Smith chart, where is the short circuit, open circuit, and matched load?
+        <br><em>Answer: Short circuit: leftmost point (z = 0, &Gamma; = &minus;1). Open circuit: rightmost point (z = &infin;, &Gamma; = +1). Matched: center (z = 1, &Gamma; = 0).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> A lossless transmission line has VSWR = 3. What is |&Gamma;|?
+        <br><em>Answer: |&Gamma;| = (VSWR &minus; 1)/(VSWR + 1) = (3 &minus; 1)/(3 + 1) = 0.5.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> The radiation resistance of a half-wave dipole is 73 &Omega;. If the loss resistance is 7 &Omega;, what is the radiation efficiency?
+        <br><em>Answer: &eta;<sub>rad</sub> = R<sub>rad</sub>/(R<sub>rad</sub> + R<sub>loss</sub>) = 73/80 = 91.25%.</em>
+    </div>
+</div>
+
+</body>
+</html>

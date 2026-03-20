@@ -1,7 +1,7 @@
 .analytics-page {
-  max-width: 960px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
+  padding: 0 0 4rem;
 }
 
 .analytics-header {

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.M. Sze — Semiconductor Device Physics | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .quiz-section { background: #f3e5f5; border-left: 4px solid #8e24aa; padding: 1rem; border-radius: 4px; margin: 1rem 0; }
+    details summary { cursor: pointer; font-weight: 600; margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>S.M. Sze &mdash; Physics of Semiconductor Devices: ESE Core Topics</h1>
+  <div class="article-section-tag">Electronic Devices &amp; Circuits &mdash; ESE Electronics &amp; Telecom</div>
+
+  <!-- ============================================================ -->
+  <h2>1. Carrier Transport</h2>
+
+  <h3>1.1 Drift Current</h3>
+  <pre><code>Under an applied electric field E, carriers acquire a drift velocity:
+
+  v<sub>d,n</sub> = &minus;&mu;<sub>n</sub> E   (electrons, opposite to E)
+  v<sub>d,p</sub> = &mu;<sub>p</sub> E      (holes, along E)
+
+Drift current densities:
+  J<sub>n,drift</sub> = q n &mu;<sub>n</sub> E = n q v<sub>d,n</sub>
+  J<sub>p,drift</sub> = q p &mu;<sub>p</sub> E = p q v<sub>d,p</sub>
+
+Total drift current: J<sub>drift</sub> = q(n &mu;<sub>n</sub> + p &mu;<sub>p</sub>) E = &sigma; E
+
+Conductivity: &sigma; = q(n &mu;<sub>n</sub> + p &mu;<sub>p</sub>)
+Resistivity:  &rho; = 1/&sigma;</code></pre>
+
+  <table>
+    <tr><th>Parameter</th><th>Silicon (300 K)</th><th>GaAs (300 K)</th><th>Germanium (300 K)</th></tr>
+    <tr><td>&mu;<sub>n</sub> (cm<sup>2</sup>/Vs)</td><td>1350</td><td>8500</td><td>3900</td></tr>
+    <tr><td>&mu;<sub>p</sub> (cm<sup>2</sup>/Vs)</td><td>480</td><td>400</td><td>1900</td></tr>
+    <tr><td>n<sub>i</sub> (cm<sup>&minus;3</sup>)</td><td>1.5 &times; 10<sup>10</sup></td><td>1.8 &times; 10<sup>6</sup></td><td>2.4 &times; 10<sup>13</sup></td></tr>
+    <tr><td>E<sub>g</sub> (eV)</td><td>1.12</td><td>1.42</td><td>0.66</td></tr>
+  </table>
+
+  <h3>1.2 Diffusion Current</h3>
+  <pre><code>Caused by concentration gradients:
+
+  J<sub>n,diff</sub> = q D<sub>n</sub> (dn/dx)
+  J<sub>p,diff</sub> = &minus;q D<sub>p</sub> (dp/dx)
+
+Einstein relation (connects mobility and diffusion coefficient):
+  D<sub>n</sub>/&mu;<sub>n</sub> = D<sub>p</sub>/&mu;<sub>p</sub> = kT/q = V<sub>T</sub> &asymp; 26 mV at 300 K
+
+For Si at 300 K:
+  D<sub>n</sub> = &mu;<sub>n</sub> V<sub>T</sub> = 1350 &times; 0.026 = 35.1 cm<sup>2</sup>/s
+  D<sub>p</sub> = &mu;<sub>p</sub> V<sub>T</sub> = 480 &times; 0.026 = 12.5 cm<sup>2</sup>/s
+
+Total current: J = J<sub>drift</sub> + J<sub>diff</sub>
+  J<sub>n</sub> = q n &mu;<sub>n</sub> E + q D<sub>n</sub> (dn/dx)
+  J<sub>p</sub> = q p &mu;<sub>p</sub> E &minus; q D<sub>p</sub> (dp/dx)</code></pre>
+
+  <!-- ============================================================ -->
+  <h2>2. PN Junction Theory</h2>
+
+  <h3>2.1 Built-in Potential</h3>
+  <pre><code>V<sub>bi</sub> = (kT/q) ln(N<sub>A</sub> N<sub>D</sub> / n<sub>i</sub><sup>2</sup>) = V<sub>T</sub> ln(N<sub>A</sub> N<sub>D</sub> / n<sub>i</sub><sup>2</sup>)
+
+For Si at 300 K with N<sub>A</sub> = 10<sup>17</sup>, N<sub>D</sub> = 10<sup>16</sup>:
+  V<sub>bi</sub> = 0.026 ln(10<sup>17</sup> &times; 10<sup>16</sup> / (1.5 &times; 10<sup>10</sup>)<sup>2</sup>)
+       = 0.026 ln(4.44 &times; 10<sup>12</sup>)
+       = 0.026 &times; 29.12 = 0.757 V</code></pre>
+
+  <h3>2.2 Depletion Width</h3>
+  <pre><code>W = &radic;(2&epsilon;<sub>s</sub>(V<sub>bi</sub> &minus; V<sub>A</sub>)(1/N<sub>A</sub> + 1/N<sub>D</sub>) / q)
+
+For one-sided junction (p<sup>+</sup>n, N<sub>A</sub> &gt;&gt; N<sub>D</sub>):
+  W &asymp; x<sub>n</sub> = &radic;(2&epsilon;<sub>s</sub>(V<sub>bi</sub> &minus; V<sub>A</sub>) / (q N<sub>D</sub>))
+
+Depletion width on each side:
+  x<sub>n</sub> = W &times; N<sub>A</sub>/(N<sub>A</sub> + N<sub>D</sub>)
+  x<sub>p</sub> = W &times; N<sub>D</sub>/(N<sub>A</sub> + N<sub>D</sub>)
+
+Maximum electric field (at junction):
+  E<sub>max</sub> = q N<sub>D</sub> x<sub>n</sub> / &epsilon;<sub>s</sub> = 2(V<sub>bi</sub> &minus; V<sub>A</sub>)/W</code></pre>
+
+  <h3>2.3 Junction Capacitance</h3>
+  <pre><code>Depletion (junction) capacitance per unit area:
+  C<sub>j</sub> = &epsilon;<sub>s</sub> / W = C<sub>j0</sub> / (1 &minus; V<sub>A</sub>/V<sub>bi</sub>)<sup>m</sup>
+
+where C<sub>j0</sub> = capacitance at zero bias
+      m = grading coefficient (0.5 for abrupt, 0.33 for linearly graded)
+
+Diffusion capacitance (forward bias):
+  C<sub>d</sub> = g<sub>m</sub> &tau;<sub>T</sub> = (I<sub>D</sub>/V<sub>T</sub>) &tau;<sub>T</sub>
+
+where &tau;<sub>T</sub> = transit time (&asymp; &tau;<sub>p</sub> for p<sup>+</sup>n junction)
+
+Total capacitance: C<sub>total</sub> = C<sub>j</sub> + C<sub>d</sub>
+  Reverse bias: C<sub>j</sub> dominates (C<sub>d</sub> &asymp; 0)
+  Forward bias: C<sub>d</sub> dominates</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> An abrupt Si pn junction: N<sub>A</sub> = 10<sup>18</sup> cm<sup>&minus;3</sup>, N<sub>D</sub> = 10<sup>16</sup> cm<sup>&minus;3</sup>, A = 10<sup>&minus;4</sup> cm<sup>2</sup>.<br>
+    V<sub>bi</sub> = 0.026 ln(10<sup>18</sup> &times; 10<sup>16</sup>/(1.5 &times; 10<sup>10</sup>)<sup>2</sup>) = 0.026 &times; 32.43 = 0.843 V<br>
+    At V<sub>A</sub> = &minus;5 V: W = &radic;(2 &times; 11.7 &times; 8.85 &times; 10<sup>&minus;14</sup> &times; 5.843 / (1.6 &times; 10<sup>&minus;19</sup> &times; 10<sup>16</sup>))<br>
+    = &radic;(1.207 &times; 10<sup>&minus;12</sup> &times; 5.843 / 1.6 &times; 10<sup>&minus;3</sup>) = 0.875 &mu;m<br>
+    C<sub>j</sub> = &epsilon;<sub>s</sub> A / W = 11.7 &times; 8.85 &times; 10<sup>&minus;14</sup> &times; 10<sup>&minus;4</sup> / 0.875 &times; 10<sup>&minus;4</sup> = 1.18 pF
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>3. Metal-Semiconductor Contacts</h2>
+
+  <h3>3.1 Schottky Barrier</h3>
+  <pre><code>Barrier height for metal on n-type semiconductor:
+  &Phi;<sub>Bn</sub> = &Phi;<sub>m</sub> &minus; &chi;<sub>s</sub>
+
+where &Phi;<sub>m</sub> = metal work function
+      &chi;<sub>s</sub> = semiconductor electron affinity
+
+Current-voltage relation (thermionic emission):
+  I = I<sub>S</sub> (e<sup>V/V<sub>T</sub></sup> &minus; 1)
+  I<sub>S</sub> = A A* T<sup>2</sup> e<sup>&minus;&Phi;<sub>Bn</sub>/V<sub>T</sub></sup>
+
+where A* = Richardson constant (&asymp; 110 A/cm<sup>2</sup>K<sup>2</sup> for n-Si)
+
+Advantages over pn junction diode:
+  - Lower forward voltage drop (~0.3 V vs 0.7 V)
+  - Faster switching (no minority carrier storage)
+  - Lower reverse recovery time</code></pre>
+
+  <h3>3.2 Ohmic Contact</h3>
+  <pre><code>Conditions for ohmic contact:
+  n-type: &Phi;<sub>m</sub> &lt; &Phi;<sub>s</sub>  (metal work function &lt; semiconductor)
+  p-type: &Phi;<sub>m</sub> &gt; &Phi;<sub>s</sub>
+
+In practice: heavily doped semiconductor (N<sub>D</sub> &gt; 10<sup>19</sup>) under any metal
+  &rarr; thin barrier &rarr; quantum tunnelling &rarr; ohmic behaviour
+
+Contact resistance: R<sub>c</sub> = &rho;<sub>c</sub>/A
+  &rho;<sub>c</sub> &prop; e<sup>&Phi;<sub>Bn</sub>/E<sub>00</sub></sup> where E<sub>00</sub> &prop; &radic;(N<sub>D</sub>)
+  Heavy doping reduces contact resistance exponentially.</code></pre>
+
+  <!-- ============================================================ -->
+  <h2>4. MOS Capacitor</h2>
+
+  <h3>4.1 Surface Conditions</h3>
+  <pre><code>For p-type substrate (with positive gate voltage):
+
+1. Accumulation (V<sub>G</sub> &lt; V<sub>FB</sub>):
+   Holes accumulate at surface. C = C<sub>ox</sub> (maximum capacitance).
+
+2. Depletion (V<sub>FB</sub> &lt; V<sub>G</sub> &lt; V<sub>T</sub>):
+   Holes repelled, depletion region forms.
+   C = C<sub>ox</sub> C<sub>D</sub> / (C<sub>ox</sub> + C<sub>D</sub>)  (series combination)
+
+3. Inversion (V<sub>G</sub> &gt; V<sub>T</sub>):
+   Electrons form inversion layer at surface.
+
+   Threshold voltage:
+   V<sub>T</sub> = V<sub>FB</sub> + 2&Phi;<sub>F</sub> + Q<sub>dep,max</sub>/C<sub>ox</sub>
+
+   where &Phi;<sub>F</sub> = V<sub>T</sub> ln(N<sub>A</sub>/n<sub>i</sub>)
+         Q<sub>dep,max</sub> = q N<sub>A</sub> W<sub>max</sub>
+         W<sub>max</sub> = &radic;(4&epsilon;<sub>s</sub>&Phi;<sub>F</sub>/(qN<sub>A</sub>))
+         V<sub>FB</sub> = &Phi;<sub>ms</sub> &minus; Q<sub>f</sub>/C<sub>ox</sub></code></pre>
+
+  <h3>4.2 C-V Characteristics</h3>
+  <table>
+    <tr><th>Region</th><th>V<sub>G</sub> Range</th><th>Capacitance</th><th>Physical Reason</th></tr>
+    <tr><td>Accumulation</td><td>V<sub>G</sub> &lt; V<sub>FB</sub></td><td>C<sub>ox</sub> = &epsilon;<sub>ox</sub>/t<sub>ox</sub></td><td>Majority carriers at surface</td></tr>
+    <tr><td>Depletion</td><td>V<sub>FB</sub> &lt; V<sub>G</sub> &lt; V<sub>T</sub></td><td>C<sub>ox</sub>C<sub>D</sub>/(C<sub>ox</sub>+C<sub>D</sub>)</td><td>Depletion region acts as series capacitor</td></tr>
+    <tr><td>Inversion (LF)</td><td>V<sub>G</sub> &gt; V<sub>T</sub></td><td>C<sub>ox</sub></td><td>Inversion charge responds to AC signal</td></tr>
+    <tr><td>Inversion (HF)</td><td>V<sub>G</sub> &gt; V<sub>T</sub></td><td>C<sub>min</sub> = C<sub>ox</sub>C<sub>D,max</sub>/(C<sub>ox</sub>+C<sub>D,max</sub>)</td><td>Inversion charge cannot follow HF signal</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Note:</strong> At low frequency, minority carriers can follow the AC signal, so C returns to C<sub>ox</sub>. At high frequency, they cannot, so C remains at C<sub>min</sub>. The deep depletion condition occurs under fast voltage sweep where inversion layer cannot form.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>5. MOSFET Scaling and Short-Channel Effects</h2>
+
+  <h3>5.1 Constant-Field Scaling</h3>
+  <pre><code>All dimensions scaled by factor &kappa; (&gt; 1):
+  L &rarr; L/&kappa;,  W &rarr; W/&kappa;,  t<sub>ox</sub> &rarr; t<sub>ox</sub>/&kappa;
+  V<sub>DD</sub> &rarr; V<sub>DD</sub>/&kappa;,  N<sub>A</sub> &rarr; &kappa; N<sub>A</sub>
+
+Results:
+  I<sub>D</sub> &rarr; I<sub>D</sub>/&kappa;       (current decreases)
+  Power &rarr; P/&kappa;<sup>2</sup>       (quadratic power reduction)
+  Delay &rarr; t<sub>d</sub>/&kappa;      (faster switching)
+  Power-delay: PDP &rarr; PDP/&kappa;<sup>3</sup>  (cubic improvement)</code></pre>
+
+  <h3>5.2 Short-Channel Effects</h3>
+  <table>
+    <tr><th>Effect</th><th>Description</th><th>Impact</th></tr>
+    <tr><td>V<sub>T</sub> roll-off</td><td>V<sub>T</sub> decreases with shorter L</td><td>Increased off-state leakage</td></tr>
+    <tr><td>DIBL</td><td>Drain-induced barrier lowering</td><td>V<sub>T</sub> depends on V<sub>DS</sub></td></tr>
+    <tr><td>Velocity saturation</td><td>v<sub>d</sub> saturates at v<sub>sat</sub> &asymp; 10<sup>7</sup> cm/s</td><td>I<sub>D,sat</sub> &prop; (V<sub>GS</sub>&minus;V<sub>T</sub>) not (V<sub>GS</sub>&minus;V<sub>T</sub>)<sup>2</sup></td></tr>
+    <tr><td>Hot carrier effects</td><td>High-energy carriers injected into oxide</td><td>V<sub>T</sub> shift, degradation</td></tr>
+    <tr><td>Punch-through</td><td>Source/drain depletion regions merge</td><td>Loss of gate control</td></tr>
+  </table>
+
+  <h3>5.3 Velocity Saturation</h3>
+  <pre><code>For long channels: v<sub>d</sub> = &mu; E  (linear, no saturation)
+For short channels: v<sub>d</sub> = &mu; E / (1 + E/E<sub>c</sub>)
+
+where E<sub>c</sub> = v<sub>sat</sub>/&mu; = critical field (&asymp; 8 kV/cm for electrons in Si)
+
+At high fields: v<sub>d</sub> &rarr; v<sub>sat</sub> &asymp; 10<sup>7</sup> cm/s
+
+Saturated drain current (velocity-saturated):
+  I<sub>D,sat</sub> = W C<sub>ox</sub> v<sub>sat</sub> (V<sub>GS</sub> &minus; V<sub>T</sub> &minus; v<sub>sat</sub>L/&mu;)
+
+For very short channels: I<sub>D,sat</sub> &asymp; W C<sub>ox</sub> v<sub>sat</sub> (V<sub>GS</sub> &minus; V<sub>T</sub>)
+  Note: LINEAR dependence on (V<sub>GS</sub>&minus;V<sub>T</sub>) instead of quadratic!</code></pre>
+
+  <div class="important">
+    <strong>ESE Key Point:</strong> In modern sub-100 nm MOSFETs, velocity saturation dominates. The drain current becomes linearly dependent on overdrive voltage, and g<sub>m</sub> = W C<sub>ox</sub> v<sub>sat</sub> (independent of bias!). This limits the transconductance improvement from increasing V<sub>GS</sub>.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>6. Heterojunctions (GaAs/AlGaAs)</h2>
+
+  <pre><code>A heterojunction is formed between two semiconductors with different bandgaps.
+
+GaAs/Al<sub>x</sub>Ga<sub>1&minus;x</sub>As system:
+  E<sub>g</sub>(GaAs) = 1.42 eV
+  E<sub>g</sub>(AlGaAs) = 1.42 + 1.247x  eV  (for x &lt; 0.45, direct gap)
+
+Band offsets:
+  &Delta;E<sub>c</sub> = 0.62 &Delta;E<sub>g</sub>  (conduction band offset, ~60% rule)
+  &Delta;E<sub>v</sub> = 0.38 &Delta;E<sub>g</sub>  (valence band offset, ~40%)
+
+Key applications:
+  - HEMT (High Electron Mobility Transistor):
+    2DEG (two-dimensional electron gas) forms at interface
+    Electrons in GaAs channel, donors in AlGaAs &rarr; spatial separation
+    &rarr; reduced impurity scattering &rarr; very high mobility
+
+  - HBT (Heterojunction Bipolar Transistor):
+    Wide-gap emitter (AlGaAs) + narrow-gap base (GaAs)
+    &beta; &prop; e<sup>&Delta;E<sub>g</sub>/kT</sup>  (very high, even with heavily doped base)
+    &rarr; Low base resistance, high f<sub>T</sub>
+
+  - Quantum wells, superlattices, laser diodes</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Al<sub>0.3</sub>Ga<sub>0.7</sub>As/GaAs heterojunction.<br>
+    &Delta;E<sub>g</sub> = 1.247 &times; 0.3 = 0.374 eV<br>
+    &Delta;E<sub>c</sub> = 0.62 &times; 0.374 = 0.232 eV<br>
+    &Delta;E<sub>v</sub> = 0.38 &times; 0.374 = 0.142 eV<br>
+    The conduction band offset confines electrons in the GaAs quantum well, forming the 2DEG used in HEMTs.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>7. Practice Quiz</h2>
+  <div class="quiz-section">
+    <p><strong>Q1.</strong> Find the resistivity of intrinsic Si at 300 K (&mu;<sub>n</sub> = 1350, &mu;<sub>p</sub> = 480 cm<sup>2</sup>/Vs, n<sub>i</sub> = 1.5 &times; 10<sup>10</sup> cm<sup>&minus;3</sup>).</p>
+    <details><summary>Answer</summary>&sigma; = qn<sub>i</sub>(&mu;<sub>n</sub> + &mu;<sub>p</sub>) = 1.6&times;10<sup>&minus;19</sup> &times; 1.5&times;10<sup>10</sup> &times; 1830 = 4.39 &times; 10<sup>&minus;6</sup> S/cm. &rho; = 1/&sigma; = 2.28 &times; 10<sup>5</sup> &Omega;&middot;cm.</details>
+
+    <p><strong>Q2.</strong> Calculate V<sub>bi</sub> for a Si pn junction with N<sub>A</sub> = 5 &times; 10<sup>16</sup> and N<sub>D</sub> = 10<sup>15</sup> cm<sup>&minus;3</sup>.</p>
+    <details><summary>Answer</summary>V<sub>bi</sub> = 0.026 ln(5&times;10<sup>16</sup> &times; 10<sup>15</sup> / (1.5&times;10<sup>10</sup>)<sup>2</sup>) = 0.026 ln(2.22&times;10<sup>11</sup>) = 0.026 &times; 26.13 = 0.679 V.</details>
+
+    <p><strong>Q3.</strong> What is the diffusion coefficient D<sub>n</sub> for electrons in Si at 300 K?</p>
+    <details><summary>Answer</summary>D<sub>n</sub> = &mu;<sub>n</sub> &times; V<sub>T</sub> = 1350 &times; 0.026 = 35.1 cm<sup>2</sup>/s (Einstein relation).</details>
+
+    <p><strong>Q4.</strong> A MOS capacitor on p-type Si (N<sub>A</sub> = 10<sup>17</sup>) has t<sub>ox</sub> = 5 nm. Find C<sub>ox</sub> per unit area.</p>
+    <details><summary>Answer</summary>C<sub>ox</sub> = &epsilon;<sub>ox</sub>/t<sub>ox</sub> = 3.9 &times; 8.85&times;10<sup>&minus;14</sup> / 5&times;10<sup>&minus;7</sup> = 6.9 &times; 10<sup>&minus;7</sup> F/cm<sup>2</sup> = 690 nF/cm<sup>2</sup>.</details>
+
+    <p><strong>Q5.</strong> What is DIBL and how does it affect MOSFET operation?</p>
+    <details><summary>Answer</summary>DIBL (Drain-Induced Barrier Lowering): In short-channel MOSFETs, the drain voltage lowers the source-channel barrier, reducing V<sub>T</sub>. This causes increased off-state leakage current and makes V<sub>T</sub> dependent on V<sub>DS</sub>, degrading device control.</details>
+
+    <p><strong>Q6.</strong> Why does velocity saturation change I<sub>D</sub> from quadratic to linear dependence on (V<sub>GS</sub> &minus; V<sub>T</sub>)?</p>
+    <details><summary>Answer</summary>In long channels, I<sub>D</sub> &prop; v<sub>d</sub> &prop; &mu;E &prop; &mu;(V<sub>GS</sub>&minus;V<sub>T</sub>)/L, giving quadratic dependence with pinch-off. When v<sub>d</sub> saturates at v<sub>sat</sub>, I<sub>D,sat</sub> = WC<sub>ox</sub>v<sub>sat</sub>(V<sub>GS</sub>&minus;V<sub>T</sub>), which is linear because v<sub>sat</sub> is constant regardless of gate voltage.</details>
+
+    <p><strong>Q7.</strong> What is the advantage of a wide-bandgap emitter in an HBT?</p>
+    <details><summary>Answer</summary>The energy barrier &Delta;E<sub>g</sub> suppresses hole injection from base to emitter, allowing very high &beta; = e<sup>&Delta;E<sub>g</sub>/kT</sup> even with heavily doped base. Heavy base doping reduces base resistance r<sub>b</sub>, improving f<sub>max</sub> and noise performance.</details>
+
+    <p><strong>Q8.</strong> A Schottky diode has &Phi;<sub>Bn</sub> = 0.7 eV on n-Si. What is the forward voltage drop at I = 1 mA, A = 10<sup>&minus;4</sup> cm<sup>2</sup>, T = 300 K?</p>
+    <details><summary>Answer</summary>I<sub>S</sub> = A &times; A* &times; T<sup>2</sup> &times; e<sup>&minus;&Phi;<sub>Bn</sub>/V<sub>T</sub></sup> = 10<sup>&minus;4</sup> &times; 110 &times; 9&times;10<sup>4</sup> &times; e<sup>&minus;0.7/0.026</sup> = 0.99 &times; e<sup>&minus;26.9</sup> = 0.99 &times; 2.1&times;10<sup>&minus;12</sup> = 2.08 &times; 10<sup>&minus;12</sup> A. V = V<sub>T</sub> ln(I/I<sub>S</sub>) = 0.026 &times; ln(10<sup>&minus;3</sup>/2.08&times;10<sup>&minus;12</sup>) = 0.026 &times; 20.0 = 0.52 V.</details>
+  </div>
+
+</article>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R.P. Jain — Digital Electronics for Competitive Exams | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .quiz-section { background: #f3e5f5; border-left: 4px solid #8e24aa; padding: 1rem; border-radius: 4px; margin: 1.5rem 0; }
+    details summary { cursor: pointer; font-weight: 600; margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>R.P. Jain &mdash; Digital Electronics for Competitive Exams</h1>
+  <p class="article-section-tag">Digital Electronics &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>This article covers competitive-exam-focused digital electronics topics as treated in R.P. Jain's textbook: code converters, BCD arithmetic, shift register applications, logic families comparison, and ADC/DAC interfacing. These are high-frequency topics in UPSC ESE, GATE, and other engineering service examinations.</p>
+
+  <!-- ============ SECTION 1 ============ -->
+  <h2>1. BCD-to-Excess-3 Code Converter</h2>
+
+  <h3>1.1 Excess-3 Code</h3>
+  <p>Excess-3 (XS-3) code is a self-complementing BCD code where each decimal digit d is represented by the binary equivalent of (d + 3). This means 9's complement of a decimal digit can be obtained by simply complementing all bits of its XS-3 representation.</p>
+
+  <table>
+    <tr><th>Decimal</th><th>BCD (8421)</th><th>Excess-3</th></tr>
+    <tr><td>0</td><td>0000</td><td>0011</td></tr>
+    <tr><td>1</td><td>0001</td><td>0100</td></tr>
+    <tr><td>2</td><td>0010</td><td>0101</td></tr>
+    <tr><td>3</td><td>0011</td><td>0110</td></tr>
+    <tr><td>4</td><td>0100</td><td>0111</td></tr>
+    <tr><td>5</td><td>0101</td><td>1000</td></tr>
+    <tr><td>6</td><td>0110</td><td>1001</td></tr>
+    <tr><td>7</td><td>0111</td><td>1010</td></tr>
+    <tr><td>8</td><td>1000</td><td>1011</td></tr>
+    <tr><td>9</td><td>1001</td><td>1100</td></tr>
+  </table>
+
+  <h3>1.2 Design Procedure</h3>
+  <p>Let BCD inputs be A, B, C, D (A = MSB) and XS-3 outputs be W, X, Y, Z.</p>
+  <p>Since BCD only uses codes 0000&ndash;1001, minterms 10&ndash;15 are don't cares.</p>
+
+  <div class="example">
+    <strong>K-map minimized expressions:</strong><br>
+    W = A + BC + BD = A + B(C + D)<br>
+    X = B'C + B'D + BC'D' = B &oplus; (C + D) [using XOR simplification]<br>
+    Y = CD + C'D' = C &oplus; D (complement, actually Y = (C &oplus; D)')<br>
+    Z = D'<br><br>
+    <strong>Simplest approach:</strong> Add binary 0011 (3) to the BCD input using a 4-bit adder. This is the most practical implementation &mdash; connect B input of adder to 0011 and A input to BCD digit.
+  </div>
+
+  <!-- ============ SECTION 2 ============ -->
+  <h2>2. BCD Adder Design</h2>
+
+  <h3>2.1 BCD Addition Rules</h3>
+  <p>When adding two BCD digits (each 0&ndash;9), the binary sum ranges from 0 to 19 (including carry-in). If the sum exceeds 9, we must add a correction factor of 6 (0110) to bring the result back to valid BCD.</p>
+
+  <table>
+    <tr><th>Condition</th><th>Binary Sum Range</th><th>Correction</th></tr>
+    <tr><td>Sum &le; 9</td><td>0000 to 1001</td><td>No correction needed</td></tr>
+    <tr><td>Sum &gt; 9 (10&ndash;15)</td><td>1010 to 1111</td><td>Add 0110 (6)</td></tr>
+    <tr><td>Sum &gt; 15 (carry out)</td><td>10000 to 10011</td><td>Add 0110 (6), carry = 1</td></tr>
+  </table>
+
+  <h3>2.2 Correction Detection Logic</h3>
+  <p>Let the 4-bit binary sum be S<sub>3</sub>S<sub>2</sub>S<sub>1</sub>S<sub>0</sub> with carry C<sub>out</sub>. Correction (add 6) is needed when:</p>
+  <p><code>Correction = C<sub>out</sub> + S<sub>3</sub>S<sub>2</sub> + S<sub>3</sub>S<sub>1</sub></code></p>
+
+  <div class="example">
+    <strong>Worked Example:</strong> Add BCD 7 (0111) + BCD 6 (0110).<br>
+    Step 1: Binary addition: 0111 + 0110 = 1101 (13 in decimal), C<sub>out</sub> = 0<br>
+    Step 2: Check: S<sub>3</sub>=1, S<sub>2</sub>=1 &rarr; S<sub>3</sub>S<sub>2</sub>=1 &rarr; Correction needed<br>
+    Step 3: Add 6: 1101 + 0110 = 10011 &rarr; Carry=1, BCD digit = 0011<br>
+    Result: 1 0011 = BCD 13 &check;
+  </div>
+
+  <h3>2.3 Hardware Implementation</h3>
+  <p>A single-digit BCD adder requires:</p>
+  <ul>
+    <li>One 4-bit binary adder (first stage &mdash; add two BCD digits + carry-in)</li>
+    <li>Correction detection logic (OR of C<sub>out</sub>, S<sub>3</sub>S<sub>2</sub>, S<sub>3</sub>S<sub>1</sub>)</li>
+    <li>One 4-bit binary adder (second stage &mdash; add 0110 if correction needed, else 0000)</li>
+  </ul>
+
+  <!-- ============ SECTION 3 ============ -->
+  <h2>3. Universal Shift Register</h2>
+
+  <h3>3.1 Concept</h3>
+  <p>A <strong>universal shift register</strong> can perform all four operations: parallel load, shift left, shift right, and hold (no change). The operation is selected by two mode-select inputs S<sub>1</sub> and S<sub>0</sub>.</p>
+
+  <table>
+    <tr><th>S<sub>1</sub></th><th>S<sub>0</sub></th><th>Operation</th><th>Next State Q<sub>i</sub><sup>+</sup></th></tr>
+    <tr><td>0</td><td>0</td><td>No change (Hold)</td><td>Q<sub>i</sub></td></tr>
+    <tr><td>0</td><td>1</td><td>Shift Right</td><td>Q<sub>i+1</sub> (or serial-in for MSB)</td></tr>
+    <tr><td>1</td><td>0</td><td>Shift Left</td><td>Q<sub>i&minus;1</sub> (or serial-in for LSB)</td></tr>
+    <tr><td>1</td><td>1</td><td>Parallel Load</td><td>D<sub>i</sub> (parallel input)</td></tr>
+  </table>
+
+  <h3>3.2 Internal Logic</h3>
+  <p>Each stage uses a 4-to-1 MUX controlled by S<sub>1</sub>S<sub>0</sub>. The MUX selects between: hold (own output fed back), right-neighbor output (shift right), left-neighbor output (shift left), or parallel data input.</p>
+
+  <p>The IC <strong>74194</strong> is a common 4-bit bidirectional universal shift register with these exact capabilities.</p>
+
+  <div class="note">
+    <strong>ESE Key Point:</strong> The 74194 has separate serial inputs for shift-left (SL) and shift-right (SR), plus parallel inputs D<sub>0</sub>&ndash;D<sub>3</sub>. Clear is asynchronous (active low).
+  </div>
+
+  <!-- ============ SECTION 4 ============ -->
+  <h2>4. Ring Counter and Johnson Counter</h2>
+
+  <h3>4.1 Ring Counter</h3>
+  <p>A ring counter is a circular shift register where the output of the last flip-flop is fed back to the input of the first. Only one flip-flop is set (logic 1) at any time, and this "1" circulates around the ring.</p>
+
+  <table>
+    <tr><th>Clock</th><th>Q<sub>3</sub></th><th>Q<sub>2</sub></th><th>Q<sub>1</sub></th><th>Q<sub>0</sub></th></tr>
+    <tr><td>Initial</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>2</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>3</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><td>4</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+  </table>
+
+  <p><strong>Properties:</strong> n flip-flops &rarr; n states (MOD-n counter). Very simple decoding (each output directly represents a state). Inefficient use of flip-flops (n FFs for n states vs. log<sub>2</sub>n for a binary counter).</p>
+
+  <h3>4.2 Johnson (Twisted Ring) Counter</h3>
+  <p>A Johnson counter feeds the <strong>complement</strong> of the last flip-flop output back to the first flip-flop input. This produces 2n unique states from n flip-flops.</p>
+
+  <table>
+    <tr><th>Clock</th><th>Q<sub>3</sub></th><th>Q<sub>2</sub></th><th>Q<sub>1</sub></th><th>Q<sub>0</sub></th></tr>
+    <tr><td>Initial</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>2</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>3</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><td>4</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>5</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>6</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+    <tr><td>7</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  </table>
+
+  <p><strong>Properties:</strong> n flip-flops &rarr; 2n states (MOD-2n counter). Decoding requires only 2-input AND gates. Glitch-free decoding (only one bit changes between adjacent states).</p>
+
+  <div class="example">
+    <strong>Decoding a 4-bit Johnson counter:</strong><br>
+    State 0 (0000): Q<sub>3</sub>'Q<sub>0</sub>' &nbsp;|&nbsp; State 1 (1000): Q<sub>3</sub>Q<sub>2</sub>'<br>
+    State 2 (1100): Q<sub>2</sub>Q<sub>1</sub>' &nbsp;|&nbsp; State 3 (1110): Q<sub>1</sub>Q<sub>0</sub>'<br>
+    State 4 (1111): Q<sub>0</sub>Q<sub>3</sub> &nbsp;|&nbsp; State 5 (0111): Q<sub>3</sub>'Q<sub>2</sub><br>
+    State 6 (0011): Q<sub>2</sub>'Q<sub>1</sub> &nbsp;|&nbsp; State 7 (0001): Q<sub>1</sub>'Q<sub>0</sub>
+  </div>
+
+  <h3>4.3 Self-Correcting Johnson Counter</h3>
+  <p>The standard Johnson counter has 2n valid states but 2<sup>n</sup> &minus; 2n unused (invalid) states. If the counter enters an invalid state due to noise, it may lock up. A self-correcting design adds logic to force the counter back to a valid state within one or two clock cycles.</p>
+
+  <!-- ============ SECTION 5 ============ -->
+  <h2>5. Sequence Generator Using Shift Register</h2>
+
+  <h3>5.1 Design Method</h3>
+  <p>A shift register with combinational feedback can generate any desired binary sequence.</p>
+
+  <div class="example">
+    <strong>Example &mdash; Generate sequence 1,0,1,1 (repeating) using a 4-bit shift register:</strong><br>
+    Load the register with the sequence: Q<sub>3</sub>Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub> = 1011.<br>
+    Connect Q<sub>0</sub> (serial output) to the serial input (ring counter mode).<br>
+    The output at Q<sub>0</sub> produces: 1, 1, 0, 1, 1, 1, 0, 1, ... (repeating with period 4).<br>
+    <strong>Note:</strong> The sequence at Q<sub>0</sub> is the loaded pattern read LSB-first.
+  </div>
+
+  <h3>5.2 Linear Feedback Shift Register (LFSR)</h3>
+  <p>An LFSR uses XOR feedback from selected tap positions to generate pseudo-random sequences. An n-bit LFSR with a primitive polynomial can produce a maximal-length sequence of 2<sup>n</sup> &minus; 1 states (all states except all-zeros).</p>
+
+  <table>
+    <tr><th>n (bits)</th><th>Primitive Polynomial</th><th>Tap Positions (XOR)</th><th>Max Sequence Length</th></tr>
+    <tr><td>3</td><td>x<sup>3</sup> + x + 1</td><td>Q<sub>3</sub>, Q<sub>1</sub></td><td>7</td></tr>
+    <tr><td>4</td><td>x<sup>4</sup> + x + 1</td><td>Q<sub>4</sub>, Q<sub>1</sub></td><td>15</td></tr>
+    <tr><td>5</td><td>x<sup>5</sup> + x<sup>2</sup> + 1</td><td>Q<sub>5</sub>, Q<sub>2</sub></td><td>31</td></tr>
+    <tr><td>8</td><td>x<sup>8</sup> + x<sup>4</sup> + x<sup>3</sup> + x<sup>2</sup> + 1</td><td>Q<sub>8</sub>, Q<sub>4</sub>, Q<sub>3</sub>, Q<sub>2</sub></td><td>255</td></tr>
+  </table>
+
+  <!-- ============ SECTION 6 ============ -->
+  <h2>6. Logic Families Comparison</h2>
+
+  <p>This is one of the most frequently asked comparison tables in competitive exams.</p>
+
+  <table>
+    <tr><th>Parameter</th><th>Standard TTL (74xx)</th><th>Schottky TTL (74Sxx)</th><th>CMOS (4000)</th><th>Advanced CMOS (74HCxx)</th><th>ECL (10K)</th></tr>
+    <tr><td>Supply Voltage</td><td>5 V</td><td>5 V</td><td>3&ndash;18 V</td><td>2&ndash;6 V</td><td>&minus;5.2 V</td></tr>
+    <tr><td>Propagation Delay</td><td>10 ns</td><td>3 ns</td><td>50&ndash;100 ns</td><td>8&ndash;10 ns</td><td>1&ndash;2 ns</td></tr>
+    <tr><td>Power Dissipation</td><td>10 mW/gate</td><td>20 mW/gate</td><td>0.01 mW (static)</td><td>0.01 mW (static)</td><td>25&ndash;50 mW/gate</td></tr>
+    <tr><td>Speed-Power Product</td><td>100 pJ</td><td>60 pJ</td><td>1&ndash;5 pJ</td><td>0.5 pJ</td><td>50 pJ</td></tr>
+    <tr><td>Fan-out</td><td>10 (TTL loads)</td><td>10</td><td>50+ (CMOS loads)</td><td>50+</td><td>25</td></tr>
+    <tr><td>Noise Margin (V)</td><td>0.4 V</td><td>0.3 V</td><td>1.5 V (at 5 V V<sub>DD</sub>)</td><td>1.0 V</td><td>0.2 V</td></tr>
+    <tr><td>Logic Levels V<sub>OH</sub>/V<sub>OL</sub></td><td>3.4/0.2 V</td><td>3.4/0.5 V</td><td>&asymp;V<sub>DD</sub>/0 V</td><td>&asymp;V<sub>DD</sub>/0 V</td><td>&minus;0.9/&minus;1.7 V</td></tr>
+    <tr><td>Input Impedance</td><td>Low (current sink)</td><td>Low</td><td>Very high (10<sup>12</sup> &Omega;)</td><td>Very high</td><td>High (50 k&Omega;)</td></tr>
+    <tr><td>Output Type</td><td>Totem-pole</td><td>Totem-pole</td><td>Complementary MOS</td><td>Complementary MOS</td><td>Differential emitter-follower</td></tr>
+    <tr><td>ESD Sensitivity</td><td>Low</td><td>Low</td><td>High</td><td>Moderate</td><td>Moderate</td></tr>
+    <tr><td>Wired Logic</td><td>No (use OC)</td><td>No (use OC)</td><td>No</td><td>No</td><td>Yes (wired-OR)</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>ESE Key Facts:</strong><br>
+    &bull; Fastest logic family: ECL (non-saturating transistors &rarr; no storage time delay)<br>
+    &bull; Lowest power: CMOS (virtually zero static power; power = C<sub>L</sub>V<sub>DD</sub><sup>2</sup>f)<br>
+    &bull; Best noise margin: CMOS (approximately 30% of V<sub>DD</sub> on each side)<br>
+    &bull; Highest fan-out: CMOS (voltage-driven, not current-driven)<br>
+    &bull; ECL outputs do NOT saturate &mdash; transistors operate in the active region
+  </div>
+
+  <!-- ============ SECTION 7 ============ -->
+  <h2>7. ADC/DAC Interfacing with Microprocessors</h2>
+
+  <h3>7.1 DAC Interfacing</h3>
+  <p>A Digital-to-Analog Converter (DAC) converts a digital code to a proportional analog voltage. Common DACs: DAC0800 (8-bit, current output), DAC0808.</p>
+
+  <p><strong>Interface with 8085:</strong></p>
+  <ul>
+    <li>DAC data inputs connect to the data bus (D<sub>0</sub>&ndash;D<sub>7</sub>).</li>
+    <li>An output port latch (e.g., 8255 PPI Port A) holds the digital value.</li>
+    <li>Write operation: CPU writes digital value to the port; DAC continuously converts.</li>
+    <li>For current-output DAC, an external op-amp converts current to voltage: V<sub>out</sub> = &minus;I<sub>out</sub> &times; R<sub>f</sub></li>
+  </ul>
+
+  <div class="example">
+    <strong>DAC0808 Output:</strong><br>
+    I<sub>out</sub> = I<sub>ref</sub> &times; (D<sub>7</sub>/2 + D<sub>6</sub>/4 + D<sub>5</sub>/8 + D<sub>4</sub>/16 + D<sub>3</sub>/32 + D<sub>2</sub>/64 + D<sub>1</sub>/128 + D<sub>0</sub>/256)<br>
+    For I<sub>ref</sub> = 2 mA and digital input = 10000000 (128):<br>
+    I<sub>out</sub> = 2 mA &times; (1/2) = 1 mA<br>
+    With R<sub>f</sub> = 5 k&Omega;: V<sub>out</sub> = 1 mA &times; 5 k&Omega; = 5 V
+  </div>
+
+  <h3>7.2 ADC Interfacing</h3>
+  <p>An Analog-to-Digital Converter (ADC) converts an analog voltage to a digital code. Common ADCs: ADC0804 (8-bit, successive approximation), ADC0809 (8-channel, 8-bit).</p>
+
+  <p><strong>ADC0804 interface with 8085:</strong></p>
+  <table>
+    <tr><th>ADC0804 Pin</th><th>Connected To</th><th>Purpose</th></tr>
+    <tr><td>D<sub>0</sub>&ndash;D<sub>7</sub></td><td>Data bus</td><td>Digital output to CPU</td></tr>
+    <tr><td>CS'</td><td>Address decode output</td><td>Chip select (active low)</td></tr>
+    <tr><td>WR'</td><td>IOW' from CPU</td><td>Start conversion (pulse)</td></tr>
+    <tr><td>RD'</td><td>IOR' from CPU</td><td>Read converted data</td></tr>
+    <tr><td>INTR'</td><td>RST 6.5 or polled input</td><td>End-of-conversion signal</td></tr>
+    <tr><td>V<sub>in</sub>(+), V<sub>in</sub>(&minus;)</td><td>Analog signal</td><td>Differential analog input</td></tr>
+    <tr><td>V<sub>ref</sub>/2</td><td>Reference voltage</td><td>Sets full-scale range</td></tr>
+    <tr><td>CLK IN/CLK R</td><td>RC network</td><td>Internal clock (f &asymp; 1/1.1RC)</td></tr>
+  </table>
+
+  <h3>7.3 ADC Conversion Methods Summary</h3>
+  <table>
+    <tr><th>ADC Type</th><th>Speed</th><th>Resolution</th><th>Complexity</th><th>Application</th></tr>
+    <tr><td>Flash (Parallel)</td><td>Fastest</td><td>Low (6&ndash;8 bit)</td><td>2<sup>n</sup>&minus;1 comparators</td><td>Video, radar</td></tr>
+    <tr><td>Successive Approximation</td><td>Medium</td><td>8&ndash;16 bit</td><td>Moderate</td><td>Data acquisition, instruments</td></tr>
+    <tr><td>Dual Slope (Integrating)</td><td>Slow</td><td>High (12&ndash;20 bit)</td><td>Low</td><td>Digital multimeters</td></tr>
+    <tr><td>Sigma-Delta (&Sigma;&Delta;)</td><td>Slow</td><td>Very high (16&ndash;24 bit)</td><td>Digital-intensive</td><td>Audio, precision measurement</td></tr>
+    <tr><td>Counter-type</td><td>Slowest</td><td>Moderate</td><td>Simple</td><td>Educational</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Conversion time comparison for n-bit ADC:</strong><br>
+    &bull; Flash: 1 clock cycle (fastest, but 2<sup>n</sup>&minus;1 comparators needed)<br>
+    &bull; Successive Approximation: n clock cycles<br>
+    &bull; Counter-type: Up to 2<sup>n</sup> clock cycles (worst case)<br>
+    &bull; Dual-slope: 2<sup>n+1</sup> clock cycles (but excellent noise rejection)
+  </div>
+
+  <h3>7.4 ADC Interfacing Software (8085 Assembly)</h3>
+  <pre><code>; ADC0804 interfacing - Polling method
+; ADC port address = 80H (assumed)
+
+START:  MVI A, 00H      ; Dummy write to start conversion
+        OUT 80H          ; WR' pulse generated by OUT instruction
+WAIT:   IN 80H           ; Read ADC status
+        ANI 01H          ; Check INTR' bit (if polled via status port)
+        JNZ WAIT         ; Wait until conversion complete
+        IN 80H           ; Read converted digital data
+        STA 9000H        ; Store result in memory
+        HLT</code></pre>
+
+  <!-- ============ QUIZ ============ -->
+  <h2>8. Practice Quiz</h2>
+  <div class="quiz-section">
+    <details>
+      <summary>Q1: What correction factor is added in a BCD adder when the sum exceeds 9?</summary>
+      <p>A correction of 0110 (decimal 6) is added. The correction is triggered when: C<sub>out</sub> = 1, OR S<sub>3</sub>S<sub>2</sub> = 1, OR S<sub>3</sub>S<sub>1</sub> = 1 (where S<sub>3</sub>S<sub>2</sub>S<sub>1</sub>S<sub>0</sub> is the 4-bit binary sum).</p>
+    </details>
+
+    <details>
+      <summary>Q2: How many states does a 5-bit Johnson counter have?</summary>
+      <p>A Johnson counter with n flip-flops has 2n states. For n = 5: 2 &times; 5 = 10 states. These 10 states cycle through: 00000, 10000, 11000, 11100, 11110, 11111, 01111, 00111, 00011, 00001.</p>
+    </details>
+
+    <details>
+      <summary>Q3: What are the mode-select inputs for parallel load in a 74194 universal shift register?</summary>
+      <p>S<sub>1</sub> = 1, S<sub>0</sub> = 1 selects parallel load. The four modes are: 00 = hold, 01 = shift right, 10 = shift left, 11 = parallel load.</p>
+    </details>
+
+    <details>
+      <summary>Q4: Which logic family has the lowest propagation delay?</summary>
+      <p>ECL (Emitter-Coupled Logic) has the lowest propagation delay (1&ndash;2 ns). This is because ECL transistors never saturate &mdash; they operate in the active region, eliminating storage time delay. The trade-off is very high power dissipation (25&ndash;50 mW/gate).</p>
+    </details>
+
+    <details>
+      <summary>Q5: Why is Excess-3 code called self-complementing?</summary>
+      <p>The 9's complement of any decimal digit in Excess-3 code can be obtained by simply inverting (complementing) all bits. For example: 4 in XS-3 = 0111. Complement = 1000 = 5 in XS-3. And 4 + 5 = 9. This property makes BCD subtraction simpler.</p>
+    </details>
+
+    <details>
+      <summary>Q6: An 8-bit flash ADC requires how many comparators?</summary>
+      <p>An n-bit flash ADC requires 2<sup>n</sup> &minus; 1 comparators. For 8 bits: 2<sup>8</sup> &minus; 1 = 255 comparators. This is why flash ADCs are practical only for low resolutions (typically 6&ndash;8 bits).</p>
+    </details>
+
+    <details>
+      <summary>Q7: What is the maximum sequence length of a 4-bit LFSR with a primitive polynomial?</summary>
+      <p>The maximum sequence length is 2<sup>n</sup> &minus; 1 = 2<sup>4</sup> &minus; 1 = 15. The all-zeros state is excluded because XOR feedback of all zeros produces zero, creating a lock-up state.</p>
+    </details>
+
+    <details>
+      <summary>Q8: In ADC0804, what happens when WR' (write) pin is pulsed low?</summary>
+      <p>A falling edge on WR' (with CS' low) initiates a new analog-to-digital conversion. The INTR' output goes high during conversion and returns low when conversion is complete, signaling the CPU that data is ready to be read.</p>
+    </details>
+  </div>
+
+</article>
+</body>
+</html>

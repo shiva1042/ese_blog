@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haykin Digital Communication Systems - ESE Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Communication Systems</span>
+<h1>Haykin: Digital Communication Systems &mdash; Advanced Topics</h1>
+<p>Based on <em>Digital Communications</em> by Simon Haykin. Covers matched filter theory, MAP/ML detection, optimum receiver design, convolutional codes, Viterbi decoding, turbo codes, and MIMO fundamentals.</p>
+
+<h2>1. Matched Filter</h2>
+
+<h3>1.1 Derivation and Impulse Response</h3>
+<p>The matched filter maximizes the output signal-to-noise ratio at a specific sampling instant T for a known signal s(t) in AWGN:</p>
+<pre>
+Impulse response: h(t) = k &times; s(T &minus; t)    (time-reversed and delayed signal)
+
+Transfer function: H(f) = k &times; S<sup>*</sup>(f) e<sup>&minus;j2&pi;fT</sup>
+
+Maximum output SNR:
+  SNR<sub>max</sub> = 2E / N<sub>0</sub>
+
+  where E = &int; |s(t)|<sup>2</sup> dt = signal energy
+        N<sub>0</sub>/2 = noise PSD
+</pre>
+
+<div class="important">
+    <strong>Key Result:</strong> The maximum SNR depends only on the signal energy E and noise PSD N<sub>0</sub>, NOT on the signal shape. This is a fundamental result in detection theory.
+</div>
+
+<h3>1.2 Properties of the Matched Filter</h3>
+<ul>
+    <li>The output of a matched filter at t = T equals the signal autocorrelation at &tau; = 0, which is the signal energy E</li>
+    <li>The spectrum of the output signal has magnitude |S(f)|<sup>2</sup>, which is always real and non-negative</li>
+    <li>For a rectangular pulse of duration T and amplitude A: h(t) is also a rectangular pulse, and SNR<sub>max</sub> = 2A<sup>2</sup>T/N<sub>0</sub></li>
+    <li>The matched filter is equivalent to a correlator followed by a sampler at t = T</li>
+</ul>
+
+<h2>2. MAP and ML Detection</h2>
+
+<h3>2.1 Maximum A Posteriori (MAP) Detection</h3>
+<p>The MAP detector minimizes the probability of error by choosing the hypothesis with the highest posterior probability:</p>
+<pre>
+Decide H<sub>i</sub> if P(H<sub>i</sub>|r) &gt; P(H<sub>j</sub>|r) for all j &ne; i
+
+Using Bayes' theorem:
+P(H<sub>i</sub>|r) = p(r|H<sub>i</sub>) P(H<sub>i</sub>) / p(r)
+
+Decision rule (binary):
+  p(r|H<sub>1</sub>)/p(r|H<sub>0</sub>) &gtrless; P(H<sub>0</sub>)/P(H<sub>1</sub>)
+            H<sub>1</sub>
+  Likelihood ratio &Lambda;(r) compared to threshold &gamma; = P(H<sub>0</sub>)/P(H<sub>1</sub>)
+</pre>
+
+<h3>2.2 Maximum Likelihood (ML) Detection</h3>
+<p>When prior probabilities are equal (P(H<sub>0</sub>) = P(H<sub>1</sub>)), MAP reduces to ML:</p>
+<pre>
+Decide H<sub>i</sub> if p(r|H<sub>i</sub>) &gt; p(r|H<sub>j</sub>) for all j &ne; i
+
+For AWGN channel: equivalent to minimum Euclidean distance
+  Decide s<sub>i</sub> if ||r &minus; s<sub>i</sub>||<sup>2</sup> &lt; ||r &minus; s<sub>j</sub>||<sup>2</sup> for all j &ne; i
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Binary antipodal signaling: s<sub>1</sub>(t) = +&radic;(E<sub>b</sub>), s<sub>2</sub>(t) = &minus;&radic;(E<sub>b</sub>) in AWGN with equal priors.
+    <br><br>
+    ML detector: Choose s<sub>1</sub> if r &gt; 0, else choose s<sub>2</sub>.
+    <br><br>
+    P<sub>e</sub> = Q(&radic;(2E<sub>b</sub>/N<sub>0</sub>))
+    <br><br>
+    For E<sub>b</sub>/N<sub>0</sub> = 10 dB (= 10): P<sub>e</sub> = Q(&radic;20) = Q(4.47) &asymp; 3.87 &times; 10<sup>&minus;6</sup>
+</div>
+
+<h3>2.3 Union Bound on Error Probability</h3>
+<p>For M-ary signaling, the exact error probability is difficult to compute. The union bound provides an upper bound:</p>
+<pre>
+P(error|s<sub>i</sub> sent) &le; &sum;<sub>j&ne;i</sub> P(s<sub>i</sub> &rarr; s<sub>j</sub>)
+
+where P(s<sub>i</sub> &rarr; s<sub>j</sub>) = Q(d<sub>ij</sub> / &radic;(2N<sub>0</sub>))
+
+d<sub>ij</sub> = ||s<sub>i</sub> &minus; s<sub>j</sub>|| = Euclidean distance between signal points
+
+Average P<sub>e</sub> &le; (1/M) &sum;<sub>i</sub>&sum;<sub>j&ne;i</sub> Q(d<sub>ij</sub> / &radic;(2N<sub>0</sub>))
+</pre>
+<p>The bound is tight at high SNR where the dominant error events involve nearest neighbors.</p>
+
+<h2>3. Optimum Receiver Structure</h2>
+
+<h3>3.1 Correlation Receiver</h3>
+<pre>
+r(t) &rarr; &times;[&phi;<sub>1</sub>(t)] &rarr; &int;<sub>0</sub><sup>T</sup> &rarr; r<sub>1</sub> &rarr;
+r(t) &rarr; &times;[&phi;<sub>2</sub>(t)] &rarr; &int;<sub>0</sub><sup>T</sup> &rarr; r<sub>2</sub> &rarr;  Decision
+  ...                                       &rarr;  Device
+r(t) &rarr; &times;[&phi;<sub>N</sub>(t)] &rarr; &int;<sub>0</sub><sup>T</sup> &rarr; r<sub>N</sub> &rarr;
+
+The correlator projects r(t) onto the orthonormal basis {&phi;<sub>k</sub>(t)}.
+Sufficient statistics: r = (r<sub>1</sub>, r<sub>2</sub>, ..., r<sub>N</sub>)
+</pre>
+
+<h3>3.2 Matched Filter Receiver (Equivalent)</h3>
+<pre>
+r(t) &rarr; h<sub>1</sub>(t) = s<sub>1</sub>(T&minus;t) &rarr; sample at T &rarr;
+r(t) &rarr; h<sub>2</sub>(t) = s<sub>2</sub>(T&minus;t) &rarr; sample at T &rarr;  Decision
+  ...                                          &rarr;  Device
+r(t) &rarr; h<sub>M</sub>(t) = s<sub>M</sub>(T&minus;t) &rarr; sample at T &rarr;
+
+For ML: choose i that maximizes r<sub>i</sub> &minus; E<sub>i</sub>/2
+For MAP: choose i that maximizes r<sub>i</sub> &minus; E<sub>i</sub>/2 + (N<sub>0</sub>/2)ln(P<sub>i</sub>)
+</pre>
+
+<h2>4. Convolutional Codes</h2>
+
+<h3>4.1 Encoder Structure</h3>
+<p>A convolutional code (n, k, K) has rate R = k/n, constraint length K, and memory m = K &minus; 1:</p>
+<pre>
+Example: Rate 1/2, K = 3 convolutional code
+  Generator polynomials: g<sub>1</sub> = (1,1,1) = 7 (octal), g<sub>2</sub> = (1,0,1) = 5 (octal)
+
+  Output for input bit u<sub>k</sub>:
+  c<sub>k</sub><sup>(1)</sup> = u<sub>k</sub> &oplus; u<sub>k-1</sub> &oplus; u<sub>k-2</sub>
+  c<sub>k</sub><sup>(2)</sup> = u<sub>k</sub> &oplus; u<sub>k-2</sub>
+
+  Number of states = 2<sup>m</sup> = 2<sup>2</sup> = 4 states: {00, 01, 10, 11}
+</pre>
+
+<h3>4.2 Trellis Diagram</h3>
+<pre>
+State   t=0   t=1   t=2   t=3   t=4
+ 00     *-----*-----*-----*-----*
+         \   / \   / \   / \   /
+          \ /   \ /   \ /   \ /
+           X     X     X     X
+          / \   / \   / \   / \
+         /   \ /   \ /   \ /   \
+ 01     *-----*-----*-----*-----*
+         \   / \   / \   / \   /
+          \ /   \ /   \ /   \ /
+ 10     *-----*-----*-----*-----*
+         \   / \   / \   / \   /
+          \ /   \ /   \ /   \ /
+ 11     *-----*-----*-----*-----*
+
+Each branch: input bit / output bits
+Solid lines: input 0, Dashed lines: input 1
+</pre>
+
+<h3>4.3 Free Distance</h3>
+<p>The <strong>free distance</strong> d<sub>free</sub> is the minimum Hamming distance between any two codeword sequences. It determines error-correcting capability:</p>
+<pre>
+Error correction capability: t = &lfloor;(d<sub>free</sub> &minus; 1)/2&rfloor;
+
+For the (2, 1, 3) code with g = (7, 5):
+  d<sub>free</sub> = 5, so t = 2 (can correct 2 bit errors)
+
+Coding gain &asymp; 10 log<sub>10</sub>(R &times; d<sub>free</sub>) dB
+           = 10 log<sub>10</sub>(0.5 &times; 5) = 3.98 dB
+</pre>
+
+<h2>5. Viterbi Decoding Algorithm</h2>
+
+<h3>5.1 Algorithm Steps</h3>
+<ol>
+    <li><strong>Branch metric:</strong> Compute Hamming (hard) or Euclidean (soft) distance between received and expected output for each branch</li>
+    <li><strong>Path metric:</strong> Accumulate branch metrics for each path entering each state</li>
+    <li><strong>Compare-Select:</strong> At each state, keep only the path with the smallest metric (survivor path), discard others</li>
+    <li><strong>Traceback:</strong> After processing all received bits, trace back from the state with minimum metric to recover the decoded sequence</li>
+</ol>
+
+<div class="example">
+    <strong>Worked Example:</strong> Decode the received sequence r = (11, 10, 11, 00) using the (2,1,3) code with g = (7,5), hard-decision Viterbi.
+    <br><br>
+    <strong>Time 1:</strong> From state 00:
+    <br>&nbsp;&nbsp;Input 0 &rarr; output 00, distance to 11 = 2
+    <br>&nbsp;&nbsp;Input 1 &rarr; output 11, distance to 11 = 0
+    <br>
+    <strong>Time 2:</strong> Extend all survivors, compute cumulative metrics...
+    <br>
+    <strong>Time 3-4:</strong> Continue extending and pruning...
+    <br>
+    After traceback: decoded = 1, 1, 0, 0 (with metric = 1, correcting any single-branch error).
+</div>
+
+<h3>5.2 Soft vs Hard Decision</h3>
+<table>
+    <tr><th>Feature</th><th>Hard Decision</th><th>Soft Decision</th></tr>
+    <tr><td>Input</td><td>Binary (0 or 1)</td><td>Quantized analog (e.g., 3-bit, 8 levels)</td></tr>
+    <tr><td>Branch metric</td><td>Hamming distance</td><td>Euclidean distance</td></tr>
+    <tr><td>Complexity</td><td>Lower</td><td>Higher (real-valued comparisons)</td></tr>
+    <tr><td>Performance gain</td><td>Reference</td><td>&asymp;2 dB better than hard decision</td></tr>
+</table>
+
+<h2>6. Turbo Codes</h2>
+
+<h3>6.1 Parallel Concatenated Structure</h3>
+<pre>
+Input bits u &rarr; RSC Encoder 1 &rarr; Parity p<sub>1</sub>
+             |
+             &rarr; Interleaver &Pi; &rarr; RSC Encoder 2 &rarr; Parity p<sub>2</sub>
+
+Output: (u, p<sub>1</sub>, p<sub>2</sub>)  [systematic + two parity streams]
+Overall rate &asymp; 1/3 (before puncturing)
+After puncturing: rate 1/2 achievable
+
+RSC = Recursive Systematic Convolutional encoder
+Key: Interleaver breaks correlation between input patterns to the two encoders
+</pre>
+
+<h3>6.2 Iterative (Turbo) Decoding</h3>
+<pre>
+Received &rarr; SISO     extrinsic info     SISO     &rarr; Hard
+           Decoder 1 &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&rarr; Decoder 2    Decision
+              &larr;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;
+             extrinsic info (feedback)
+
+SISO = Soft-Input Soft-Output decoder (MAP or BCJR algorithm)
+
+Each iteration:
+1. Decoder 1 uses channel LLRs + extrinsic info from Decoder 2
+2. Computes extrinsic info = total info &minus; input info
+3. Passed through interleaver to Decoder 2
+4. Decoder 2 repeats, feeds back through de-interleaver
+
+Typically 6&ndash;8 iterations suffice (diminishing returns after that).
+</pre>
+
+<div class="note">
+    <strong>Performance:</strong> Turbo codes achieve BER of 10<sup>&minus;5</sup> at E<sub>b</sub>/N<sub>0</sub> &asymp; 0.7 dB (for rate 1/3, block length 65536), which is within 1 dB of the Shannon limit. This was the breakthrough result of 1993 (Berrou, Glavieux, Thitimajshima).
+</div>
+
+<h2>7. MIMO Basics</h2>
+
+<h3>7.1 MIMO Channel Model</h3>
+<pre>
+y = Hx + n
+
+where:
+  y = N<sub>R</sub> &times; 1 received vector
+  H = N<sub>R</sub> &times; N<sub>T</sub> channel matrix
+  x = N<sub>T</sub> &times; 1 transmitted vector
+  n = N<sub>R</sub> &times; 1 noise vector
+
+Channel capacity: C = log<sub>2</sub> det[I + (SNR/N<sub>T</sub>) HH<sup>H</sup>] bps/Hz
+
+With SVD: H = U&Sigma;V<sup>H</sup>
+  &rArr; C = &sum;<sub>i=1</sub><sup>r</sup> log<sub>2</sub>(1 + (SNR/N<sub>T</sub>) &sigma;<sub>i</sub><sup>2</sup>)
+  where r = rank(H), &sigma;<sub>i</sub> = singular values
+</pre>
+
+<h3>7.2 Spatial Multiplexing</h3>
+<p>Multiple independent data streams are transmitted simultaneously on different antennas:</p>
+<pre>
+Max multiplexing gain = min(N<sub>T</sub>, N<sub>R</sub>) = r<sub>max</sub>
+
+Capacity scales linearly with min(N<sub>T</sub>, N<sub>R</sub>) in rich scattering:
+  C &asymp; min(N<sub>T</sub>, N<sub>R</sub>) &times; log<sub>2</sub>(1 + SNR) bps/Hz
+
+Techniques: V-BLAST, D-BLAST
+Detection: ZF, MMSE, ML, successive interference cancellation (SIC)
+</pre>
+
+<h3>7.3 Diversity Gain</h3>
+<pre>
+Max diversity order = N<sub>T</sub> &times; N<sub>R</sub>
+
+At high SNR: P<sub>e</sub> &prop; SNR<sup>&minus;d</sup>  where d = diversity order
+
+Techniques:
+  Transmit diversity: Alamouti code (2&times;1), STBC (Space-Time Block Codes)
+  Receive diversity: MRC (Maximum Ratio Combining)
+
+Alamouti (2&times;1): Achieves full diversity order d = 2
+  Time 1: antenna 1 sends s<sub>1</sub>, antenna 2 sends s<sub>2</sub>
+  Time 2: antenna 1 sends &minus;s<sub>2</sub><sup>*</sup>, antenna 2 sends s<sub>1</sub><sup>*</sup>
+</pre>
+
+<div class="important">
+    <strong>Diversity-Multiplexing Trade-off:</strong> A MIMO system cannot simultaneously maximize both gains. The trade-off is captured by the curve d(r) = (N<sub>T</sub> &minus; r)(N<sub>R</sub> &minus; r), where r is multiplexing gain and d is diversity gain (Zheng and Tse, 2003).
+</div>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> A rectangular pulse of amplitude 2V and duration 5 ms is used in matched filter detection with N<sub>0</sub>/2 = 10<sup>&minus;6</sup> W/Hz. What is the maximum output SNR?
+        <br><em>Answer: E = A<sup>2</sup>T = 4 &times; 0.005 = 0.02 J. SNR<sub>max</sub> = 2E/N<sub>0</sub> = 2 &times; 0.02/(2 &times; 10<sup>&minus;6</sup>) = 20,000 = 43 dB.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> When does MAP detection reduce to ML detection?
+        <br><em>Answer: When all hypotheses are equally likely (equal prior probabilities), the MAP threshold becomes 1, and the decision simplifies to choosing the hypothesis with the maximum likelihood.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> A rate 1/2, K = 7 convolutional code has d<sub>free</sub> = 10. What is the approximate coding gain?
+        <br><em>Answer: Coding gain &asymp; 10 log<sub>10</sub>(R &times; d<sub>free</sub>) = 10 log<sub>10</sub>(0.5 &times; 10) = 10 log<sub>10</sub>(5) &asymp; 6.99 dB.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> In Viterbi decoding, how many survivor paths are maintained at each time step for a K = 5 convolutional code?
+        <br><em>Answer: Number of states = 2<sup>K&minus;1</sup> = 2<sup>4</sup> = 16 survivor paths.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> What is the soft-decision advantage over hard-decision Viterbi decoding?
+        <br><em>Answer: Approximately 2 dB. Soft decision preserves reliability information from the channel, enabling better metric computation.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> Why is the interleaver critical in turbo codes?
+        <br><em>Answer: The interleaver ensures that low-weight input patterns (which produce low-weight parity from encoder 1) are scrambled to produce high-weight parity from encoder 2, thus increasing the overall minimum distance of the concatenated code.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> A 4&times;4 MIMO system operates in rich scattering. What is the maximum multiplexing gain?
+        <br><em>Answer: min(N<sub>T</sub>, N<sub>R</sub>) = min(4, 4) = 4. Capacity scales as 4 &times; log<sub>2</sub>(1 + SNR) bps/Hz.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> In the Alamouti scheme (2 Tx, 1 Rx), what diversity order is achieved?
+        <br><em>Answer: Diversity order = 2 (= N<sub>T</sub> &times; N<sub>R</sub> = 2 &times; 1). The Alamouti code achieves full diversity for the 2&times;1 configuration.</em>
+    </div>
+</div>
+
+</body>
+</html>

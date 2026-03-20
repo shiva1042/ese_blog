@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bimbhra Power Electronics - ESE Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Power Electronics</span>
+<h1>Bimbhra: Power Electronics &mdash; Thyristor Circuits &amp; Motor Drives</h1>
+<p>Based on <em>Power Electronics</em> by P.S. Bimbhra. Covers thyristor commutation, single/three-phase converters, dual converters, cycloconverters, resonant converters, and motor drive applications.</p>
+
+<h2>1. Thyristor Commutation Classification</h2>
+
+<h3>1.1 Six Classes of Commutation</h3>
+<table>
+    <tr><th>Class</th><th>Name</th><th>Mechanism</th><th>Example</th></tr>
+    <tr><td>Class A</td><td>Self / Load commutation</td><td>Load LC resonance forces current to zero naturally</td><td>Series RLC with underdamped response</td></tr>
+    <tr><td>Class B</td><td>Resonant-pulse (L-C across SCR)</td><td>LC circuit connected across thyristor generates reverse current pulse</td><td>Single SCR with parallel LC</td></tr>
+    <tr><td>Class C</td><td>Complementary</td><td>Turning on one SCR forces off another via shared capacitor</td><td>Two SCRs with coupling capacitor</td></tr>
+    <tr><td>Class D</td><td>Auxiliary impulse</td><td>Auxiliary SCR discharges capacitor to reverse-bias main SCR</td><td>Chopper with auxiliary commutation</td></tr>
+    <tr><td>Class E</td><td>External pulse</td><td>External pulse source provides reverse voltage</td><td>Pulse transformer across SCR</td></tr>
+    <tr><td>Class F</td><td>Line / Natural commutation</td><td>AC supply voltage reversal naturally commutates thyristor</td><td>All AC-DC converters (rectifiers)</td></tr>
+</table>
+
+<h3>1.2 Class A: Self Commutation (Detailed)</h3>
+<pre>
+Series RLC circuit with SCR:
+
+When SCR fires at t = 0:
+  i(t) = (V<sub>s</sub>/(&omega;<sub>d</sub>L)) e<sup>&minus;&alpha;t</sup> sin(&omega;<sub>d</sub>t)
+
+where &alpha; = R/(2L), &omega;<sub>0</sub> = 1/&radic;(LC), &omega;<sub>d</sub> = &radic;(&omega;<sub>0</sub><sup>2</sup> &minus; &alpha;<sup>2</sup>)
+
+For underdamped (&alpha; &lt; &omega;<sub>0</sub>):
+  Current goes through zero at t = &pi;/&omega;<sub>d</sub>
+  SCR turns off naturally when i(t) = 0
+
+Condition for self-commutation: R &lt; 2&radic;(L/C)
+
+Turn-off time available: t<sub>off</sub> must exceed t<sub>q</sub> (SCR turn-off time)
+</pre>
+
+<h2>2. Single-Phase Controlled Converters</h2>
+
+<h3>2.1 Half-Controlled Bridge (Semiconverter)</h3>
+<pre>
+2 SCRs (T1, T2) + 2 diodes (D1, D2) + freewheeling diode (FD)
+
+Output voltage:
+  V<sub>o</sub> = (V<sub>m</sub>/&pi;)(1 + cos&alpha;)    [R load]
+  V<sub>o</sub> = (V<sub>m</sub>/&pi;)(1 + cos&alpha;)    [RL load with FD]
+
+Range: 0 &le; V<sub>o</sub> &le; 2V<sub>m</sub>/&pi; (always positive, no inversion)
+
+Features:
+  - One-quadrant operation (V<sub>o</sub> &gt; 0, I<sub>o</sub> &gt; 0)
+  - Freewheeling diode provides current path when supply reverses
+  - Better power factor than fully-controlled bridge
+</pre>
+
+<h3>2.2 Fully-Controlled Bridge (Full Converter)</h3>
+<pre>
+4 SCRs: T1-T4
+
+For R load:
+  V<sub>o</sub> = (2V<sub>m</sub>/&pi;)cos&alpha;
+
+For RL load (continuous conduction):
+  V<sub>o</sub> = (2V<sub>m</sub>/&pi;)cos&alpha;
+
+Range: &minus;2V<sub>m</sub>/&pi; &le; V<sub>o</sub> &le; +2V<sub>m</sub>/&pi;
+
+Features:
+  - Two-quadrant operation (V<sub>o</sub> can be positive or negative)
+  - At &alpha; &gt; 90&deg;: V<sub>o</sub> &lt; 0 (inversion mode, power returned to supply)
+  - Applicable for regenerative braking of DC motors
+</pre>
+
+<h3>2.3 With RLE Load (DC Motor)</h3>
+<pre>
+V<sub>o</sub> = I<sub>o</sub>R + E (for DC motor: E = back-EMF)
+
+Continuous conduction: V<sub>o</sub> = (2V<sub>m</sub>/&pi;)cos&alpha;
+Discontinuous conduction: output depends on &alpha; and E/V<sub>m</sub> ratio
+
+Boundary condition:
+  Continuous conduction if I<sub>o</sub> &gt; 0 throughout the cycle
+  Critical &alpha; depends on load time constant &tau; = L/R and E
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> A single-phase fully controlled bridge rectifier supplies a DC motor. V<sub>s</sub> = 230V (rms), 50 Hz. Motor: R = 0.5 &Omega;, E = 100V, I<sub>o</sub> = 20A (continuous). Find the firing angle.
+    <br><br>
+    V<sub>o</sub> = I<sub>o</sub>R + E = 20 &times; 0.5 + 100 = 110V
+    <br>V<sub>m</sub> = 230&radic;2 = 325.3V
+    <br>V<sub>o</sub> = (2 &times; 325.3/&pi;) cos&alpha; = 207.1 cos&alpha;
+    <br>cos&alpha; = 110/207.1 = 0.531
+    <br>&alpha; = 57.9&deg;
+</div>
+
+<h2>3. Three-Phase Converters</h2>
+
+<h3>3.1 Six-Pulse Converter</h3>
+<pre>
+6 SCRs in bridge configuration, fed from 3-phase supply.
+
+V<sub>o</sub> = (3V<sub>m,LL</sub>/&pi;) cos&alpha; = (3&radic;2 V<sub>LL</sub>/&pi;) cos&alpha;
+
+  = 2.34 V<sub>LL</sub> cos&alpha;  (for V<sub>LL</sub> in rms)
+
+Ripple frequency: 6f (6 &times; 50 = 300 Hz)
+Much smoother output than single-phase.
+
+Output voltage range:
+  &alpha; = 0&deg;: V<sub>o</sub> = 2.34 V<sub>LL</sub> (maximum)
+  &alpha; = 90&deg;: V<sub>o</sub> = 0
+  &alpha; = 180&deg;: V<sub>o</sub> = &minus;2.34 V<sub>LL</sub> (full inversion)
+</pre>
+
+<h3>3.2 Twelve-Pulse Converter</h3>
+<pre>
+Two six-pulse bridges in series:
+  Bridge 1: fed from Y-connected secondary
+  Bridge 2: fed from &Delta;-connected secondary
+
+Phase shift: 30&deg; between the two secondaries
+Result: cancels 5th and 7th harmonics in supply current
+
+V<sub>o</sub> = 2 &times; (3V<sub>m,LL</sub>/&pi;) cos&alpha;
+
+Ripple frequency: 12f (12 &times; 50 = 600 Hz) &mdash; very smooth DC
+
+Supply current: 12-step waveform (much closer to sinusoidal)
+THD of supply current: ~15% (vs ~31% for 6-pulse)
+</pre>
+
+<h2>4. Dual Converters</h2>
+
+<h3>4.1 Non-Circulating Current Dual Converter</h3>
+<pre>
+Two fully-controlled bridges connected back-to-back:
+  Bridge P: positive group (&alpha;<sub>P</sub>)
+  Bridge N: negative group (&alpha;<sub>N</sub>)
+
+Only one bridge operates at a time.
+  Forward: Bridge P active (&alpha;<sub>P</sub> &lt; 90&deg;), Bridge N blocked
+  Reverse: Bridge N active (&alpha;<sub>N</sub> &lt; 90&deg;), Bridge P blocked
+
+Four-quadrant operation:
+  Q1: V<sub>o</sub> &gt; 0, I<sub>o</sub> &gt; 0 (Bridge P, motoring forward)
+  Q2: V<sub>o</sub> &lt; 0, I<sub>o</sub> &gt; 0 (Bridge P, &alpha;<sub>P</sub> &gt; 90&deg;, regenerating)
+  Q3: V<sub>o</sub> &lt; 0, I<sub>o</sub> &lt; 0 (Bridge N, motoring reverse)
+  Q4: V<sub>o</sub> &gt; 0, I<sub>o</sub> &lt; 0 (Bridge N, &alpha;<sub>N</sub> &gt; 90&deg;, regenerating)
+
+Delay during changeover: 10&ndash;20 ms (wait for current to reach zero)
+</pre>
+
+<h3>4.2 Circulating Current Dual Converter</h3>
+<pre>
+Both bridges operate simultaneously with:
+  &alpha;<sub>P</sub> + &alpha;<sub>N</sub> = 180&deg; (so V<sub>P</sub> + V<sub>N</sub> = 0)
+
+A reactor between the bridges limits circulating current.
+
+Advantages: No dead time during current reversal, faster response
+Disadvantages: Circulating current wastes power, needs large reactor
+
+Circulating current: I<sub>circ</sub> = (V<sub>P</sub> &minus; V<sub>N</sub>) / (2&omega;L<sub>reactor</sub>)
+  (ripple components cause circulating current)
+</pre>
+
+<h2>5. Cycloconverters</h2>
+
+<h3>5.1 Single-Phase to Single-Phase</h3>
+<pre>
+Converts fixed-frequency AC to variable-frequency AC (directly, no DC link).
+
+Positive group converter: produces positive half of output
+Negative group converter: produces negative half of output
+
+Output frequency: f<sub>o</sub> &lt; f<sub>i</sub>/3 (practical limit for acceptable output quality)
+  Typically f<sub>o</sub> &lt; f<sub>i</sub>/2 to f<sub>i</sub>/3
+
+Output voltage: V<sub>o</sub> = V<sub>o,max</sub> cos&alpha;  (controllable amplitude)
+</pre>
+
+<h3>5.2 Three-Phase Cycloconverter</h3>
+<pre>
+Three single-phase cycloconverters (one per output phase):
+Each fed from 3-phase supply, producing one phase of variable-frequency output.
+
+Advantages:
+  - Direct AC-AC conversion (no DC link needed)
+  - Good for low-frequency, high-power applications
+  - Natural commutation (line-commutated)
+
+Disadvantages:
+  - Output frequency limited to f<sub>i</sub>/3
+  - Large number of thyristors (18 for non-circulating, 36 for circulating)
+  - Complex control
+
+Applications:
+  - Cement mill drives (1&ndash;10 Hz output from 50 Hz)
+  - Ship propulsion
+  - Rolling mills
+  - Large low-speed motors (synchronous or induction)
+</pre>
+
+<h2>6. Resonant Converters</h2>
+
+<h3>6.1 Series Resonant Converter</h3>
+<pre>
+L and C in series with load (in half-bridge or full-bridge):
+
+  f<sub>r</sub> = 1/(2&pi;&radic;(LC))
+  Z<sub>r</sub> = &radic;(L/C) (characteristic impedance)
+
+Operation above resonance (f<sub>s</sub> &gt; f<sub>r</sub>): ZVS (zero voltage switching)
+Operation below resonance (f<sub>s</sub> &lt; f<sub>r</sub>): ZCS (zero current switching)
+
+Voltage gain: V<sub>o</sub>/V<sub>in</sub> = f(Q, f<sub>s</sub>/f<sub>r</sub>)
+  where Q = &omega;<sub>r</sub>L/R<sub>load</sub> = Z<sub>r</sub>/R<sub>load</sub>
+
+Advantages:
+  - Soft switching reduces EMI and switching losses
+  - Higher switching frequency possible
+  - Sinusoidal current waveforms
+</pre>
+
+<h3>6.2 Parallel Resonant Converter</h3>
+<pre>
+Capacitor in parallel with load, L in series:
+
+  Current source characteristic (output regulation by frequency control)
+  Suitable for high-voltage, low-current applications
+  Can operate at no-load (unlike series resonant)
+
+Voltage gain peaks near resonance, controllable by frequency
+</pre>
+
+<h2>7. Motor Drive Applications</h2>
+
+<h3>7.1 DC Motor Speed Control</h3>
+<pre>
+Speed: N &prop; (V<sub>a</sub> &minus; I<sub>a</sub>R<sub>a</sub>)/&Phi;
+
+Methods using power electronics:
+1. Armature voltage control (constant torque region):
+   - Controlled rectifier (single/three-phase bridge)
+   - DC chopper (for DC supply)
+   - Speed range: 0 to base speed
+
+2. Field weakening (constant power region):
+   - Reduce field current I<sub>f</sub> using separate converter
+   - Speed range: base speed to maximum speed
+   - Torque reduces as T &prop; &Phi; &prop; 1/N
+
+Four-quadrant drive:
+  Dual converter for full 4-quadrant operation
+  Forward motoring, forward braking, reverse motoring, reverse braking
+</pre>
+
+<h3>7.2 V/f Control for Induction Motor</h3>
+<pre>
+Principle: Keep V/f ratio constant to maintain constant air-gap flux.
+
+  &Phi; &prop; V/(4.44 f N) &rArr; constant &Phi; requires V &prop; f
+
+Implementation:
+  Rectifier &rarr; DC link &rarr; PWM Inverter &rarr; Induction Motor
+
+  f increases: V increases proportionally (below base frequency)
+  f = f<sub>base</sub>: V = V<sub>rated</sub>
+  f &gt; f<sub>base</sub>: V = V<sub>rated</sub> (constant), flux weakening region
+
+Torque characteristics:
+  Below base speed: constant torque (T = rated)
+  Above base speed: constant power (T &prop; 1/f)
+
+Voltage boost at low frequency:
+  At low speed (low f), stator resistance drop is significant
+  V/f characteristic needs offset: V = (V<sub>rated</sub>/f<sub>rated</sub>) &times; f + V<sub>boost</sub>
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> An induction motor rated 400V, 50 Hz is driven by V/f control. Find the voltage at 30 Hz and the available torque at 60 Hz (rated torque = 100 Nm).
+    <br><br>
+    At 30 Hz: V = (400/50) &times; 30 = 240V (constant flux, full torque available = 100 Nm)
+    <br><br>
+    At 60 Hz: V = 400V (voltage limit reached)
+    <br>Flux = V/(f) = 400/60 = 6.67 (compared to 400/50 = 8.0 at rated)
+    <br>Flux ratio = 6.67/8.0 = 0.833
+    <br>Torque (at constant power) = 100 &times; 50/60 = 83.3 Nm
+</div>
+
+<div class="important">
+    <strong>Key Comparison:</strong> A DC chopper can achieve higher efficiency (~98%) than a phase-controlled converter (~95%) for DC motor drives, because the chopper switches at high frequency with lower harmonic content and does not need reactive power from the supply.
+</div>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> Which commutation class is used in all AC-DC phase-controlled rectifiers?
+        <br><em>Answer: Class F (line/natural commutation). The AC supply voltage naturally reverses and provides the reverse voltage to commutate the outgoing thyristor.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> A single-phase fully controlled bridge feeds a resistive load from 230V, 50 Hz supply. If &alpha; = 60&deg;, find V<sub>o</sub>.
+        <br><em>Answer: V<sub>o</sub> = (2V<sub>m</sub>/&pi;)cos&alpha; = (2 &times; 325.3/&pi;) &times; cos60&deg; = 207.1 &times; 0.5 = 103.5V.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> A 3-phase 6-pulse converter is fed from 415V (line-to-line), 50 Hz supply. Find the maximum DC output voltage.
+        <br><em>Answer: V<sub>o,max</sub> = 2.34 &times; V<sub>LL</sub> = 2.34 &times; 415 = 971.1V (at &alpha; = 0&deg;).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> What is the constraint between firing angles in a circulating current dual converter?
+        <br><em>Answer: &alpha;<sub>P</sub> + &alpha;<sub>N</sub> = 180&deg;. This ensures the average output voltages of the two bridges are equal and opposite, so the net circulating voltage is zero (only ripple components cause circulating current).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> A cycloconverter operates from 50 Hz supply. What is the practical maximum output frequency?
+        <br><em>Answer: f<sub>o,max</sub> = f<sub>i</sub>/3 = 50/3 &asymp; 16.67 Hz. Above this, the output waveform has excessive distortion due to insufficient number of segments per output half cycle.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> In a series resonant converter operating above resonance, what type of soft switching occurs?
+        <br><em>Answer: Zero Voltage Switching (ZVS). Above resonance, the load appears inductive, and the current lags the voltage. When the switch turns on, the anti-parallel diode is already conducting, so the switch voltage is zero.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> An induction motor is driven by V/f control at 25 Hz from a 400V, 50 Hz rated motor. What voltage should the inverter provide?
+        <br><em>Answer: V = (400/50) &times; 25 = 200V. In practice, a small voltage boost (5&ndash;10V) may be added to compensate for stator resistance drop at low speed.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> Why does a 12-pulse converter have lower supply current harmonics than a 6-pulse converter?
+        <br><em>Answer: The 30&deg; phase shift between the two 6-pulse bridges (fed from Y and &Delta; transformers) causes the 5th and 7th harmonic currents to cancel. The lowest remaining harmonics are the 11th and 13th, resulting in much lower THD.</em>
+    </div>
+</div>
+
+</body>
+</html>

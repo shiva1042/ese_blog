@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signals &amp; Systems Concepts (Oppenheim &amp; Willsky) | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Signals &amp; Systems Concepts (Oppenheim &amp; Willsky)</h1>
+  <p class="article-section-tag">Signals &amp; Systems &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>This article covers fundamental concepts from Oppenheim and Willsky's classic textbook "Signals and Systems," tailored for ESE preparation. Topics include signal classification, system properties, DTFT, bilateral Laplace transform, and state-variable descriptions.</p>
+
+  <!-- ===== SECTION 1: SIGNAL CLASSIFICATION ===== -->
+  <h2>1. Signal Classification</h2>
+
+  <h3>1.1 Energy and Power Signals</h3>
+  <pre><code>Continuous-time signal x(t):
+
+Energy:  E = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> |x(t)|<sup>2</sup> dt
+
+Power:   P = lim<sub>T&rarr;&infin;</sub> (1/2T) &int;<sub>&minus;T</sub><sup>T</sup> |x(t)|<sup>2</sup> dt
+
+Discrete-time signal x[n]:
+
+Energy:  E = &sum;<sub>n=&minus;&infin;</sub><sup>&infin;</sup> |x[n]|<sup>2</sup>
+
+Power:   P = lim<sub>N&rarr;&infin;</sub> (1/(2N+1)) &sum;<sub>n=&minus;N</sub><sup>N</sup> |x[n]|<sup>2</sup></code></pre>
+
+  <table>
+    <tr><th>Signal Type</th><th>Energy</th><th>Power</th><th>Examples</th></tr>
+    <tr><td>Energy signal</td><td>0 &lt; E &lt; &infin;</td><td>P = 0</td><td>e<sup>&minus;at</sup>u(t) for a &gt; 0, rectangular pulse</td></tr>
+    <tr><td>Power signal</td><td>E = &infin;</td><td>0 &lt; P &lt; &infin;</td><td>sin(&omega;t), periodic signals, random signals</td></tr>
+    <tr><td>Neither</td><td>E = &infin;</td><td>P = &infin;</td><td>tu(t), e<sup>at</sup> for a &gt; 0</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Key rule:</strong> A signal cannot be both energy and power simultaneously. If energy is finite, power is zero. Periodic signals are always power signals (never energy signals).
+  </div>
+
+  <h3>1.2 Periodic Signals</h3>
+  <pre><code>Continuous: x(t) = x(t + T) for all t, fundamental period T<sub>0</sub>
+Discrete:   x[n] = x[n + N] for all n, fundamental period N<sub>0</sub>
+
+Sum of periodic signals:
+  CT: x(t) = x<sub>1</sub>(t) + x<sub>2</sub>(t) is periodic iff T<sub>1</sub>/T<sub>2</sub> is rational
+  DT: x[n] = x<sub>1</sub>[n] + x<sub>2</sub>[n] is always periodic if both components are periodic
+      Period = LCM(N<sub>1</sub>, N<sub>2</sub>)</code></pre>
+
+  <div class="important">
+    <strong>ESE Trap:</strong> A continuous-time sinusoid is always periodic, but a discrete-time sinusoid x[n] = cos(&omega;<sub>0</sub>n) is periodic only if &omega;<sub>0</sub>/(2&pi;) is rational. For example, cos(3n) is NOT periodic because 3/(2&pi;) is irrational.
+  </div>
+
+  <h3>1.3 Even and Odd Decomposition</h3>
+  <pre><code>Any signal x(t) can be decomposed:
+  Even part:  x<sub>e</sub>(t) = &frac12;[x(t) + x(&minus;t)]
+  Odd part:   x<sub>o</sub>(t) = &frac12;[x(t) &minus; x(&minus;t)]
+
+Properties:
+  x(t) = x<sub>e</sub>(t) + x<sub>o</sub>(t)
+  &int; x<sub>o</sub>(t) dt from &minus;a to a = 0  (odd function integrates to zero)
+  Product of two even functions = even
+  Product of two odd functions = even
+  Product of even and odd = odd</code></pre>
+
+  <!-- ===== SECTION 2: SYSTEM PROPERTIES ===== -->
+  <h2>2. System Properties</h2>
+
+  <table>
+    <tr><th>Property</th><th>Definition</th><th>Test</th></tr>
+    <tr><td>Memory</td><td>Output depends only on present input</td><td>y(t) = f(x(t)) only &rArr; memoryless</td></tr>
+    <tr><td>Causality</td><td>Output depends on present and past inputs only</td><td>h(t) = 0 for t &lt; 0 (for LTI)</td></tr>
+    <tr><td>Stability (BIBO)</td><td>Bounded input produces bounded output</td><td>&int;|h(t)|dt &lt; &infin; (for LTI)</td></tr>
+    <tr><td>Linearity</td><td>Superposition holds (additivity + homogeneity)</td><td>T{ax<sub>1</sub> + bx<sub>2</sub>} = aT{x<sub>1</sub>} + bT{x<sub>2</sub>}</td></tr>
+    <tr><td>Time-invariance</td><td>Time shift in input = same shift in output</td><td>If y(t) = T{x(t)} then y(t&minus;t<sub>0</sub>) = T{x(t&minus;t<sub>0</sub>)}</td></tr>
+    <tr><td>Invertibility</td><td>Distinct inputs produce distinct outputs</td><td>Exists T<sup>&minus;1</sup> such that T<sup>&minus;1</sup>{T{x}} = x</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> Determine properties of y(t) = x(2t).<br>
+    <strong>Memory:</strong> y(0) = x(0), but y(1) = x(2) &rarr; depends on future input at t = 2, so has memory.<br>
+    <strong>Causal:</strong> No. y(t) = x(2t) means for t &gt; 0, output depends on x(2t) which is a future value relative to time t.<br>
+    <strong>Linear:</strong> Yes. T{ax<sub>1</sub> + bx<sub>2</sub>} = ax<sub>1</sub>(2t) + bx<sub>2</sub>(2t).<br>
+    <strong>Time-invariant:</strong> No. T{x(t&minus;t<sub>0</sub>)} = x(2t&minus;t<sub>0</sub>) &ne; y(t&minus;t<sub>0</sub>) = x(2(t&minus;t<sub>0</sub>)) = x(2t&minus;2t<sub>0</sub>).
+  </div>
+
+  <h3>2.1 BIBO Stability for LTI Systems</h3>
+  <pre><code>Continuous-time LTI:  &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> |h(t)| dt &lt; &infin;  &rArr; BIBO stable
+
+Discrete-time LTI:    &sum;<sub>n=&minus;&infin;</sub><sup>&infin;</sup> |h[n]| &lt; &infin;  &rArr; BIBO stable
+
+Equivalently (s-domain): All poles of H(s) must lie in the open left
+  half-plane (Re(s) &lt; 0) for a causal system.
+
+z-domain: All poles of H(z) must lie inside the unit circle (|z| &lt; 1)
+  for a causal system.</code></pre>
+
+  <!-- ===== SECTION 3: DTFT ===== -->
+  <h2>3. Discrete-Time Fourier Transform (DTFT)</h2>
+
+  <h3>3.1 Definition</h3>
+  <pre><code>Analysis (forward): X(e<sup>j&omega;</sup>) = &sum;<sub>n=&minus;&infin;</sub><sup>&infin;</sup> x[n] e<sup>&minus;j&omega;n</sup>
+
+Synthesis (inverse): x[n] = (1/2&pi;) &int;<sub>&minus;&pi;</sub><sup>&pi;</sup> X(e<sup>j&omega;</sup>) e<sup>j&omega;n</sup> d&omega;
+
+X(e<sup>j&omega;</sup>) is periodic in &omega; with period 2&pi;.</code></pre>
+
+  <h3>3.2 DTFT Properties</h3>
+  <table>
+    <tr><th>Property</th><th>Time Domain</th><th>Frequency Domain</th></tr>
+    <tr><td>Linearity</td><td>ax<sub>1</sub>[n] + bx<sub>2</sub>[n]</td><td>aX<sub>1</sub>(e<sup>j&omega;</sup>) + bX<sub>2</sub>(e<sup>j&omega;</sup>)</td></tr>
+    <tr><td>Time shift</td><td>x[n &minus; n<sub>0</sub>]</td><td>e<sup>&minus;j&omega;n<sub>0</sub></sup> X(e<sup>j&omega;</sup>)</td></tr>
+    <tr><td>Frequency shift</td><td>e<sup>j&omega;<sub>0</sub>n</sup> x[n]</td><td>X(e<sup>j(&omega;&minus;&omega;<sub>0</sub>)</sup>)</td></tr>
+    <tr><td>Conjugation</td><td>x<sup>*</sup>[n]</td><td>X<sup>*</sup>(e<sup>&minus;j&omega;</sup>)</td></tr>
+    <tr><td>Time reversal</td><td>x[&minus;n]</td><td>X(e<sup>&minus;j&omega;</sup>)</td></tr>
+    <tr><td>Convolution</td><td>x<sub>1</sub>[n] * x<sub>2</sub>[n]</td><td>X<sub>1</sub>(e<sup>j&omega;</sup>) &middot; X<sub>2</sub>(e<sup>j&omega;</sup>)</td></tr>
+    <tr><td>Multiplication</td><td>x<sub>1</sub>[n] &middot; x<sub>2</sub>[n]</td><td>(1/2&pi;) X<sub>1</sub>(e<sup>j&omega;</sup>) &#8859; X<sub>2</sub>(e<sup>j&omega;</sup>)</td></tr>
+    <tr><td>Parseval's</td><td>&sum;|x[n]|<sup>2</sup></td><td>(1/2&pi;) &int;<sub>&minus;&pi;</sub><sup>&pi;</sup> |X(e<sup>j&omega;</sup>)|<sup>2</sup> d&omega;</td></tr>
+    <tr><td>Differencing</td><td>x[n] &minus; x[n&minus;1]</td><td>(1 &minus; e<sup>&minus;j&omega;</sup>)X(e<sup>j&omega;</sup>)</td></tr>
+    <tr><td>Accumulation</td><td>&sum;<sub>k=&minus;&infin;</sub><sup>n</sup> x[k]</td><td>X(e<sup>j&omega;</sup>)/(1 &minus; e<sup>&minus;j&omega;</sup>) + &pi;X(e<sup>j0</sup>)&sum;&delta;(&omega;&minus;2&pi;k)</td></tr>
+  </table>
+
+  <h3>3.3 Common DTFT Pairs</h3>
+  <table>
+    <tr><th>x[n]</th><th>X(e<sup>j&omega;</sup>)</th><th>Condition</th></tr>
+    <tr><td>&delta;[n]</td><td>1</td><td>&mdash;</td></tr>
+    <tr><td>1 (for all n)</td><td>2&pi;&sum;&delta;(&omega; &minus; 2&pi;k)</td><td>&mdash;</td></tr>
+    <tr><td>a<sup>n</sup>u[n]</td><td>1/(1 &minus; ae<sup>&minus;j&omega;</sup>)</td><td>|a| &lt; 1</td></tr>
+    <tr><td>u[n]</td><td>1/(1 &minus; e<sup>&minus;j&omega;</sup>) + &pi;&sum;&delta;(&omega;&minus;2&pi;k)</td><td>&mdash;</td></tr>
+    <tr><td>(n+1)a<sup>n</sup>u[n]</td><td>1/(1 &minus; ae<sup>&minus;j&omega;</sup>)<sup>2</sup></td><td>|a| &lt; 1</td></tr>
+    <tr><td>sin(&omega;<sub>0</sub>n)/(&pi;n)</td><td>Rectangular pulse in frequency</td><td>&mdash;</td></tr>
+  </table>
+
+  <h3>3.4 Frequency Response of LTI Systems</h3>
+  <pre><code>For a discrete-time LTI system with impulse response h[n]:
+
+Frequency response: H(e<sup>j&omega;</sup>) = &sum;<sub>n=&minus;&infin;</sub><sup>&infin;</sup> h[n] e<sup>&minus;j&omega;n</sup>
+
+Output spectrum: Y(e<sup>j&omega;</sup>) = H(e<sup>j&omega;</sup>) &middot; X(e<sup>j&omega;</sup>)
+
+Magnitude response: |H(e<sup>j&omega;</sup>)|
+Phase response:     &ang;H(e<sup>j&omega;</sup>)
+Group delay:        &tau;(&omega;) = &minus;d&ang;H(e<sup>j&omega;</sup>)/d&omega;</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Find H(e<sup>j&omega;</sup>) for h[n] = (0.5)<sup>n</sup>u[n].<br><br>
+    H(e<sup>j&omega;</sup>) = &sum;<sub>n=0</sub><sup>&infin;</sup> (0.5)<sup>n</sup>e<sup>&minus;j&omega;n</sup> = &sum;<sub>n=0</sub><sup>&infin;</sup> (0.5e<sup>&minus;j&omega;</sup>)<sup>n</sup> = 1/(1 &minus; 0.5e<sup>&minus;j&omega;</sup>)<br><br>
+    |H(e<sup>j&omega;</sup>)| = 1/&radic;(1 &minus; cos&omega; + 0.25) = 1/&radic;(1.25 &minus; cos&omega;)<br>
+    This is a lowpass filter (maximum at &omega; = 0, minimum at &omega; = &pi;).
+  </div>
+
+  <!-- ===== SECTION 4: BILATERAL LAPLACE TRANSFORM ===== -->
+  <h2>4. Bilateral Laplace Transform and ROC</h2>
+
+  <h3>4.1 Definition</h3>
+  <pre><code>Bilateral Laplace transform:
+  X(s) = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> x(t) e<sup>&minus;st</sup> dt     s = &sigma; + j&omega;
+
+Unilateral Laplace transform:
+  X(s) = &int;<sub>0<sup>&minus;</sup></sub><sup>&infin;</sup> x(t) e<sup>&minus;st</sup> dt
+
+The difference: unilateral ignores x(t) for t &lt; 0 and automatically
+handles initial conditions. Bilateral requires explicit ROC specification.</code></pre>
+
+  <h3>4.2 Region of Convergence (ROC)</h3>
+  <p>The ROC is the set of values of s for which the Laplace integral converges.</p>
+
+  <table>
+    <tr><th>Signal Type</th><th>ROC Shape</th><th>Example</th></tr>
+    <tr><td>Right-sided (causal)</td><td>Re(s) &gt; &sigma;<sub>max</sub> (right of rightmost pole)</td><td>e<sup>&minus;at</sup>u(t): ROC Re(s) &gt; &minus;a</td></tr>
+    <tr><td>Left-sided (anti-causal)</td><td>Re(s) &lt; &sigma;<sub>min</sub> (left of leftmost pole)</td><td>&minus;e<sup>&minus;at</sup>u(&minus;t): ROC Re(s) &lt; &minus;a</td></tr>
+    <tr><td>Two-sided</td><td>Strip: &sigma;<sub>1</sub> &lt; Re(s) &lt; &sigma;<sub>2</sub></td><td>e<sup>&minus;2t</sup>u(t) + e<sup>3t</sup>u(&minus;t): &minus;2 &lt; Re(s) &lt; 3</td></tr>
+    <tr><td>Finite duration</td><td>Entire s-plane (possibly excluding s = 0 or &infin;)</td><td>Rectangular pulse</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Critical ROC Rules (Oppenheim):</strong>
+    <ol>
+      <li>ROC is always a strip parallel to the j&omega; axis</li>
+      <li>ROC does NOT contain any poles</li>
+      <li>For a rational X(s), ROC is bounded by poles or extends to &plusmn;&infin;</li>
+      <li>If x(t) is right-sided and X(s) is rational, ROC is to the RIGHT of the rightmost pole</li>
+      <li>If x(t) is left-sided, ROC is to the LEFT of the leftmost pole</li>
+      <li>BIBO stability requires ROC to include the j&omega; axis</li>
+      <li>A causal + stable system has all poles in the left half-plane (ROC includes j&omega; axis and extends to the right)</li>
+    </ol>
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> X(s) = 1/[(s+1)(s&minus;2)]. Determine all possible ROCs and corresponding time-domain signals.<br><br>
+    Poles at s = &minus;1 and s = 2. Three possible ROCs:
+    <pre><code>1. ROC: Re(s) &gt; 2  (right-sided, causal)
+   x(t) = [e<sup>&minus;t</sup> &minus; (1/3)e<sup>2t</sup>]... partial fractions needed.
+   x(t) = (&minus;1/3)e<sup>&minus;t</sup>u(t) + (1/3)e<sup>2t</sup>u(t)
+   &rarr; NOT stable (ROC does not include j&omega; axis)
+
+2. ROC: &minus;1 &lt; Re(s) &lt; 2  (two-sided)
+   x(t) = (&minus;1/3)e<sup>&minus;t</sup>u(t) &minus; (1/3)e<sup>2t</sup>u(&minus;t)
+   &rarr; STABLE (ROC includes j&omega; axis)
+
+3. ROC: Re(s) &lt; &minus;1  (left-sided, anti-causal)
+   x(t) = (1/3)e<sup>&minus;t</sup>u(&minus;t) &minus; (1/3)e<sup>2t</sup>u(&minus;t)
+   &rarr; NOT stable</code></pre>
+  </div>
+
+  <h3>4.3 Unilateral vs Bilateral Comparison</h3>
+  <table>
+    <tr><th>Feature</th><th>Unilateral</th><th>Bilateral</th></tr>
+    <tr><td>Integration limit</td><td>0<sup>&minus;</sup> to &infin;</td><td>&minus;&infin; to &infin;</td></tr>
+    <tr><td>Initial conditions</td><td>Automatically incorporated</td><td>Must be handled separately</td></tr>
+    <tr><td>ROC specification</td><td>Not needed (always right-sided)</td><td>Must specify ROC</td></tr>
+    <tr><td>Unique inverse</td><td>Yes (always causal)</td><td>No (need ROC to determine)</td></tr>
+    <tr><td>Use case</td><td>Solving ODEs with initial conditions</td><td>General signal analysis, stability</td></tr>
+  </table>
+
+  <!-- ===== SECTION 5: STATE-VARIABLE DESCRIPTION ===== -->
+  <h2>5. State-Variable Description of LTI Systems</h2>
+
+  <h3>5.1 State-Space Representation</h3>
+  <pre><code>Continuous-time:
+  State equation:   dx/dt = Ax(t) + Bu(t)
+  Output equation:  y(t)  = Cx(t) + Du(t)
+
+where:
+  x(t) = state vector (n &times; 1)
+  u(t) = input vector (m &times; 1)
+  y(t) = output vector (p &times; 1)
+  A = system matrix (n &times; n)
+  B = input matrix (n &times; m)
+  C = output matrix (p &times; n)
+  D = feedforward matrix (p &times; m)
+
+Discrete-time:
+  x[n+1] = Ax[n] + Bu[n]
+  y[n]   = Cx[n] + Du[n]</code></pre>
+
+  <h3>5.2 Solution of State Equations</h3>
+  <pre><code>Zero-input response:
+  x(t) = e<sup>At</sup> x(0)
+
+where e<sup>At</sup> = state transition matrix = &Phi;(t) = I + At + (At)<sup>2</sup>/2! + ...
+
+Zero-state response:
+  x(t) = &int;<sub>0</sub><sup>t</sup> e<sup>A(t&minus;&tau;)</sup> Bu(&tau;) d&tau;
+
+Complete response:
+  x(t) = e<sup>At</sup>x(0) + &int;<sub>0</sub><sup>t</sup> e<sup>A(t&minus;&tau;)</sup> Bu(&tau;) d&tau;
+
+Transfer function from state-space:
+  H(s) = C(sI &minus; A)<sup>&minus;1</sup>B + D</code></pre>
+
+  <div class="note">
+    <strong>Properties of state transition matrix &Phi;(t) = e<sup>At</sup>:</strong>
+    <ul>
+      <li>&Phi;(0) = I (identity matrix)</li>
+      <li>&Phi;(t<sub>1</sub> + t<sub>2</sub>) = &Phi;(t<sub>1</sub>)&Phi;(t<sub>2</sub>)</li>
+      <li>&Phi;<sup>&minus;1</sup>(t) = &Phi;(&minus;t)</li>
+      <li>[d&Phi;/dt] = A&Phi;(t)</li>
+    </ul>
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Given A = [0, 1; &minus;2, &minus;3], B = [0; 1], C = [1, 0], D = 0. Find H(s).<br><br>
+    <pre><code>sI &minus; A = [s, &minus;1; 2, s+3]
+
+(sI &minus; A)<sup>&minus;1</sup> = (1/det) &times; [s+3, 1; &minus;2, s]
+det = s(s+3) + 2 = s<sup>2</sup> + 3s + 2 = (s+1)(s+2)
+
+H(s) = C(sI&minus;A)<sup>&minus;1</sup>B + D
+     = [1, 0] &times; (1/((s+1)(s+2))) &times; [s+3, 1; &minus;2, s] &times; [0; 1]
+     = [1, 0] &times; (1/((s+1)(s+2))) &times; [1; s]
+     = 1/((s+1)(s+2))
+
+H(s) = 1/(s<sup>2</sup> + 3s + 2)</code></pre>
+  </div>
+
+  <!-- ===== SECTION 6: SYSTEM INTERCONNECTIONS ===== -->
+  <h2>6. Interconnected Systems</h2>
+
+  <h3>6.1 Basic Interconnections</h3>
+  <table>
+    <tr><th>Type</th><th>Overall Transfer Function</th><th>Diagram</th></tr>
+    <tr><td>Cascade (Series)</td><td>H(s) = H<sub>1</sub>(s) &middot; H<sub>2</sub>(s)</td><td>x &rarr; [H<sub>1</sub>] &rarr; [H<sub>2</sub>] &rarr; y</td></tr>
+    <tr><td>Parallel</td><td>H(s) = H<sub>1</sub>(s) + H<sub>2</sub>(s)</td><td>x &rarr; [H<sub>1</sub>] &rarr; (+) &larr; [H<sub>2</sub>] &larr; x</td></tr>
+    <tr><td>Feedback (negative)</td><td>H(s) = G(s)/(1 + G(s)H<sub>f</sub>(s))</td><td>Standard feedback loop</td></tr>
+    <tr><td>Feedback (positive)</td><td>H(s) = G(s)/(1 &minus; G(s)H<sub>f</sub>(s))</td><td>Positive feedback loop</td></tr>
+  </table>
+
+  <h3>6.2 Feedback System Stability</h3>
+  <pre><code>Closed-loop transfer function:
+  T(s) = G(s) / (1 + G(s)H(s))
+
+Characteristic equation: 1 + G(s)H(s) = 0
+
+Stability: All roots of the characteristic equation must
+           lie in the open left half-plane.
+
+For the state-space model with feedback u = r &minus; Kx:
+  Closed-loop A matrix: A<sub>cl</sub> = A &minus; BK
+  Eigenvalues of A<sub>cl</sub> determine stability.</code></pre>
+
+  <div class="important">
+    <strong>ESE Insight:</strong> For cascade interconnection, the order matters when dealing with non-LTI systems. For LTI systems, cascade order does not matter (commutativity of convolution). But in practice, noise and saturation considerations make the order important.
+  </div>
+
+  <!-- ===== SECTION 7: ADDITIONAL PROPERTIES ===== -->
+  <h2>7. Additional Important Properties</h2>
+
+  <h3>7.1 Invertibility</h3>
+  <pre><code>A system is invertible if distinct inputs produce distinct outputs.
+
+For LTI: H(s) is invertible if H<sup>&minus;1</sup>(s) = 1/H(s) exists and
+corresponds to a stable, causal system.
+
+Example: y(t) = &int;<sub>&minus;&infin;</sub><sup>t</sup> x(&tau;) d&tau;  (integrator)
+  H(s) = 1/s
+  H<sup>&minus;1</sup>(s) = s  (differentiator)
+  Invertible, but inverse is not stable (no bounded response guarantee).</code></pre>
+
+  <h3>7.2 Memory and Causality Summary</h3>
+  <table>
+    <tr><th>System</th><th>Memoryless?</th><th>Causal?</th><th>Linear?</th><th>TI?</th><th>Stable?</th></tr>
+    <tr><td>y = 3x(t)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>y = x(t &minus; 2)</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>y = x(2t)</td><td>No</td><td>No</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+    <tr><td>y = x<sup>2</sup>(t)</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>y = x(t) + 1</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>y = dx/dt</td><td>No</td><td>No*</td><td>Yes</td><td>Yes</td><td>No**</td></tr>
+  </table>
+  <p><small>*Differentiator requires knowledge of x(t+&Delta;t) in limit sense. **Not BIBO stable because derivative of bounded signal can be unbounded.</small></p>
+
+  <!-- ===== EXAM TIPS ===== -->
+  <h2>8. Important ESE Exam Tips</h2>
+  <div class="important">
+    <ol>
+      <li><strong>ROC determines the signal:</strong> Two different signals can have the same X(s) expression but different ROCs. Always specify ROC with bilateral Laplace transforms.</li>
+      <li><strong>DTFT periodicity:</strong> X(e<sup>j&omega;</sup>) is always 2&pi;-periodic. The spectrum repeats, which is the basis for sampling theory.</li>
+      <li><strong>Stability test shortcut:</strong> For causal LTI systems, just check if all poles are in LHP (CT) or inside unit circle (DT). No need to evaluate the integral/sum.</li>
+      <li><strong>State-space to transfer function:</strong> H(s) = C(sI&minus;A)<sup>&minus;1</sup>B + D. Poles = eigenvalues of A (if no pole-zero cancellation).</li>
+      <li><strong>System property tests:</strong> To disprove a property, one counterexample suffices. To prove it, you need to show it holds for ALL inputs.</li>
+      <li><strong>Convolution is commutative</strong> for LTI systems: h<sub>1</sub>*h<sub>2</sub> = h<sub>2</sub>*h<sub>1</sub>, so cascade order doesn't matter.</li>
+      <li><strong>Energy signal test:</strong> If x(t) &rarr; 0 as t &rarr; &plusmn;&infin; fast enough, it is likely an energy signal. Periodic signals are NEVER energy signals.</li>
+    </ol>
+  </div>
+
+  <!-- ===== QUIZ ===== -->
+  <h2>9. Practice Quiz</h2>
+  <script type="application/json" id="quiz-data">
+  [
+    {
+      "question": "The discrete-time signal x[n] = cos(0.5πn) is:",
+      "options": ["Not periodic", "Periodic with period 4", "Periodic with period 2π", "Periodic with period π"],
+      "answer": 1,
+      "explanation": "ω₀ = 0.5π, so ω₀/(2π) = 0.25 = 1/4 which is rational. Period N₀ = 4. The signal repeats every 4 samples."
+    },
+    {
+      "question": "A system described by y(t) = x(t-1) + x(t+1) is:",
+      "options": ["Causal and stable", "Non-causal and stable", "Causal and unstable", "Non-causal and unstable"],
+      "answer": 1,
+      "explanation": "The term x(t+1) requires future input, so the system is non-causal. For bounded x(t), y(t) is bounded (|y| ≤ 2·sup|x|), so it is BIBO stable."
+    },
+    {
+      "question": "For X(s) = 1/(s+2) with ROC: Re(s) < -2, the time-domain signal is:",
+      "options": ["e^(-2t)u(t)", "-e^(-2t)u(-t)", "e^(2t)u(t)", "-e^(2t)u(-t)"],
+      "answer": 1,
+      "explanation": "ROC to the left of the pole at s = -2 indicates a left-sided (anti-causal) signal: x(t) = -e^(-2t)u(-t)."
+    },
+    {
+      "question": "The DTFT of δ[n] is:",
+      "options": ["0", "2π", "1 (for all ω)", "δ(ω)"],
+      "answer": 2,
+      "explanation": "X(e^jω) = Σ δ[n]e^(-jωn) = e^0 = 1 for all ω. The unit impulse has a flat (constant) spectrum."
+    },
+    {
+      "question": "In state-space form, the transfer function H(s) is given by:",
+      "options": ["A(sI - B)^(-1)C + D", "C(sI - A)^(-1)B + D", "B(sI - C)^(-1)A + D", "(sI - A)^(-1)"],
+      "answer": 1,
+      "explanation": "H(s) = C(sI - A)^(-1)B + D. This is derived by taking the Laplace transform of the state equations and eliminating the state vector."
+    },
+    {
+      "question": "A causal LTI system is BIBO stable if and only if:",
+      "options": ["All poles are on the jω axis", "All poles are in the right half-plane", "All poles are in the open left half-plane", "The system has more zeros than poles"],
+      "answer": 2,
+      "explanation": "For a causal system, the ROC is to the right of the rightmost pole. For BIBO stability, the ROC must include the jω axis, which requires all poles to be in the open LHP."
+    },
+    {
+      "question": "The system y(t) = e^(x(t)) is:",
+      "options": ["Linear and time-invariant", "Nonlinear and time-invariant", "Linear and time-varying", "Nonlinear and time-varying"],
+      "answer": 1,
+      "explanation": "Nonlinear: e^(x₁+x₂) ≠ e^(x₁) + e^(x₂). Time-invariant: replacing x(t) with x(t-t₀) gives e^(x(t-t₀)) = y(t-t₀). So it is nonlinear but time-invariant."
+    },
+    {
+      "question": "The closed-loop transfer function of a negative feedback system with forward gain G(s) and feedback H(s) is:",
+      "options": ["G(s)H(s)/(1 + G(s))", "G(s)/(1 - G(s)H(s))", "G(s)/(1 + G(s)H(s))", "1/(1 + G(s)H(s))"],
+      "answer": 2,
+      "explanation": "For negative feedback: T(s) = G(s)/(1 + G(s)H(s)). The denominator 1 + G(s)H(s) = 0 gives the characteristic equation."
+    }
+  ]
+  </script>
+
+</article>
+</body>
+</html>

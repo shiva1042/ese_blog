@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ogata — Modern Control Engineering | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .quiz-section { background: #f3e5f5; border-left: 4px solid #8e24aa; padding: 1rem; border-radius: 4px; margin: 1.5rem 0; }
+    details summary { cursor: pointer; font-weight: 600; margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Ogata &mdash; Modern Control Engineering</h1>
+  <p class="article-section-tag">Control Systems &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>This article covers key topics from Ogata's <em>Modern Control Engineering</em>: mathematical modeling with analogies, PID tuning (Ziegler-Nichols methods), frequency-domain compensator design, Lyapunov stability, discrete-time control, and observer design. These concepts are essential for UPSC ESE and GATE control systems preparation.</p>
+
+  <!-- ============ SECTION 1 ============ -->
+  <h2>1. Mathematical Modeling &mdash; System Analogies</h2>
+
+  <h3>1.1 Mechanical-Electrical Analogies</h3>
+  <p>Two standard analogy systems are used to convert mechanical system equations to equivalent electrical circuits:</p>
+
+  <table>
+    <tr><th>Mechanical (Translational)</th><th>Force-Voltage Analogy</th><th>Force-Current Analogy</th></tr>
+    <tr><td>Force F</td><td>Voltage V</td><td>Current I</td></tr>
+    <tr><td>Velocity v</td><td>Current i</td><td>Voltage V</td></tr>
+    <tr><td>Displacement x</td><td>Charge q</td><td>Flux linkage &lambda;</td></tr>
+    <tr><td>Mass M</td><td>Inductance L</td><td>Capacitance C</td></tr>
+    <tr><td>Damper B (friction)</td><td>Resistance R</td><td>Conductance G = 1/R</td></tr>
+    <tr><td>Spring K</td><td>1/Capacitance (1/C)</td><td>1/Inductance (1/L)</td></tr>
+  </table>
+
+  <h3>1.2 Rotational System Analogies</h3>
+  <table>
+    <tr><th>Mechanical (Rotational)</th><th>Torque-Voltage Analogy</th><th>Torque-Current Analogy</th></tr>
+    <tr><td>Torque &tau;</td><td>Voltage V</td><td>Current I</td></tr>
+    <tr><td>Angular velocity &omega;</td><td>Current i</td><td>Voltage V</td></tr>
+    <tr><td>Angular displacement &theta;</td><td>Charge q</td><td>Flux linkage &lambda;</td></tr>
+    <tr><td>Moment of inertia J</td><td>Inductance L</td><td>Capacitance C</td></tr>
+    <tr><td>Rotational damper B</td><td>Resistance R</td><td>Conductance G</td></tr>
+    <tr><td>Torsional spring K</td><td>1/C</td><td>1/L</td></tr>
+  </table>
+
+  <h3>1.3 Electromechanical Systems &mdash; DC Motor Model</h3>
+  <p>A DC motor couples electrical and mechanical domains:</p>
+  <p><strong>Electrical equation:</strong> V<sub>a</sub> = R<sub>a</sub>i<sub>a</sub> + L<sub>a</sub>(di<sub>a</sub>/dt) + K<sub>b</sub>&omega;</p>
+  <p><strong>Mechanical equation:</strong> J(d&omega;/dt) + B&omega; = K<sub>t</sub>i<sub>a</sub></p>
+  <p>where K<sub>b</sub> = back-EMF constant, K<sub>t</sub> = torque constant (K<sub>b</sub> = K<sub>t</sub> in SI units).</p>
+
+  <p><strong>Transfer function</strong> (neglecting L<sub>a</sub>):</p>
+  <p><code>&Theta;(s)/V<sub>a</sub>(s) = K<sub>t</sub> / [s(R<sub>a</sub>Js + R<sub>a</sub>B + K<sub>t</sub>K<sub>b</sub>)]</code></p>
+
+  <div class="note">
+    <strong>Key insight:</strong> In force-voltage analogy, series elements in mechanical system become series elements in electrical circuit. In force-current analogy, series mechanical elements become parallel electrical elements, making it easier to write node equations.
+  </div>
+
+  <!-- ============ SECTION 2 ============ -->
+  <h2>2. PID Tuning &mdash; Ziegler-Nichols Methods</h2>
+
+  <h3>2.1 PID Controller</h3>
+  <p>The PID controller transfer function is:</p>
+  <p><code>G<sub>c</sub>(s) = K<sub>p</sub>(1 + 1/(T<sub>i</sub>s) + T<sub>d</sub>s) = K<sub>p</sub> + K<sub>i</sub>/s + K<sub>d</sub>s</code></p>
+  <p>where K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub> and K<sub>d</sub> = K<sub>p</sub>T<sub>d</sub>.</p>
+
+  <h3>2.2 Ziegler-Nichols First Method (Step Response / Process Reaction Curve)</h3>
+  <p>Applicable to plants whose unit step response has an S-shaped curve (no integrator, no dominant complex poles). The response is characterized by:</p>
+  <ul>
+    <li><strong>L</strong> = delay time (time from step application to where the tangent at the inflection point crosses the time axis)</li>
+    <li><strong>T</strong> = time constant (time from L to where the tangent reaches the final value)</li>
+  </ul>
+
+  <table>
+    <tr><th>Controller Type</th><th>K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr>
+    <tr><td>P</td><td>T/L</td><td>&infin;</td><td>0</td></tr>
+    <tr><td>PI</td><td>0.9 &times; T/L</td><td>L / 0.3 = 3.33L</td><td>0</td></tr>
+    <tr><td>PID</td><td>1.2 &times; T/L</td><td>2L</td><td>0.5L</td></tr>
+  </table>
+
+  <h3>2.3 Ziegler-Nichols Second Method (Ultimate Gain / Continuous Cycling)</h3>
+  <p>Use only proportional control and increase K<sub>p</sub> until the system exhibits sustained oscillations. Record:</p>
+  <ul>
+    <li><strong>K<sub>cr</sub></strong> = ultimate (critical) gain at which sustained oscillations occur</li>
+    <li><strong>P<sub>cr</sub></strong> = period of sustained oscillations (ultimate period)</li>
+  </ul>
+
+  <table>
+    <tr><th>Controller Type</th><th>K<sub>p</sub></th><th>T<sub>i</sub></th><th>T<sub>d</sub></th></tr>
+    <tr><td>P</td><td>0.5 K<sub>cr</sub></td><td>&infin;</td><td>0</td></tr>
+    <tr><td>PI</td><td>0.45 K<sub>cr</sub></td><td>P<sub>cr</sub> / 1.2</td><td>0</td></tr>
+    <tr><td>PID</td><td>0.6 K<sub>cr</sub></td><td>0.5 P<sub>cr</sub></td><td>0.125 P<sub>cr</sub></td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Worked Example:</strong> A plant under P-only control oscillates at K<sub>cr</sub> = 8 with period P<sub>cr</sub> = 2 s. Design a PID controller using Ziegler-Nichols 2nd method.<br><br>
+    K<sub>p</sub> = 0.6 &times; 8 = 4.8<br>
+    T<sub>i</sub> = 0.5 &times; 2 = 1 s<br>
+    T<sub>d</sub> = 0.125 &times; 2 = 0.25 s<br>
+    K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub> = 4.8/1 = 4.8<br>
+    K<sub>d</sub> = K<sub>p</sub> &times; T<sub>d</sub> = 4.8 &times; 0.25 = 1.2<br><br>
+    G<sub>c</sub>(s) = 4.8(1 + 1/s + 0.25s) = 4.8 + 4.8/s + 1.2s
+  </div>
+
+  <div class="important">
+    <strong>ESE Tip:</strong> Ziegler-Nichols tuning gives approximately 25% overshoot as a starting point. Fine-tuning is usually required. The first method needs an S-shaped step response; the second method needs the system to be capable of sustained oscillations under P-only control.
+  </div>
+
+  <!-- ============ SECTION 3 ============ -->
+  <h2>3. Frequency-Domain Compensator Design</h2>
+
+  <h3>3.1 Phase-Lead Compensator</h3>
+  <p>Transfer function: <code>G<sub>c</sub>(s) = K<sub>c</sub> &times; (s + 1/T) / (s + 1/(&alpha;T))</code>, &alpha; &lt; 1</p>
+  <p>Or equivalently: <code>G<sub>c</sub>(s) = K<sub>c</sub>(1 + &alpha;Ts) / (&alpha;(1 + &alpha;Ts/&alpha;))</code> with the standard form: <code>G<sub>c</sub>(s) = K<sub>c</sub>&alpha; &times; (Ts + 1) / (&alpha;Ts + 1)</code></p>
+
+  <p><strong>Key properties:</strong></p>
+  <ul>
+    <li>Maximum phase lead: &phi;<sub>max</sub> = sin<sup>&minus;1</sup>((1 &minus; &alpha;) / (1 + &alpha;))</li>
+    <li>Frequency of maximum phase: &omega;<sub>m</sub> = 1 / (T&radic;&alpha;)</li>
+    <li>Magnitude at &omega;<sub>m</sub>: 1/&radic;&alpha; (or &minus;10 log &alpha; dB)</li>
+  </ul>
+
+  <p><strong>Design steps (Bode method):</strong></p>
+  <ol>
+    <li>Determine K to satisfy steady-state error requirement.</li>
+    <li>Find the uncompensated phase margin (PM).</li>
+    <li>Calculate required additional phase: &phi;<sub>max</sub> = PM<sub>desired</sub> &minus; PM<sub>uncompensated</sub> + (5&deg; to 12&deg; safety margin).</li>
+    <li>Calculate &alpha; = (1 &minus; sin &phi;<sub>max</sub>) / (1 + sin &phi;<sub>max</sub>).</li>
+    <li>Find the new gain crossover frequency where |G(j&omega;)| = &minus;10 log(1/&alpha;) dB = 10 log &alpha; dB.</li>
+    <li>Place &omega;<sub>m</sub> at this new crossover; compute T = 1/(&omega;<sub>m</sub>&radic;&alpha;).</li>
+  </ol>
+
+  <h3>3.2 Phase-Lag Compensator</h3>
+  <p>Transfer function: <code>G<sub>c</sub>(s) = (Ts + 1) / (&beta;Ts + 1)</code>, &beta; &gt; 1</p>
+
+  <p><strong>Key properties:</strong></p>
+  <ul>
+    <li>Provides attenuation of &minus;20 log &beta; dB at high frequencies</li>
+    <li>Adds negative phase (phase lag), but this is placed well below the gain crossover</li>
+    <li>Effective for improving steady-state error without significantly affecting transient response</li>
+  </ul>
+
+  <p><strong>Design steps (Bode method):</strong></p>
+  <ol>
+    <li>Adjust K for desired error constant.</li>
+    <li>Find &omega; where the phase of KG(j&omega;) equals &minus;180&deg; + PM<sub>desired</sub> + 5&deg;. This becomes the new &omega;<sub>gc</sub>.</li>
+    <li>Find |KG(j&omega;<sub>gc</sub>)| in dB. Set &minus;20 log &beta; = &minus;|KG(j&omega;<sub>gc</sub>)| to find &beta;.</li>
+    <li>Place the upper corner frequency 1/T at &omega;<sub>gc</sub>/10 (one decade below new crossover).</li>
+    <li>Lower corner frequency 1/(&beta;T) is automatically determined.</li>
+  </ol>
+
+  <div class="note">
+    <strong>Lead vs Lag Summary:</strong> Lead increases bandwidth and speed but amplifies noise. Lag maintains or reduces bandwidth, improves steady-state accuracy, but slows response. Lead-lag compensators combine both benefits.
+  </div>
+
+  <!-- ============ SECTION 4 ============ -->
+  <h2>4. Lyapunov Stability Analysis</h2>
+
+  <h3>4.1 Positive Definite Functions</h3>
+  <p>A scalar function V(x) is <strong>positive definite</strong> if:</p>
+  <ul>
+    <li>V(0) = 0 (zero at the origin)</li>
+    <li>V(x) &gt; 0 for all x &ne; 0</li>
+  </ul>
+  <p>For a quadratic form V(x) = x<sup>T</sup>Px, positive definiteness requires all eigenvalues of the symmetric matrix P to be positive (equivalently, all leading principal minors of P must be positive &mdash; Sylvester's criterion).</p>
+
+  <h3>4.2 Lyapunov's Direct Method (Second Method)</h3>
+  <p>For an autonomous system dx/dt = f(x) with equilibrium at x = 0:</p>
+
+  <table>
+    <tr><th>Condition</th><th>Stability Conclusion</th></tr>
+    <tr><td>V(x) positive definite AND V&#775;(x) &le; 0</td><td>Stable (in the sense of Lyapunov)</td></tr>
+    <tr><td>V(x) positive definite AND V&#775;(x) &lt; 0 (negative definite)</td><td>Asymptotically stable</td></tr>
+    <tr><td>V(x) positive definite AND V&#775;(x) negative semidefinite, and V&#775;(x) = 0 only on a set containing no trajectory other than x = 0</td><td>Asymptotically stable (by LaSalle's invariance principle)</td></tr>
+    <tr><td>V(x) positive definite AND V&#775;(x) positive definite</td><td>Unstable</td></tr>
+  </table>
+
+  <p>Here V&#775;(x) = dV/dt = (&part;V/&part;x) &middot; f(x) = &nabla;V &middot; f(x).</p>
+
+  <div class="example">
+    <strong>Worked Example:</strong> System: dx<sub>1</sub>/dt = x<sub>2</sub>, dx<sub>2</sub>/dt = &minus;x<sub>1</sub> &minus; x<sub>2</sub><br>
+    Try V(x) = x<sub>1</sub><sup>2</sup> + x<sub>2</sub><sup>2</sup> (clearly positive definite)<br>
+    V&#775; = 2x<sub>1</sub>x&#775;<sub>1</sub> + 2x<sub>2</sub>x&#775;<sub>2</sub> = 2x<sub>1</sub>(x<sub>2</sub>) + 2x<sub>2</sub>(&minus;x<sub>1</sub> &minus; x<sub>2</sub>)<br>
+    V&#775; = 2x<sub>1</sub>x<sub>2</sub> &minus; 2x<sub>1</sub>x<sub>2</sub> &minus; 2x<sub>2</sub><sup>2</sup> = &minus;2x<sub>2</sub><sup>2</sup><br>
+    V&#775; is negative semidefinite (zero when x<sub>2</sub> = 0 but x<sub>1</sub> &ne; 0).<br>
+    By LaSalle's principle: V&#775; = 0 &rArr; x<sub>2</sub> = 0 &rArr; x&#775;<sub>1</sub> = 0 &rArr; dx<sub>2</sub>/dt = &minus;x<sub>1</sub> = 0 &rArr; x<sub>1</sub> = 0.<br>
+    So only the origin has V&#775; = 0 along system trajectories &rArr; <strong>asymptotically stable</strong>.
+  </div>
+
+  <h3>4.3 Lyapunov Equation for Linear Systems</h3>
+  <p>For a linear system x&#775; = Ax, choosing V = x<sup>T</sup>Px, the condition V&#775; &lt; 0 leads to the Lyapunov equation:</p>
+  <p><code>A<sup>T</sup>P + PA = &minus;Q</code></p>
+  <p>Choose Q &gt; 0 (positive definite); solve for P. If P turns out positive definite, the system is asymptotically stable.</p>
+
+  <!-- ============ SECTION 5 ============ -->
+  <h2>5. Discrete-Time Control Systems</h2>
+
+  <h3>5.1 Difference Equations</h3>
+  <p>A linear time-invariant discrete system is described by:</p>
+  <p><code>y(k+n) + a<sub>n&minus;1</sub>y(k+n&minus;1) + ... + a<sub>0</sub>y(k) = b<sub>m</sub>u(k+m) + ... + b<sub>0</sub>u(k)</code></p>
+  <p>The Z-transform converts this to a transfer function: Y(z)/U(z) = G(z).</p>
+
+  <h3>5.2 Pulse Transfer Function</h3>
+  <p>The pulse transfer function relates the Z-transforms of the output and input sampled sequences:</p>
+  <p><code>G(z) = Y(z)/U(z) = (b<sub>m</sub>z<sup>m</sup> + ... + b<sub>0</sub>) / (z<sup>n</sup> + a<sub>n&minus;1</sub>z<sup>n&minus;1</sup> + ... + a<sub>0</sub>)</code></p>
+
+  <h3>5.3 Stability in the z-Plane</h3>
+  <table>
+    <tr><th>s-Plane Region</th><th>z-Plane Region</th><th>Stability</th></tr>
+    <tr><td>Left half-plane (Re(s) &lt; 0)</td><td>Inside unit circle (|z| &lt; 1)</td><td>Stable</td></tr>
+    <tr><td>Imaginary axis (Re(s) = 0)</td><td>Unit circle (|z| = 1)</td><td>Marginally stable</td></tr>
+    <tr><td>Right half-plane (Re(s) &gt; 0)</td><td>Outside unit circle (|z| &gt; 1)</td><td>Unstable</td></tr>
+    <tr><td>Negative real axis in s-plane</td><td>Positive real axis (0,1) in z-plane</td><td>Overdamped stable</td></tr>
+    <tr><td>s = &minus;&infin;</td><td>z = 0</td><td>Deadbeat response</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Mapping:</strong> z = e<sup>sT</sup>. The entire left half of the s-plane maps inside the unit circle. The imaginary axis maps onto the unit circle. The strip &minus;&pi;/T &lt; Im(s) &le; &pi;/T maps to the entire z-plane (primary strip).
+  </div>
+
+  <!-- ============ SECTION 6 ============ -->
+  <h2>6. Observer Design</h2>
+
+  <h3>6.1 Full-Order State Observer</h3>
+  <p>When not all states are measurable, an observer estimates the state vector from input and output measurements.</p>
+  <p>Plant: x&#775; = Ax + Bu, y = Cx</p>
+  <p>Observer: x&#770;&#775; = Ax&#770; + Bu + L(y &minus; Cx&#770;) = (A &minus; LC)x&#770; + Bu + Ly</p>
+  <p>Error dynamics: e&#775; = (A &minus; LC)e, where e = x &minus; x&#770;</p>
+  <p>The observer poles are the eigenvalues of (A &minus; LC). Choose L such that these eigenvalues are in the desired locations (typically 2&ndash;5 times faster than controller poles).</p>
+
+  <div class="note">
+    <strong>Observability condition:</strong> The observer can be designed if and only if the pair (A, C) is observable, i.e., the observability matrix O = [C<sup>T</sup>, (CA)<sup>T</sup>, ..., (CA<sup>n&minus;1</sup>)<sup>T</sup>]<sup>T</sup> has rank n.
+  </div>
+
+  <h3>6.2 Reduced-Order Observer</h3>
+  <p>If p states are directly measurable from the output (p = number of outputs), only (n &minus; p) states need to be estimated. A reduced-order observer estimates only the unmeasured states.</p>
+
+  <p>For a single-output system (p = 1), the reduced-order observer has order (n &minus; 1). Partition the state as x = [x<sub>a</sub>; x<sub>b</sub>] where x<sub>a</sub> = y (measured) and x<sub>b</sub> (unmeasured, dimension n&minus;1).</p>
+
+  <p><strong>Advantages of reduced-order observer:</strong></p>
+  <ul>
+    <li>Lower order &rarr; fewer components, less computational effort</li>
+    <li>Measured states used directly &rarr; faster convergence for those states</li>
+  </ul>
+
+  <p><strong>Disadvantage:</strong> More complex to design and implement; more susceptible to measurement noise since measured outputs are used directly without filtering.</p>
+
+  <h3>6.3 Separation Principle</h3>
+  <p>The controller gain K and observer gain L can be designed independently. The closed-loop poles of the combined controller-observer system are the union of the controller poles (eigenvalues of A &minus; BK) and the observer poles (eigenvalues of A &minus; LC).</p>
+
+  <div class="example">
+    <strong>Worked Example &mdash; Observer Design:</strong><br>
+    Plant: A = [[0, 1],[&minus;2, &minus;3]], B = [[0],[1]], C = [1, 0]<br>
+    Desired observer poles: s = &minus;10, &minus;10<br><br>
+    Desired characteristic equation: (s + 10)<sup>2</sup> = s<sup>2</sup> + 20s + 100<br>
+    det(sI &minus; A + LC) = s<sup>2</sup> + (3 + l<sub>1</sub>)s + (2 + l<sub>2</sub>) [where L = [l<sub>1</sub>; l<sub>2</sub>]]<br>
+    Matching: 3 + l<sub>1</sub> = 20 &rArr; l<sub>1</sub> = 17<br>
+    2 + l<sub>2</sub> = 100 &rArr; l<sub>2</sub> = 98<br>
+    Observer gain L = [17; 98]
+  </div>
+
+  <!-- ============ QUIZ ============ -->
+  <h2>7. Practice Quiz</h2>
+  <div class="quiz-section">
+    <details>
+      <summary>Q1: In force-voltage analogy, what is the electrical equivalent of mass?</summary>
+      <p>Inductance (L). Mass stores kinetic energy (E = &frac12;Mv<sup>2</sup>) analogous to inductance storing magnetic energy (E = &frac12;Li<sup>2</sup>). In force-current analogy, mass is analogous to capacitance.</p>
+    </details>
+
+    <details>
+      <summary>Q2: Using Ziegler-Nichols 2nd method, if K<sub>cr</sub> = 20 and P<sub>cr</sub> = 4 s, find PID parameters.</summary>
+      <p>K<sub>p</sub> = 0.6 &times; 20 = 12<br>
+      T<sub>i</sub> = 0.5 &times; 4 = 2 s &rArr; K<sub>i</sub> = 12/2 = 6<br>
+      T<sub>d</sub> = 0.125 &times; 4 = 0.5 s &rArr; K<sub>d</sub> = 12 &times; 0.5 = 6<br>
+      G<sub>c</sub>(s) = 12 + 6/s + 6s</p>
+    </details>
+
+    <details>
+      <summary>Q3: What is the maximum phase lead provided by a compensator with &alpha; = 0.1?</summary>
+      <p>&phi;<sub>max</sub> = sin<sup>&minus;1</sup>((1 &minus; 0.1)/(1 + 0.1)) = sin<sup>&minus;1</sup>(0.9/1.1) = sin<sup>&minus;1</sup>(0.818) &asymp; 54.9&deg;. The gain boost at &omega;<sub>m</sub> is 1/&radic;0.1 = 3.16 or 10 dB.</p>
+    </details>
+
+    <details>
+      <summary>Q4: For Lyapunov stability, if V(x) is positive definite and V&#775;(x) is negative semidefinite, what can we conclude?</summary>
+      <p>The equilibrium is stable (in the sense of Lyapunov) but we cannot conclude asymptotic stability from Lyapunov's theorem alone. However, applying LaSalle's invariance principle: if V&#775; = 0 only along trajectories that converge to the origin, then asymptotic stability can be concluded.</p>
+    </details>
+
+    <details>
+      <summary>Q5: Where does the left half of the s-plane map to in the z-plane?</summary>
+      <p>The left half of the s-plane (Re(s) &lt; 0) maps to the interior of the unit circle in the z-plane (|z| &lt; 1) via the mapping z = e<sup>sT</sup>. This is why discrete-time stability requires all poles inside the unit circle.</p>
+    </details>
+
+    <details>
+      <summary>Q6: What is the condition for designing a full-order observer?</summary>
+      <p>The system must be observable: the observability matrix O = [C; CA; CA<sup>2</sup>; ...; CA<sup>n&minus;1</sup>] must have rank n (full rank). This is equivalent to saying the pair (A, C) is observable.</p>
+    </details>
+
+    <details>
+      <summary>Q7: State the separation principle in observer-based control.</summary>
+      <p>The state feedback gain K and observer gain L can be designed independently. The closed-loop eigenvalues of the combined system are the union of eigenvalues of (A &minus; BK) and (A &minus; LC). The controller design does not affect observer dynamics and vice versa.</p>
+    </details>
+
+    <details>
+      <summary>Q8: A phase-lag compensator has &beta; = 10. What attenuation does it provide at high frequencies?</summary>
+      <p>High-frequency attenuation = &minus;20 log<sub>10</sub>(&beta;) = &minus;20 log<sub>10</sub>(10) = &minus;20 dB. The lag compensator essentially reduces the gain crossover frequency, improving phase margin without adding phase lead. The phase lag contribution (&minus;5.7&deg; per decade) is placed well below the new crossover.</p>
+    </details>
+  </div>
+
+</article>
+</body>
+</html>

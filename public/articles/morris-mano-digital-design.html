@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morris Mano — Digital Design Concepts | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .quiz-section { background: #f3e5f5; border-left: 4px solid #8e24aa; padding: 1rem; border-radius: 4px; margin: 1.5rem 0; }
+    details summary { cursor: pointer; font-weight: 600; margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Morris Mano &mdash; Digital Design Concepts</h1>
+  <p class="article-section-tag">Digital Electronics &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>This article covers advanced digital design topics as presented in Morris Mano's <em>Digital Design</em> textbook, focusing on canonical forms, multi-level implementations, hazards, register transfer operations, ASM charts, HDL basics, and programmable logic devices. These topics are heavily tested in UPSC ESE (E&amp;T) examinations.</p>
+
+  <!-- ============ SECTION 1 ============ -->
+  <h2>1. Canonical SOP and POS Forms</h2>
+
+  <h3>1.1 Standard (Canonical) Sum of Products (SOP)</h3>
+  <p>A canonical SOP expression is one where every product term (minterm) contains all variables of the function, either in true or complemented form. Each minterm corresponds to exactly one row of the truth table where the output is 1.</p>
+  <p>For a function of n variables, there are 2<sup>n</sup> possible minterms, denoted m<sub>0</sub>, m<sub>1</sub>, ..., m<sub>2<sup>n</sup>&minus;1</sub>.</p>
+
+  <div class="example">
+    <strong>Example:</strong> For F(A,B,C) = &Sigma;m(1,3,5,7), the canonical SOP is:<br>
+    F = A'B'C + A'BC + AB'C + ABC<br>
+    = m<sub>1</sub> + m<sub>3</sub> + m<sub>5</sub> + m<sub>7</sub>
+  </div>
+
+  <h3>1.2 Standard (Canonical) Product of Sums (POS)</h3>
+  <p>A canonical POS expression contains sum terms (maxterms) where each maxterm includes all variables. Each maxterm corresponds to a truth table row where the output is 0.</p>
+  <p>Maxterms are denoted M<sub>0</sub>, M<sub>1</sub>, ..., M<sub>2<sup>n</sup>&minus;1</sub>.</p>
+
+  <div class="example">
+    <strong>Example:</strong> For F(A,B,C) = &Pi;M(0,2,4,6), the canonical POS is:<br>
+    F = (A+B+C)(A+B'+C)(A'+B+C)(A'+B'+C)<br>
+    = M<sub>0</sub> &middot; M<sub>2</sub> &middot; M<sub>4</sub> &middot; M<sub>6</sub>
+  </div>
+
+  <h3>1.3 Conversion Between Forms</h3>
+  <table>
+    <tr><th>Conversion</th><th>Method</th></tr>
+    <tr><td>SOP &rarr; POS</td><td>Take minterms NOT in the SOP as maxterm indices: F = &Sigma;m(1,3,5,7) &rarr; F = &Pi;M(0,2,4,6)</td></tr>
+    <tr><td>POS &rarr; SOP</td><td>Take maxterms NOT in the POS as minterm indices</td></tr>
+    <tr><td>Non-canonical &rarr; Canonical SOP</td><td>Expand each term by ANDing with (X + X') for each missing variable X</td></tr>
+    <tr><td>Non-canonical &rarr; Canonical POS</td><td>Expand each term by ORing with (X &middot; X') for each missing variable X</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Key identity:</strong> Minterm m<sub>j</sub> is the complement of maxterm M<sub>j</sub>, i.e., m<sub>j</sub>' = M<sub>j</sub>.
+  </div>
+
+  <!-- ============ SECTION 2 ============ -->
+  <h2>2. Multi-Level NAND/NOR Gate Implementation</h2>
+
+  <h3>2.1 Two-Level NAND Implementation (SOP)</h3>
+  <p>Any SOP expression can be realized using only NAND gates in two levels because:</p>
+  <p><code>F = AB + CD = ((AB)'(CD)')' </code> (by double complementation and De Morgan's)</p>
+  <p><strong>Procedure:</strong></p>
+  <ol>
+    <li>Obtain the minimized SOP expression.</li>
+    <li>Draw a two-level AND-OR circuit.</li>
+    <li>Replace all gates with NAND gates (AND-OR &rarr; NAND-NAND).</li>
+    <li>A single literal input at the first level gets an inverter (bubble) or is complemented.</li>
+  </ol>
+
+  <h3>2.2 Two-Level NOR Implementation (POS)</h3>
+  <p>Any POS expression can be realized using only NOR gates in two levels:</p>
+  <p><code>F = (A+B)(C+D) = ((A+B)'+(C+D)')' </code></p>
+  <p><strong>Procedure:</strong></p>
+  <ol>
+    <li>Obtain the minimized POS expression.</li>
+    <li>Draw a two-level OR-AND circuit.</li>
+    <li>Replace all gates with NOR gates (OR-AND &rarr; NOR-NOR).</li>
+  </ol>
+
+  <h3>2.3 Multi-Level Implementation Rules</h3>
+  <table>
+    <tr><th>Level</th><th>NAND-only rule</th><th>NOR-only rule</th></tr>
+    <tr><td>Odd-level gates</td><td>Replace with NAND</td><td>Replace with NOR</td></tr>
+    <tr><td>Even-level gates</td><td>Replace with NAND</td><td>Replace with NOR</td></tr>
+    <tr><td>Inputs at odd level</td><td>Complement if single literal</td><td>Use as-is</td></tr>
+    <tr><td>Inputs at even level</td><td>Use as-is</td><td>Complement if single literal</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example &mdash; NAND-only for F = A(B + CD):</strong><br>
+    Level 1: CD (AND) &rarr; NAND + inversion absorbed at level 2<br>
+    Level 2: B + CD (OR) &rarr; achieved by NAND with complemented inputs: (B'&middot;(CD)')' = B + CD<br>
+    Level 3: A &middot; (B+CD) (AND) &rarr; NAND with output inverted or fed to another NAND<br>
+    Final: F = [A &middot; (B' &middot; (C&middot;D)')']' &rarr; then invert. Total: 3 NAND gates + 1 inverter.
+  </div>
+
+  <!-- ============ SECTION 3 ============ -->
+  <h2>3. Static and Dynamic Hazards</h2>
+
+  <h3>3.1 Static Hazards</h3>
+  <p>A <strong>static hazard</strong> is a momentary glitch in the output when the output should remain constant during an input transition.</p>
+
+  <table>
+    <tr><th>Type</th><th>Description</th><th>Occurs in</th></tr>
+    <tr><td>Static-1 hazard</td><td>Output should stay at 1 but momentarily dips to 0</td><td>SOP (AND-OR) circuits</td></tr>
+    <tr><td>Static-0 hazard</td><td>Output should stay at 0 but momentarily spikes to 1</td><td>POS (OR-AND) circuits</td></tr>
+  </table>
+
+  <h3>3.2 Detection of Static-1 Hazard</h3>
+  <ol>
+    <li>Plot the function on a Karnaugh map.</li>
+    <li>Identify all prime implicants used in the cover.</li>
+    <li>If two adjacent 1-cells are covered by different prime implicants with no overlapping group, a static-1 hazard exists between them.</li>
+  </ol>
+
+  <h3>3.3 Elimination of Static-1 Hazard</h3>
+  <p>Add a redundant prime implicant that covers the adjacent pair. This consensus term eliminates the glitch.</p>
+
+  <div class="example">
+    <strong>Example:</strong> F(A,B,C) = &Sigma;m(1,3,5,7) minimized as F = AC + BC'.<br>
+    On the K-map, m<sub>3</sub> (A=0,B=1,C=1) and m<sub>5</sub> (A=1,B=0,C=1) are in different groups.<br>
+    Wait &mdash; let's re-examine: F = AB + A'C. Cells m<sub>3</sub> and m<sub>7</sub> are adjacent. If m<sub>3</sub> is covered by A'C and m<sub>7</sub> by AB, then when A changes from 0&rarr;1 with B=C=1, a static-1 hazard occurs.<br>
+    <strong>Fix:</strong> Add redundant term BC to get F = AB + A'C + BC. Now BC covers both m<sub>3</sub> and m<sub>7</sub>.
+  </div>
+
+  <h3>3.4 Dynamic Hazards</h3>
+  <p>A <strong>dynamic hazard</strong> causes the output to change three or more times when it should change only once (e.g., 0&rarr;1&rarr;0&rarr;1 instead of 0&rarr;1). Dynamic hazards occur only in multi-level circuits (3+ levels) and can be eliminated by ensuring all paths from the changing input to the output go through the same number of gate levels.</p>
+
+  <div class="important">
+    <strong>ESE Tip:</strong> A two-level circuit free of static hazards is also free of dynamic hazards. Dynamic hazards only appear in circuits with 3 or more levels.
+  </div>
+
+  <!-- ============ SECTION 4 ============ -->
+  <h2>4. Register Transfer Operations</h2>
+
+  <h3>4.1 Register Transfer Language (RTL)</h3>
+  <p>RTL describes the micro-operations performed on data stored in registers. The basic notation is:</p>
+  <p><code>condition: R<sub>dest</sub> &larr; f(R<sub>src1</sub>, R<sub>src2</sub>, ...)</code></p>
+
+  <table>
+    <tr><th>Operation</th><th>RTL Notation</th><th>Description</th></tr>
+    <tr><td>Transfer</td><td>R2 &larr; R1</td><td>Copy contents of R1 into R2</td></tr>
+    <tr><td>Conditional Transfer</td><td>P: R2 &larr; R1</td><td>If control signal P=1, transfer R1 to R2</td></tr>
+    <tr><td>Addition</td><td>R3 &larr; R1 + R2</td><td>Add R1 and R2, store result in R3</td></tr>
+    <tr><td>Complement</td><td>R1 &larr; R1'</td><td>1's complement of R1</td></tr>
+    <tr><td>Shift Left</td><td>R1 &larr; shl(R1)</td><td>Shift R1 left by one position</td></tr>
+    <tr><td>Shift Right</td><td>R1 &larr; shr(R1)</td><td>Shift R1 right by one position</td></tr>
+    <tr><td>Simultaneous</td><td>P: R1 &larr; R2, R2 &larr; R1</td><td>Swap (both occur on same clock)</td></tr>
+  </table>
+
+  <h3>4.2 Bus and Memory Transfer</h3>
+  <p>When multiple registers share a common bus:</p>
+  <p><code>BUS &larr; C, R1 &larr; BUS</code> is equivalent to <code>R1 &larr; C</code></p>
+  <p>Memory operations: <code>DR &larr; M[AR]</code> (read), <code>M[AR] &larr; DR</code> (write), where AR = address register, DR = data register.</p>
+
+  <!-- ============ SECTION 5 ============ -->
+  <h2>5. Algorithmic State Machine (ASM) Charts</h2>
+
+  <h3>5.1 ASM Chart Elements</h3>
+  <table>
+    <tr><th>Element</th><th>Shape</th><th>Description</th></tr>
+    <tr><td>State Box</td><td>Rectangle</td><td>Contains state name, code, and unconditional outputs (Moore outputs)</td></tr>
+    <tr><td>Decision Box</td><td>Diamond</td><td>Tests a condition; two exits (True/False)</td></tr>
+    <tr><td>Conditional Output Box</td><td>Rounded rectangle (oval)</td><td>Mealy-type outputs that depend on both state and input</td></tr>
+  </table>
+
+  <h3>5.2 ASM Block</h3>
+  <p>An <strong>ASM block</strong> consists of one state box and all decision boxes and conditional output boxes connected to it before reaching another state box. Each ASM block represents exactly one clock cycle.</p>
+
+  <div class="note">
+    <strong>Rule:</strong> Every path from entry to exit in an ASM block must pass through exactly one state box. Decision and conditional output boxes do not consume extra clock cycles.
+  </div>
+
+  <div class="example">
+    <strong>Example &mdash; Binary Multiplier ASM:</strong><br>
+    State IDLE: If START=0, stay in IDLE; if START=1, load registers and go to ADD.<br>
+    State ADD: If Q<sub>0</sub>=1, A &larr; A + B (conditional output); go to SHIFT.<br>
+    State SHIFT: Shift right (A,Q); decrement counter P; if P=0 go to IDLE, else go to ADD.
+  </div>
+
+  <!-- ============ SECTION 6 ============ -->
+  <h2>6. HDL Basics: Behavioral vs. Structural</h2>
+
+  <h3>6.1 Hardware Description Languages</h3>
+  <p>HDLs (Verilog, VHDL) describe digital circuits at various abstraction levels. Two primary modeling styles are:</p>
+
+  <table>
+    <tr><th>Feature</th><th>Behavioral</th><th>Structural</th></tr>
+    <tr><td>Abstraction</td><td>High-level (algorithmic)</td><td>Low-level (gate/component)</td></tr>
+    <tr><td>Describes</td><td>What the circuit does</td><td>How the circuit is built</td></tr>
+    <tr><td>Constructs</td><td>always blocks, if-else, case</td><td>Gate primitives, module instances</td></tr>
+    <tr><td>Synthesis</td><td>Tool infers structure</td><td>Direct mapping to hardware</td></tr>
+    <tr><td>Simulation speed</td><td>Faster for complex designs</td><td>Slower (gate-level detail)</td></tr>
+    <tr><td>Readability</td><td>More readable</td><td>Mirrors schematic</td></tr>
+  </table>
+
+  <h3>6.2 Verilog Examples</h3>
+
+  <p><strong>Structural model of a full adder:</strong></p>
+  <pre><code>module full_adder(input a, b, cin, output sum, cout);
+  wire w1, w2, w3;
+  xor g1(w1, a, b);
+  xor g2(sum, w1, cin);
+  and g3(w2, w1, cin);
+  and g4(w3, a, b);
+  or  g5(cout, w2, w3);
+endmodule</code></pre>
+
+  <p><strong>Behavioral model of the same full adder:</strong></p>
+  <pre><code>module full_adder(input a, b, cin, output reg sum, cout);
+  always @(*) begin
+    {cout, sum} = a + b + cin;
+  end
+endmodule</code></pre>
+
+  <h3>6.3 Dataflow Modeling</h3>
+  <p>A third style uses continuous assignments:</p>
+  <pre><code>module full_adder(input a, b, cin, output sum, cout);
+  assign sum  = a ^ b ^ cin;
+  assign cout = (a & b) | (b & cin) | (a & cin);
+endmodule</code></pre>
+
+  <!-- ============ SECTION 7 ============ -->
+  <h2>7. Programmable Logic Devices</h2>
+
+  <h3>7.1 PLA (Programmable Logic Array)</h3>
+  <p>A PLA has both a programmable AND array and a programmable OR array, providing maximum flexibility.</p>
+
+  <table>
+    <tr><th>Input</th><th>Product Term P<sub>1</sub></th><th>P<sub>2</sub></th><th>P<sub>3</sub></th><th>P<sub>4</sub></th><th>Output F<sub>1</sub></th><th>F<sub>2</sub></th></tr>
+    <tr><td>A B C</td><td>AB'</td><td>AC</td><td>BC</td><td>A'B'C'</td><td>P<sub>1</sub>+P<sub>2</sub></td><td>P<sub>3</sub>+P<sub>4</sub></td></tr>
+  </table>
+
+  <p>PLA truth table format (fuse map):</p>
+  <table>
+    <tr><th>Product Term</th><th>A</th><th>B</th><th>C</th><th>F<sub>1</sub></th><th>F<sub>2</sub></th></tr>
+    <tr><td>P<sub>1</sub> = AB'</td><td>1</td><td>0</td><td>&ndash;</td><td>1</td><td>0</td></tr>
+    <tr><td>P<sub>2</sub> = AC</td><td>1</td><td>&ndash;</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><td>P<sub>3</sub> = BC</td><td>&ndash;</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+    <tr><td>P<sub>4</sub> = A'B'C'</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+  </table>
+  <p>Here, 1 = true input, 0 = complemented input, &ndash; = not connected (don't care).</p>
+
+  <h3>7.2 PAL (Programmable Array Logic)</h3>
+  <p>A PAL has a programmable AND array but a <strong>fixed</strong> OR array. This means each output can only be the OR of a fixed number of product terms. PALs are cheaper and faster than PLAs but less flexible.</p>
+
+  <div class="note">
+    <strong>PLA vs PAL:</strong> PLA &mdash; both arrays programmable, more flexible, slower. PAL &mdash; only AND array programmable, fixed OR, faster, less flexible. Most commercial devices are PAL-based.
+  </div>
+
+  <h3>7.3 CPLD vs FPGA Comparison</h3>
+  <table>
+    <tr><th>Feature</th><th>CPLD</th><th>FPGA</th></tr>
+    <tr><td>Architecture</td><td>PAL-like blocks connected by global interconnect</td><td>LUT-based CLBs with routing channels</td></tr>
+    <tr><td>Logic Element</td><td>Macrocell (product terms)</td><td>Look-Up Table (LUT)</td></tr>
+    <tr><td>Complexity</td><td>Low-to-medium (up to ~10K gates)</td><td>High (up to millions of gates)</td></tr>
+    <tr><td>Timing</td><td>Predictable (fixed interconnect delays)</td><td>Less predictable (routing dependent)</td></tr>
+    <tr><td>Configuration</td><td>Non-volatile (Flash/EEPROM)</td><td>Volatile (SRAM-based, needs config at power-up)</td></tr>
+    <tr><td>Power-up</td><td>Instant-on</td><td>Requires loading bitstream</td></tr>
+    <tr><td>Cost per gate</td><td>Higher</td><td>Lower for large designs</td></tr>
+    <tr><td>Best suited for</td><td>Glue logic, address decoding, state machines</td><td>DSP, video, complex control, prototyping</td></tr>
+    <tr><td>Clock management</td><td>Basic</td><td>Advanced (DCM, PLL, MMCM)</td></tr>
+    <tr><td>Embedded memory</td><td>Limited</td><td>Block RAM, distributed RAM</td></tr>
+    <tr><td>I/O standards</td><td>Limited</td><td>Wide variety (LVDS, LVCMOS, etc.)</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>ESE Focus:</strong> Questions often ask "Which PLD has both programmable AND and OR arrays?" &rarr; PLA. "Which has programmable AND but fixed OR?" &rarr; PAL. CPLD vs FPGA comparison is a favorite table-based question.
+  </div>
+
+  <!-- ============ QUIZ ============ -->
+  <h2>8. Practice Quiz</h2>
+  <div class="quiz-section">
+    <details>
+      <summary>Q1: Convert F(A,B,C) = &Sigma;m(0,2,5,7) to canonical POS form.</summary>
+      <p>The maxterms are those NOT in the minterm list: M(1,3,4,6).<br>
+      F = &Pi;M(1,3,4,6) = (A+B+C')(A+B'+C')(A'+B+C)(A'+B'+C)</p>
+    </details>
+
+    <details>
+      <summary>Q2: How do you implement an SOP expression using only NAND gates?</summary>
+      <p>Replace AND gates at the first level and OR gate at the second level with NAND gates. AND-OR becomes NAND-NAND. Single literal inputs to first-level NAND gates must be complemented (or passed through an inverter/NAND with tied inputs).</p>
+    </details>
+
+    <details>
+      <summary>Q3: What is a static-1 hazard and how is it eliminated?</summary>
+      <p>A static-1 hazard is a momentary 0 glitch in the output when it should remain at 1 during a single input variable transition. It is eliminated by adding a redundant (consensus) prime implicant on the K-map that covers the adjacent 1-cells belonging to different groups.</p>
+    </details>
+
+    <details>
+      <summary>Q4: In an ASM chart, what is the difference between a state box output and a conditional output box?</summary>
+      <p>State box outputs are Moore-type: they depend only on the current state and are asserted for the entire clock cycle. Conditional output box outputs are Mealy-type: they depend on both the current state and input conditions tested in decision boxes. Both are asserted within the same clock cycle as the state box they belong to.</p>
+    </details>
+
+    <details>
+      <summary>Q5: A PLA has 4 inputs, 8 product terms, and 3 outputs. How many programmable connections does it have?</summary>
+      <p>AND array: 4 inputs &times; 2 (true + complement) &times; 8 product terms = 64 connections.<br>
+      OR array: 8 product terms &times; 3 outputs = 24 connections.<br>
+      Total = 64 + 24 = 88 programmable connections.</p>
+    </details>
+
+    <details>
+      <summary>Q6: What is the key difference between CPLD and FPGA configuration memory?</summary>
+      <p>CPLDs use non-volatile memory (Flash/EEPROM) for configuration &mdash; they retain their programming after power-off and are instant-on. FPGAs typically use volatile SRAM-based configuration &mdash; they lose their configuration on power-off and must load a bitstream from external memory at power-up.</p>
+    </details>
+
+    <details>
+      <summary>Q7: Can dynamic hazards occur in a two-level circuit?</summary>
+      <p>No. Dynamic hazards can only occur in multi-level circuits with 3 or more levels of gates. A properly designed two-level circuit (even with static hazards eliminated) cannot produce a dynamic hazard.</p>
+    </details>
+
+    <details>
+      <summary>Q8: Write Verilog for a 4-bit register with parallel load and synchronous reset using behavioral modeling.</summary>
+      <p><pre><code>module reg4(input clk, reset, load,
+           input [3:0] d,
+           output reg [3:0] q);
+  always @(posedge clk) begin
+    if (reset)
+      q <= 4'b0000;
+    else if (load)
+      q <= d;
+  end
+endmodule</code></pre></p>
+    </details>
+  </div>
+
+</article>
+</body>
+</html>

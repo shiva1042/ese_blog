@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gayakwad — Op-Amp &amp; Linear IC Applications | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .quiz-section { background: #f3e5f5; border-left: 4px solid #8e24aa; padding: 1rem; border-radius: 4px; margin: 1rem 0; }
+    details summary { cursor: pointer; font-weight: 600; margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Gayakwad &mdash; Op-Amps &amp; Linear Integrated Circuits: Complete Guide</h1>
+  <div class="article-section-tag">Analog Circuits &mdash; ESE Electronics &amp; Telecom</div>
+
+  <!-- ============================================================ -->
+  <h2>1. Op-Amp DC Specifications</h2>
+
+  <h3>1.1 Input Offset Voltage (V<sub>io</sub>)</h3>
+  <pre><code>Definition: The differential input voltage required to make V<sub>out</sub> = 0 V.
+
+Cause: Mismatch in the input differential pair transistors.
+
+Effect on output: V<sub>out,offset</sub> = V<sub>io</sub> (1 + R<sub>f</sub>/R<sub>1</sub>)  (for non-inverting)
+                  V<sub>out,offset</sub> = V<sub>io</sub> (R<sub>f</sub>/R<sub>1</sub>)      (for inverting, approximately)
+
+Typical values:
+  741: V<sub>io</sub> &asymp; 1&ndash;5 mV
+  OP-07: V<sub>io</sub> &asymp; 25 &mu;V (precision)
+  Chopper-stabilised: V<sub>io</sub> &lt; 1 &mu;V</code></pre>
+
+  <h3>1.2 Input Bias Current (I<sub>b</sub>) and Input Offset Current (I<sub>io</sub>)</h3>
+  <pre><code>I<sub>b</sub> = (I<sub>B+</sub> + I<sub>B&minus;</sub>) / 2    (average of two input bias currents)
+I<sub>io</sub> = |I<sub>B+</sub> &minus; I<sub>B&minus;</sub>|       (difference between input bias currents)
+
+Error due to I<sub>b</sub> at output:
+  Without compensation: V<sub>out,error</sub> = I<sub>b</sub> R<sub>f</sub>
+  With compensation resistor R<sub>comp</sub> = R<sub>1</sub> || R<sub>f</sub> at (+) input:
+    V<sub>out,error</sub> = I<sub>io</sub> R<sub>f</sub>  (reduced by factor I<sub>b</sub>/I<sub>io</sub>)
+
+Typical values:
+  741 (BJT input): I<sub>b</sub> &asymp; 80 nA, I<sub>io</sub> &asymp; 20 nA
+  TL081 (JFET input): I<sub>b</sub> &asymp; 30 pA
+  LMC6001 (CMOS): I<sub>b</sub> &asymp; 25 fA</code></pre>
+
+  <div class="important">
+    <strong>Design Rule:</strong> Always add a compensation resistor R<sub>comp</sub> = R<sub>1</sub> || R<sub>f</sub> at the non-inverting input. This converts the I<sub>b</sub> error to a much smaller I<sub>io</sub> error. For JFET/CMOS input op-amps, I<sub>b</sub> is negligible but doubles every 10&deg;C.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>2. Op-Amp AC Specifications</h2>
+
+  <h3>2.1 Gain-Bandwidth Product (GBW)</h3>
+  <pre><code>For an internally compensated op-amp (single dominant pole):
+
+  A(f) = A<sub>0</sub> / (1 + jf/f<sub>1</sub>)
+
+where A<sub>0</sub> = DC open-loop gain
+      f<sub>1</sub> = dominant pole frequency (&asymp; 5&ndash;10 Hz for 741)
+
+Unity-gain frequency: f<sub>T</sub> = A<sub>0</sub> &times; f<sub>1</sub> = GBW
+
+For closed-loop: BW<sub>CL</sub> = GBW / |A<sub>CL</sub>|
+
+Example (741): GBW = 1 MHz
+  At A<sub>CL</sub> = 10: BW = 100 kHz
+  At A<sub>CL</sub> = 100: BW = 10 kHz
+  At A<sub>CL</sub> = 1: BW = 1 MHz</code></pre>
+
+  <h3>2.2 Slew Rate (SR)</h3>
+  <pre><code>SR = maximum rate of change of output voltage = (dV<sub>out</sub>/dt)<sub>max</sub>
+
+For 741: SR = 0.5 V/&mu;s
+For TL081: SR = 13 V/&mu;s
+For LM318: SR = 70 V/&mu;s
+
+Full-power bandwidth (maximum frequency for undistorted sinusoidal output):
+  f<sub>max</sub> = SR / (2&pi; V<sub>p</sub>)
+
+where V<sub>p</sub> = peak output voltage
+
+Slew-rate limiting occurs when:
+  2&pi; f V<sub>p</sub> &gt; SR    (signal rate of change exceeds SR)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> 741 op-amp (SR = 0.5 V/&mu;s) with V<sub>p</sub> = 10 V output.<br>
+    f<sub>max</sub> = 0.5 &times; 10<sup>6</sup> / (2&pi; &times; 10) = 7.96 kHz<br>
+    Above 7.96 kHz, the output will show triangular distortion (slew-rate limited).<br>
+    For V<sub>p</sub> = 1 V: f<sub>max</sub> = 79.6 kHz (smaller amplitude = higher usable frequency).
+  </div>
+
+  <h3>2.3 CMRR vs Frequency</h3>
+  <pre><code>CMRR = A<sub>d</sub> / A<sub>cm</sub>    (differential gain / common-mode gain)
+
+At DC: CMRR &asymp; 90 dB (741) to 120+ dB (precision op-amps)
+
+CMRR decreases with frequency because:
+  - A<sub>d</sub> rolls off at &minus;20 dB/dec above f<sub>1</sub>
+  - A<sub>cm</sub> may remain relatively constant or increase
+
+Rule of thumb: CMRR drops at approximately 20 dB/decade
+above the dominant pole frequency.
+
+At frequency f: CMRR(f) &asymp; CMRR<sub>DC</sub> &times; f<sub>1</sub>/f  (for f &gt; f<sub>1</sub>)</code></pre>
+
+  <!-- ============================================================ -->
+  <h2>3. Frequency Compensation</h2>
+
+  <h3>3.1 Need for Compensation</h3>
+  <pre><code>Uncompensated op-amp with multiple poles may oscillate at unity-gain.
+
+Stability criterion: Phase margin (PM) &ge; 45&deg; (ideally 60&deg;)
+  PM = 180&deg; + &angle;A(j&omega;)&beta;  at |A&beta;| = 1
+
+If PM &lt; 0&deg;: oscillation occurs (Barkhausen criterion met).</code></pre>
+
+  <h3>3.2 Dominant Pole Compensation</h3>
+  <pre><code>Add a low-frequency pole to make open-loop gain cross 0 dB
+before the original poles contribute significant phase shift.
+
+Implementation: Small capacitor C<sub>c</sub> across a high-gain stage
+
+Before compensation: Multiple poles at f<sub>p1</sub>, f<sub>p2</sub>, f<sub>p3</sub>
+After compensation: Dominant pole at f<sub>d</sub> = 1/(2&pi; R C<sub>c</sub>)
+  where f<sub>d</sub> &lt;&lt; f<sub>p1</sub>
+
+Trade-off: Stability improves but bandwidth reduces.</code></pre>
+
+  <h3>3.3 Miller Compensation</h3>
+  <pre><code>Capacitor C<sub>c</sub> connected from output to input of a gain stage:
+  Effective capacitance at input: C<sub>eff</sub> = C<sub>c</sub>(1 + |A|)
+
+This moves the dominant pole lower while pushing the non-dominant
+pole higher (pole splitting), improving phase margin efficiently.
+
+741 uses 30 pF Miller capacitor:
+  Dominant pole: f<sub>p1</sub> &asymp; 5 Hz
+  f<sub>T</sub> = A<sub>0</sub> &times; f<sub>p1</sub> &asymp; 200,000 &times; 5 = 1 MHz
+  Second pole: f<sub>p2</sub> &asymp; 3&ndash;5 MHz  (well above f<sub>T</sub>)
+  Phase margin &asymp; 75&deg; (stable for any closed-loop gain)</code></pre>
+
+  <div class="note">
+    <strong>Note:</strong> Externally uncompensated op-amps (like LM301A) have higher GBW but require external compensation capacitor. The user can optimise the compensation for the specific gain, achieving wider bandwidth than an internally compensated op-amp at the same gain.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>4. Log and Antilog Amplifier Circuits</h2>
+
+  <h3>4.1 Logarithmic Amplifier</h3>
+  <pre><code>Uses a diode or transistor in the feedback path:
+
+  V<sub>in</sub> ──[R]──(&minus;)Op-Amp──[D (or Q<sub>BE</sub>)]── V<sub>out</sub>
+                  (+) &rarr; GND
+
+With transistor (more accurate):
+  V<sub>out</sub> = &minus;V<sub>T</sub> ln(V<sub>in</sub> / (I<sub>S</sub> R))
+
+For a matched transistor pair (to eliminate I<sub>S</sub> temperature dependence):
+  V<sub>out</sub> = &minus;V<sub>T</sub> ln(V<sub>1</sub> / V<sub>2</sub>)    (ratio of two inputs)
+
+Temperature compensation: Use thermistor R<sub>T</sub> = R<sub>0</sub>(T/T<sub>0</sub>) in gain setting
+to cancel V<sub>T</sub> = kT/q temperature dependence.</code></pre>
+
+  <h3>4.2 Antilog (Exponential) Amplifier</h3>
+  <pre><code>Diode/transistor in the input path, resistor in feedback:
+
+  V<sub>in</sub> ──[D (or Q<sub>BE</sub>)]──(&minus;)Op-Amp──[R<sub>f</sub>]── V<sub>out</sub>
+                          (+) &rarr; GND
+
+V<sub>out</sub> = &minus;I<sub>S</sub> R<sub>f</sub> e<sup>V<sub>in</sub>/V<sub>T</sub></sup>
+
+Application: Analog computation (multiply = add logs, then antilog),
+dB-linear gain control, signal compression/expansion.</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Log amplifier with R = 10 k&Omega;, I<sub>S</sub> = 10<sup>&minus;14</sup> A. For V<sub>in</sub> = 1 V:<br>
+    I<sub>in</sub> = V<sub>in</sub>/R = 0.1 mA<br>
+    V<sub>out</sub> = &minus;V<sub>T</sub> ln(I<sub>in</sub>/I<sub>S</sub>) = &minus;0.026 ln(10<sup>&minus;4</sup>/10<sup>&minus;14</sup>) = &minus;0.026 ln(10<sup>10</sup>)<br>
+    = &minus;0.026 &times; 23.03 = &minus;0.599 V<br>
+    For V<sub>in</sub> = 0.1 V: V<sub>out</sub> = &minus;0.026 ln(10<sup>9</sup>) = &minus;0.026 &times; 20.72 = &minus;0.539 V<br>
+    Change of 10:1 in input &rarr; 60 mV change in output (logarithmic compression)
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>5. Instrumentation Amplifier (3 Op-Amp)</h2>
+
+  <pre><code>       V<sub>1</sub> ──(+)OA1(&minus;)──[R<sub>1</sub>]──┬──[R<sub>G</sub>]──┬──[R<sub>1</sub>]──(&minus;)OA2(+)── V<sub>2</sub>
+                              │         │
+                            V<sub>o1</sub>       V<sub>o2</sub>
+                              │         │
+                            [R<sub>2</sub>]     [R<sub>2</sub>]
+                              │         │
+                            [R<sub>3</sub>]──(&minus;)OA3(+)──[R<sub>3</sub>]
+                                        │
+                                      V<sub>out</sub>
+
+Stage 1 (OA1 + OA2): Differential gain with high Z<sub>in</sub>
+  V<sub>o1</sub> &minus; V<sub>o2</sub> = (V<sub>1</sub> &minus; V<sub>2</sub>)(1 + 2R<sub>1</sub>/R<sub>G</sub>)
+
+Stage 2 (OA3): Difference amplifier
+  V<sub>out</sub> = (V<sub>o1</sub> &minus; V<sub>o2</sub>) &times; R<sub>3</sub>/R<sub>2</sub>
+
+Overall gain:
+  A<sub>d</sub> = (1 + 2R<sub>1</sub>/R<sub>G</sub>) &times; (R<sub>3</sub>/R<sub>2</sub>)
+
+Gain is adjustable by R<sub>G</sub> alone (single resistor!)</code></pre>
+
+  <table>
+    <tr><th>Feature</th><th>Specification</th></tr>
+    <tr><td>Input impedance</td><td>Very high (&gt; 10<sup>9</sup> &Omega;, set by OA1/OA2)</td></tr>
+    <tr><td>CMRR</td><td>Very high (100&ndash;120 dB with matched R<sub>2</sub>, R<sub>3</sub>)</td></tr>
+    <tr><td>Gain range</td><td>1 to 10,000 (set by R<sub>G</sub>)</td></tr>
+    <tr><td>Applications</td><td>Biomedical (ECG/EEG), strain gauge, thermocouple</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> INA with R<sub>1</sub> = 25 k&Omega;, R<sub>G</sub> = 100 &Omega;, R<sub>2</sub> = R<sub>3</sub> = 10 k&Omega;.<br>
+    A<sub>d</sub> = (1 + 2 &times; 25k/100) &times; (10k/10k) = (1 + 500) &times; 1 = 501 V/V<br>
+    For V<sub>1</sub> &minus; V<sub>2</sub> = 2 mV (from a Wheatstone bridge):<br>
+    V<sub>out</sub> = 501 &times; 2 mV = 1.002 V
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>6. V-to-I and I-to-V Converters</h2>
+
+  <h3>6.1 Voltage-to-Current Converter (Floating Load)</h3>
+  <pre><code>  V<sub>in</sub> ──(+)Op-Amp(&minus;)──┬── V<sub>out</sub>
+                       │
+                     [R<sub>L</sub>] (floating load)
+                       │
+                     [R]
+                       │
+                      GND ── (&minus;) feedback
+
+I<sub>L</sub> = V<sub>in</sub> / R  (independent of R<sub>L</sub>)
+
+Grounded load version requires additional op-amp (Howland circuit).</code></pre>
+
+  <h3>6.2 Current-to-Voltage Converter (Transimpedance Amplifier)</h3>
+  <pre><code>  I<sub>in</sub> ──(&minus;)Op-Amp──[R<sub>f</sub>]── V<sub>out</sub>
+          (+) &rarr; GND
+
+V<sub>out</sub> = &minus;I<sub>in</sub> R<sub>f</sub>
+
+Sensitivity: R<sub>f</sub> (V/A or &Omega;)
+Bandwidth: f<sub>H</sub> = 1/(2&pi; R<sub>f</sub> C<sub>f</sub>)  (C<sub>f</sub> added for stability)
+
+Application: Photodiode amplifier, DAC output conversion.</code></pre>
+
+  <!-- ============================================================ -->
+  <h2>7. Sample-and-Hold, Peak Detector, Precision Clamp</h2>
+
+  <h3>7.1 Sample-and-Hold Circuit</h3>
+  <pre><code>  V<sub>in</sub> ──[Buffer OA1]──[S (analog switch)]──┬──[Buffer OA2]── V<sub>out</sub>
+                                             [C<sub>H</sub>]
+                                              │
+                                             GND
+
+Sample mode (S closed): C<sub>H</sub> charges to V<sub>in</sub>, V<sub>out</sub> = V<sub>in</sub>
+Hold mode (S open): C<sub>H</sub> holds voltage, V<sub>out</sub> = V<sub>in</sub>(at sample instant)
+
+Key specifications:
+  Acquisition time: Time to charge C<sub>H</sub> to within &frac12; LSB
+  Droop rate: &Delta;V/&Delta;t = I<sub>leak</sub>/C<sub>H</sub>  (capacitor discharge due to leakage)
+  Hold step (pedestal): Charge injection from switch (&Delta;V = &Delta;Q/C<sub>H</sub>)
+  Aperture time: Uncertainty in exact sampling instant</code></pre>
+
+  <h3>7.2 Peak Detector</h3>
+  <pre><code>  V<sub>in</sub> ──(+)OA1(&minus;)──[D]──┬──(+)OA2── V<sub>out</sub>
+                         [C]
+                          │
+                 (&minus;)OA1 ──┘
+
+Operation:
+  When V<sub>in</sub> &gt; V<sub>C</sub>: OA1 output goes high, D conducts, C charges to V<sub>in</sub>
+  When V<sub>in</sub> &lt; V<sub>C</sub>: D reverse biased, C holds peak value
+  V<sub>out</sub> = peak value of V<sub>in</sub>
+
+Reset: Switch across C to discharge for next measurement.
+OA2 buffer prevents C<sub>H</sub> discharge through load.</code></pre>
+
+  <h3>7.3 Precision Clamp (DC Restorer)</h3>
+  <pre><code>  V<sub>in</sub> ──[C<sub>1</sub>]──┬──(&minus;)OA──[D]──┐
+               │              │
+               └──────────────┘
+               │
+             V<sub>out</sub>
+             [R<sub>L</sub>]
+              │
+           V<sub>clamp</sub>  (connected to (+) of OA)
+
+Operation:
+  OA drives D to clamp the output at V<sub>clamp</sub> level.
+  Positive peaks: D conducts, C charges
+  Negative peaks: D off, signal passes
+
+V<sub>out</sub> = V<sub>in</sub> + DC shift (so that output is clamped to V<sub>clamp</sub>)
+
+Advantage over passive clamper:
+  - Precise clamping level (set by V<sub>clamp</sub>)
+  - No diode drop error
+  - Fast response with small C</code></pre>
+
+  <div class="note">
+    <strong>ESE Tip:</strong> In precision clamp circuits, the op-amp compensates for the diode voltage drop. The clamping level can be set precisely to any desired voltage, unlike passive clampers where it equals &plusmn;V<sub>&gamma;</sub>. This is critical in video signal processing where DC levels must be precisely restored.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>8. Summary of Key Op-Amp Specifications</h2>
+
+  <table>
+    <tr><th>Parameter</th><th>741</th><th>OP-07</th><th>TL081</th><th>LM318</th></tr>
+    <tr><td>V<sub>io</sub></td><td>2 mV</td><td>25 &mu;V</td><td>6 mV</td><td>4 mV</td></tr>
+    <tr><td>I<sub>b</sub></td><td>80 nA</td><td>1.8 nA</td><td>30 pA</td><td>150 nA</td></tr>
+    <tr><td>I<sub>io</sub></td><td>20 nA</td><td>0.8 nA</td><td>5 pA</td><td>30 nA</td></tr>
+    <tr><td>A<sub>OL</sub> (dB)</td><td>106</td><td>126</td><td>106</td><td>106</td></tr>
+    <tr><td>GBW</td><td>1 MHz</td><td>0.6 MHz</td><td>4 MHz</td><td>15 MHz</td></tr>
+    <tr><td>SR</td><td>0.5 V/&mu;s</td><td>0.3 V/&mu;s</td><td>13 V/&mu;s</td><td>70 V/&mu;s</td></tr>
+    <tr><td>CMRR (dB)</td><td>90</td><td>126</td><td>86</td><td>100</td></tr>
+    <tr><td>Input type</td><td>BJT</td><td>BJT</td><td>JFET</td><td>BJT</td></tr>
+  </table>
+
+  <!-- ============================================================ -->
+  <h2>9. Practice Quiz</h2>
+  <div class="quiz-section">
+    <p><strong>Q1.</strong> An inverting amplifier has R<sub>1</sub> = 1 k&Omega;, R<sub>f</sub> = 100 k&Omega;, V<sub>io</sub> = 2 mV. What is the output offset voltage?</p>
+    <details><summary>Answer</summary>V<sub>out,offset</sub> = V<sub>io</sub>(1 + R<sub>f</sub>/R<sub>1</sub>) = 2 mV &times; 101 = 202 mV. (Note: use non-inverting gain formula for offset calculation since V<sub>io</sub> appears at the input.)</details>
+
+    <p><strong>Q2.</strong> A 741 op-amp is used at a closed-loop gain of 20. What is the bandwidth?</p>
+    <details><summary>Answer</summary>BW = GBW/|A<sub>CL</sub>| = 1 MHz / 20 = 50 kHz.</details>
+
+    <p><strong>Q3.</strong> What is the full-power bandwidth of a 741 (SR = 0.5 V/&mu;s) for V<sub>p</sub> = 5 V?</p>
+    <details><summary>Answer</summary>f<sub>max</sub> = SR/(2&pi;V<sub>p</sub>) = 0.5&times;10<sup>6</sup>/(2&pi;&times;5) = 15.9 kHz.</details>
+
+    <p><strong>Q4.</strong> Why does an instrumentation amplifier use 3 op-amps instead of a single differential amplifier?</p>
+    <details><summary>Answer</summary>The first stage (two op-amps in non-inverting configuration) provides very high and equal input impedance at both inputs, which is critical for measuring signals from high-impedance sources (bridges, sensors). A single diff-amp has input impedance set by its resistors and asymmetric impedances at the two inputs.</details>
+
+    <p><strong>Q5.</strong> What value of R<sub>comp</sub> should be used with an inverting amplifier having R<sub>1</sub> = 10 k&Omega; and R<sub>f</sub> = 100 k&Omega;?</p>
+    <details><summary>Answer</summary>R<sub>comp</sub> = R<sub>1</sub> || R<sub>f</sub> = 10k &times; 100k / 110k = 9.09 k&Omega;. Use 9.1 k&Omega; standard value.</details>
+
+    <p><strong>Q6.</strong> A log amplifier has R = 10 k&Omega; and a transistor with I<sub>S</sub> = 10<sup>&minus;14</sup> A. For V<sub>in</sub> = 0.01 V to 10 V, what is the output range?</p>
+    <details><summary>Answer</summary>At 0.01 V: V<sub>out</sub> = &minus;0.026 ln(10<sup>&minus;3</sup>/10<sup>&minus;14</sup>) = &minus;0.026 &times; 25.33 = &minus;0.659 V.<br>At 10 V: V<sub>out</sub> = &minus;0.026 ln(10<sup>&minus;3</sup>/10<sup>&minus;14</sup>) = &minus;0.026 ln(10<sup>11</sup>) = wait, recalculate: I = 10/10k = 1mA, V<sub>out</sub> = &minus;0.026 ln(10<sup>&minus;3</sup>/10<sup>&minus;14</sup>) = &minus;0.026 &times; ln(10<sup>11</sup>) = &minus;0.026 &times; 25.33 = &minus;0.659 V. For 0.01V: I = 1&mu;A, V<sub>out</sub> = &minus;0.026 ln(10<sup>&minus;6</sup>/10<sup>&minus;14</sup>) = &minus;0.026 &times; 18.42 = &minus;0.479 V. Range: &minus;0.479 V to &minus;0.659 V (180 mV for 3 decades).</details>
+
+    <p><strong>Q7.</strong> What causes droop in a sample-and-hold circuit, and how is it minimised?</p>
+    <details><summary>Answer</summary>Droop is caused by leakage current discharging the hold capacitor: &Delta;V/&Delta;t = I<sub>leak</sub>/C<sub>H</sub>. Minimise by: (1) using a large C<sub>H</sub>, (2) using JFET/CMOS input buffer OA2 with ultra-low I<sub>b</sub>, (3) using low-leakage analog switch, (4) using polypropylene/teflon capacitors with low dielectric absorption.</details>
+
+    <p><strong>Q8.</strong> A peak detector uses a 741 op-amp. If the input signal has frequency components up to 100 kHz, will it work correctly?</p>
+    <details><summary>Answer</summary>Marginally. The 741 has SR = 0.5 V/&mu;s and GBW = 1 MHz. For 100 kHz signals, the op-amp gain is only 10 (20 dB), reducing the effective precision. Also, the slew rate limits peak tracking for fast-rising signals. A faster op-amp (e.g., TL081 with SR = 13 V/&mu;s) would be better suited.</details>
+  </div>
+
+</article>
+</body>
+</html>

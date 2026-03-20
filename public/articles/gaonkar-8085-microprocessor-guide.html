@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaonkar 8085 Microprocessor - ESE Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Microprocessors &amp; Microcontrollers</span>
+<h1>Gaonkar: 8085 Microprocessor &mdash; Programming &amp; Interfacing</h1>
+<p>Based on <em>Microprocessor Architecture, Programming, and Applications with the 8085</em> by Ramesh Gaonkar. Covers 8085 programming examples, stack operations, subroutines, interrupts, SIM/RIM, DMA, serial I/O, and timer interfacing.</p>
+
+<h2>1. 8085 Architecture Overview</h2>
+
+<h3>1.1 Register Set</h3>
+<table>
+    <tr><th>Register</th><th>Size</th><th>Purpose</th></tr>
+    <tr><td>A (Accumulator)</td><td>8-bit</td><td>Primary arithmetic/logic register</td></tr>
+    <tr><td>B, C, D, E, H, L</td><td>8-bit each</td><td>General purpose; can pair as BC, DE, HL (16-bit)</td></tr>
+    <tr><td>SP</td><td>16-bit</td><td>Stack Pointer (top of stack address)</td></tr>
+    <tr><td>PC</td><td>16-bit</td><td>Program Counter (next instruction address)</td></tr>
+    <tr><td>Flags</td><td>8-bit</td><td>S, Z, AC, P, CY (5 flags in 8-bit register)</td></tr>
+</table>
+
+<h3>1.2 Flag Register Layout</h3>
+<pre>
+  D7  D6  D5  D4  D3  D2  D1  D0
+| S | Z | - |AC | - | P | - |CY |
+
+S  = Sign (1 if MSB of result is 1)
+Z  = Zero (1 if result is zero)
+AC = Auxiliary Carry (carry from D3 to D4, used in BCD)
+P  = Parity (1 if even number of 1s in result)
+CY = Carry (1 if carry/borrow from MSB)
+</pre>
+
+<h2>2. Programming Examples</h2>
+
+<h3>2.1 Data Transfer Instructions</h3>
+<pre>
+; Example: Block transfer of 10 bytes from 2000H to 3000H
+        LXI H, 2000H    ; HL = source address
+        LXI D, 3000H    ; DE = destination address
+        MVI C, 0AH      ; C = byte count (10)
+LOOP:   MOV A, M         ; Load byte from source
+        STAX D           ; Store byte at destination
+        INX H            ; Increment source pointer
+        INX D            ; Increment destination pointer
+        DCR C            ; Decrement counter
+        JNZ LOOP         ; Repeat if not zero
+        HLT              ; Stop
+</pre>
+
+<h3>2.2 Arithmetic Instructions</h3>
+<pre>
+; Example: 16-bit addition of numbers at 2000H-2001H and 2002H-2003H
+; Result stored at 2004H-2005H (little-endian)
+        LHLD 2000H      ; HL = first 16-bit number
+        XCHG             ; DE = first number
+        LHLD 2002H      ; HL = second 16-bit number
+        DAD D            ; HL = HL + DE (16-bit add)
+        SHLD 2004H       ; Store result
+        HLT
+
+; Example: 8-bit multiplication (A &times; B, result in HL)
+; Multiply number in B by number in C using repeated addition
+        MVI A, 00H       ; Clear accumulator
+        MOV D, A         ; D = 0 (for 16-bit result)
+        MOV E, B         ; E = multiplicand
+MULT:   ADD E            ; A = A + multiplicand
+        JNC SKIP
+        INR D            ; Handle carry for 16-bit result
+SKIP:   DCR C            ; Decrement multiplier count
+        JNZ MULT
+        MOV L, A         ; Result low byte
+        MOV H, D         ; Result high byte
+        HLT
+</pre>
+
+<h3>2.3 Logical and Branching</h3>
+<pre>
+; Example: Find the largest number in an array
+; Array starts at 2050H, length at 2040H, result at 2060H
+        LDA 2040H        ; Load count
+        DCR A             ; Count - 1 comparisons
+        MOV C, A          ; C = comparison counter
+        LXI H, 2050H     ; HL points to array start
+        MOV A, M          ; A = first element (assume largest)
+NEXT:   INX H
+        CMP M             ; Compare A with next element
+        JNC NOSWAP        ; If A >= M, skip
+        MOV A, M          ; Update largest
+NOSWAP: DCR C
+        JNZ NEXT
+        STA 2060H         ; Store largest
+        HLT
+</pre>
+
+<h2>3. Stack Operations</h2>
+
+<h3>3.1 PUSH and POP with SP Tracking</h3>
+<pre>
+Initial: SP = 3000H, B = 12H, C = 34H, D = 56H, E = 78H
+
+PUSH B    ; SP = SP - 2 = 2FFEH
+          ; Memory[2FFEH] = 34H (C), Memory[2FFFH] = 12H (B)
+
+PUSH D    ; SP = SP - 2 = 2FFCH
+          ; Memory[2FFCH] = 78H (E), Memory[2FFDH] = 56H (D)
+
+POP H     ; L = Memory[2FFCH] = 78H, H = Memory[2FFDH] = 56H
+          ; SP = SP + 2 = 2FFEH
+
+POP PSW   ; Flags = Memory[2FFEH] = 34H, A = Memory[2FFFH] = 12H
+          ; SP = SP + 2 = 3000H
+</pre>
+
+<div class="important">
+    <strong>Stack Rule:</strong> PUSH decrements SP by 2 first, then stores high byte at SP+1 and low byte at SP. POP reads low byte from SP and high byte from SP+1, then increments SP by 2. The stack grows downward in memory.
+</div>
+
+<h3>3.2 Stack Pointer Tracking Table</h3>
+<table>
+    <tr><th>Instruction</th><th>SP Before</th><th>SP After</th><th>Memory Written/Read</th></tr>
+    <tr><td>PUSH B</td><td>3000H</td><td>2FFEH</td><td>[2FFFH]=B, [2FFEH]=C</td></tr>
+    <tr><td>PUSH D</td><td>2FFEH</td><td>2FFCH</td><td>[2FFDH]=D, [2FFCH]=E</td></tr>
+    <tr><td>PUSH PSW</td><td>2FFCH</td><td>2FFAH</td><td>[2FFBH]=A, [2FFAH]=Flags</td></tr>
+    <tr><td>POP H</td><td>2FFAH</td><td>2FFCH</td><td>L=[2FFAH], H=[2FFBH]</td></tr>
+    <tr><td>CALL addr</td><td>2FFCH</td><td>2FFAH</td><td>[2FFBH]=PCH, [2FFAH]=PCL</td></tr>
+    <tr><td>RET</td><td>2FFAH</td><td>2FFCH</td><td>PCL=[2FFAH], PCH=[2FFBH]</td></tr>
+</table>
+
+<h2>4. Subroutine Techniques</h2>
+
+<h3>4.1 Nesting Subroutines</h3>
+<pre>
+; Main program
+        LXI SP, 3000H    ; Initialize stack
+        CALL SUB1         ; Call first subroutine
+        HLT
+
+SUB1:   PUSH B            ; Save registers
+        PUSH D
+        ; ... code ...
+        CALL SUB2         ; Nested call
+        ; ... more code ...
+        POP D             ; Restore registers
+        POP B
+        RET
+
+SUB2:   PUSH PSW          ; Save accumulator and flags
+        ; ... code ...
+        POP PSW
+        RET
+
+; Stack depth needed = 2 (return addresses) + saved registers
+; Maximum nesting limited by stack space
+</pre>
+
+<h3>4.2 Parameter Passing</h3>
+<pre>
+Method 1: Through registers
+  ; Before CALL: load parameters in B, C, D, E
+  ; After CALL: result returned in A or HL
+
+Method 2: Through memory (fixed locations)
+  ; Store parameters at known addresses before CALL
+  ; Subroutine reads from those addresses
+
+Method 3: Through stack
+  ; PUSH parameters before CALL
+  ; Subroutine accesses via SP-relative addressing
+  ; (8085 lacks indexed addressing, so this is awkward)
+</pre>
+
+<h2>5. Interrupts</h2>
+
+<h3>5.1 8085 Interrupt Structure</h3>
+<table>
+    <tr><th>Interrupt</th><th>Vector Address</th><th>Priority</th><th>Type</th><th>Maskable?</th></tr>
+    <tr><td>TRAP</td><td>0024H</td><td>1 (Highest)</td><td>Edge + Level</td><td>No</td></tr>
+    <tr><td>RST 7.5</td><td>003CH</td><td>2</td><td>Edge triggered</td><td>Yes (SIM)</td></tr>
+    <tr><td>RST 6.5</td><td>0034H</td><td>3</td><td>Level triggered</td><td>Yes (SIM)</td></tr>
+    <tr><td>RST 5.5</td><td>002CH</td><td>4</td><td>Level triggered</td><td>Yes (SIM)</td></tr>
+    <tr><td>INTR</td><td>Depends on opcode</td><td>5 (Lowest)</td><td>Level triggered</td><td>Yes (EI/DI)</td></tr>
+</table>
+
+<h3>5.2 Interrupt Service Routine Structure</h3>
+<pre>
+; At vector address (e.g., 003CH for RST 7.5):
+        JMP ISR_75        ; Jump to ISR
+
+ISR_75: PUSH PSW          ; Save context
+        PUSH B
+        PUSH D
+        PUSH H
+        ; ... service the interrupt ...
+        POP H             ; Restore context (reverse order!)
+        POP D
+        POP B
+        POP PSW
+        EI                ; Re-enable interrupts
+        RET               ; Return from interrupt
+</pre>
+
+<h2>6. SIM and RIM Instructions</h2>
+
+<h3>6.1 SIM (Set Interrupt Mask)</h3>
+<pre>
+Accumulator bit assignment for SIM:
+  D7  D6  D5   D4   D3   D2    D1    D0
+| SOD|SDE|xxx|R7.5| MSE|M7.5|M6.5|M5.5|
+
+SOD  = Serial Output Data
+SDE  = Serial Data Enable (1 = SOD bit is valid)
+R7.5 = Reset RST 7.5 flip-flop (1 = reset)
+MSE  = Mask Set Enable (1 = mask bits D0-D2 are valid)
+M7.5, M6.5, M5.5 = Mask bits (1 = masked/disabled)
+
+Example: Enable RST 7.5 only:
+  MVI A, 0EH       ; 00001110 - MSE=1, mask 6.5 and 5.5, unmask 7.5
+  SIM
+</pre>
+
+<h3>6.2 RIM (Read Interrupt Mask)</h3>
+<pre>
+Accumulator after RIM:
+  D7  D6   D5   D4   D3   D2    D1    D0
+| SID|I7.5|I6.5|I5.5| IE |M7.5|M6.5|M5.5|
+
+SID  = Serial Input Data
+I7.5, I6.5, I5.5 = Interrupt pending flags
+IE   = Interrupt Enable flag (global)
+M7.5, M6.5, M5.5 = Current mask status
+</pre>
+
+<h2>7. DMA and Serial I/O</h2>
+
+<h3>7.1 DMA Concept</h3>
+<pre>
+DMA (Direct Memory Access) bypasses the CPU for high-speed data transfer:
+
+1. Peripheral requests DMA via HOLD pin
+2. CPU completes current machine cycle
+3. CPU asserts HLDA (Hold Acknowledge), tristates buses
+4. DMA controller takes over address and data buses
+5. DMA controller transfers data directly: Memory &harr; Peripheral
+6. After transfer, DMA controller releases HOLD
+7. CPU resumes normal operation
+
+8237 DMA Controller: 4 channels, supports block/demand/single transfer modes
+Speed advantage: DMA transfers at memory speed without CPU instruction overhead
+</pre>
+
+<h3>7.2 Serial I/O (SID/SOD)</h3>
+<pre>
+; Transmit a byte serially via SOD (bit-banging)
+; Byte in register B, 8 bits, LSB first
+        MVI C, 08H       ; 8 bits to send
+SOUT:   MOV A, B
+        RRC               ; Rotate right, LSB into carry
+        MOV B, A
+        MVI A, 00H
+        RAR               ; Carry into D7
+        ORI 40H           ; Set SDE (D6 = 1)
+        SIM               ; Output bit via SOD
+        CALL DELAY        ; Bit timing delay
+        DCR C
+        JNZ SOUT
+        RET
+
+; Receive a byte via SID
+        MVI C, 08H       ; 8 bits to receive
+SIN:    RIM               ; Read SID into D7
+        RAL               ; D7 into carry
+        MOV A, B
+        RAR               ; Carry into B[D7]
+        MOV B, A
+        CALL DELAY        ; Bit timing delay
+        DCR C
+        JNZ SIN
+        RET               ; Received byte in B
+</pre>
+
+<h2>8. Counter/Timer Interfacing with 8253</h2>
+
+<h3>8.1 8253/8254 Timer Modes</h3>
+<table>
+    <tr><th>Mode</th><th>Name</th><th>Function</th></tr>
+    <tr><td>Mode 0</td><td>Interrupt on Terminal Count</td><td>Output goes high when count reaches zero</td></tr>
+    <tr><td>Mode 1</td><td>Hardware Retriggerable One-Shot</td><td>Single pulse output after trigger</td></tr>
+    <tr><td>Mode 2</td><td>Rate Generator</td><td>Periodic output (divide-by-N counter)</td></tr>
+    <tr><td>Mode 3</td><td>Square Wave Generator</td><td>50% duty cycle square wave</td></tr>
+    <tr><td>Mode 4</td><td>Software Triggered Strobe</td><td>One strobe pulse after count</td></tr>
+    <tr><td>Mode 5</td><td>Hardware Triggered Strobe</td><td>Strobe pulse after hardware trigger</td></tr>
+</table>
+
+<h3>8.2 Control Word Format</h3>
+<pre>
+  D7  D6  D5  D4  D3  D2  D1  D0
+| SC1|SC0|RW1|RW0|M2 |M1 |M0 |BCD|
+
+SC = Select Counter (00=Counter0, 01=Counter1, 10=Counter2)
+RW = Read/Write (00=Latch, 01=LSB, 10=MSB, 11=LSB then MSB)
+M  = Mode (000 to 101)
+BCD = 0 for binary, 1 for BCD counting
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Generate a 1 kHz square wave using 8253 Counter 0 with 2 MHz clock input.
+    <br><br>
+    Count = f<sub>clk</sub>/f<sub>out</sub> = 2 &times; 10<sup>6</sup>/1000 = 2000 = 07D0H
+    <br><br>
+    Control word: Counter 0, LSB+MSB, Mode 3, Binary
+    <br>= 00 11 011 0 = 36H
+    <br><br>
+    <code>
+    MVI A, 36H        ; Control word
+    OUT CTRL_PORT      ; Write to control register
+    MVI A, D0H         ; LSB of count
+    OUT COUNTER0       ; Write LSB
+    MVI A, 07H         ; MSB of count
+    OUT COUNTER0       ; Write MSB
+    </code>
+</div>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> After executing LXI SP, 2100H; PUSH B; PUSH D, what is the value of SP?
+        <br><em>Answer: SP = 2100H &minus; 2 &minus; 2 = 20FCH. Each PUSH decrements SP by 2.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> What happens if you PUSH 5 register pairs but only POP 3 before RET?
+        <br><em>Answer: The RET instruction will pop an incorrect return address (it will pop data that was pushed as register values), causing the program to jump to an unintended location. The stack is corrupted.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> Write the SIM instruction value to enable only RST 6.5 and send a logic 1 on SOD.
+        <br><em>Answer: SOD=1, SDE=1, MSE=1, mask 7.5=1, mask 6.5=0, mask 5.5=1. Binary: 11001101 = CDH. Load A with CDH and execute SIM.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> Which 8085 interrupt is both edge and level sensitive?
+        <br><em>Answer: TRAP is edge-and-level triggered (rising edge followed by high level). It is the highest priority, non-maskable interrupt used for power failure or critical emergencies.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> In DMA, what signals does the 8085 use for the DMA handshake?
+        <br><em>Answer: HOLD (input) &mdash; DMA controller requests bus access. HLDA (output) &mdash; CPU acknowledges and tristates its address, data, and control buses.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> How many T-states does MVI A, 32H take? How about MOV B, C?
+        <br><em>Answer: MVI A, 32H is a 2-byte instruction taking 7 T-states (4 + 3). MOV B, C is a 1-byte instruction taking 4 T-states.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> Write the 8253 control word for Counter 2, Mode 2 (rate generator), binary, LSB+MSB access.
+        <br><em>Answer: SC=10, RW=11, M=010, BCD=0. Binary: 10110100 = B4H.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> What is the maximum count that can be loaded in an 8253 counter in binary mode?
+        <br><em>Answer: 0000H represents 65536 (not zero). So the range is 1 to 65536. Writing 0000H gives the maximum count of 2<sup>16</sup> = 65536.</em>
+    </div>
+</div>
+
+</body>
+</html>

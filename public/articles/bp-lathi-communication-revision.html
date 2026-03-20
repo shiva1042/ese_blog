@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.P. Lathi Communication Systems - Simplified Revision</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Communication Systems</span>
+<h1>B.P. Lathi: Communication Systems &mdash; Simplified Revision</h1>
+<p>Based on <em>Modern Digital and Analog Communication Systems</em> by B.P. Lathi. This article provides a quick revision of signal bandwidth concepts, AM/FM generation and detection, pulse modulation comparison, and noise figure improvement.</p>
+
+<h2>1. Signal Bandwidth Definitions</h2>
+
+<h3>1.1 Types of Bandwidth</h3>
+<table>
+    <tr><th>Bandwidth Type</th><th>Definition</th><th>Typical Usage</th></tr>
+    <tr><td>Null-to-Null (First Null)</td><td>Distance between first spectral nulls on either side of the main lobe</td><td>Digital signals (sinc pulses); BW = 2/T<sub>b</sub></td></tr>
+    <tr><td>3 dB Bandwidth</td><td>Frequency range where |H(f)|<sup>2</sup> &ge; half of peak value</td><td>Analog filters, amplifiers; most common specification</td></tr>
+    <tr><td>99% Bandwidth</td><td>Frequency band containing 99% of total signal power</td><td>Regulatory compliance, spectral efficiency</td></tr>
+    <tr><td>Equivalent Noise BW</td><td>B<sub>N</sub> = (1/|H(f<sub>0</sub>)|<sup>2</sup>) &int;|H(f)|<sup>2</sup>df</td><td>Noise calculations</td></tr>
+    <tr><td>Occupied Bandwidth</td><td>Band containing a specified % of total emissions (typically 99%)</td><td>ITU regulations</td></tr>
+</table>
+
+<h3>1.2 Bandwidth of Common Signals</h3>
+<pre>
+Rectangular pulse (width T):
+  Null-to-null BW = 2/T
+  3 dB BW &asymp; 0.886/T
+  90% power BW &asymp; 0.85/T
+
+Gaussian pulse: 3 dB BW = 0.8326/(&sigma;&radic;(2&pi;))
+
+Raised cosine: BW = (1+&alpha;)/(2T<sub>b</sub>)
+</pre>
+
+<div class="note">
+    <strong>Note:</strong> For ESE problems, carefully read which bandwidth definition is being used. The null-to-null bandwidth of a rectangular pulse is exactly twice its 3 dB bandwidth.
+</div>
+
+<h2>2. Power Spectral Density</h2>
+
+<h3>2.1 Deterministic vs Random Signals</h3>
+<p>For an energy signal x(t):</p>
+<pre>
+Energy spectral density: &Psi;<sub>x</sub>(f) = |X(f)|<sup>2</sup>
+Total energy: E = &int; &Psi;<sub>x</sub>(f) df = &int; |x(t)|<sup>2</sup> dt
+</pre>
+<p>For a power (periodic or random) signal:</p>
+<pre>
+Power spectral density: S<sub>x</sub>(f) = lim<sub>T&rarr;&infin;</sub> |X<sub>T</sub>(f)|<sup>2</sup> / T
+Average power: P = &int; S<sub>x</sub>(f) df
+</pre>
+
+<h3>2.2 PSD of Digital Line Codes</h3>
+<table>
+    <tr><th>Line Code</th><th>PSD Shape</th><th>DC Component</th><th>Null BW</th></tr>
+    <tr><td>Unipolar NRZ</td><td>sinc<sup>2</sup> + DC impulse</td><td>Yes</td><td>R<sub>b</sub></td></tr>
+    <tr><td>Polar NRZ</td><td>sinc<sup>2</sup></td><td>No</td><td>R<sub>b</sub></td></tr>
+    <tr><td>Unipolar RZ</td><td>sinc<sup>2</sup> + impulses at harmonics of R<sub>b</sub></td><td>Yes</td><td>2R<sub>b</sub></td></tr>
+    <tr><td>Bipolar (AMI) NRZ</td><td>sin<sup>2</sup>(&pi;fT<sub>b</sub>) &times; sinc<sup>2</sup>(fT<sub>b</sub>)</td><td>No</td><td>R<sub>b</sub></td></tr>
+    <tr><td>Manchester</td><td>sinc<sup>2</sup>(fT<sub>b</sub>/2) &times; sin<sup>2</sup>(&pi;fT<sub>b</sub>/2)</td><td>No</td><td>2R<sub>b</sub></td></tr>
+</table>
+
+<h2>3. AM Generation Techniques</h2>
+
+<h3>3.1 Switching Modulator</h3>
+<p>Uses a diode as a switch controlled by the carrier:</p>
+<pre>
+Input: m(t) (message) + A<sub>c</sub>cos(2&pi;f<sub>c</sub>t) (large carrier)
+Diode conducts when carrier is positive, creating a chopped waveform.
+
+Output contains: m(t) &times; switching waveform g<sub>p</sub>(t)
+g<sub>p</sub>(t) = 1/2 + (2/&pi;)cos(2&pi;f<sub>c</sub>t) &minus; (2/3&pi;)cos(6&pi;f<sub>c</sub>t) + ...
+
+After BPF at f<sub>c</sub>: y(t) = (2/&pi;) m(t) cos(2&pi;f<sub>c</sub>t)  [DSB-SC]
+</pre>
+
+<h3>3.2 Square-Law Modulator</h3>
+<p>Exploits the nonlinear characteristic of a device (transistor/diode):</p>
+<pre>
+Device characteristic: v<sub>o</sub> = a<sub>1</sub>v<sub>i</sub> + a<sub>2</sub>v<sub>i</sub><sup>2</sup>
+
+Input: v<sub>i</sub> = m(t) + A<sub>c</sub>cos(2&pi;f<sub>c</sub>t)
+
+v<sub>o</sub> = a<sub>1</sub>m(t) + a<sub>1</sub>A<sub>c</sub>cos(2&pi;f<sub>c</sub>t)
+     + a<sub>2</sub>m<sup>2</sup>(t) + a<sub>2</sub>A<sub>c</sub><sup>2</sup>cos<sup>2</sup>(2&pi;f<sub>c</sub>t)
+     + 2a<sub>2</sub>A<sub>c</sub>m(t)cos(2&pi;f<sub>c</sub>t)
+
+After BPF centered at f<sub>c</sub>:
+y(t) = A<sub>c</sub>[a<sub>1</sub> + 2a<sub>2</sub>m(t)]cos(2&pi;f<sub>c</sub>t)
+     = a<sub>1</sub>A<sub>c</sub>[1 + (2a<sub>2</sub>/a<sub>1</sub>)m(t)]cos(2&pi;f<sub>c</sub>t)   &larr; AM signal!
+
+Modulation index &mu; = 2a<sub>2</sub>m<sub>peak</sub>/a<sub>1</sub>
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> A square-law modulator has v<sub>o</sub> = 0.5v<sub>i</sub> + 0.02v<sub>i</sub><sup>2</sup>. If m(t) has peak value 2V and carrier amplitude is 5V, find the modulation index.
+    <br><br>
+    &mu; = 2a<sub>2</sub>m<sub>peak</sub>/a<sub>1</sub> = 2 &times; 0.02 &times; 2 / 0.5 = 0.16 (16% modulation)
+</div>
+
+<h2>4. FM Generation Methods</h2>
+
+<h3>4.1 Direct FM (VCO Method)</h3>
+<p>A voltage-controlled oscillator (VCO) directly varies its frequency with the message signal:</p>
+<pre>
+f<sub>i</sub>(t) = f<sub>c</sub> + k<sub>f</sub> m(t)
+
+Advantages:
+  - Simple implementation
+  - Large frequency deviation possible
+
+Disadvantages:
+  - Carrier frequency drifts with temperature
+  - Requires AFC (automatic frequency control) loop
+  - Frequency stability limited by VCO
+</pre>
+
+<h3>4.2 Armstrong Indirect FM</h3>
+<p>Generates narrowband FM (NBFM) first, then uses frequency multipliers:</p>
+<pre>
+Crystal     &rarr;  Phase      &rarr;  Frequency    &rarr;  Mixer  &rarr;  Frequency   &rarr; WBFM
+Oscillator     Modulator     Multiplier(&times;n<sub>1</sub>)         Multiplier(&times;n<sub>2</sub>)
+
+NBFM: s(t) &asymp; A<sub>c</sub>cos(2&pi;f<sub>c</sub>t) &minus; A<sub>c</sub>&beta;sin(2&pi;f<sub>c</sub>t) &times; sin(2&pi;f<sub>m</sub>t)
+
+After &times;n<sub>1</sub>: frequency = n<sub>1</sub>f<sub>c</sub>, deviation = n<sub>1</sub>&Delta;f
+After mixer: frequency shifted down/up
+After &times;n<sub>2</sub>: final f<sub>c</sub> = n<sub>2</sub>(n<sub>1</sub>f<sub>c</sub> &plusmn; f<sub>LO</sub>), &Delta;f<sub>final</sub> = n<sub>1</sub>n<sub>2</sub>&Delta;f
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Design an Armstrong modulator for commercial FM (f<sub>c</sub> = 100 MHz, &Delta;f = 75 kHz) starting from a 200 kHz crystal oscillator with initial deviation &Delta;f<sub>1</sub> = 25 Hz.
+    <br><br>
+    Total multiplication needed: n = &Delta;f<sub>final</sub>/&Delta;f<sub>1</sub> = 75000/25 = 3000
+    <br>Choose n<sub>1</sub> = 60 (before mixer), n<sub>2</sub> = 50 (after mixer): n<sub>1</sub> &times; n<sub>2</sub> = 3000
+    <br>After n<sub>1</sub>: f = 60 &times; 200 kHz = 12 MHz, &Delta;f = 60 &times; 25 = 1500 Hz
+    <br>Need mixer f<sub>LO</sub> so that n<sub>2</sub>(12 MHz &plusmn; f<sub>LO</sub>) = 100 MHz
+    <br>12 MHz &plusmn; f<sub>LO</sub> = 2 MHz &rArr; f<sub>LO</sub> = 10 MHz
+    <br>Final: &Delta;f = 50 &times; 1500 = 75 kHz at 100 MHz.
+</div>
+
+<h2>5. Detection Circuits</h2>
+
+<h3>5.1 Envelope Detector</h3>
+<p>Used for conventional AM demodulation:</p>
+<pre>
+Circuit: Diode + R-C parallel combination
+Condition: 1/f<sub>c</sub> &lt;&lt; RC &lt;&lt; 1/W  (f<sub>c</sub> = carrier, W = message bandwidth)
+Diagonal clipping avoided when: RC &lt; (1/&omega;<sub>m</sub>)&radic;((1/&mu;<sup>2</sup>) &minus; 1)
+</pre>
+
+<h3>5.2 Synchronous (Coherent) Detector</h3>
+<p>Required for DSB-SC, SSB; also works for AM:</p>
+<pre>
+y(t) = r(t) &times; cos(2&pi;f<sub>c</sub>t + &phi;)
+     = [m(t)cos(2&pi;f<sub>c</sub>t)] &times; cos(2&pi;f<sub>c</sub>t + &phi;)
+     = (1/2)m(t)cos&phi; + (1/2)m(t)cos(4&pi;f<sub>c</sub>t + &phi;)
+
+After LPF: output = (1/2)m(t)cos&phi;
+
+Phase error &phi; causes output attenuation by cos&phi;.
+For &phi; = 90&deg;, output = 0 (quadrature null).
+</pre>
+
+<h3>5.3 PLL (Phase-Locked Loop) Detector</h3>
+<p>Tracks the instantaneous frequency of FM signal:</p>
+<pre>
+PLL components: Phase Detector &rarr; Loop Filter F(s) &rarr; VCO
+
+VCO output: cos(2&pi;f<sub>c</sub>t + &phi;<sub>o</sub>(t))
+Phase error: &theta;<sub>e</sub>(t) = &phi;<sub>i</sub>(t) &minus; &phi;<sub>o</sub>(t)
+
+In lock: &phi;<sub>o</sub>(t) tracks &phi;<sub>i</sub>(t)
+VCO control voltage &prop; d&phi;<sub>i</sub>/dt &prop; m(t)  [FM output]
+</pre>
+
+<h3>5.4 Ratio Detector</h3>
+<p>FM detector that is inherently insensitive to amplitude variations:</p>
+<pre>
+Key features:
+- Uses two diodes in opposite polarity arrangement
+- Large capacitor (C<sub>5</sub>) maintains sum voltage constant
+- AM rejection without separate limiter
+- Output is proportional to ratio of voltages
+- Simpler but less linear than Foster-Seeley discriminator
+</pre>
+
+<h2>6. Pulse Modulation Comparison</h2>
+
+<table>
+    <tr><th>Parameter</th><th>PAM</th><th>PWM (PDM)</th><th>PPM</th><th>PCM</th></tr>
+    <tr><td>What varies</td><td>Pulse amplitude</td><td>Pulse width</td><td>Pulse position</td><td>Digital code</td></tr>
+    <tr><td>Analog/Digital</td><td>Analog</td><td>Analog</td><td>Analog</td><td>Digital</td></tr>
+    <tr><td>Noise immunity</td><td>Poor</td><td>Good</td><td>Good</td><td>Excellent</td></tr>
+    <tr><td>BW requirement</td><td>Low</td><td>High</td><td>High</td><td>Highest</td></tr>
+    <tr><td>Synchronization</td><td>Not needed</td><td>Not needed</td><td>Required</td><td>Required</td></tr>
+    <tr><td>SNR improvement</td><td>No</td><td>Some (constant energy)</td><td>Some</td><td>Yes (&asymp;6 dB/bit)</td></tr>
+    <tr><td>Regeneration</td><td>Not possible</td><td>Possible</td><td>Possible</td><td>Easy (best)</td></tr>
+    <tr><td>Power efficiency</td><td>Varies with signal</td><td>Varies with signal</td><td>Fixed</td><td>Fixed</td></tr>
+    <tr><td>Complexity</td><td>Simplest</td><td>Moderate</td><td>Moderate</td><td>Most complex</td></tr>
+    <tr><td>Min sampling rate</td><td colspan="4">All require f<sub>s</sub> &ge; 2f<sub>m</sub> (Nyquist rate)</td></tr>
+</table>
+
+<h2>7. Noise Figure and Factor</h2>
+
+<h3>7.1 Definitions</h3>
+<pre>
+Noise Factor: F = SNR<sub>in</sub> / SNR<sub>out</sub> = (S<sub>i</sub>/N<sub>i</sub>) / (S<sub>o</sub>/N<sub>o</sub>)
+
+Noise Figure: NF = 10 log<sub>10</sub>(F) dB
+
+For an ideal (noiseless) device: F = 1 (NF = 0 dB)
+
+Equivalent noise temperature: T<sub>e</sub> = (F &minus; 1) T<sub>0</sub>
+where T<sub>0</sub> = 290 K (standard reference temperature)
+</pre>
+
+<h3>7.2 Cascaded Stages (Friis Formula)</h3>
+<pre>
+F<sub>total</sub> = F<sub>1</sub> + (F<sub>2</sub> &minus; 1)/G<sub>1</sub> + (F<sub>3</sub> &minus; 1)/(G<sub>1</sub>G<sub>2</sub>) + ...
+
+T<sub>e,total</sub> = T<sub>e1</sub> + T<sub>e2</sub>/G<sub>1</sub> + T<sub>e3</sub>/(G<sub>1</sub>G<sub>2</sub>) + ...
+</pre>
+
+<div class="important">
+    <strong>Key Insight:</strong> The first stage dominates the overall noise figure. This is why a low-noise amplifier (LNA) is always placed as the first stage in a receiver chain.
+</div>
+
+<div class="example">
+    <strong>Worked Example:</strong> A receiver chain has: LNA (G<sub>1</sub> = 20 dB, NF<sub>1</sub> = 1.5 dB), Mixer (G<sub>2</sub> = &minus;6 dB, NF<sub>2</sub> = 8 dB), IF Amp (G<sub>3</sub> = 40 dB, NF<sub>3</sub> = 5 dB). Find overall noise figure.
+    <br><br>
+    Convert to linear: F<sub>1</sub> = 10<sup>0.15</sup> = 1.413, F<sub>2</sub> = 10<sup>0.8</sup> = 6.31, F<sub>3</sub> = 10<sup>0.5</sup> = 3.162
+    <br>G<sub>1</sub> = 10<sup>2</sup> = 100, G<sub>2</sub> = 10<sup>&minus;0.6</sup> = 0.251
+    <br><br>
+    F<sub>total</sub> = 1.413 + (6.31 &minus; 1)/100 + (3.162 &minus; 1)/(100 &times; 0.251)
+    <br>= 1.413 + 0.0531 + 0.0861 = 1.552
+    <br><br>
+    NF<sub>total</sub> = 10 log<sub>10</sub>(1.552) = 1.91 dB
+    <br>
+    Note: Overall NF (1.91 dB) is only slightly worse than LNA alone (1.5 dB), confirming the dominance of the first stage.
+</div>
+
+<h3>7.3 Noise Figure Improvement Techniques</h3>
+<table>
+    <tr><th>Technique</th><th>Method</th><th>Improvement</th></tr>
+    <tr><td>Low-noise first stage</td><td>Use GaAs FET, HEMT, or cryogenic LNA</td><td>Directly reduces F<sub>1</sub></td></tr>
+    <tr><td>High first-stage gain</td><td>Increase G<sub>1</sub></td><td>Suppresses contribution of later stages</td></tr>
+    <tr><td>Impedance matching</td><td>Optimize source impedance for minimum NF</td><td>Achieves NF<sub>min</sub> of the device</td></tr>
+    <tr><td>Cooling</td><td>Cryogenic operation (e.g., liquid nitrogen)</td><td>Reduces T<sub>e</sub> dramatically</td></tr>
+    <tr><td>Balanced amplifier</td><td>Two amplifiers with hybrids</td><td>Improves input match without NF penalty</td></tr>
+</table>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> A rectangular pulse of width 100 &mu;s has what null-to-null bandwidth?
+        <br><em>Answer: BW = 2/T = 2/(100 &times; 10<sup>&minus;6</sup>) = 20 kHz.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> In a switching modulator, if the input is m(t) + A<sub>c</sub>cos(2&pi;f<sub>c</sub>t), what modulation type does the output BPF at f<sub>c</sub> yield?
+        <br><em>Answer: DSB-SC modulation. The switching action multiplies m(t) by the periodic switching waveform, and the fundamental component gives DSB-SC.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> Why is Armstrong indirect FM preferred over direct FM for broadcast transmitters?
+        <br><em>Answer: Armstrong method provides crystal oscillator stability for the carrier frequency. Direct FM has frequency drift issues requiring AFC. The trade-off is lower initial deviation requiring frequency multiplication.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> An envelope detector has R = 10 k&Omega;. For carrier frequency 1 MHz and message bandwidth 5 kHz, find the range of C.
+        <br><em>Answer: 1/(2&pi;f<sub>c</sub>R) &lt;&lt; C &lt;&lt; 1/(2&pi;WR). So C &gt;&gt; 15.9 pF and C &lt;&lt; 3.18 nF. A typical choice: C = 100 pF.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> Which pulse modulation technique provides the best noise immunity and why?
+        <br><em>Answer: PCM, because the signal is digitized and can be regenerated at each repeater. Only a decision between discrete levels is needed, making it robust to noise accumulation along the link.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> A ratio detector has what key advantage over a Foster-Seeley discriminator?
+        <br><em>Answer: The ratio detector provides inherent AM rejection without needing a separate limiter stage, due to its large stabilizing capacitor that maintains constant sum voltage.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> A cascade has two stages: G<sub>1</sub> = 10 dB, F<sub>1</sub> = 2 dB; G<sub>2</sub> = 20 dB, F<sub>2</sub> = 10 dB. What is overall NF?
+        <br><em>Answer: F<sub>1</sub> = 1.585, F<sub>2</sub> = 10, G<sub>1</sub> = 10. F<sub>total</sub> = 1.585 + (10 &minus; 1)/10 = 1.585 + 0.9 = 2.485. NF = 3.95 dB.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> A PCM system uses 8-bit quantization at 8 kHz sampling. What is the bit rate and the approximate SNR?
+        <br><em>Answer: R<sub>b</sub> = 8 &times; 8000 = 64 kbps. SNR &asymp; 1.76 + 6.02n = 1.76 + 48.16 = 49.92 dB.</em>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B.C. Kuo — Automatic Control: State-Space &amp; Robustness | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .quiz-section { background: #f3e5f5; border-left: 4px solid #8e24aa; padding: 1rem; border-radius: 4px; margin: 1.5rem 0; }
+    details summary { cursor: pointer; font-weight: 600; margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>B.C. Kuo &mdash; Automatic Control: State-Space &amp; Robustness</h1>
+  <p class="article-section-tag">Control Systems &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>This article covers state-space canonical forms, similarity transformations, controllability/observability decomposition (Kalman decomposition), sensitivity and complementary sensitivity functions, and robust control fundamentals as presented in B.C. Kuo's <em>Automatic Control Systems</em>. These are advanced yet essential topics for UPSC ESE (E&amp;T) examinations.</p>
+
+  <!-- ============ SECTION 1 ============ -->
+  <h2>1. Canonical Forms in State-Space</h2>
+
+  <p>A system with transfer function G(s) = (b<sub>m</sub>s<sup>m</sup> + ... + b<sub>0</sub>) / (s<sup>n</sup> + a<sub>n&minus;1</sub>s<sup>n&minus;1</sup> + ... + a<sub>0</sub>) can be represented in several canonical state-space forms. Each form reveals different structural properties.</p>
+
+  <h3>1.1 Phase-Variable (Controllable Canonical) Form</h3>
+  <p>State variables are chosen as x<sub>1</sub> = y, x<sub>2</sub> = y&#775;, x<sub>3</sub> = y&#776;, ... (output and its derivatives). The resulting matrices for a 3rd-order system are:</p>
+
+  <pre><code>A = | 0      1      0   |    B = | 0 |    C = [ b0  b1  b2 ]
+    | 0      0      1   |        | 0 |
+    | -a0   -a1   -a2   |        | 1 |</code></pre>
+
+  <p><strong>Properties:</strong></p>
+  <ul>
+    <li>Characteristic polynomial coefficients appear in the last row of A (with negative signs).</li>
+    <li>B has all zeros except a 1 in the last position &mdash; companion form.</li>
+    <li>Always controllable by construction.</li>
+    <li>Also called the <strong>controller canonical form</strong> or <strong>companion form</strong>.</li>
+  </ul>
+
+  <h3>1.2 Controllable Canonical Form (Alternative Arrangement)</h3>
+  <p>Some textbooks define the controllable canonical form with the coefficients in the first row:</p>
+
+  <pre><code>A = | -a(n-1)  -a(n-2)  ...  -a0 |    B = | 1 |
+    |  1        0      ...   0  |        | 0 |
+    |  0        1      ...   0  |        | 0 |
+    |  ...                      |        |...|</code></pre>
+
+  <div class="note">
+    <strong>Convention note:</strong> Different textbooks use different conventions for "controllable canonical form" vs "phase-variable form." In Kuo's text, the phase-variable form has the last row containing the characteristic polynomial coefficients. Always check which convention is used in a given problem.
+  </div>
+
+  <h3>1.3 Observable Canonical Form</h3>
+  <p>The observable canonical form is the <strong>transpose</strong> of the controllable canonical form:</p>
+
+  <pre><code>A = | 0      0     -a0  |    B = | b0 |    C = [ 0  0  1 ]
+    | 1      0     -a1  |        | b1 |
+    | 0      1     -a2  |        | b2 |</code></pre>
+
+  <p><strong>Properties:</strong></p>
+  <ul>
+    <li>Characteristic polynomial coefficients appear in the last column of A.</li>
+    <li>C has all zeros except a 1 in the last position.</li>
+    <li>Always observable by construction.</li>
+    <li>A<sub>observable</sub> = A<sub>controllable</sub><sup>T</sup>, B<sub>observable</sub> = C<sub>controllable</sub><sup>T</sup>, C<sub>observable</sub> = B<sub>controllable</sub><sup>T</sup>.</li>
+  </ul>
+
+  <h3>1.4 Jordan Canonical Form</h3>
+  <p>When A is diagonalizable, the Jordan form is a diagonal matrix of eigenvalues:</p>
+
+  <pre><code>     | &lambda;1   0    0  |
+J =  |  0   &lambda;2   0  |     (for distinct eigenvalues)
+     |  0    0   &lambda;3 |</code></pre>
+
+  <p>For repeated eigenvalues, Jordan blocks appear:</p>
+
+  <pre><code>     | &lambda;  1  0 |
+J =  | 0  &lambda;  1 |     (3&times;3 Jordan block for eigenvalue &lambda; with multiplicity 3)
+     | 0  0  &lambda; |</code></pre>
+
+  <p><strong>Properties of Jordan form:</strong></p>
+  <ul>
+    <li>System modes (natural response terms) are directly visible: e<sup>&lambda;<sub>i</sub>t</sup>, te<sup>&lambda;<sub>i</sub>t</sup>, etc.</li>
+    <li>Stability can be read off immediately from the diagonal elements.</li>
+    <li>Controllability: check that no row of the transformed B matrix is entirely zero.</li>
+    <li>Observability: check that no column of the transformed C matrix is entirely zero.</li>
+  </ul>
+
+  <!-- ============ SECTION 2 ============ -->
+  <h2>2. Similarity Transformation Between Forms</h2>
+
+  <h3>2.1 Transformation Matrix</h3>
+  <p>Two state-space representations (A, B, C) and (A&#772;, B&#772;, C&#772;) are related by a similarity transformation P:</p>
+  <p><code>x&#772; = Px</code>, giving: <code>A&#772; = PAP<sup>&minus;1</sup></code>, <code>B&#772; = PB</code>, <code>C&#772; = CP<sup>&minus;1</sup></code></p>
+
+  <p><strong>Key property:</strong> Similarity transformations preserve:</p>
+  <ul>
+    <li>Eigenvalues (characteristic polynomial)</li>
+    <li>Transfer function</li>
+    <li>Controllability and observability (rank conditions)</li>
+  </ul>
+
+  <h3>2.2 Transformation to Controllable Canonical Form</h3>
+  <p>Given a system (A, B, C), the transformation to controllable canonical form uses:</p>
+  <p><code>P = M<sub>c,target</sub><sup>&minus;1</sup> &times; M<sub>c,original</sub></code></p>
+  <p>where M<sub>c</sub> = [B, AB, A<sup>2</sup>B, ..., A<sup>n&minus;1</sup>B] is the controllability matrix.</p>
+
+  <p>Alternatively, the last row of P can be computed as: <code>q<sup>T</sup> = e<sub>n</sub><sup>T</sup> M<sub>c</sub><sup>&minus;1</sup></code> (last row of the inverse controllability matrix), and then P = [q<sup>T</sup>; q<sup>T</sup>A; ...; q<sup>T</sup>A<sup>n&minus;1</sup>].</p>
+
+  <h3>2.3 Transformation to Jordan Form</h3>
+  <p>The transformation matrix to Jordan form is the <strong>modal matrix</strong> M, whose columns are the eigenvectors (and generalized eigenvectors for repeated eigenvalues):</p>
+  <p><code>P = M<sup>&minus;1</sup></code>, so <code>J = M<sup>&minus;1</sup>AM</code></p>
+
+  <div class="example">
+    <strong>Worked Example:</strong> A = [[0, 1],[-2, -3]]. Find Jordan form.<br>
+    Eigenvalues: &lambda;<sup>2</sup> + 3&lambda; + 2 = 0 &rArr; &lambda;<sub>1</sub> = &minus;1, &lambda;<sub>2</sub> = &minus;2<br>
+    Eigenvector for &lambda;<sub>1</sub> = &minus;1: (A + I)v = 0 &rArr; [[1,1],[-2,-2]]v = 0 &rArr; v<sub>1</sub> = [1, &minus;1]<sup>T</sup><br>
+    Eigenvector for &lambda;<sub>2</sub> = &minus;2: (A + 2I)v = 0 &rArr; [[2,1],[-2,-1]]v = 0 &rArr; v<sub>2</sub> = [1, &minus;2]<sup>T</sup><br>
+    M = [[1, 1],[-1, -2]], J = M<sup>&minus;1</sup>AM = [[-1, 0],[0, -2]]
+  </div>
+
+  <!-- ============ SECTION 3 ============ -->
+  <h2>3. Controllability/Observability Decomposition (Kalman Decomposition)</h2>
+
+  <h3>3.1 Four Subsystems</h3>
+  <p>The Kalman canonical decomposition separates a state-space system into four parts based on controllability and observability:</p>
+
+  <table>
+    <tr><th>Subsystem</th><th>Controllable?</th><th>Observable?</th><th>Affects Transfer Function?</th></tr>
+    <tr><td>S<sub>co</sub></td><td>Yes</td><td>Yes</td><td>Yes (this is the minimal realization)</td></tr>
+    <tr><td>S<sub>c&#772;o</sub></td><td>No</td><td>Yes</td><td>No (uncontrollable but observable)</td></tr>
+    <tr><td>S<sub>co&#772;</sub></td><td>Yes</td><td>No</td><td>No (controllable but unobservable)</td></tr>
+    <tr><td>S<sub>c&#772;o&#772;</sub></td><td>No</td><td>No</td><td>No (neither)</td></tr>
+  </table>
+
+  <p>The transfer function is determined ONLY by the controllable AND observable subsystem S<sub>co</sub>. This is the <strong>minimal realization</strong>.</p>
+
+  <h3>3.2 Decomposed State Equation Structure</h3>
+  <pre><code>     | A_co   0      A13    0    |         | B_co |
+A =  | A21   A_c'o   A23   A24  |    B =  |  0   |
+     |  0     0     A_co'   0    |         | B_co'|
+     |  0     0      A43  A_c'o' |         |  0   |
+
+C =  [ C_co   C_c'o   0    0 ]</code></pre>
+
+  <p>The zero blocks enforce the structural properties: uncontrollable subsystems have zero entries in B; unobservable subsystems have zero entries in C.</p>
+
+  <div class="note">
+    <strong>Key result:</strong> Pole-zero cancellations in the transfer function correspond to modes that are either uncontrollable or unobservable (or both). If a cancelled mode is unstable, the system is internally unstable even though the transfer function appears stable.
+  </div>
+
+  <h3>3.3 Minimal Realization</h3>
+  <p>A state-space realization is <strong>minimal</strong> if and only if it is both controllable and observable. The order of the minimal realization equals the number of poles of the transfer function (after pole-zero cancellation).</p>
+
+  <div class="example">
+    <strong>Example:</strong> G(s) = (s+1)/[(s+1)(s+2)(s+3)] = 1/[(s+2)(s+3)]<br>
+    The pole at s = &minus;1 cancels with the zero. The minimal realization is 2nd order (not 3rd).<br>
+    If the original 3rd-order realization is used, the mode e<sup>&minus;t</sup> is either uncontrollable or unobservable.
+  </div>
+
+  <!-- ============ SECTION 4 ============ -->
+  <h2>4. Sensitivity Function and Complementary Sensitivity</h2>
+
+  <h3>4.1 Sensitivity Function S(s)</h3>
+  <p>For a unity-feedback system with open-loop transfer function L(s) = G(s)H(s):</p>
+  <p><code>S(s) = 1 / (1 + L(s))</code></p>
+  <p>The sensitivity function represents:</p>
+  <ul>
+    <li>The transfer function from disturbance d at the output to the output y</li>
+    <li>The transfer function from reference r to error e (in unity-feedback)</li>
+    <li>The fractional change in closed-loop transfer function per fractional change in plant transfer function</li>
+  </ul>
+
+  <h3>4.2 Complementary Sensitivity Function T(s)</h3>
+  <p><code>T(s) = L(s) / (1 + L(s))</code></p>
+  <p>This is the closed-loop transfer function from r to y in a unity-feedback system.</p>
+
+  <h3>4.3 Fundamental Relationship</h3>
+  <p style="text-align:center; font-size:1.15em;"><strong>S(s) + T(s) = 1</strong></p>
+  <p>This identity holds for all s and has profound design implications: you cannot make both S and T small simultaneously at the same frequency.</p>
+
+  <table>
+    <tr><th>Frequency Range</th><th>Desired S</th><th>Desired T</th><th>Design Goal</th></tr>
+    <tr><td>Low frequency (&omega; &laquo; &omega;<sub>c</sub>)</td><td>Small (|S| &laquo; 1)</td><td>&asymp; 1</td><td>Good tracking and disturbance rejection</td></tr>
+    <tr><td>Crossover (&omega; &asymp; &omega;<sub>c</sub>)</td><td>Transition</td><td>Transition</td><td>Adequate stability margins</td></tr>
+    <tr><td>High frequency (&omega; &raquo; &omega;<sub>c</sub>)</td><td>&asymp; 1</td><td>Small (|T| &laquo; 1)</td><td>Noise rejection, robustness to unmodeled dynamics</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Bode Sensitivity Integral (Waterbed Effect):</strong> For a stable open-loop system with at least 2 more poles than zeros:<br>
+    &int;<sub>0</sub><sup>&infin;</sup> ln|S(j&omega;)| d&omega; = 0<br>
+    This means reducing sensitivity at one frequency range necessarily increases it at another. With unstable open-loop poles p<sub>i</sub>:<br>
+    &int;<sub>0</sub><sup>&infin;</sup> ln|S(j&omega;)| d&omega; = &pi; &Sigma; Re(p<sub>i</sub>) &gt; 0<br>
+    Unstable plants are fundamentally harder to control!
+  </div>
+
+  <!-- ============ SECTION 5 ============ -->
+  <h2>5. Robust Control Introduction</h2>
+
+  <h3>5.1 Gain Margin and Phase Margin as Robustness Measures</h3>
+  <table>
+    <tr><th>Margin</th><th>Definition</th><th>What it Measures</th><th>Typical Specification</th></tr>
+    <tr><td>Gain Margin (GM)</td><td>1/|G(j&omega;<sub>pc</sub>)H(j&omega;<sub>pc</sub>)| where &angle;GH = &minus;180&deg;</td><td>How much gain can increase before instability</td><td>&ge; 6 dB (factor of 2)</td></tr>
+    <tr><td>Phase Margin (PM)</td><td>180&deg; + &angle;G(j&omega;<sub>gc</sub>)H(j&omega;<sub>gc</sub>) where |GH| = 1</td><td>How much phase lag can increase before instability</td><td>&ge; 30&deg; (preferably 45&deg;&ndash;60&deg;)</td></tr>
+  </table>
+
+  <h3>5.2 Relationship Between Margins and Sensitivity Peak</h3>
+  <p>The maximum value of |S(j&omega;)|, denoted M<sub>s</sub>, is related to robustness:</p>
+  <ul>
+    <li>M<sub>s</sub> = max|S(j&omega;)| = max|1/(1 + L(j&omega;))|</li>
+    <li>Geometrically, 1/M<sub>s</sub> is the minimum distance from the Nyquist plot of L(j&omega;) to the critical point (&minus;1, 0).</li>
+    <li>Typical specification: M<sub>s</sub> &le; 2 (6 dB)</li>
+  </ul>
+
+  <p><strong>Bounds on margins from M<sub>s</sub>:</strong></p>
+  <p><code>GM &ge; M<sub>s</sub>/(M<sub>s</sub> &minus; 1)</code> &nbsp; and &nbsp; <code>PM &ge; 2 sin<sup>&minus;1</sup>(1/(2M<sub>s</sub>))</code></p>
+
+  <div class="example">
+    <strong>Example:</strong> If M<sub>s</sub> = 2:<br>
+    GM &ge; 2/(2&minus;1) = 2 (i.e., &ge; 6 dB)<br>
+    PM &ge; 2 sin<sup>&minus;1</sup>(1/4) = 2 &times; 14.48&deg; = 28.96&deg; &asymp; 29&deg;<br>
+    So M<sub>s</sub> &le; 2 guarantees at least 6 dB gain margin and 29&deg; phase margin.
+  </div>
+
+  <h3>5.3 Robustness to Plant Uncertainty</h3>
+  <p>Consider multiplicative uncertainty: the actual plant G<sub>actual</sub>(s) = G<sub>nominal</sub>(s)(1 + &Delta;(s)W(s)), where |&Delta;(j&omega;)| &le; 1 and W(s) is a weighting function bounding the uncertainty.</p>
+  <p><strong>Robust stability condition:</strong></p>
+  <p><code>|T(j&omega;)W(j&omega;)| &lt; 1 for all &omega;</code></p>
+  <p>Or equivalently: <code>||T(s)W(s)||<sub>&infin;</sub> &lt; 1</code></p>
+  <p>This means the complementary sensitivity must be small at frequencies where plant uncertainty is large (typically high frequencies).</p>
+
+  <h3>5.4 Mixed Sensitivity Design</h3>
+  <p>The mixed sensitivity problem minimizes:</p>
+  <p><code>|| [W<sub>1</sub>S; W<sub>2</sub>T] ||<sub>&infin;</sub></code></p>
+  <p>where W<sub>1</sub>(s) penalizes S at low frequencies (performance) and W<sub>2</sub>(s) penalizes T at high frequencies (robustness). This is the foundation of H<sub>&infin;</sub> control design.</p>
+
+  <div class="note">
+    <strong>Summary of Robust Control Design Guidelines:</strong><br>
+    1. Make |S| small at low frequencies &rarr; good tracking/disturbance rejection.<br>
+    2. Make |T| small at high frequencies &rarr; noise rejection, robust to unmodeled dynamics.<br>
+    3. Ensure |S| + |T| &ne; small everywhere (impossible due to S + T = 1).<br>
+    4. Keep M<sub>s</sub> = ||S||<sub>&infin;</sub> &le; 2 for adequate stability margins.<br>
+    5. Bandwidth (&omega;<sub>c</sub>) should be well below the frequency where uncertainty exceeds 100%.
+  </div>
+
+  <!-- ============ SECTION 6 ============ -->
+  <h2>6. Summary of Canonical Forms</h2>
+
+  <table>
+    <tr><th>Form</th><th>Coefficients Location in A</th><th>B Structure</th><th>C Structure</th><th>Guaranteed Property</th></tr>
+    <tr><td>Phase-Variable (Controllable)</td><td>Last row</td><td>[0;0;...;1]</td><td>[b<sub>0</sub>, b<sub>1</sub>, ..., b<sub>n&minus;1</sub>]</td><td>Controllable</td></tr>
+    <tr><td>Observable</td><td>Last column</td><td>[b<sub>0</sub>; b<sub>1</sub>; ...; b<sub>n&minus;1</sub>]</td><td>[0, 0, ..., 1]</td><td>Observable</td></tr>
+    <tr><td>Jordan (Diagonal)</td><td>Diagonal (&lambda;<sub>i</sub>)</td><td>Transformed</td><td>Transformed</td><td>Decoupled modes</td></tr>
+    <tr><td>Kalman Decomposition</td><td>Block triangular</td><td>Block structured</td><td>Block structured</td><td>Reveals controllability/observability</td></tr>
+  </table>
+
+  <!-- ============ QUIZ ============ -->
+  <h2>7. Practice Quiz</h2>
+  <div class="quiz-section">
+    <details>
+      <summary>Q1: In the controllable canonical form, where do the characteristic polynomial coefficients appear?</summary>
+      <p>In the last row of the A matrix (with negative signs). For example, if the characteristic polynomial is s<sup>3</sup> + a<sub>2</sub>s<sup>2</sup> + a<sub>1</sub>s + a<sub>0</sub>, the last row of A is [&minus;a<sub>0</sub>, &minus;a<sub>1</sub>, &minus;a<sub>2</sub>]. The B vector is [0; 0; 1].</p>
+    </details>
+
+    <details>
+      <summary>Q2: What is the relationship between controllable and observable canonical forms?</summary>
+      <p>They are transposes of each other: A<sub>obs</sub> = A<sub>ctrl</sub><sup>T</sup>, B<sub>obs</sub> = C<sub>ctrl</sub><sup>T</sup>, C<sub>obs</sub> = B<sub>ctrl</sub><sup>T</sup>. This is a manifestation of the duality between controllability and observability.</p>
+    </details>
+
+    <details>
+      <summary>Q3: What properties are preserved under a similarity transformation x&#772; = Px?</summary>
+      <p>Eigenvalues, characteristic polynomial, transfer function, controllability rank, observability rank, stability, and all input-output behavior. Only the internal state representation changes, not the external (input-output) behavior.</p>
+    </details>
+
+    <details>
+      <summary>Q4: In Kalman decomposition, which subsystem determines the transfer function?</summary>
+      <p>Only the controllable AND observable subsystem (S<sub>co</sub>). This is the minimal realization. All other subsystems (uncontrollable, unobservable, or both) correspond to hidden modes that do not appear in the transfer function.</p>
+    </details>
+
+    <details>
+      <summary>Q5: Prove that S(s) + T(s) = 1.</summary>
+      <p>S(s) = 1/(1+L), T(s) = L/(1+L).<br>
+      S + T = 1/(1+L) + L/(1+L) = (1+L)/(1+L) = 1. QED.<br>
+      This holds for all values of s (not just j&omega;) and is a fundamental constraint on feedback system design.</p>
+    </details>
+
+    <details>
+      <summary>Q6: What does a large M<sub>s</sub> (peak of |S(j&omega;)|) indicate about a control system?</summary>
+      <p>Large M<sub>s</sub> indicates that the Nyquist plot of L(j&omega;) passes close to the critical point (&minus;1, 0), meaning the system is close to instability. It implies small gain and phase margins. Typically M<sub>s</sub> &le; 2 (6 dB) is required for adequate robustness. M<sub>s</sub> = &infin; corresponds to an unstable system.</p>
+    </details>
+
+    <details>
+      <summary>Q7: For a system with transfer function G(s) = (s+3)/[(s+1)(s+2)(s+3)], what is the order of the minimal realization?</summary>
+      <p>The (s+3) factor cancels, giving G(s) = 1/[(s+1)(s+2)]. The minimal realization is 2nd order. The cancelled mode at s = &minus;3 is either uncontrollable or unobservable in any 3rd-order realization.</p>
+    </details>
+
+    <details>
+      <summary>Q8: State the robust stability condition for multiplicative plant uncertainty.</summary>
+      <p>If the actual plant is G<sub>actual</sub> = G<sub>nom</sub>(1 + &Delta;W) with |&Delta;(j&omega;)| &le; 1, the closed-loop is robustly stable if and only if |T(j&omega;)W(j&omega;)| &lt; 1 for all &omega;, or equivalently ||TW||<sub>&infin;</sub> &lt; 1. This means the complementary sensitivity T must roll off faster than 1/|W| at frequencies where uncertainty is large.</p>
+    </details>
+  </div>
+
+</article>
+</body>
+</html>

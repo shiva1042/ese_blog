@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rashid Power Electronics - ESE Reference Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Power Electronics</span>
+<h1>Rashid: Power Electronics &mdash; Advanced Topics &amp; Design</h1>
+<p>Based on <em>Power Electronics: Circuits, Devices, and Applications</em> by Muhammad H. Rashid. Covers non-ideal component effects, switching losses, EMI management, thermal design, magnetics design for SMPS, and digital control of power converters.</p>
+
+<h2>1. Non-Ideal Component Effects</h2>
+
+<h3>1.1 Diode Reverse Recovery</h3>
+<pre>
+When a forward-biased diode is suddenly reverse-biased, it continues to
+conduct in reverse for a time t<sub>rr</sub> (reverse recovery time):
+
+  t<sub>rr</sub> = t<sub>a</sub> + t<sub>b</sub>
+
+  t<sub>a</sub> = time for current to reach peak reverse value I<sub>RR</sub>
+  t<sub>b</sub> = time for current to return to zero (or 25% of I<sub>RR</sub>)
+
+Softness factor: S = t<sub>b</sub>/t<sub>a</sub>
+  S &lt; 1: snappy (abrupt) recovery &rarr; high dI/dt, voltage spikes, EMI
+  S &gt; 1: soft recovery &rarr; gentle, less EMI
+
+Recovered charge: Q<sub>rr</sub> &asymp; (1/2) I<sub>RR</sub> t<sub>rr</sub>
+
+Power loss due to reverse recovery:
+  P<sub>rr</sub> = Q<sub>rr</sub> &times; V<sub>R</sub> &times; f<sub>s</sub>
+
+Types:
+  Standard recovery: t<sub>rr</sub> &gt; 5 &mu;s (50/60 Hz applications)
+  Fast recovery: t<sub>rr</sub> = 0.1&ndash;5 &mu;s (for kHz switching)
+  Ultrafast: t<sub>rr</sub> &lt; 100 ns (for high-frequency SMPS)
+  Schottky: no reverse recovery (majority carrier, but low V limit)
+  SiC diode: zero reverse recovery (best for high-voltage, high-frequency)
+</pre>
+
+<h3>1.2 Switch Losses</h3>
+<pre>
+Total switch losses = Conduction loss + Switching loss + Gate drive loss
+
+Conduction loss:
+  MOSFET: P<sub>cond</sub> = I<sub>rms</sub><sup>2</sup> &times; R<sub>DS(on)</sub>
+  IGBT:   P<sub>cond</sub> = V<sub>CE(sat)</sub> &times; I<sub>avg</sub> + r<sub>CE</sub> &times; I<sub>rms</sub><sup>2</sup>
+
+Switching loss (linear approximation):
+  P<sub>sw</sub> = &frac12; V &times; I &times; (t<sub>on</sub> + t<sub>off</sub>) &times; f<sub>s</sub>
+
+  where V = blocking voltage
+        I = load current
+        t<sub>on</sub> = turn-on transition time
+        t<sub>off</sub> = turn-off transition time
+        f<sub>s</sub> = switching frequency
+
+Gate drive loss:
+  P<sub>gate</sub> = Q<sub>g</sub> &times; V<sub>gs</sub> &times; f<sub>s</sub>  (for MOSFETs)
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> A MOSFET switches 400V at 10A with t<sub>on</sub> = 50 ns, t<sub>off</sub> = 80 ns, R<sub>DS(on)</sub> = 0.1 &Omega;, at 100 kHz, duty cycle = 50%.
+    <br><br>
+    Conduction loss: P<sub>cond</sub> = (10)<sup>2</sup> &times; 0.1 &times; 0.5 = 5 W
+    <br>Switching loss: P<sub>sw</sub> = &frac12; &times; 400 &times; 10 &times; (50 + 80) &times; 10<sup>&minus;9</sup> &times; 10<sup>5</sup>
+    <br>= &frac12; &times; 400 &times; 10 &times; 130 &times; 10<sup>&minus;9</sup> &times; 10<sup>5</sup> = 26 W
+    <br>Total = 5 + 26 = 31 W
+    <br><br>
+    Note: Switching loss dominates at high frequency. Reducing f<sub>s</sub> to 50 kHz would halve P<sub>sw</sub> to 13 W.
+</div>
+
+<h2>2. EMI in Power Converters</h2>
+
+<h3>2.1 Conducted EMI</h3>
+<pre>
+Conducted EMI: noise propagated through power lines (150 kHz&ndash;30 MHz)
+
+Two modes:
+  Differential Mode (DM): noise between line and neutral
+    Source: switched current waveform harmonics
+    Path: through DC bus capacitor
+    Filter: series inductor + shunt capacitor (LC filter)
+
+  Common Mode (CM): noise between line/neutral and ground
+    Source: dv/dt across parasitic capacitances (e.g., heatsink-to-ground)
+    Path: through stray capacitance to chassis/ground
+    Filter: CM choke (wound on common core) + Y-capacitors to ground
+
+EMI standards: CISPR 22 / EN 55022 (IT equipment)
+               CISPR 11 / EN 55011 (ISM equipment)
+               FCC Part 15 (USA)
+</pre>
+
+<h3>2.2 Radiated EMI</h3>
+<pre>
+Radiated EMI: electromagnetic fields emitted (30 MHz&ndash;1 GHz)
+
+Sources in power converters:
+  - Switch node: high dv/dt acts as antenna source
+  - Current loops: di/dt in PCB traces creates magnetic fields
+  - Cable radiation: long cables act as antennas
+
+Mitigation:
+  - Minimize loop areas in power stage (tight layout)
+  - Use ground planes on PCB
+  - Shield cables, use twisted pairs
+  - Snubbers to slow down dv/dt and di/dt
+  - Spread spectrum modulation (SSFM) to reduce peaks
+</pre>
+
+<h3>2.3 Input Filter Design</h3>
+<pre>
+Typical LC input filter for a switch-mode converter:
+
+  L<sub>f</sub>
+AC in --[===]---+--- Converter
+                |
+             [C<sub>f</sub>]
+                |
+               GND
+
+Design criteria:
+  1. f<sub>corner</sub> &lt; f<sub>sw</sub>/10 for good attenuation at f<sub>sw</sub>
+  2. Attenuation at f<sub>sw</sub>: A = (f<sub>sw</sub>/f<sub>corner</sub>)<sup>2</sup> for 2nd-order filter
+  3. Damping: avoid filter Q &gt; 1 (can cause oscillations/instability)
+     Add damping resistor in series with C<sub>d</sub> parallel to C<sub>f</sub>
+
+Stability criterion (Middlebrook):
+  |Z<sub>filter,out</sub>| &lt;&lt; |Z<sub>converter,in</sub>| at all frequencies
+  Typically require Z<sub>filter</sub>(f) &lt; Z<sub>in</sub>(f)/6 for 6 dB margin
+</pre>
+
+<h2>3. Thermal Design</h2>
+
+<h3>3.1 Thermal Resistance Model</h3>
+<pre>
+Electrical analogy:
+
+  P<sub>loss</sub> &rarr; R<sub>&theta;JC</sub> &rarr; R<sub>&theta;CS</sub> &rarr; R<sub>&theta;SA</sub> &rarr; T<sub>A</sub>
+  (heat    (junction   (case to   (sink to   (ambient
+   source)  to case)    sink)      ambient)   temp)
+
+T<sub>J</sub> = T<sub>A</sub> + P<sub>loss</sub> &times; R<sub>&theta;JA</sub>
+
+where R<sub>&theta;JA</sub> = R<sub>&theta;JC</sub> + R<sub>&theta;CS</sub> + R<sub>&theta;SA</sub>
+
+T<sub>J</sub> = junction temperature (&deg;C)
+T<sub>A</sub> = ambient temperature (&deg;C)
+P<sub>loss</sub> = total power dissipation (W)
+R<sub>&theta;JC</sub> = junction-to-case thermal resistance (&deg;C/W) [from datasheet]
+R<sub>&theta;CS</sub> = case-to-sink (interface material, ~0.2&ndash;1 &deg;C/W)
+R<sub>&theta;SA</sub> = sink-to-ambient (heat sink specification)
+</pre>
+
+<h3>3.2 Heat Sink Sizing</h3>
+<pre>
+Required R<sub>&theta;SA</sub> = (T<sub>J,max</sub> &minus; T<sub>A</sub>)/P<sub>loss</sub> &minus; R<sub>&theta;JC</sub> &minus; R<sub>&theta;CS</sub>
+
+Thermal interface materials:
+  Thermal grease:     R<sub>&theta;CS</sub> &asymp; 0.1&ndash;0.5 &deg;C/W
+  Silicone pad:       R<sub>&theta;CS</sub> &asymp; 0.5&ndash;2.0 &deg;C/W
+  Mica + grease:      R<sub>&theta;CS</sub> &asymp; 0.3&ndash;0.8 &deg;C/W (with electrical isolation)
+
+Heat sink selection:
+  Natural convection: R<sub>&theta;SA</sub> = 5&ndash;50 &deg;C/W (depending on size)
+  Forced convection:  R<sub>&theta;SA</sub> = 0.5&ndash;5 &deg;C/W (with fan)
+  Liquid cooling:     R<sub>&theta;SA</sub> &lt; 0.1 &deg;C/W
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> A MOSFET dissipates 25 W. Datasheet: R<sub>&theta;JC</sub> = 0.5 &deg;C/W, T<sub>J,max</sub> = 150&deg;C. Ambient T<sub>A</sub> = 50&deg;C. Thermal pad R<sub>&theta;CS</sub> = 0.3 &deg;C/W. Find required heat sink.
+    <br><br>
+    R<sub>&theta;SA</sub> = (150 &minus; 50)/25 &minus; 0.5 &minus; 0.3 = 4.0 &minus; 0.8 = 3.2 &deg;C/W
+    <br><br>
+    Select a heat sink with R<sub>&theta;SA</sub> &le; 3.2 &deg;C/W.
+    <br>With this heat sink: T<sub>J</sub> = 50 + 25 &times; (0.5 + 0.3 + 3.2) = 50 + 100 = 150&deg;C (limit!)
+    <br><br>
+    For safety margin (T<sub>J</sub> &le; 125&deg;C):
+    <br>R<sub>&theta;SA</sub> &le; (125 &minus; 50)/25 &minus; 0.8 = 2.2 &deg;C/W (larger heat sink or fan needed)
+</div>
+
+<h2>4. Magnetics Design for SMPS</h2>
+
+<h3>4.1 Inductor Design</h3>
+<pre>
+For a buck converter inductor:
+
+L = (V<sub>in</sub> &minus; V<sub>out</sub>) &times; D / (&Delta;I<sub>L</sub> &times; f<sub>s</sub>)
+
+where &Delta;I<sub>L</sub> = peak-to-peak ripple current (typically 20&ndash;40% of I<sub>out</sub>)
+
+Core selection:
+  AL value: L = N<sup>2</sup> &times; A<sub>L</sub>  &rArr;  N = &radic;(L/A<sub>L</sub>)
+
+  Energy storage: E = &frac12;LI<sub>pk</sub><sup>2</sup>
+  Core size from: A<sub>p</sub> = A<sub>e</sub> &times; A<sub>w</sub> &ge; (L &times; I<sub>pk</sub> &times; I<sub>rms</sub>) / (B<sub>max</sub> &times; J &times; K<sub>u</sub>)
+
+  where A<sub>e</sub> = core cross-section area
+        A<sub>w</sub> = window area
+        B<sub>max</sub> = peak flux density (0.2&ndash;0.3 T for ferrite)
+        J = current density (3&ndash;5 A/mm<sup>2</sup>)
+        K<sub>u</sub> = window utilization factor (0.3&ndash;0.5)
+
+Wire selection: AWG from I<sub>rms</sub> and J
+  At high frequency (&gt;100 kHz): use Litz wire to avoid skin effect losses
+</pre>
+
+<h3>4.2 Transformer Design for SMPS</h3>
+<pre>
+Turns ratio: n = N<sub>p</sub>/N<sub>s</sub> = V<sub>in</sub>/(V<sub>out</sub> + V<sub>D</sub>) &times; (1/D<sub>max</sub>)  (for forward converter)
+
+Primary turns (from Faraday's law):
+  N<sub>p</sub> = V<sub>in</sub> &times; D<sub>max</sub> / (2 &times; &Delta;B &times; A<sub>e</sub> &times; f<sub>s</sub>)
+
+  where &Delta;B = 2 &times; B<sub>max</sub> (for full-bridge)
+        &Delta;B = B<sub>max</sub> (for forward/flyback, unipolar flux swing)
+
+Core loss: P<sub>core</sub> = k &times; f<sup>&alpha;</sup> &times; B<sub>max</sub><sup>&beta;</sup> &times; Volume
+  (Steinmetz equation, k, &alpha;, &beta; from core material datasheet)
+  Typical ferrite: &alpha; &asymp; 1.5&ndash;1.8, &beta; &asymp; 2.5&ndash;2.8
+
+Copper loss: P<sub>Cu</sub> = I<sub>rms</sub><sup>2</sup> &times; R<sub>winding</sub>
+
+Optimal design: P<sub>core</sub> &asymp; P<sub>Cu</sub> (minimum total loss)
+</pre>
+
+<div class="note">
+    <strong>Design Tip:</strong> For flyback transformers, a gap is needed to store energy (since the core carries DC flux). The air gap length determines the AL value: l<sub>g</sub> &asymp; &mu;<sub>0</sub>N<sup>2</sup>A<sub>e</sub>/L. Gapping also prevents core saturation from DC bias.
+</div>
+
+<h2>5. Digital Control of Power Converters</h2>
+
+<h3>5.1 Digital Control Architecture</h3>
+<pre>
+V<sub>out</sub> &rarr; ADC &rarr; Digital Compensator (DSP/FPGA) &rarr; DPWM &rarr; Gate Driver &rarr; Switch
+
+Components:
+  ADC: samples output voltage (and current for current-mode control)
+  Digital compensator: implements control law in z-domain
+  DPWM: Digital Pulse Width Modulator
+</pre>
+
+<h3>5.2 ADC Sampling Considerations</h3>
+<pre>
+Sampling frequency: f<sub>sample</sub> = f<sub>sw</sub> (single update) or 2f<sub>sw</sub> (double update)
+Resolution: typically 10&ndash;12 bits
+
+Sampling instant matters:
+  - Sample at valley or mid-point of ripple to get average value
+  - Avoid sampling during switching transient (noise)
+  - Use ADC trigger synchronized to PWM timer
+
+Computational delay: typically 1 sampling period T<sub>s</sub>
+  This delay reduces phase margin by: &Delta;&phi; = &omega;<sub>c</sub> &times; T<sub>d</sub>
+  where &omega;<sub>c</sub> = crossover frequency, T<sub>d</sub> = total delay
+</pre>
+
+<h3>5.3 Z-Domain Compensator Design</h3>
+<pre>
+Continuous-time PID compensator:
+  G<sub>c</sub>(s) = K<sub>p</sub> + K<sub>i</sub>/s + K<sub>d</sub>s
+
+Discretize using Tustin (bilinear) transform: s = (2/T<sub>s</sub>)(z&minus;1)/(z+1)
+
+Or directly design in z-domain:
+  G<sub>c</sub>(z) = (b<sub>0</sub> + b<sub>1</sub>z<sup>&minus;1</sup> + b<sub>2</sub>z<sup>&minus;2</sup>) / (1 + a<sub>1</sub>z<sup>&minus;1</sup> + a<sub>2</sub>z<sup>&minus;2</sup>)
+
+Difference equation (for DSP implementation):
+  u[k] = &minus;a<sub>1</sub>u[k&minus;1] &minus; a<sub>2</sub>u[k&minus;2] + b<sub>0</sub>e[k] + b<sub>1</sub>e[k&minus;1] + b<sub>2</sub>e[k&minus;2]
+
+  where e[k] = V<sub>ref</sub> &minus; V<sub>out</sub>[k] (error)
+        u[k] = duty ratio command
+
+Design targets:
+  Crossover frequency: f<sub>c</sub> &le; f<sub>sw</sub>/10 (rule of thumb)
+  Phase margin: 45&deg;&ndash;60&deg; (accounting for digital delay)
+  Gain margin: &ge; 6 dB
+</pre>
+
+<h3>5.4 DPWM (Digital PWM)</h3>
+<pre>
+DPWM resolution limits the achievable output regulation:
+
+  Resolution = V<sub>in</sub> / 2<sup>n</sup>  (where n = DPWM bits)
+
+  For V<sub>in</sub> = 12V, V<sub>out</sub> = 1.0V with &plusmn;10 mV ripple:
+  Required resolution &lt; 10 mV &rArr; n &gt; log<sub>2</sub>(12/0.01) = 10.2 &rArr; 11 bits minimum
+
+Limit cycling: occurs when DPWM resolution is too coarse
+  Output oscillates between two duty ratios
+  Solution: higher resolution DPWM or dithering
+
+High-resolution DPWM techniques:
+  - Counter-based: n = log<sub>2</sub>(f<sub>clk</sub>/f<sub>sw</sub>)
+  - Delay-line based: uses tapped delay elements for sub-ns resolution
+  - Sigma-delta DPWM: spreads quantization noise to higher frequencies
+
+For f<sub>clk</sub> = 200 MHz, f<sub>sw</sub> = 500 kHz:
+  Counter resolution = 200M/500K = 400 counts = 8.6 bits
+  May need delay-line extension for 10+ bit effective resolution
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Design a digital PI compensator for a buck converter. Specifications: f<sub>sw</sub> = 200 kHz, T<sub>s</sub> = 5 &mu;s, target crossover f<sub>c</sub> = 20 kHz, K<sub>p</sub> = 0.5, K<sub>i</sub> = 5000.
+    <br><br>
+    Using Tustin transform for integrator:
+    <br>K<sub>i</sub>/s &rarr; K<sub>i</sub>T<sub>s</sub>(z+1)/(2(z&minus;1))
+    <br><br>
+    G<sub>c</sub>(z) = K<sub>p</sub> + K<sub>i</sub>T<sub>s</sub>(z+1)/(2(z&minus;1))
+    <br>= [K<sub>p</sub>(z&minus;1) + K<sub>i</sub>T<sub>s</sub>(z+1)/2] / (z&minus;1)
+    <br><br>
+    b<sub>0</sub> = K<sub>p</sub> + K<sub>i</sub>T<sub>s</sub>/2 = 0.5 + 5000 &times; 5&times;10<sup>&minus;6</sup>/2 = 0.5125
+    <br>b<sub>1</sub> = &minus;K<sub>p</sub> + K<sub>i</sub>T<sub>s</sub>/2 = &minus;0.5 + 0.0125 = &minus;0.4875
+    <br>a<sub>1</sub> = &minus;1
+    <br><br>
+    Difference equation: u[k] = u[k&minus;1] + 0.5125 &times; e[k] &minus; 0.4875 &times; e[k&minus;1]
+</div>
+
+<div class="important">
+    <strong>Practical Considerations for Digital Control:</strong>
+    <ul>
+        <li>Computational delay (1&ndash;2 T<sub>s</sub>) reduces phase margin &mdash; design compensator conservatively</li>
+        <li>ADC noise and quantization introduce limit cycles &mdash; use sufficient resolution</li>
+        <li>Anti-windup for integrator: clamp duty ratio output to [D<sub>min</sub>, D<sub>max</sub>]</li>
+        <li>Fixed-point arithmetic on low-cost DSPs: careful scaling to avoid overflow</li>
+        <li>Interrupt latency must be less than T<sub>s</sub> &mdash; optimize ISR code</li>
+    </ul>
+</div>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> A diode has t<sub>rr</sub> = 50 ns, I<sub>RR</sub> = 5A, V<sub>R</sub> = 400V, and the converter switches at 200 kHz. What is the reverse recovery power loss?
+        <br><em>Answer: Q<sub>rr</sub> = &frac12; &times; 5 &times; 50 &times; 10<sup>&minus;9</sup> = 125 nC. P<sub>rr</sub> = 125 &times; 10<sup>&minus;9</sup> &times; 400 &times; 200000 = 10 W.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> Calculate the total switching loss for an IGBT switching 600V at 200A with t<sub>on</sub> = 200 ns, t<sub>off</sub> = 300 ns, at f<sub>s</sub> = 20 kHz.
+        <br><em>Answer: P<sub>sw</sub> = &frac12; &times; 600 &times; 200 &times; (200 + 300) &times; 10<sup>&minus;9</sup> &times; 20000 = &frac12; &times; 600 &times; 200 &times; 500 &times; 10<sup>&minus;9</sup> &times; 20000 = 600 W.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> What is the difference between differential mode and common mode conducted EMI?
+        <br><em>Answer: DM noise flows between line and neutral (in the power path), caused by switch current waveform. CM noise flows between the lines and ground (chassis), caused by dv/dt coupling through parasitic capacitances. They require different filter topologies.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> A device dissipates 50 W with R<sub>&theta;JC</sub> = 0.4 &deg;C/W, R<sub>&theta;CS</sub> = 0.2 &deg;C/W, R<sub>&theta;SA</sub> = 2.0 &deg;C/W. If T<sub>A</sub> = 40&deg;C, find T<sub>J</sub>.
+        <br><em>Answer: T<sub>J</sub> = 40 + 50 &times; (0.4 + 0.2 + 2.0) = 40 + 130 = 170&deg;C. This exceeds typical limits, so a better heat sink (lower R<sub>&theta;SA</sub>) or forced cooling is needed.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> For a buck converter inductor with V<sub>in</sub> = 12V, V<sub>out</sub> = 3.3V, I<sub>out</sub> = 5A, f<sub>s</sub> = 500 kHz, and 30% ripple, find L.
+        <br><em>Answer: D = 3.3/12 = 0.275. &Delta;I = 0.3 &times; 5 = 1.5A. L = (12 &minus; 3.3) &times; 0.275 / (1.5 &times; 500000) = 2.3925/750000 = 3.19 &mu;H. Choose 3.3 &mu;H standard value.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> Why should B<sub>max</sub> be limited to about 0.2&ndash;0.3 T for ferrite cores at high frequency?
+        <br><em>Answer: Ferrite core losses increase dramatically with B (as B<sup>2.5&ndash;2.8</sup>). At high switching frequencies, even moderate flux densities create significant core heating. B<sub>sat</sub> for ferrite is ~0.4T, so staying at 0.2&ndash;0.3T provides margin against saturation and keeps losses manageable.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> A DPWM with 10-bit resolution operates at f<sub>sw</sub> = 1 MHz. What is the required clock frequency?
+        <br><em>Answer: f<sub>clk</sub> = 2<sup>10</sup> &times; f<sub>sw</sub> = 1024 &times; 10<sup>6</sup> = 1.024 GHz. This is impractical with a simple counter, which is why delay-line or hybrid DPWM architectures are used at high switching frequencies.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> What is limit cycling in a digitally controlled power converter and how can it be prevented?
+        <br><em>Answer: Limit cycling occurs when the DPWM resolution is too coarse to represent the exact duty ratio needed for output regulation. The output oscillates between adjacent duty ratios. Solutions: increase DPWM resolution, use dithering (sigma-delta modulation of duty ratio), or ensure ADC resolution &le; DPWM resolution.</em>
+    </div>
+</div>
+
+</body>
+</html>

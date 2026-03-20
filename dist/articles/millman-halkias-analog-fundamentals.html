@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Millman &amp; Halkias — Analog Fundamentals | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .quiz-section { background: #f3e5f5; border-left: 4px solid #8e24aa; padding: 1rem; border-radius: 4px; margin: 1rem 0; }
+    details summary { cursor: pointer; font-weight: 600; margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Millman &amp; Halkias &mdash; Integrated Electronics: Analog Fundamentals</h1>
+  <div class="article-section-tag">Analog Circuits &mdash; ESE Electronics &amp; Telecom</div>
+
+  <!-- ============================================================ -->
+  <h2>1. Diode Circuits: Clipping &amp; Clamping</h2>
+
+  <h3>1.1 Clipping (Limiting) Circuits</h3>
+  <p>Clippers remove portions of a waveform above or below a reference level.</p>
+
+  <pre><code>Series Clipper:
+  V<sub>in</sub> ──[D]──┬── V<sub>out</sub>
+              [R]
+              │
+             GND
+
+For ideal diode:
+  When V<sub>in</sub> &gt; 0: D ON, V<sub>out</sub> = V<sub>in</sub>
+  When V<sub>in</sub> &lt; 0: D OFF, V<sub>out</sub> = 0
+
+Parallel (Shunt) Clipper:
+  V<sub>in</sub> ──[R]──┬── V<sub>out</sub>
+              [D]
+              │
+             GND
+
+  When V<sub>in</sub> &gt; 0: D ON, V<sub>out</sub> = 0  (clipped)
+  When V<sub>in</sub> &lt; 0: D OFF, V<sub>out</sub> = V<sub>in</sub></code></pre>
+
+  <h3>1.2 Biased Clippers</h3>
+  <pre><code>Positive clipper at V<sub>R</sub>:
+  V<sub>in</sub> ──[R]──┬── V<sub>out</sub>
+              [D]
+              │
+            [V<sub>R</sub>]
+              │
+             GND
+
+  When V<sub>in</sub> &gt; V<sub>R</sub> + V<sub>&gamma;</sub>: D ON, V<sub>out</sub> = V<sub>R</sub> + V<sub>&gamma;</sub>
+  When V<sub>in</sub> &lt; V<sub>R</sub> + V<sub>&gamma;</sub>: D OFF, V<sub>out</sub> = V<sub>in</sub>
+
+(V<sub>&gamma;</sub> = 0 for ideal diode, 0.7 V for Si diode)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> A parallel clipper has V<sub>R</sub> = 5 V and uses a Si diode (V<sub>&gamma;</sub> = 0.7 V). Input is a 20 V<sub>pp</sub> sine wave (V<sub>m</sub> = 10 V).<br>
+    Clipping level = V<sub>R</sub> + V<sub>&gamma;</sub> = 5.7 V<br>
+    Output: For V<sub>in</sub> &gt; 5.7 V, V<sub>out</sub> = 5.7 V; otherwise V<sub>out</sub> = V<sub>in</sub>.<br>
+    The positive peaks are clipped at 5.7 V, negative half passes unchanged.
+  </div>
+
+  <h3>1.3 Clamping (DC Restorer) Circuits</h3>
+  <pre><code>Positive Clamper:
+  V<sub>in</sub> ──[C]──┬── V<sub>out</sub>
+              [D]
+              │
+             GND
+
+Operation (ideal diode, V<sub>in</sub> = V<sub>m</sub> sin(&omega;t)):
+  Negative peak of input charges C to V<sub>m</sub>
+  V<sub>out</sub> = V<sub>in</sub> + V<sub>m</sub>  (entire waveform shifted up)
+  Output swings from 0 to 2V<sub>m</sub>
+
+Negative Clamper: Reverse diode direction
+  V<sub>out</sub> = V<sub>in</sub> &minus; V<sub>m</sub>  (waveform shifted down)
+  Output swings from &minus;2V<sub>m</sub> to 0
+
+Rule: The capacitor charges to a DC voltage such that the
+output waveform is "clamped" to the reference level.</code></pre>
+
+  <div class="important">
+    <strong>Clamping Rule of Thumb:</strong> Time constant RC must be much larger than the signal period T, i.e., RC &ge; 10T, to maintain the DC shift across the capacitor.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>2. Transistor Biasing &amp; Stability</h2>
+
+  <h3>2.1 Fixed Bias</h3>
+  <pre><code>         V<sub>CC</sub>
+          │
+     ┌────┴────┐
+    [R<sub>B</sub>]      [R<sub>C</sub>]
+     │          │
+     └──── B ── C
+              │
+              E
+              │
+             GND
+
+I<sub>B</sub> = (V<sub>CC</sub> &minus; V<sub>BE</sub>) / R<sub>B</sub>
+I<sub>C</sub> = &beta; I<sub>B</sub>
+V<sub>CE</sub> = V<sub>CC</sub> &minus; I<sub>C</sub> R<sub>C</sub>
+
+Stability factor: S = dI<sub>C</sub>/dI<sub>CO</sub> = &beta; + 1 &asymp; &beta;  (WORST stability)</code></pre>
+
+  <h3>2.2 Collector Feedback Bias</h3>
+  <pre><code>         V<sub>CC</sub>
+          │
+        [R<sub>C</sub>]
+          │
+     ┌────┴── C
+    [R<sub>B</sub>]     │
+     │       E
+     └── B   │
+             GND
+
+I<sub>B</sub> = (V<sub>CC</sub> &minus; I<sub>C</sub> R<sub>C</sub> &minus; V<sub>BE</sub>) / R<sub>B</sub>
+
+Stability factor: S = (&beta; + 1) / (1 + &beta; R<sub>C</sub>/R<sub>B</sub>)
+
+Improved over fixed bias: if I<sub>C</sub> increases &rarr; V<sub>C</sub> drops &rarr; I<sub>B</sub> decreases &rarr; I<sub>C</sub> corrected.</code></pre>
+
+  <h3>2.3 Voltage Divider Bias (Most Stable)</h3>
+  <pre><code>         V<sub>CC</sub>
+          │
+     ┌────┼────┐
+    [R<sub>1</sub>] │   [R<sub>C</sub>]
+     │    │    │
+     ├────┘    C
+     │         │
+    [R<sub>2</sub>]      E
+     │        [R<sub>E</sub>]
+     GND       │
+              GND
+
+Thevenin equivalent at base:
+  V<sub>BB</sub> = V<sub>CC</sub> R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)
+  R<sub>BB</sub> = R<sub>1</sub> || R<sub>2</sub>
+
+I<sub>C</sub> &asymp; (V<sub>BB</sub> &minus; V<sub>BE</sub>) / R<sub>E</sub>   (when R<sub>BB</sub> &lt;&lt; &beta; R<sub>E</sub>)
+
+Stability factor: S = (&beta; + 1)(1 + R<sub>BB</sub>/R<sub>E</sub>) / (&beta; + 1 + R<sub>BB</sub>/R<sub>E</sub>)
+
+For R<sub>BB</sub>/R<sub>E</sub> &lt;&lt; &beta;: S &asymp; 1 + R<sub>BB</sub>/R<sub>E</sub>  (BEST stability, S close to 1)</code></pre>
+
+  <table>
+    <tr><th>Biasing Method</th><th>Stability Factor S</th><th>Practical Stability</th></tr>
+    <tr><td>Fixed bias</td><td>&beta; + 1</td><td>Poor</td></tr>
+    <tr><td>Collector feedback</td><td>(&beta; + 1)/(1 + &beta;R<sub>C</sub>/R<sub>B</sub>)</td><td>Moderate</td></tr>
+    <tr><td>Voltage divider</td><td>1 + R<sub>BB</sub>/R<sub>E</sub> (when &lt;&lt; &beta;)</td><td>Excellent</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> Voltage divider bias with V<sub>CC</sub> = 12 V, R<sub>1</sub> = 47 k&Omega;, R<sub>2</sub> = 10 k&Omega;, R<sub>C</sub> = 2.2 k&Omega;, R<sub>E</sub> = 1 k&Omega;, &beta; = 100.<br>
+    V<sub>BB</sub> = 12 &times; 10/57 = 2.11 V<br>
+    R<sub>BB</sub> = 47 &times; 10 / 57 = 8.25 k&Omega;<br>
+    I<sub>C</sub> &asymp; (2.11 &minus; 0.7) / 1 k = 1.41 mA<br>
+    V<sub>CE</sub> = 12 &minus; 1.41(2.2 + 1) = 12 &minus; 4.51 = 7.49 V<br>
+    S = 1 + 8.25/1 = 9.25 (good stability; compare S &asymp; 101 for fixed bias)
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>3. Multistage CE&ndash;CC Cascade</h2>
+
+  <pre><code>CE Stage:
+  A<sub>v1</sub> = &minus;g<sub>m1</sub> (R<sub>C1</sub> || R<sub>in2</sub>)
+  R<sub>in1</sub> = R<sub>B1</sub> || r<sub>&pi;1</sub>
+  R<sub>out1</sub> = R<sub>C1</sub>
+
+CC (Emitter Follower) Stage:
+  A<sub>v2</sub> &asymp; 1  (voltage gain close to unity)
+  R<sub>in2</sub> = r<sub>&pi;2</sub> + (&beta;<sub>2</sub> + 1)(R<sub>E2</sub> || R<sub>L</sub>)   [high input impedance]
+  R<sub>out2</sub> = (r<sub>&pi;2</sub> + R<sub>C1</sub>) / (&beta;<sub>2</sub> + 1)    [low output impedance]
+
+Overall:
+  A<sub>v</sub> = A<sub>v1</sub> &times; A<sub>v2</sub> &asymp; A<sub>v1</sub>
+  Z<sub>in</sub> = Z<sub>in1</sub> (set by CE stage)
+  Z<sub>out</sub> = Z<sub>out2</sub> (low, set by CC stage)
+
+Advantage: High gain AND low output impedance.</code></pre>
+
+  <!-- ============================================================ -->
+  <h2>4. Power Amplifiers: Class A, B, AB, C</h2>
+
+  <h3>4.1 Efficiency Comparison</h3>
+  <table>
+    <tr><th>Class</th><th>Conduction Angle</th><th>Max Efficiency</th><th>Distortion</th><th>Application</th></tr>
+    <tr><td>A</td><td>360&deg;</td><td>25% (resistive) / 50% (transformer)</td><td>Low (linear)</td><td>Audio preamp, small signal</td></tr>
+    <tr><td>B</td><td>180&deg;</td><td>78.5% (&pi;/4)</td><td>Crossover distortion</td><td>Push-pull stages</td></tr>
+    <tr><td>AB</td><td>180&deg;&ndash;360&deg;</td><td>25%&ndash;78.5%</td><td>Low (bias eliminates crossover)</td><td>Audio power amplifiers</td></tr>
+    <tr><td>C</td><td>&lt; 180&deg;</td><td>Up to ~90%</td><td>High (non-linear)</td><td>RF/tuned amplifiers</td></tr>
+  </table>
+
+  <h3>4.2 Class A with Transformer Coupling</h3>
+  <pre><code>P<sub>dc</sub> = V<sub>CC</sub> &times; I<sub>CQ</sub>
+P<sub>ac(max)</sub> = V<sub>CC</sub><sup>2</sup> / (2 R'<sub>L</sub>)   where R'<sub>L</sub> = n<sup>2</sup> R<sub>L</sub>
+&eta;<sub>max</sub> = P<sub>ac</sub>/P<sub>dc</sub> = 50%
+
+For maximum power transfer: R'<sub>L</sub> = V<sub>CC</sub> / I<sub>CQ</sub></code></pre>
+
+  <h3>4.3 Class B Push-Pull</h3>
+  <pre><code>Each transistor conducts for half cycle:
+  P<sub>ac</sub> = V<sub>p</sub><sup>2</sup> / (2 R<sub>L</sub>)
+  P<sub>dc</sub> = 2 V<sub>CC</sub> V<sub>p</sub> / (&pi; R<sub>L</sub>)
+  &eta; = (&pi;/4)(V<sub>p</sub>/V<sub>CC</sub>)
+  &eta;<sub>max</sub> = &pi;/4 = 78.5%  (when V<sub>p</sub> = V<sub>CC</sub>)
+
+Max transistor dissipation occurs at V<sub>p</sub> = 2V<sub>CC</sub>/&pi;:
+  P<sub>D(max)</sub> = V<sub>CC</sub><sup>2</sup> / (&pi;<sup>2</sup> R<sub>L</sub>)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Class B push-pull with V<sub>CC</sub> = 20 V, R<sub>L</sub> = 8 &Omega;.<br>
+    P<sub>ac(max)</sub> = 20<sup>2</sup> / (2 &times; 8) = 25 W<br>
+    P<sub>dc</sub> = 2 &times; 20 &times; 20 / (&pi; &times; 8) = 31.83 W<br>
+    &eta;<sub>max</sub> = 78.5%<br>
+    P<sub>D(max)</sub> per transistor = 20<sup>2</sup> / (&pi;<sup>2</sup> &times; 8) = 5.07 W
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>5. Tuned Amplifiers</h2>
+
+  <h3>5.1 Single-Tuned Amplifier</h3>
+  <pre><code>Resonant frequency: f<sub>0</sub> = 1 / (2&pi; &radic;(LC))
+
+Quality factor: Q = f<sub>0</sub> / BW = 2&pi; f<sub>0</sub> L / R = 1 / (2&pi; f<sub>0</sub> CR)
+
+3-dB bandwidth: BW = f<sub>0</sub> / Q<sub>loaded</sub>
+
+Voltage gain at resonance: A<sub>v</sub> = &minus;g<sub>m</sub> R<sub>p</sub>
+  where R<sub>p</sub> = Q &times; 2&pi; f<sub>0</sub> L  (parallel resistance at resonance)</code></pre>
+
+  <h3>5.2 Double-Tuned Amplifier</h3>
+  <pre><code>Uses two coupled tuned circuits for wider bandwidth.
+
+Bandwidth: BW<sub>double</sub> &asymp; &radic;2 &times; BW<sub>single</sub>  (at critical coupling)
+
+Shape factor (BW<sub>60dB</sub>/BW<sub>3dB</sub>):
+  Single-tuned: ~100  (poor selectivity)
+  Double-tuned: ~3.2  (much better selectivity)
+
+Critical coupling coefficient: k<sub>c</sub> = 1 / &radic;(Q<sub>1</sub> Q<sub>2</sub>)
+
+Overcoupled: k &gt; k<sub>c</sub>  &rarr; double-humped response (wider BW)
+Undercoupled: k &lt; k<sub>c</sub>  &rarr; single peak, narrow BW</code></pre>
+
+  <div class="note">
+    <strong>ESE Key Point:</strong> Stagger-tuned amplifiers (two single-tuned circuits at slightly different frequencies) provide a maximally flat passband response with BW = &radic;2 times the individual BW.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>6. Voltage Regulators</h2>
+
+  <h3>6.1 Series Voltage Regulator</h3>
+  <pre><code>         V<sub>in</sub> (unregulated)
+          │
+        [Q<sub>s</sub>] (Series pass element)
+          │
+     ┌────┴──── V<sub>out</sub> (regulated)
+     │
+    [R<sub>1</sub>]
+     │
+     ├───── (&minus;) Error Amp (+) ─── V<sub>ref</sub> (Zener)
+     │
+    [R<sub>2</sub>]
+     │
+    GND
+
+V<sub>out</sub> = V<sub>ref</sub> (1 + R<sub>1</sub>/R<sub>2</sub>)
+
+Line regulation: &Delta;V<sub>out</sub>/&Delta;V<sub>in</sub> &asymp; 1 / (1 + A&beta;)  (A = amplifier gain)
+Load regulation: &Delta;V<sub>out</sub>/&Delta;I<sub>L</sub> = r<sub>out</sub> / (1 + A&beta;)</code></pre>
+
+  <h3>6.2 Shunt Voltage Regulator</h3>
+  <pre><code>  V<sub>in</sub> ──[R<sub>s</sub>]──┬── V<sub>out</sub>
+                [Q<sub>sh</sub>] (shunt element)
+                │
+               GND
+
+The shunt element absorbs excess current:
+  I<sub>s</sub> = I<sub>L</sub> + I<sub>sh</sub>
+  V<sub>out</sub> = V<sub>in</sub> &minus; I<sub>s</sub> R<sub>s</sub>
+
+When I<sub>L</sub> decreases &rarr; I<sub>sh</sub> increases to maintain V<sub>out</sub>
+
+Disadvantage: Power wasted in R<sub>s</sub> and shunt element even at no load.</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Series regulator with V<sub>ref</sub> = 5.6 V, R<sub>1</sub> = 10 k&Omega;, R<sub>2</sub> = 22 k&Omega;, error amp gain A = 1000.<br>
+    V<sub>out</sub> = 5.6 (1 + 10/22) = 5.6 &times; 1.455 = 8.14 V<br>
+    &beta; = R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>) = 22/32 = 0.6875<br>
+    Line regulation = 1/(1 + 1000 &times; 0.6875) = 1/688.5 &asymp; 0.145%
+  </div>
+
+  <div class="important">
+    <strong>Key Design Criterion:</strong> The dropout voltage (V<sub>in</sub> &minus; V<sub>out</sub>) must be large enough to keep the series pass transistor in the active region. Typical minimum: 2&ndash;3 V for standard regulators, 0.3&ndash;0.5 V for LDO regulators.
+  </div>
+
+  <!-- ============================================================ -->
+  <h2>7. Practice Quiz</h2>
+  <div class="quiz-section">
+    <p><strong>Q1.</strong> A positive clamper with an ideal diode receives a 10 V<sub>pp</sub> sine wave. What is the output DC level and peak-to-peak?</p>
+    <details><summary>Answer</summary>Output swings from 0 to +10 V (positive clamper shifts waveform so negative peak touches 0). DC level = +5 V, V<sub>pp</sub> = 10 V.</details>
+
+    <p><strong>Q2.</strong> In voltage divider bias, if R<sub>BB</sub> = 5 k&Omega;, R<sub>E</sub> = 1 k&Omega;, and &beta; = 150, what is S?</p>
+    <details><summary>Answer</summary>S = (&beta;+1)(1 + R<sub>BB</sub>/R<sub>E</sub>) / (&beta;+1 + R<sub>BB</sub>/R<sub>E</sub>) = 151 &times; 6 / (151 + 5) = 906/156 = 5.81.</details>
+
+    <p><strong>Q3.</strong> Why is fixed bias the least stable biasing configuration?</p>
+    <details><summary>Answer</summary>S = &beta; + 1, which means I<sub>C</sub> varies directly with &beta;. Since &beta; changes with temperature and manufacturing, the Q-point is highly sensitive to these variations.</details>
+
+    <p><strong>Q4.</strong> A Class B amplifier has V<sub>CC</sub> = 15 V and R<sub>L</sub> = 4 &Omega;. Find P<sub>ac(max)</sub> and P<sub>D(max)</sub> per transistor.</p>
+    <details><summary>Answer</summary>P<sub>ac(max)</sub> = V<sub>CC</sub><sup>2</sup>/(2R<sub>L</sub>) = 225/8 = 28.125 W. P<sub>D(max)</sub> = V<sub>CC</sub><sup>2</sup>/(&pi;<sup>2</sup>R<sub>L</sub>) = 225/(39.48 &times; 4) = 5.7 W per transistor.</details>
+
+    <p><strong>Q5.</strong> A single-tuned amplifier has L = 100 &mu;H, C = 100 pF. Find f<sub>0</sub>.</p>
+    <details><summary>Answer</summary>f<sub>0</sub> = 1/(2&pi;&radic;(LC)) = 1/(2&pi;&radic;(10<sup>&minus;4</sup> &times; 10<sup>&minus;10</sup>)) = 1/(2&pi; &times; 10<sup>&minus;7</sup>) = 1.59 MHz.</details>
+
+    <p><strong>Q6.</strong> What is the advantage of a double-tuned amplifier over a single-tuned one?</p>
+    <details><summary>Answer</summary>Much better selectivity (shape factor ~3.2 vs ~100) with a wider 3-dB bandwidth (factor of &radic;2 at critical coupling). The response has steeper skirts near the passband edges.</details>
+
+    <p><strong>Q7.</strong> A shunt clipper with V<sub>R</sub> = 3 V and Si diode receives V<sub>in</sub> = 8 sin(&omega;t). Describe the output.</p>
+    <details><summary>Answer</summary>Clipping occurs at V<sub>R</sub> + V<sub>&gamma;</sub> = 3 + 0.7 = 3.7 V. For V<sub>in</sub> &gt; 3.7 V, V<sub>out</sub> = 3.7 V. For V<sub>in</sub> &le; 3.7 V, V<sub>out</sub> = V<sub>in</sub>. Output peaks are clipped at 3.7 V, negative half passes fully.</details>
+
+    <p><strong>Q8.</strong> What is the maximum efficiency of a Class A amplifier with (a) resistive load and (b) transformer-coupled load?</p>
+    <details><summary>Answer</summary>(a) 25% with resistive load. (b) 50% with transformer-coupled (ideal) load. The transformer allows the full V<sub>CC</sub> swing in both directions, doubling the AC power extraction.</details>
+  </div>
+
+</article>
+</body>
+</html>

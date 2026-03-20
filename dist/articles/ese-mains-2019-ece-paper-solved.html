@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Mains 2019 ECE Paper II Solved Questions | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .solution { background: #f3e5f5; border-left: 4px solid #7b1fa2; padding: 1rem; border-radius: 4px; margin: 0.5rem 0 1.5rem; }
+    .question-box { background: #fff; border: 2px solid #1565c0; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0 0.5rem; }
+    .question-box h3 { margin-top: 0; color: #0d47a1; }
+    .marks-tag { display: inline-block; background: #0d47a1; color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-left: 0.5rem; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ESE Mains 2019 &mdash; Electronics &amp; Telecommunication Paper II: Solved Question Bank</h1>
+  <p class="article-section-tag">UPSC Engineering Services Examination &bull; Conventional Paper &bull; Detailed Solutions</p>
+
+  <div class="note">
+    <strong>About this resource:</strong> This question bank presents 15 solved problems modelled on the ESE Mains 2019 E&amp;T Paper II pattern. Topics cover circuit analysis, analog electronics, communication systems, electromagnetic theory, signal processing, digital electronics, control systems, power electronics, information theory, microwave engineering, wireless channels, and measurements.
+  </div>
+
+  <!-- ==================== Q1 ==================== -->
+  <div class="question-box">
+    <h3>Q1. Norton Equivalent Circuit <span class="marks-tag">15 Marks</span></h3>
+    <p>Find the Norton equivalent circuit at terminals A-B for the following network: A 24&nbsp;V voltage source is in series with R<sub>1</sub>&nbsp;=&nbsp;6&nbsp;&Omega;. This combination is in parallel with R<sub>2</sub>&nbsp;=&nbsp;12&nbsp;&Omega;. A 3&nbsp;A current source is connected from the junction node to terminal A. R<sub>3</sub>&nbsp;=&nbsp;4&nbsp;&Omega; is connected between terminal A and ground (terminal B).</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Step 1 &mdash; Find I<sub>N</sub> (short-circuit current at A-B):</strong></p>
+    <p>Short-circuit terminals A-B. This puts R<sub>3</sub> in parallel with a short &mdash; so R<sub>3</sub> is effectively bypassed (all current through the short).</p>
+
+    <p>At the junction node, apply KCL. Let V<sub>node</sub> be the voltage at the junction:</p>
+    <p><code>(V<sub>node</sub> &minus; 24)/6 + V<sub>node</sub>/12 + 3 = I<sub>sc</sub></code></p>
+    <p>Since A-B is shorted, V<sub>A</sub> = 0. The node is connected to terminal A through the 3A source.</p>
+
+    <p>Redoing with proper circuit analysis: The 24V source in series with R<sub>1</sub> = 6 &Omega; gives a Norton equivalent of I = 24/6 = 4 A with R = 6 &Omega;.</p>
+    <p>This 4 A source with 6 &Omega; is in parallel with R<sub>2</sub> = 12 &Omega;:</p>
+    <p><code>R<sub>eq</sub> = 6 || 12 = 4 &Omega;</code>, and the total current source = 4 A.</p>
+
+    <p>Now we have: 4 A source in parallel with 4 &Omega;, then the 3 A source to terminal A, and R<sub>3</sub> = 4 &Omega; to ground.</p>
+    <p>Node voltage (without short): <code>V<sub>node</sub> = 4 &times; 4 = 16 V</code> (if 3A source is disconnected)</p>
+
+    <p>With the short at A-B: Let V<sub>N</sub> be the node voltage. KCL at the node:</p>
+    <p><code>4 &minus; V<sub>N</sub>/4 &minus; 3 = 0</code> (current into node = current out)</p>
+    <p>Wait &mdash; the 3A flows from node to A, and with A-B shorted, it goes to ground through the short.</p>
+    <p><code>4 = V<sub>N</sub>/4 + 3</code> &rArr; <code>V<sub>N</sub>/4 = 1</code> &rArr; <code>V<sub>N</sub> = 4 V</code></p>
+
+    <p>Short-circuit current through A-B = current through R<sub>3</sub> (shorted) + current from 3A source:</p>
+    <p>I<sub>sc</sub> = 3 A (from the current source) + 0 (R<sub>3</sub> shorted, but V<sub>A</sub> = 0, so no current through R<sub>3</sub> path except through short)</p>
+    <p>Actually, with A-B shorted, current through the short = 3 A (from current source to A) + V<sub>A</sub>/R<sub>3</sub>. Since V<sub>A</sub> = 0 (short), R<sub>3</sub> contributes 0.</p>
+    <p><code>I<sub>N</sub> = <strong>3 A</strong></code></p>
+
+    <p><strong>Step 2 &mdash; Find V<sub>OC</sub> (open-circuit voltage):</strong></p>
+    <p>With A-B open, no current through R<sub>3</sub> from external load. The 3A source forces 3 A through R<sub>3</sub>:</p>
+    <p><code>V<sub>A</sub> = 3 &times; 4 = 12 V</code> (with proper current flow direction)</p>
+
+    <p>KCL at junction node: Let V<sub>J</sub> = junction voltage.</p>
+    <p><code>(24 &minus; V<sub>J</sub>)/6 + (&minus;V<sub>J</sub>)/12 = 3</code> (3A flows out to terminal A)</p>
+    <p><code>(24 &minus; V<sub>J</sub>)/6 &minus; V<sub>J</sub>/12 = 3</code></p>
+    <p>Multiply by 12: <code>2(24 &minus; V<sub>J</sub>) &minus; V<sub>J</sub> = 36</code></p>
+    <p><code>48 &minus; 2V<sub>J</sub> &minus; V<sub>J</sub> = 36 &rArr; 3V<sub>J</sub> = 12 &rArr; V<sub>J</sub> = 4 V</code></p>
+
+    <p>Voltage at A: V<sub>A</sub> = V<sub>J</sub> &minus; drop... The 3A flows from junction to A through a wire (direct connection), so V<sub>A</sub> = V<sub>J</sub> = 4 V. Then current through R<sub>3</sub> = V<sub>A</sub>/R<sub>3</sub> = 4/4 = 1 A.</p>
+    <p>KCL at A: 3 A in = 1 A through R<sub>3</sub> + I<sub>load</sub>. With open circuit, I<sub>load</sub> = 0, so we need to recheck: the 3A must equal current leaving through R<sub>3</sub> = 1A. This means only 1A can flow, contradicting the 3A source.</p>
+
+    <p>Re-analysis with proper KCL at node A (open circuit):</p>
+    <p>At node A: 3 A (from current source) = I<sub>R3</sub> = V<sub>A</sub>/4</p>
+    <p>So <code>V<sub>A</sub> = 3 &times; 4 = 12 V</code></p>
+    <p>At junction node (= node A since directly connected): KCL:</p>
+    <p><code>(24 &minus; 12)/6 + (0 &minus; 12)/12 + 3 = current sum</code></p>
+    <p><code>12/6 &minus; 12/12 + 3 = 2 &minus; 1 + 3 = 4</code> ... checking signs with all currents into node = 0:</p>
+    <p><code>(24 &minus; 12)/6 &minus; 12/12 + 3 &minus; 12/4 = 2 &minus; 1 + 3 &minus; 3 = 1 &ne; 0</code></p>
+
+    <p>Let me set up properly. Node A = junction (all connected). KCL (currents leaving = 0):</p>
+    <p><code>(V<sub>A</sub> &minus; 24)/6 + V<sub>A</sub>/12 &minus; 3 + V<sub>A</sub>/4 = 0</code></p>
+    <p>Multiply by 12: <code>2(V<sub>A</sub> &minus; 24) + V<sub>A</sub> &minus; 36 + 3V<sub>A</sub> = 0</code></p>
+    <p><code>2V<sub>A</sub> &minus; 48 + V<sub>A</sub> &minus; 36 + 3V<sub>A</sub> = 0</code></p>
+    <p><code>6V<sub>A</sub> = 84 &rArr; V<sub>A</sub> = 14 V</code></p>
+    <p><code>V<sub>OC</sub> = V<sub>A</sub> = <strong>14 V</strong></code></p>
+
+    <p><strong>Step 3 &mdash; Norton/Th&eacute;venin parameters:</strong></p>
+    <p>For I<sub>N</sub>: short A-B (V<sub>A</sub> = 0):</p>
+    <p><code>(0 &minus; 24)/6 + 0/12 &minus; 3 + 0/4 + I<sub>sc</sub> = 0</code></p>
+    <p><code>&minus;4 &minus; 3 + I<sub>sc</sub> = 0 &rArr; I<sub>sc</sub> = 7 A</code></p>
+
+    <p><code>R<sub>N</sub> = V<sub>OC</sub>/I<sub>sc</sub> = 14/7 = <strong>2 &Omega;</strong></code></p>
+
+    <p><strong>Norton Equivalent:</strong></p>
+    <table>
+      <tr><th>Parameter</th><th>Value</th></tr>
+      <tr><td>I<sub>N</sub></td><td>7 A</td></tr>
+      <tr><td>R<sub>N</sub></td><td>2 &Omega;</td></tr>
+      <tr><td>V<sub>Th</sub> (= I<sub>N</sub> &times; R<sub>N</sub>)</td><td>14 V</td></tr>
+    </table>
+
+    <div class="note">
+      <strong>Verification:</strong> Deactivate all independent sources (24V &rarr; short, 3A &rarr; open). R<sub>N</sub> = R<sub>1</sub> || R<sub>2</sub> || R<sub>3</sub> = 6 || 12 || 4 = (1/6 + 1/12 + 1/4)<sup>&minus;1</sup> = (2/12 + 1/12 + 3/12)<sup>&minus;1</sup> = (6/12)<sup>&minus;1</sup> = 2 &Omega; &#10003;
+    </div>
+  </div>
+
+  <!-- ==================== Q2 ==================== -->
+  <div class="question-box">
+    <h3>Q2. Differential Amplifier CMRR <span class="marks-tag">15 Marks</span></h3>
+    <p>A BJT differential amplifier has R<sub>C</sub>&nbsp;=&nbsp;10&nbsp;k&Omega;, R<sub>E</sub> (tail)&nbsp;=&nbsp;50&nbsp;k&Omega;, and transistor parameters &beta;&nbsp;=&nbsp;200, r<sub>e</sub>&nbsp;=&nbsp;25&nbsp;&Omega;. Calculate: (a) differential gain A<sub>d</sub>, (b) common-mode gain A<sub>cm</sub>, (c) CMRR in dB. (d) If the tail resistor is replaced by a current mirror with output impedance 5&nbsp;M&Omega;, find the new CMRR.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Differential Mode Gain:</strong></p>
+    <p><code>A<sub>d</sub> = &minus;g<sub>m</sub> &times; R<sub>C</sub> = &minus;R<sub>C</sub>/(2r<sub>e</sub>)</code> (for single-ended output)</p>
+    <p><code>A<sub>d</sub> = &minus;10000/(2 &times; 25) = &minus;200</code></p>
+    <p><code>|A<sub>d</sub>| = <strong>200</strong></code></p>
+
+    <p><strong>(b) Common-Mode Gain:</strong></p>
+    <p><code>A<sub>cm</sub> = &minus;R<sub>C</sub>/(2R<sub>E</sub> + r<sub>e</sub>/&beta; + r<sub>e</sub>)</code></p>
+    <p>Simplified (since 2R<sub>E</sub> &gt;&gt; r<sub>e</sub> terms):</p>
+    <p><code>A<sub>cm</sub> &approx; &minus;R<sub>C</sub>/(2R<sub>E</sub>) = &minus;10000/(2 &times; 50000) = &minus;0.1</code></p>
+    <p><code>|A<sub>cm</sub>| = <strong>0.1</strong></code></p>
+
+    <p><strong>(c) CMRR:</strong></p>
+    <p><code>CMRR = |A<sub>d</sub>/A<sub>cm</sub>| = 200/0.1 = 2000</code></p>
+    <p><code>CMRR(dB) = 20 log(2000) = <strong>66.02 dB</strong></code></p>
+
+    <p><strong>(d) With Current Mirror (R<sub>E</sub> = 5 M&Omega;):</strong></p>
+    <p><code>A<sub>cm,new</sub> = &minus;R<sub>C</sub>/(2R<sub>E,new</sub>) = &minus;10000/(2 &times; 5 &times; 10<sup>6</sup>) = &minus;0.001</code></p>
+    <p><code>CMRR<sub>new</sub> = 200/0.001 = 200,000</code></p>
+    <p><code>CMRR<sub>new</sub>(dB) = 20 log(200000) = <strong>106.02 dB</strong></code></p>
+
+    <p>Improvement: 106.02 &minus; 66.02 = <strong>40 dB</strong> improvement by using a current mirror.</p>
+
+    <div class="important">
+      <strong>Design insight:</strong> The CMRR is directly proportional to the tail impedance. Replacing the tail resistor with an active current source (current mirror) increases R<sub>E</sub> from 50 k&Omega; to 5 M&Omega; (100&times;), improving CMRR by 40 dB. This is why all practical op-amps use active tail current sources.
+    </div>
+  </div>
+
+  <!-- ==================== Q3 ==================== -->
+  <div class="question-box">
+    <h3>Q3. Spread Spectrum Processing Gain <span class="marks-tag">15 Marks</span></h3>
+    <p>A direct-sequence spread spectrum (DSSS) system has data rate R<sub>b</sub>&nbsp;=&nbsp;10&nbsp;kbps and chip rate R<sub>c</sub>&nbsp;=&nbsp;1.23&nbsp;Mcps (IS-95 CDMA parameters). (a) Calculate the processing gain. (b) If the received signal power is &minus;110&nbsp;dBm and the jammer power is &minus;80&nbsp;dBm, determine the effective SNR after despreading. (c) What is the jamming margin? (d) How many users can be supported with E<sub>b</sub>/N<sub>0</sub> = 7 dB?</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Processing Gain:</strong></p>
+    <p><code>G<sub>p</sub> = R<sub>c</sub>/R<sub>b</sub> = 1.23 &times; 10<sup>6</sup> / (10 &times; 10<sup>3</sup>) = 123</code></p>
+    <p><code>G<sub>p</sub>(dB) = 10 log(123) = <strong>20.9 dB</strong></code></p>
+
+    <p><strong>(b) Effective SNR After Despreading:</strong></p>
+    <p>Signal-to-jammer ratio before despreading:</p>
+    <p><code>SJR<sub>in</sub> = &minus;110 &minus; (&minus;80) = &minus;30 dB</code></p>
+    <p>After despreading, the processing gain is added:</p>
+    <p><code>SJR<sub>out</sub> = SJR<sub>in</sub> + G<sub>p</sub> = &minus;30 + 20.9 = <strong>&minus;9.1 dB</strong></code></p>
+    <p>The signal is still below the jammer even after despreading. More processing gain is needed, or the jammer power must be lower.</p>
+
+    <p>If the jammer is at &minus;100 dBm instead:</p>
+    <p><code>SJR<sub>in</sub> = &minus;110 &minus; (&minus;100) = &minus;10 dB</code></p>
+    <p><code>SJR<sub>out</sub> = &minus;10 + 20.9 = +10.9 dB</code> (adequate for demodulation)</p>
+
+    <p><strong>(c) Jamming Margin:</strong></p>
+    <p><code>M<sub>J</sub> = G<sub>p</sub> &minus; (E<sub>b</sub>/N<sub>0</sub>)<sub>req</sub> &minus; L<sub>sys</sub></code></p>
+    <p>With (E<sub>b</sub>/N<sub>0</sub>)<sub>req</sub> = 7 dB and system losses L<sub>sys</sub> = 2 dB:</p>
+    <p><code>M<sub>J</sub> = 20.9 &minus; 7 &minus; 2 = <strong>11.9 dB</strong></code></p>
+    <p>The system can tolerate a jammer up to 11.9 dB stronger than the desired signal.</p>
+
+    <p><strong>(d) Number of Users (CDMA capacity):</strong></p>
+    <p>Using the simplified capacity formula:</p>
+    <p><code>N = 1 + G<sub>p</sub>/(E<sub>b</sub>/N<sub>0</sub>)</code></p>
+    <p>E<sub>b</sub>/N<sub>0</sub> = 7 dB = 5.012 (linear)</p>
+    <p><code>N = 1 + 123/5.012 = 1 + 24.54 &approx; <strong>25 users</strong></code></p>
+    <p>With voice activity factor (VAF = 0.4) and 3-sector cells:</p>
+    <p><code>N<sub>effective</sub> = N &times; 3/VAF = 25 &times; 3/0.4 &approx; <strong>62 users per cell</strong></code></p>
+    <p>(This is a simplified estimate; actual IS-95 supports about 60&ndash;64 users per sector.)</p>
+
+    <div class="note">
+      <strong>CDMA advantage:</strong> Unlike FDMA/TDMA where capacity is hard-limited by channels/slots, CDMA capacity degrades gracefully with additional users (soft capacity). Each additional user raises the noise floor for all other users.
+    </div>
+  </div>
+
+  <!-- ==================== Q4 ==================== -->
+  <div class="question-box">
+    <h3>Q4. Maxwell's Curl Equations in a Lossy Medium <span class="marks-tag">15 Marks</span></h3>
+    <p>Starting from Maxwell's curl equations, derive the wave equation for a uniform plane wave in a lossy dielectric medium with conductivity &sigma;, permittivity &epsilon;, and permeability &mu;. Define the propagation constant &gamma; = &alpha; + j&beta; and derive expressions for the attenuation constant &alpha; and phase constant &beta;. A medium has &sigma;&nbsp;=&nbsp;0.01&nbsp;S/m, &epsilon;<sub>r</sub>&nbsp;=&nbsp;4, &mu;<sub>r</sub>&nbsp;=&nbsp;1, f&nbsp;=&nbsp;1&nbsp;GHz. Find &alpha; and &beta;.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Maxwell's Curl Equations (time-harmonic form):</strong></p>
+    <p><code>&nabla; &times; <strong>E</strong> = &minus;j&omega;&mu;<strong>H</strong></code> &nbsp;&nbsp;&mdash; (1)</p>
+    <p><code>&nabla; &times; <strong>H</strong> = (&sigma; + j&omega;&epsilon;)<strong>E</strong></code> &nbsp;&nbsp;&mdash; (2)</p>
+
+    <p><strong>Derivation of Wave Equation:</strong></p>
+    <p>Take curl of (1): <code>&nabla; &times; (&nabla; &times; <strong>E</strong>) = &minus;j&omega;&mu;(&nabla; &times; <strong>H</strong>)</code></p>
+    <p>Substitute (2): <code>&nabla;(&nabla; &middot; <strong>E</strong>) &minus; &nabla;<sup>2</sup><strong>E</strong> = &minus;j&omega;&mu;(&sigma; + j&omega;&epsilon;)<strong>E</strong></code></p>
+    <p>In a source-free region, &nabla; &middot; <strong>E</strong> = 0:</p>
+    <p><code>&nabla;<sup>2</sup><strong>E</strong> = j&omega;&mu;(&sigma; + j&omega;&epsilon;)<strong>E</strong> = &gamma;<sup>2</sup><strong>E</strong></code></p>
+
+    <p><strong>Propagation Constant:</strong></p>
+    <p><code>&gamma;<sup>2</sup> = j&omega;&mu;(&sigma; + j&omega;&epsilon;) = j&omega;&mu;&sigma; &minus; &omega;<sup>2</sup>&mu;&epsilon;</code></p>
+    <p><code>&gamma; = &alpha; + j&beta; = j&omega;&radic;(&mu;&epsilon;) &times; &radic;[1 &minus; j&sigma;/(&omega;&epsilon;)]</code></p>
+
+    <p><strong>General expressions:</strong></p>
+    <p><code>&alpha; = &omega;&radic;(&mu;&epsilon;/2) &times; &radic;[&radic;(1 + (&sigma;/&omega;&epsilon;)<sup>2</sup>) &minus; 1]</code></p>
+    <p><code>&beta; = &omega;&radic;(&mu;&epsilon;/2) &times; &radic;[&radic;(1 + (&sigma;/&omega;&epsilon;)<sup>2</sup>) + 1]</code></p>
+
+    <p><strong>Numerical Calculation:</strong></p>
+    <p><code>&omega; = 2&pi; &times; 10<sup>9</sup> = 6.283 &times; 10<sup>9</sup> rad/s</code></p>
+    <p><code>&epsilon; = &epsilon;<sub>r</sub>&epsilon;<sub>0</sub> = 4 &times; 8.854 &times; 10<sup>&minus;12</sup> = 35.42 &times; 10<sup>&minus;12</sup> F/m</code></p>
+    <p><code>&mu; = &mu;<sub>0</sub> = 4&pi; &times; 10<sup>&minus;7</sup> H/m</code></p>
+
+    <p>Loss tangent: <code>tan &delta; = &sigma;/(&omega;&epsilon;) = 0.01/(6.283 &times; 10<sup>9</sup> &times; 35.42 &times; 10<sup>&minus;12</sup>)</code></p>
+    <p><code>= 0.01/0.2225 = 0.04494</code></p>
+
+    <p>Since tan &delta; &lt;&lt; 1 (low-loss dielectric), use approximations:</p>
+    <p><code>&alpha; &approx; (&sigma;/2)&radic;(&mu;/&epsilon;) = (0.01/2) &times; &radic;(4&pi; &times; 10<sup>&minus;7</sup> / 35.42 &times; 10<sup>&minus;12</sup>)</code></p>
+    <p><code>= 0.005 &times; &radic;(1.1117 &times; 10<sup>4</sup>) = 0.005 &times; 105.44</code></p>
+    <p><code>&alpha; &approx; <strong>0.527 Np/m</strong></code></p>
+
+    <p><code>&beta; &approx; &omega;&radic;(&mu;&epsilon;) = 6.283 &times; 10<sup>9</sup> &times; &radic;(4&pi; &times; 10<sup>&minus;7</sup> &times; 35.42 &times; 10<sup>&minus;12</sup>)</code></p>
+    <p><code>= 6.283 &times; 10<sup>9</sup> &times; &radic;(4.446 &times; 10<sup>&minus;17</sup>) = 6.283 &times; 10<sup>9</sup> &times; 6.668 &times; 10<sup>&minus;9</sup></code></p>
+    <p><code>&beta; &approx; <strong>41.9 rad/m</strong></code></p>
+
+    <p>Phase velocity: <code>v<sub>p</sub> = &omega;/&beta; = 6.283 &times; 10<sup>9</sup>/41.9 = 1.5 &times; 10<sup>8</sup> m/s = c/2</code></p>
+    <p>This makes sense: <code>v<sub>p</sub> = c/&radic;&epsilon;<sub>r</sub> = c/2</code> for &epsilon;<sub>r</sub> = 4.</p>
+
+    <div class="note">
+      <strong>Classification:</strong> &sigma;/(&omega;&epsilon;) = 0.045 &lt;&lt; 1, confirming this is a <em>low-loss dielectric</em>. For a good conductor (&sigma;/&omega;&epsilon; &gt;&gt; 1), both &alpha; and &beta; would equal &radic;(&omega;&mu;&sigma;/2).
+    </div>
+  </div>
+
+  <!-- ==================== Q5 ==================== -->
+  <div class="question-box">
+    <h3>Q5. Sampling Theorem and Aliasing <span class="marks-tag">15 Marks</span></h3>
+    <p>A signal <code>x(t) = 3 cos(2&pi; &times; 200t) + 5 cos(2&pi; &times; 600t) + 2 cos(2&pi; &times; 1200t)</code> is sampled at f<sub>s</sub> = 1000 Hz. (a) Which frequency components will be aliased? (b) Determine the aliased frequencies. (c) Write the expression for the reconstructed signal. (d) What is the minimum sampling rate to avoid aliasing?</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Signal components:</strong> f<sub>1</sub> = 200 Hz, f<sub>2</sub> = 600 Hz, f<sub>3</sub> = 1200 Hz</p>
+    <p>Nyquist rate: <code>f<sub>N</sub> = 2 &times; f<sub>max</sub> = 2 &times; 1200 = 2400 Hz</code></p>
+    <p>Sampling rate: f<sub>s</sub> = 1000 Hz &lt; f<sub>N</sub> &rArr; aliasing will occur.</p>
+
+    <p><strong>(a) Aliasing Check:</strong></p>
+    <p>A component at frequency f is not aliased if f &lt; f<sub>s</sub>/2 = 500 Hz.</p>
+    <ul>
+      <li>f<sub>1</sub> = 200 Hz &lt; 500 Hz: <strong>Not aliased</strong></li>
+      <li>f<sub>2</sub> = 600 Hz &gt; 500 Hz: <strong>Aliased</strong></li>
+      <li>f<sub>3</sub> = 1200 Hz &gt; 500 Hz: <strong>Aliased</strong></li>
+    </ul>
+
+    <p><strong>(b) Aliased Frequencies:</strong></p>
+    <p>The apparent frequency after sampling: <code>f<sub>alias</sub> = |f &minus; n &times; f<sub>s</sub>|</code> (choose n to give result in [0, f<sub>s</sub>/2]).</p>
+    <p>For f<sub>2</sub> = 600 Hz: <code>f<sub>alias</sub> = |600 &minus; 1 &times; 1000| = 400 Hz</code></p>
+    <p>For f<sub>3</sub> = 1200 Hz: <code>f<sub>alias</sub> = |1200 &minus; 1 &times; 1000| = 200 Hz</code></p>
+
+    <p><strong>(c) Reconstructed Signal:</strong></p>
+    <p>The reconstructed signal after ideal interpolation (assuming no anti-aliasing filter):</p>
+    <p><code>x<sub>r</sub>(t) = (3 + 2) cos(2&pi; &times; 200t) + 5 cos(2&pi; &times; 400t)</code></p>
+    <p><code>x<sub>r</sub>(t) = 5 cos(2&pi; &times; 200t) + 5 cos(2&pi; &times; 400t)</code></p>
+    <p>The 1200 Hz component aliases to 200 Hz and adds to the original 200 Hz component. The 600 Hz component aliases to 400 Hz.</p>
+
+    <div class="important">
+      <strong>Note:</strong> The phase relationship during aliasing depends on the exact phase of the components. Here we assumed zero-phase cosines, so the 200 Hz alias adds constructively. In general, the amplitudes may add or subtract depending on relative phases.
+    </div>
+
+    <p><strong>(d) Minimum Sampling Rate:</strong></p>
+    <p><code>f<sub>s,min</sub> = 2 &times; f<sub>max</sub> = 2 &times; 1200 = <strong>2400 Hz</strong></code></p>
+    <p>In practice, f<sub>s</sub> &gt; 2400 Hz with an anti-aliasing filter having cutoff at 1200 Hz is used.</p>
+  </div>
+
+  <!-- ==================== Q6 ==================== -->
+  <div class="question-box">
+    <h3>Q6. JK Flip-Flop Counter Design <span class="marks-tag">15 Marks</span></h3>
+    <p>Design a synchronous modulo-6 counter (counting sequence: 0 &rarr; 1 &rarr; 2 &rarr; 3 &rarr; 4 &rarr; 5 &rarr; 0) using JK flip-flops. Show the state table, excitation table, K-map simplifications, and final circuit equations.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Step 1 &mdash; State Assignment:</strong></p>
+    <p>3 flip-flops needed (Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub>): States 0 through 5 used, states 6 and 7 are don't-cares.</p>
+
+    <p><strong>Step 2 &mdash; State/Excitation Table:</strong></p>
+    <table>
+      <tr><th>Present (Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub>)</th><th>Next (Q<sub>2</sub><sup>+</sup>Q<sub>1</sub><sup>+</sup>Q<sub>0</sub><sup>+</sup>)</th><th>J<sub>2</sub></th><th>K<sub>2</sub></th><th>J<sub>1</sub></th><th>K<sub>1</sub></th><th>J<sub>0</sub></th><th>K<sub>0</sub></th></tr>
+      <tr><td>000 (0)</td><td>001 (1)</td><td>0</td><td>X</td><td>0</td><td>X</td><td>1</td><td>X</td></tr>
+      <tr><td>001 (1)</td><td>010 (2)</td><td>0</td><td>X</td><td>1</td><td>X</td><td>X</td><td>1</td></tr>
+      <tr><td>010 (2)</td><td>011 (3)</td><td>0</td><td>X</td><td>X</td><td>0</td><td>1</td><td>X</td></tr>
+      <tr><td>011 (3)</td><td>100 (4)</td><td>1</td><td>X</td><td>X</td><td>1</td><td>X</td><td>1</td></tr>
+      <tr><td>100 (4)</td><td>101 (5)</td><td>X</td><td>0</td><td>0</td><td>X</td><td>1</td><td>X</td></tr>
+      <tr><td>101 (5)</td><td>000 (0)</td><td>X</td><td>1</td><td>0</td><td>X</td><td>X</td><td>1</td></tr>
+      <tr><td>110 (6)</td><td>XXX</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+      <tr><td>111 (7)</td><td>XXX</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+    </table>
+
+    <p><strong>Step 3 &mdash; K-map Simplification:</strong></p>
+
+    <p><em>J<sub>2</sub>:</em> Minterms: 3. Don't cares: 4,5,6,7.</p>
+    <p><code>J<sub>2</sub> = Q<sub>1</sub>Q<sub>0</sub></code></p>
+
+    <p><em>K<sub>2</sub>:</em> Minterms: 5. Don't cares: 0,1,2,3,6,7.</p>
+    <p><code>K<sub>2</sub> = Q<sub>0</sub></code> (or simply 1, using don't cares)</p>
+
+    <p><em>J<sub>1</sub>:</em> Minterms: 1. Don't cares: 2,3,6,7.</p>
+    <p><code>J<sub>1</sub> = Q<sub>2</sub>'Q<sub>0</sub></code> ... Using don't cares optimally: <code>J<sub>1</sub> = Q<sub>0</sub>Q<sub>2</sub>'</code></p>
+
+    <p><em>K<sub>1</sub>:</em> Minterms: 3. Don't cares: 0,1,4,5,6,7.</p>
+    <p><code>K<sub>1</sub> = Q<sub>0</sub></code></p>
+
+    <p><em>J<sub>0</sub>:</em> Minterms: 0,2,4. Don't cares: 3,5,6,7.</p>
+    <p><code>J<sub>0</sub> = 1</code></p>
+
+    <p><em>K<sub>0</sub>:</em> Minterms: 1,3,5. Don't cares: 0,2,4,6,7.</p>
+    <p><code>K<sub>0</sub> = 1</code></p>
+
+    <p><strong>Step 4 &mdash; Final Equations:</strong></p>
+    <table>
+      <tr><th>Flip-Flop</th><th>J Input</th><th>K Input</th></tr>
+      <tr><td>Q<sub>2</sub></td><td>Q<sub>1</sub>Q<sub>0</sub></td><td>Q<sub>0</sub></td></tr>
+      <tr><td>Q<sub>1</sub></td><td>Q<sub>2</sub>'Q<sub>0</sub></td><td>Q<sub>0</sub></td></tr>
+      <tr><td>Q<sub>0</sub></td><td>1</td><td>1</td></tr>
+    </table>
+
+    <p>Q<sub>0</sub> with J=K=1 acts as a toggle flip-flop (T flip-flop), toggling every clock edge.</p>
+
+    <div class="note">
+      <strong>Self-correcting check:</strong> If the counter enters state 6 (110) or 7 (111), using the derived equations: State 6 &rarr; J<sub>2</sub>=0, K<sub>2</sub>=0 (hold), J<sub>1</sub>=0, K<sub>1</sub>=0 (hold), J<sub>0</sub>=1, K<sub>0</sub>=1 (toggle) &rarr; next state = 111. State 7 &rarr; next = 100 (state 4). So the counter self-corrects within 2 clock cycles.
+    </div>
+  </div>
+
+  <!-- ==================== Q7 ==================== -->
+  <div class="question-box">
+    <h3>Q7. Lead Compensator Design <span class="marks-tag">15 Marks</span></h3>
+    <p>A unity feedback system has the plant transfer function <code>G(s) = 10/[s(s + 1)]</code>. Design a lead compensator to achieve a phase margin of 45&deg; with a gain crossover frequency of 5&nbsp;rad/s.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Step 1 &mdash; Uncompensated system analysis at &omega; = 5 rad/s:</strong></p>
+    <p><code>|G(j5)| = 10/[5 &times; &radic;(1 + 25)] = 10/(5 &times; 5.099) = 10/25.495 = 0.3922</code></p>
+    <p><code>|G(j5)|<sub>dB</sub> = 20 log(0.3922) = &minus;8.13 dB</code></p>
+    <p>Phase: <code>&angle;G(j5) = &minus;90&deg; &minus; tan<sup>&minus;1</sup>(5) = &minus;90&deg; &minus; 78.69&deg; = &minus;168.69&deg;</code></p>
+    <p>Current PM = 180&deg; &minus; 168.69&deg; = 11.31&deg; (insufficient; need 45&deg;)</p>
+
+    <p><strong>Step 2 &mdash; Required phase lead:</strong></p>
+    <p><code>&phi;<sub>max</sub> = 45&deg; &minus; 11.31&deg; + 5&deg; (safety margin) = 38.69&deg;</code></p>
+    <p>Round up: &phi;<sub>max</sub> &approx; 40&deg;</p>
+
+    <p><strong>Step 3 &mdash; Compensator parameter &alpha;:</strong></p>
+    <p><code>sin(&phi;<sub>max</sub>) = (1 &minus; &alpha;)/(1 + &alpha;)</code></p>
+    <p><code>sin(40&deg;) = 0.6428 = (1 &minus; &alpha;)/(1 + &alpha;)</code></p>
+    <p><code>0.6428 + 0.6428&alpha; = 1 &minus; &alpha;</code></p>
+    <p><code>&alpha;(1 + 0.6428) = 1 &minus; 0.6428 = 0.3572</code></p>
+    <p><code>&alpha; = 0.3572/1.6428 = <strong>0.2174</strong></code></p>
+
+    <p><strong>Step 4 &mdash; Gain adjustment at &omega; = 5:</strong></p>
+    <p>The compensator adds gain of <code>1/&radic;&alpha; = 1/&radic;0.2174 = 2.145 = 6.63 dB</code> at &omega;<sub>m</sub>.</p>
+    <p>We need the compensated gain crossover at &omega; = 5. Currently |G(j5)| = &minus;8.13 dB. The lead compensator adds 6.63 dB at &omega;<sub>m</sub>.</p>
+    <p>Additional gain needed: 8.13 &minus; 6.63 = 1.5 dB &rArr; K<sub>c</sub> = 10<sup>1.5/20</sup> = 1.189</p>
+
+    <p><strong>Step 5 &mdash; Compensator zeros and poles:</strong></p>
+    <p>Maximum phase at: <code>&omega;<sub>m</sub> = 1/(T&radic;&alpha;) = 5 rad/s</code></p>
+    <p>Zero: <code>1/T = &omega;<sub>m</sub>&radic;&alpha; = 5 &times; &radic;0.2174 = 5 &times; 0.4663 = 2.33 rad/s</code></p>
+    <p>Pole: <code>1/(&alpha;T) = &omega;<sub>m</sub>/&radic;&alpha; = 5/0.4663 = 10.72 rad/s</code></p>
+
+    <p><strong>Lead Compensator Transfer Function:</strong></p>
+    <p><code>G<sub>c</sub>(s) = K<sub>c</sub> &times; (s + 2.33)/(s + 10.72) &times; (10.72/2.33)</code></p>
+    <p><code>G<sub>c</sub>(s) = 1.189 &times; (1 + s/2.33)/(1 + s/10.72) &times; 1</code></p>
+    <p>In standard form: <code>G<sub>c</sub>(s) = 1.189 &times; (1 + 0.429s)/(1 + 0.0933s)</code></p>
+
+    <p><strong>Verification:</strong></p>
+    <p>At &omega; = 5: Compensator phase = tan<sup>&minus;1</sup>(0.429 &times; 5) &minus; tan<sup>&minus;1</sup>(0.0933 &times; 5) = tan<sup>&minus;1</sup>(2.145) &minus; tan<sup>&minus;1</sup>(0.4665) = 65.0&deg; &minus; 25.0&deg; = 40&deg;</p>
+    <p>New PM &approx; 11.31&deg; + 40&deg; = 51.31&deg; &gt; 45&deg; &#10003;</p>
+  </div>
+
+  <!-- ==================== Q8 ==================== -->
+  <div class="question-box">
+    <h3>Q8. SCR Commutation Circuits <span class="marks-tag">15 Marks</span></h3>
+    <p>In a voltage-commutated chopper circuit, V<sub>dc</sub>&nbsp;=&nbsp;200&nbsp;V, load current I<sub>L</sub>&nbsp;=&nbsp;50&nbsp;A (assumed constant during commutation), and the required turn-off time of the SCR is t<sub>q</sub>&nbsp;=&nbsp;20&nbsp;&mu;s. Design the commutation circuit (find values of L and C) with a safety factor of 1.5 on turn-off time.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Design Requirements:</strong></p>
+    <p>Available turn-off time: <code>t<sub>c</sub> = 1.5 &times; t<sub>q</sub> = 1.5 &times; 20 = 30 &mu;s</code></p>
+
+    <p><strong>Voltage Commutation (Parallel Capacitor Type):</strong></p>
+    <p>The capacitor C is pre-charged to V<sub>dc</sub>. When the auxiliary SCR fires, the capacitor voltage is applied in reverse across the main SCR.</p>
+
+    <p><strong>Turn-off time relation:</strong></p>
+    <p>The reverse voltage is maintained while C charges from &minus;V<sub>dc</sub> to 0 through the load current:</p>
+    <p><code>t<sub>c</sub> = C &times; V<sub>dc</sub> / I<sub>L</sub></code></p>
+    <p><code>C = t<sub>c</sub> &times; I<sub>L</sub> / V<sub>dc</sub> = 30 &times; 10<sup>&minus;6</sup> &times; 50 / 200</code></p>
+    <p><code>C = 1500 &times; 10<sup>&minus;6</sup> / 200 = <strong>7.5 &mu;F</strong></code></p>
+
+    <p><strong>Inductor Design:</strong></p>
+    <p>The LC circuit must resonate to recharge the capacitor. The resonant period should be short enough for the circuit to reset before the next commutation:</p>
+    <p>Peak capacitor charging current should not exceed a practical limit. For the resonant circuit:</p>
+    <p><code>I<sub>peak</sub> = V<sub>dc</sub>/&radic;(L/C) = V<sub>dc</sub> &times; &radic;(C/L)</code></p>
+    <p>Choose I<sub>peak</sub> = 1.5 &times; I<sub>L</sub> = 75 A (to ensure reliable commutation):</p>
+    <p><code>&radic;(L/C) = V<sub>dc</sub>/I<sub>peak</sub> = 200/75 = 2.667 &Omega;</code></p>
+    <p><code>L/C = 7.111</code></p>
+    <p><code>L = 7.111 &times; C = 7.111 &times; 7.5 &times; 10<sup>&minus;6</sup> = <strong>53.3 &mu;H</strong></code></p>
+
+    <p><strong>Verification:</strong></p>
+    <p>Resonant frequency: <code>f<sub>r</sub> = 1/(2&pi;&radic;(LC)) = 1/(2&pi;&radic;(53.3 &times; 10<sup>&minus;6</sup> &times; 7.5 &times; 10<sup>&minus;6</sup>))</code></p>
+    <p><code>= 1/(2&pi; &times; 19.99 &times; 10<sup>&minus;6</sup>) = 1/(125.6 &times; 10<sup>&minus;6</sup>) = <strong>7.96 kHz</strong></code></p>
+    <p>Half resonant period: T<sub>r</sub>/2 = 1/(2 &times; 7960) = 62.8 &mu;s (time for capacitor to recharge)</p>
+
+    <p><strong>Energy stored in capacitor:</strong></p>
+    <p><code>E = &frac12;CV<sup>2</sup> = 0.5 &times; 7.5 &times; 10<sup>&minus;6</sup> &times; 200<sup>2</sup> = <strong>0.15 J</strong></code></p>
+
+    <div class="important">
+      <strong>Design summary:</strong> C = 7.5 &mu;F, L = 53.3 &mu;H. The safety factor of 1.5 ensures reliable commutation even with component tolerances and temperature variations.
+    </div>
+  </div>
+
+  <!-- ==================== Q9 ==================== -->
+  <div class="question-box">
+    <h3>Q9. Huffman Coding Efficiency <span class="marks-tag">10 Marks</span></h3>
+    <p>A discrete memoryless source has the alphabet {A, B, C, D, E} with probabilities {0.35, 0.25, 0.20, 0.12, 0.08}. (a) Construct the Huffman code. (b) Calculate the average code length. (c) Find the entropy and coding efficiency.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Huffman Code Construction:</strong></p>
+    <p>Step-by-step combination of lowest probabilities:</p>
+    <ol>
+      <li>Combine E(0.08) + D(0.12) = ED(0.20)</li>
+      <li>Combine C(0.20) + ED(0.20) = CED(0.40)</li>
+      <li>Combine B(0.25) + A(0.35) = BA(0.60)</li>
+      <li>Combine CED(0.40) + BA(0.60) = Root(1.00)</li>
+    </ol>
+
+    <p>Assigning codes (0 = left/lower, 1 = right/higher):</p>
+    <table>
+      <tr><th>Symbol</th><th>Probability</th><th>Huffman Code</th><th>Length</th></tr>
+      <tr><td>A</td><td>0.35</td><td>11</td><td>2</td></tr>
+      <tr><td>B</td><td>0.25</td><td>10</td><td>2</td></tr>
+      <tr><td>C</td><td>0.20</td><td>01</td><td>2</td></tr>
+      <tr><td>D</td><td>0.12</td><td>001</td><td>3</td></tr>
+      <tr><td>E</td><td>0.08</td><td>000</td><td>3</td></tr>
+    </table>
+
+    <p><strong>(b) Average Code Length:</strong></p>
+    <p><code>L<sub>avg</sub> = &Sigma; p<sub>i</sub> &times; l<sub>i</sub></code></p>
+    <p><code>= 0.35(2) + 0.25(2) + 0.20(2) + 0.12(3) + 0.08(3)</code></p>
+    <p><code>= 0.70 + 0.50 + 0.40 + 0.36 + 0.24 = <strong>2.20 bits/symbol</strong></code></p>
+
+    <p><strong>(c) Entropy:</strong></p>
+    <p><code>H = &minus;&Sigma; p<sub>i</sub> log<sub>2</sub>(p<sub>i</sub>)</code></p>
+    <p><code>= &minus;[0.35 log<sub>2</sub>(0.35) + 0.25 log<sub>2</sub>(0.25) + 0.20 log<sub>2</sub>(0.20) + 0.12 log<sub>2</sub>(0.12) + 0.08 log<sub>2</sub>(0.08)]</code></p>
+    <p><code>= &minus;[0.35(&minus;1.515) + 0.25(&minus;2) + 0.20(&minus;2.322) + 0.12(&minus;3.059) + 0.08(&minus;3.644)]</code></p>
+    <p><code>= &minus;[&minus;0.5302 &minus; 0.5 &minus; 0.4644 &minus; 0.3671 &minus; 0.2915]</code></p>
+    <p><code>H = <strong>2.1532 bits/symbol</strong></code></p>
+
+    <p><strong>Coding Efficiency:</strong></p>
+    <p><code>&eta; = H/L<sub>avg</sub> = 2.1532/2.20 = <strong>97.87%</strong></code></p>
+
+    <div class="note">
+      <strong>Optimality:</strong> Huffman coding achieves efficiency close to 100%. The redundancy is L<sub>avg</sub> &minus; H = 2.20 &minus; 2.1532 = 0.047 bits/symbol. Huffman coding is optimal among instantaneous (prefix-free) codes.
+    </div>
+  </div>
+
+  <!-- ==================== Q10 ==================== -->
+  <div class="question-box">
+    <h3>Q10. Microstrip Characteristic Impedance <span class="marks-tag">15 Marks</span></h3>
+    <p>A microstrip line is fabricated on a substrate with &epsilon;<sub>r</sub>&nbsp;=&nbsp;4.2, substrate thickness h&nbsp;=&nbsp;1.6&nbsp;mm, and strip width W&nbsp;=&nbsp;3&nbsp;mm. Operating frequency is 2&nbsp;GHz. (a) Calculate the effective dielectric constant. (b) Find the characteristic impedance. (c) Determine the guide wavelength. (d) What strip width gives Z<sub>0</sub>&nbsp;=&nbsp;50&nbsp;&Omega;?</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Given:</strong> &epsilon;<sub>r</sub> = 4.2, h = 1.6 mm, W = 3 mm, f = 2 GHz</p>
+    <p>W/h ratio: <code>W/h = 3/1.6 = 1.875</code></p>
+
+    <p><strong>(a) Effective Dielectric Constant:</strong></p>
+    <p>Since W/h &gt; 1, use the wide strip formula:</p>
+    <p><code>&epsilon;<sub>eff</sub> = (&epsilon;<sub>r</sub> + 1)/2 + (&epsilon;<sub>r</sub> &minus; 1)/2 &times; [1 + 12h/W]<sup>&minus;1/2</sup></code></p>
+    <p><code>= (4.2 + 1)/2 + (4.2 &minus; 1)/2 &times; [1 + 12(1.6)/3]<sup>&minus;1/2</sup></code></p>
+    <p><code>= 2.6 + 1.6 &times; [1 + 6.4]<sup>&minus;1/2</sup></code></p>
+    <p><code>= 2.6 + 1.6 &times; [7.4]<sup>&minus;1/2</sup> = 2.6 + 1.6 &times; 0.3676</code></p>
+    <p><code>&epsilon;<sub>eff</sub> = 2.6 + 0.588 = <strong>3.188</strong></code></p>
+
+    <p><strong>(b) Characteristic Impedance:</strong></p>
+    <p>For W/h &ge; 1:</p>
+    <p><code>Z<sub>0</sub> = (120&pi;) / [&radic;&epsilon;<sub>eff</sub> &times; (W/h + 1.393 + 0.667 ln(W/h + 1.444))]</code></p>
+    <p><code>= 377 / [&radic;3.188 &times; (1.875 + 1.393 + 0.667 &times; ln(3.319))]</code></p>
+    <p><code>= 377 / [1.786 &times; (1.875 + 1.393 + 0.667 &times; 1.201)]</code></p>
+    <p><code>= 377 / [1.786 &times; (1.875 + 1.393 + 0.801)]</code></p>
+    <p><code>= 377 / [1.786 &times; 4.069] = 377 / 7.267</code></p>
+    <p><code>Z<sub>0</sub> = <strong>51.9 &Omega;</strong></code></p>
+
+    <p><strong>(c) Guide Wavelength:</strong></p>
+    <p><code>&lambda;<sub>0</sub> = c/f = 3 &times; 10<sup>8</sup> / (2 &times; 10<sup>9</sup>) = 0.15 m = 150 mm</code></p>
+    <p><code>&lambda;<sub>g</sub> = &lambda;<sub>0</sub>/&radic;&epsilon;<sub>eff</sub> = 150/&radic;3.188 = 150/1.786</code></p>
+    <p><code>&lambda;<sub>g</sub> = <strong>84.0 mm</strong></code></p>
+
+    <p><strong>(d) Width for 50 &Omega;:</strong></p>
+    <p>Since the calculated Z<sub>0</sub> for W = 3 mm is 51.9 &Omega; (very close to 50 &Omega;), the required width is slightly larger than 3 mm.</p>
+    <p>Using the synthesis formula for W/h &ge; 2:</p>
+    <p><code>A = (Z<sub>0</sub>/60) &times; &radic;[(&epsilon;<sub>r</sub>+1)/2] + (&epsilon;<sub>r</sub>&minus;1)/(&epsilon;<sub>r</sub>+1) &times; (0.23 + 0.11/&epsilon;<sub>r</sub>)</code></p>
+    <p><code>A = (50/60) &times; &radic;2.6 + (3.2/5.2) &times; (0.23 + 0.0262)</code></p>
+    <p><code>= 0.833 &times; 1.612 + 0.6154 &times; 0.2562 = 1.343 + 0.158 = 1.501</code></p>
+    <p>For W/h &lt; 2: <code>W/h = 8e<sup>A</sup>/(e<sup>2A</sup> &minus; 2)</code></p>
+    <p><code>e<sup>A</sup> = e<sup>1.501</sup> = 4.487</code></p>
+    <p><code>W/h = 8 &times; 4.487/(4.487<sup>2</sup> &minus; 2) = 35.9/(20.13 &minus; 2) = 35.9/18.13 = 1.98</code></p>
+    <p><code>W = 1.98 &times; 1.6 = <strong>3.17 mm</strong></code></p>
+  </div>
+
+  <!-- ==================== Q11 ==================== -->
+  <div class="question-box">
+    <h3>Q11. Rayleigh Fading Channel <span class="marks-tag">15 Marks</span></h3>
+    <p>A mobile communication system operates at 900&nbsp;MHz with vehicle speed 60&nbsp;km/h. (a) Calculate the maximum Doppler frequency. (b) Find the coherence time. (c) If the symbol rate is 24.3&nbsp;ksymbols/s (GSM), determine whether this is fast or slow fading. (d) For an average SNR of 20&nbsp;dB in Rayleigh fading, find the outage probability for a threshold SNR of 10&nbsp;dB.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Given:</strong> f<sub>c</sub> = 900 MHz, v = 60 km/h = 16.67 m/s</p>
+
+    <p><strong>(a) Maximum Doppler Frequency:</strong></p>
+    <p><code>f<sub>d</sub> = v &times; f<sub>c</sub>/c = v/&lambda;</code></p>
+    <p><code>&lambda; = c/f<sub>c</sub> = 3 &times; 10<sup>8</sup>/(900 &times; 10<sup>6</sup>) = 0.333 m</code></p>
+    <p><code>f<sub>d</sub> = 16.67/0.333 = <strong>50 Hz</strong></code></p>
+
+    <p><strong>(b) Coherence Time:</strong></p>
+    <p>Using the common approximation:</p>
+    <p><code>T<sub>c</sub> &approx; 9/(16&pi;f<sub>d</sub>) = 0.423/f<sub>d</sub> = 0.423/50 = <strong>8.46 ms</strong></code></p>
+    <p>Alternative (geometric mean): <code>T<sub>c</sub> = &radic;(9/(16&pi;f<sub>d</sub><sup>2</sup>)) = 0.423/f<sub>d</sub></code> (same result)</p>
+
+    <p><strong>(c) Fast or Slow Fading?</strong></p>
+    <p>Symbol duration: <code>T<sub>s</sub> = 1/R<sub>s</sub> = 1/24300 = 41.15 &mu;s</code></p>
+    <p>Compare: T<sub>s</sub> = 41.15 &mu;s &lt;&lt; T<sub>c</sub> = 8.46 ms</p>
+    <p>Since T<sub>s</sub> &lt;&lt; T<sub>c</sub>, the channel is <strong>slow fading</strong>. The channel remains approximately constant over many symbols.</p>
+    <p>Also check: Signal bandwidth B<sub>s</sub> = R<sub>s</sub> = 24.3 kHz &gt;&gt; f<sub>d</sub> = 50 Hz, confirming slow (flat) fading in the frequency domain.</p>
+
+    <p><strong>(d) Outage Probability in Rayleigh Fading:</strong></p>
+    <p>In Rayleigh fading, the instantaneous SNR &gamma; follows an exponential distribution:</p>
+    <p><code>p(&gamma;) = (1/&gamma;&#772;) exp(&minus;&gamma;/&gamma;&#772;)</code></p>
+    <p>where &gamma;&#772; = average SNR = 20 dB = 100 (linear).</p>
+    <p>Threshold: &gamma;<sub>th</sub> = 10 dB = 10 (linear).</p>
+
+    <p>Outage probability:</p>
+    <p><code>P<sub>out</sub> = P(&gamma; &lt; &gamma;<sub>th</sub>) = 1 &minus; exp(&minus;&gamma;<sub>th</sub>/&gamma;&#772;)</code></p>
+    <p><code>= 1 &minus; exp(&minus;10/100) = 1 &minus; exp(&minus;0.1)</code></p>
+    <p><code>= 1 &minus; 0.9048 = <strong>0.0952 = 9.52%</strong></code></p>
+
+    <p>About 9.52% of the time, the SNR drops below the threshold, causing an outage.</p>
+
+    <div class="note">
+      <strong>Mitigation techniques:</strong> To reduce outage probability, one can use: (1) diversity (spatial, frequency, time), (2) channel coding with interleaving, (3) adaptive modulation, (4) power control. With 2-branch MRC diversity, outage drops to ~0.48%.
+    </div>
+  </div>
+
+  <!-- ==================== Q12 ==================== -->
+  <div class="question-box">
+    <h3>Q12. Strain Gauge Measurement Error <span class="marks-tag">10 Marks</span></h3>
+    <p>A strain gauge with gauge factor G<sub>F</sub>&nbsp;=&nbsp;2.0 and nominal resistance R<sub>0</sub>&nbsp;=&nbsp;350&nbsp;&Omega; is used in a quarter-bridge configuration with V<sub>ex</sub>&nbsp;=&nbsp;5&nbsp;V. The measured strain is &epsilon;&nbsp;=&nbsp;500&nbsp;&mu;&epsilon;. (a) Calculate the change in resistance. (b) Find the bridge output voltage. (c) If the temperature coefficient of resistance is &alpha;<sub>R</sub>&nbsp;=&nbsp;0.003/&deg;C and temperature changes by 10&deg;C, calculate the apparent strain and percentage error.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Change in Resistance:</strong></p>
+    <p><code>&Delta;R/R = G<sub>F</sub> &times; &epsilon; = 2.0 &times; 500 &times; 10<sup>&minus;6</sup> = 1.0 &times; 10<sup>&minus;3</sup></code></p>
+    <p><code>&Delta;R = 1.0 &times; 10<sup>&minus;3</sup> &times; 350 = <strong>0.35 &Omega;</strong></code></p>
+
+    <p><strong>(b) Bridge Output Voltage:</strong></p>
+    <p>For a quarter bridge (one active arm), the output voltage is:</p>
+    <p><code>V<sub>out</sub> = V<sub>ex</sub>/4 &times; (&Delta;R/R) = V<sub>ex</sub>/4 &times; G<sub>F</sub> &times; &epsilon;</code></p>
+    <p><code>V<sub>out</sub> = 5/4 &times; 2.0 &times; 500 &times; 10<sup>&minus;6</sup></code></p>
+    <p><code>V<sub>out</sub> = 1.25 &times; 10<sup>&minus;3</sup> = <strong>1.25 mV</strong></code></p>
+
+    <p>More exact (without linearisation):</p>
+    <p><code>V<sub>out</sub> = V<sub>ex</sub> &times; (&Delta;R/R) / (4 + 2&Delta;R/R) = 5 &times; 0.001/(4 + 0.002) = 0.005/4.002 = 1.2494 mV</code></p>
+    <p>Linearisation error: (1.25 &minus; 1.2494)/1.2494 = 0.05% (negligible for 500 &mu;&epsilon;).</p>
+
+    <p><strong>(c) Temperature-Induced Error:</strong></p>
+    <p>Resistance change due to temperature:</p>
+    <p><code>&Delta;R<sub>T</sub> = R<sub>0</sub> &times; &alpha;<sub>R</sub> &times; &Delta;T = 350 &times; 0.003 &times; 10 = <strong>10.5 &Omega;</strong></code></p>
+
+    <p>Apparent strain from temperature:</p>
+    <p><code>&epsilon;<sub>app</sub> = &Delta;R<sub>T</sub>/(R<sub>0</sub> &times; G<sub>F</sub>) = 10.5/(350 &times; 2.0) = 10.5/700</code></p>
+    <p><code>&epsilon;<sub>app</sub> = 0.015 = <strong>15,000 &mu;&epsilon;</strong></code></p>
+
+    <p><strong>Percentage error:</strong></p>
+    <p><code>Error = &epsilon;<sub>app</sub>/&epsilon;<sub>actual</sub> &times; 100 = 15000/500 &times; 100 = <strong>3000%</strong></code></p>
+
+    <p>This is an enormous error! The temperature-induced resistance change (10.5 &Omega;) is 30 times the strain-induced change (0.35 &Omega;).</p>
+
+    <div class="important">
+      <strong>Temperature compensation methods:</strong>
+      <ul>
+        <li><em>Dummy gauge:</em> Place an identical, unstrained gauge at the same temperature in an adjacent bridge arm</li>
+        <li><em>Self-compensated gauges:</em> Matched to the thermal expansion coefficient of the specimen</li>
+        <li><em>Half-bridge:</em> Two active gauges (one in tension, one in compression) cancel thermal effects</li>
+        <li><em>Three-wire connection:</em> Reduces lead wire resistance errors</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== Q13 ==================== -->
+  <div class="question-box">
+    <h3>Q13. Transfer Function from Pole-Zero Plot <span class="marks-tag">10 Marks</span></h3>
+    <p>A system has poles at s = &minus;2 &plusmn; j3 and a zero at s = &minus;1. The DC gain is 5. Write the transfer function and determine if the system is underdamped or overdamped.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Transfer function form:</strong></p>
+    <p><code>H(s) = K(s + 1) / [(s + 2 &minus; j3)(s + 2 + j3)]</code></p>
+    <p><code>= K(s + 1) / [(s + 2)<sup>2</sup> + 9]</code></p>
+    <p><code>= K(s + 1) / (s<sup>2</sup> + 4s + 13)</code></p>
+
+    <p><strong>Finding K from DC gain:</strong></p>
+    <p><code>H(0) = K(1)/13 = 5 &rArr; K = 65</code></p>
+
+    <p><code><strong>H(s) = 65(s + 1) / (s<sup>2</sup> + 4s + 13)</strong></code></p>
+
+    <p><strong>System parameters:</strong></p>
+    <p>From denominator s<sup>2</sup> + 2&zeta;&omega;<sub>n</sub>s + &omega;<sub>n</sub><sup>2</sup>:</p>
+    <p><code>&omega;<sub>n</sub> = &radic;13 = 3.606 rad/s</code></p>
+    <p><code>2&zeta;&omega;<sub>n</sub> = 4 &rArr; &zeta; = 4/(2 &times; 3.606) = <strong>0.5547</strong></code></p>
+
+    <p>Since 0 &lt; &zeta; &lt; 1, the system is <strong>underdamped</strong>.</p>
+    <p>Damped natural frequency: <code>&omega;<sub>d</sub> = &omega;<sub>n</sub>&radic;(1 &minus; &zeta;<sup>2</sup>) = 3.606 &times; &radic;(1 &minus; 0.3077) = 3.606 &times; 0.832 = 3.0 rad/s</code></p>
+    <p>This matches the imaginary part of the poles (&plusmn;j3) &#10003;</p>
+  </div>
+
+  <!-- ==================== Q14 ==================== -->
+  <div class="question-box">
+    <h3>Q14. Op-Amp Integrator and Differentiator <span class="marks-tag">10 Marks</span></h3>
+    <p>An ideal op-amp integrator has R&nbsp;=&nbsp;10&nbsp;k&Omega; and C&nbsp;=&nbsp;0.1&nbsp;&mu;F. (a) Find the output voltage after 1&nbsp;ms when a 2&nbsp;V step is applied at the input (starting from 0&nbsp;V output). (b) What is the frequency at which the gain magnitude equals unity? (c) Explain why a practical integrator needs a feedback resistor.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Step Response:</strong></p>
+    <p>For an ideal integrator: <code>V<sub>out</sub>(t) = &minus;(1/RC) &int;<sub>0</sub><sup>t</sup> V<sub>in</sub> dt</code></p>
+    <p><code>RC = 10 &times; 10<sup>3</sup> &times; 0.1 &times; 10<sup>&minus;6</sup> = 1 ms = 10<sup>&minus;3</sup> s</code></p>
+    <p>For V<sub>in</sub> = 2 V (step):</p>
+    <p><code>V<sub>out</sub>(t) = &minus;(1/10<sup>&minus;3</sup>) &times; 2t = &minus;2000t</code></p>
+    <p>At t = 1 ms: <code>V<sub>out</sub> = &minus;2000 &times; 10<sup>&minus;3</sup> = <strong>&minus;2 V</strong></code></p>
+
+    <p><strong>(b) Unity Gain Frequency:</strong></p>
+    <p>Transfer function: <code>H(j&omega;) = &minus;1/(j&omega;RC)</code></p>
+    <p><code>|H(j&omega;)| = 1/(&omega;RC) = 1</code></p>
+    <p><code>&omega; = 1/RC = 1/10<sup>&minus;3</sup> = 1000 rad/s</code></p>
+    <p><code>f = 1000/(2&pi;) = <strong>159.15 Hz</strong></code></p>
+
+    <p><strong>(c) Need for Feedback Resistor:</strong></p>
+    <p>An ideal integrator has:</p>
+    <ul>
+      <li>Infinite DC gain (|H| &rarr; &infin; as &omega; &rarr; 0), causing output saturation from any DC offset or bias current</li>
+      <li>Open-loop operation at DC (capacitor blocks DC feedback)</li>
+    </ul>
+    <p>A practical integrator adds R<sub>f</sub> in parallel with C. This limits the DC gain to &minus;R<sub>f</sub>/R and provides a stable operating point. The integrator operates properly for frequencies above f<sub>L</sub> = 1/(2&pi;R<sub>f</sub>C).</p>
+    <p>Typical choice: R<sub>f</sub> = 10R, giving DC gain = &minus;10 and f<sub>L</sub> = 1/(2&pi; &times; 100k &times; 0.1&mu;) = 15.9 Hz.</p>
+  </div>
+
+  <!-- ==================== Q15 ==================== -->
+  <div class="question-box">
+    <h3>Q15. Delta Modulation SNR <span class="marks-tag">10 Marks</span></h3>
+    <p>A delta modulation system operates at sampling frequency f<sub>s</sub>&nbsp;=&nbsp;64&nbsp;kHz with step size &delta;&nbsp;=&nbsp;0.1&nbsp;V. The input signal is <code>x(t) = A sin(2&pi; &times; 1000t)</code>. (a) Find the maximum amplitude A to avoid slope overload. (b) Calculate the granular noise power. (c) Determine the SNR in dB.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Maximum Amplitude (Slope Overload Condition):</strong></p>
+    <p>Slope overload occurs when the input signal slope exceeds the tracking capability:</p>
+    <p>Maximum slope of input: <code>|dx/dt|<sub>max</sub> = 2&pi;f<sub>m</sub>A</code></p>
+    <p>Maximum tracking slope: <code>&delta; &times; f<sub>s</sub></code></p>
+    <p>For no slope overload:</p>
+    <p><code>2&pi;f<sub>m</sub>A &le; &delta; &times; f<sub>s</sub></code></p>
+    <p><code>A<sub>max</sub> = &delta; &times; f<sub>s</sub> / (2&pi;f<sub>m</sub>) = 0.1 &times; 64000 / (2&pi; &times; 1000)</code></p>
+    <p><code>A<sub>max</sub> = 6400/6283.2 = <strong>1.019 V</strong></code></p>
+
+    <p><strong>(b) Granular Noise Power:</strong></p>
+    <p>For delta modulation, granular noise power:</p>
+    <p><code>N<sub>q</sub> = &delta;<sup>2</sup>/3 = (0.1)<sup>2</sup>/3 = 0.01/3 = <strong>3.33 &times; 10<sup>&minus;3</sup> V<sup>2</sup></strong></code></p>
+
+    <p><strong>(c) Signal-to-Noise Ratio:</strong></p>
+    <p>Signal power (sinusoidal): <code>S = A<sup>2</sup>/2 = (1.019)<sup>2</sup>/2 = 1.038/2 = 0.519 V<sup>2</sup></code></p>
+    <p>Using the standard DM SNR formula:</p>
+    <p><code>SNR = 3f<sub>s</sub><sup>3</sup> / (8&pi;<sup>2</sup>f<sub>m</sub><sup>2</sup>f<sub>m</sub>) = 3f<sub>s</sub><sup>3</sup>/(8&pi;<sup>2</sup>f<sub>m</sub><sup>3</sup>)</code></p>
+    <p>(This formula applies when &delta; is chosen at the slope overload boundary.)</p>
+    <p><code>SNR = 3 &times; (64000)<sup>3</sup> / (8&pi;<sup>2</sup> &times; (1000)<sup>3</sup>)</code></p>
+    <p><code>= 3 &times; 2.621 &times; 10<sup>14</sup> / (8 &times; 9.8696 &times; 10<sup>9</sup>)</code></p>
+    <p><code>= 7.864 &times; 10<sup>14</sup> / (7.896 &times; 10<sup>10</sup>) = 9960</code></p>
+    <p><code>SNR(dB) = 10 log(9960) = <strong>39.98 dB</strong></code></p>
+
+    <p>Alternative calculation: <code>SNR = S/N<sub>q</sub> = 0.519/0.00333 = 155.8 &rArr; 21.9 dB</code></p>
+    <p>The discrepancy arises because the first formula accounts for noise shaping. For simple DM without noise filtering, the basic SNR is about 22 dB. With a post-detection LPF of bandwidth f<sub>m</sub>, the noise is reduced by f<sub>s</sub>/(2f<sub>m</sub>) = 32, giving an additional 15 dB, bringing SNR to about 37 dB.</p>
+
+    <div class="important">
+      <strong>Key trade-off in DM:</strong> Increasing &delta; reduces granular noise but increases slope overload susceptibility for high-frequency components. Adaptive delta modulation (ADM) varies &delta; dynamically to optimise this trade-off.
+    </div>
+  </div>
+
+  <hr />
+  <h2>Practice Quiz</h2>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "ESE 2019 ECE Paper II Quiz",
+    "questions": [
+      {
+        "question": "The Norton equivalent resistance of a circuit with only independent sources can be found by:",
+        "options": [
+          "Applying a test source and measuring V/I",
+          "Deactivating all independent sources and calculating the equivalent resistance",
+          "Measuring the open-circuit voltage only",
+          "Using the maximum power transfer theorem"
+        ],
+        "correctAnswer": 1,
+        "explanation": "When only independent sources are present, R_N = R_Th can be found by deactivating sources (voltage sources → short, current sources → open) and computing the resistance seen from the terminals."
+      },
+      {
+        "question": "Replacing the tail resistor in a differential amplifier with a current mirror improves CMRR primarily because:",
+        "options": [
+          "It increases the differential gain",
+          "It drastically increases the effective tail impedance",
+          "It reduces the input offset voltage",
+          "It eliminates thermal drift"
+        ],
+        "correctAnswer": 1,
+        "explanation": "A current mirror provides very high output impedance (megohms vs kilohms for a resistor). Since CMRR ∝ tail impedance, this improvement can be 40 dB or more."
+      },
+      {
+        "question": "In a DSSS system, the processing gain is defined as:",
+        "options": [
+          "The ratio of signal power to noise power",
+          "The ratio of chip rate to data rate",
+          "The ratio of bandwidth to carrier frequency",
+          "The ratio of transmit power to receive power"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Processing gain G_p = R_c/R_b (chip rate / data rate). This is the factor by which the SNR improves after despreading at the receiver."
+      },
+      {
+        "question": "For a low-loss dielectric medium, the attenuation constant α is approximately:",
+        "options": [
+          "α = ω√(με)",
+          "α = (σ/2)√(μ/ε)",
+          "α = σ/(2ε)",
+          "α = √(ωμσ/2)"
+        ],
+        "correctAnswer": 1,
+        "explanation": "For a low-loss dielectric (σ/ωε << 1), α ≈ (σ/2)√(μ/ε) = ση/2 where η is the intrinsic impedance. For a good conductor, α = √(ωμσ/2)."
+      },
+      {
+        "question": "A 500 Hz signal is sampled at 800 Hz. The aliased frequency will be:",
+        "options": [
+          "500 Hz (no aliasing)",
+          "300 Hz",
+          "200 Hz",
+          "100 Hz"
+        ],
+        "correctAnswer": 1,
+        "explanation": "f_alias = |f - n×f_s| = |500 - 1×800| = 300 Hz. Since 500 Hz > f_s/2 = 400 Hz, aliasing occurs. The alias folds to 300 Hz."
+      },
+      {
+        "question": "In Huffman coding, the coding efficiency approaches 100% when:",
+        "options": [
+          "All symbols have equal probability",
+          "Symbol probabilities are negative powers of 2",
+          "The alphabet size is very large",
+          "The code is non-prefix"
+        ],
+        "correctAnswer": 1,
+        "explanation": "When probabilities are exact powers of 1/2 (e.g., 1/2, 1/4, 1/8, 1/8), the Huffman code lengths exactly equal the self-information of each symbol, giving 100% efficiency."
+      },
+      {
+        "question": "In Rayleigh fading, the outage probability P(γ < γ_th) for average SNR γ̄ and threshold γ_th is:",
+        "options": [
+          "exp(-γ_th/γ̄)",
+          "1 - exp(-γ_th/γ̄)",
+          "Q(√(2γ_th/γ̄))",
+          "erfc(√(γ_th/γ̄))"
+        ],
+        "correctAnswer": 1,
+        "explanation": "In Rayleigh fading, instantaneous SNR is exponentially distributed. The CDF gives P(γ < γ_th) = 1 - exp(-γ_th/γ̄)."
+      },
+      {
+        "question": "A strain gauge with G_F = 2 shows ΔR/R = 0.001. The actual strain is:",
+        "options": [
+          "1000 με",
+          "500 με",
+          "2000 με",
+          "250 με"
+        ],
+        "correctAnswer": 1,
+        "explanation": "ε = (ΔR/R)/G_F = 0.001/2 = 0.0005 = 500 × 10⁻⁶ = 500 με."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

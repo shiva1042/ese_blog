@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasap — Electronic Materials &amp; Devices | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .quiz-section { background: #f3e5f5; border-left: 4px solid #8e24aa; padding: 1rem; border-radius: 4px; margin: 1.5rem 0; }
+    details summary { cursor: pointer; font-weight: 600; margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Kasap &mdash; Electronic Materials &amp; Devices</h1>
+  <p class="article-section-tag">Electronic Devices &amp; Circuits &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>This article covers the physics of electronic materials as presented in S.O. Kasap's <em>Principles of Electronic Materials and Devices</em>: crystal bonding, free electron theory, the Kronig-Penney model, semiconductor doping, optical properties, magnetic materials, and dielectric properties. Understanding these fundamentals is crucial for UPSC ESE questions on semiconductor physics and device operation.</p>
+
+  <!-- ============ SECTION 1 ============ -->
+  <h2>1. Crystal Bonding Types</h2>
+
+  <h3>1.1 Classification of Bonds</h3>
+  <table>
+    <tr><th>Bond Type</th><th>Mechanism</th><th>Typical Materials</th><th>Bond Energy (eV/atom)</th><th>Properties</th></tr>
+    <tr><td>Ionic</td><td>Electron transfer; electrostatic attraction between cations and anions</td><td>NaCl, MgO, KBr</td><td>3&ndash;10</td><td>Hard, brittle, high melting point, transparent in visible, electrically insulating at room temp</td></tr>
+    <tr><td>Covalent</td><td>Sharing of electron pairs between atoms</td><td>Diamond, Si, Ge, GaAs, SiC</td><td>1&ndash;7</td><td>Very hard (diamond), directional bonds, semiconducting or insulating, high melting point</td></tr>
+    <tr><td>Metallic</td><td>Delocalized electron cloud (sea of electrons) binding positive ion cores</td><td>Cu, Al, Fe, Au, Na</td><td>0.5&ndash;5</td><td>Good electrical/thermal conductors, ductile, malleable, opaque, lustrous</td></tr>
+    <tr><td>Van der Waals</td><td>Weak electrostatic attraction between dipoles (permanent or induced)</td><td>Solid Ar, CH<sub>4</sub>, polymers, graphite (between layers)</td><td>0.01&ndash;0.1</td><td>Soft, low melting point, electrically insulating, compressible</td></tr>
+    <tr><td>Hydrogen Bond</td><td>H atom shared between two electronegative atoms (special dipole-dipole)</td><td>Ice, HF, proteins, DNA</td><td>0.1&ndash;0.5</td><td>Moderate strength, directional, crucial in biological systems</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Mixed bonding:</strong> Most real materials have mixed bonding character. GaAs has partially ionic, partially covalent bonds. The degree of ionicity depends on electronegativity difference: larger difference &rarr; more ionic character. Pauling's formula: fractional ionic character &asymp; 1 &minus; exp(&minus;(&Delta;X)<sup>2</sup>/4).
+  </div>
+
+  <!-- ============ SECTION 2 ============ -->
+  <h2>2. Free Electron Theory (Sommerfeld Model)</h2>
+
+  <h3>2.1 Fermi Energy</h3>
+  <p>In the free electron model, electrons in a metal are treated as quantum particles in a 3D potential well. The Fermi energy E<sub>F</sub> is the highest occupied energy level at absolute zero:</p>
+  <p><code>E<sub>F</sub> = (&hbar;<sup>2</sup>/2m)(3&pi;<sup>2</sup>n)<sup>2/3</sup></code></p>
+  <p>where n = free electron concentration (electrons/m<sup>3</sup>), m = electron mass, &hbar; = reduced Planck constant.</p>
+
+  <table>
+    <tr><th>Metal</th><th>n (&times;10<sup>28</sup> m<sup>&minus;3</sup>)</th><th>E<sub>F</sub> (eV)</th><th>T<sub>F</sub> = E<sub>F</sub>/k<sub>B</sub> (K)</th></tr>
+    <tr><td>Cu</td><td>8.49</td><td>7.04</td><td>81,700</td></tr>
+    <tr><td>Al</td><td>18.07</td><td>11.63</td><td>135,000</td></tr>
+    <tr><td>Na</td><td>2.65</td><td>3.23</td><td>37,500</td></tr>
+    <tr><td>Au</td><td>5.90</td><td>5.53</td><td>64,200</td></tr>
+  </table>
+
+  <h3>2.2 Density of States</h3>
+  <p>The density of states g(E) gives the number of electronic states per unit energy per unit volume:</p>
+  <p><code>g(E) = (1/2&pi;<sup>2</sup>)(2m/&hbar;<sup>2</sup>)<sup>3/2</sup> &radic;E = C &radic;E</code></p>
+  <p>where C = 6.81 &times; 10<sup>27</sup> eV<sup>&minus;3/2</sup>m<sup>&minus;3</sup> for free electrons.</p>
+
+  <h3>2.3 Fermi-Dirac Distribution</h3>
+  <p>The probability that a state at energy E is occupied at temperature T:</p>
+  <p><code>f(E) = 1 / [1 + exp((E &minus; E<sub>F</sub>)/k<sub>B</sub>T)]</code></p>
+  <p>At E = E<sub>F</sub>: f(E<sub>F</sub>) = 1/2 (always, at any temperature).</p>
+
+  <div class="example">
+    <strong>Worked Example:</strong> Find E<sub>F</sub> for copper (n = 8.49 &times; 10<sup>28</sup> m<sup>&minus;3</sup>).<br>
+    E<sub>F</sub> = (1.055 &times; 10<sup>&minus;34</sup>)<sup>2</sup> / (2 &times; 9.109 &times; 10<sup>&minus;31</sup>) &times; (3&pi;<sup>2</sup> &times; 8.49 &times; 10<sup>28</sup>)<sup>2/3</sup><br>
+    E<sub>F</sub> = (6.12 &times; 10<sup>&minus;69</sup> / 1.822 &times; 10<sup>&minus;30</sup>) &times; (2.51 &times; 10<sup>30</sup>)<sup>2/3</sup><br>
+    E<sub>F</sub> = 3.36 &times; 10<sup>&minus;39</sup> &times; 1.85 &times; 10<sup>20</sup> = 1.13 &times; 10<sup>&minus;18</sup> J &asymp; 7.04 eV
+  </div>
+
+  <!-- ============ SECTION 3 ============ -->
+  <h2>3. Kronig-Penney Model and Band Formation</h2>
+
+  <h3>3.1 The Model</h3>
+  <p>The Kronig-Penney model explains energy band formation by solving the Schr&ouml;dinger equation for an electron in a periodic square potential (a 1D approximation of a crystal lattice). The potential consists of barriers of width b and height V<sub>0</sub>, separated by wells of width a.</p>
+
+  <h3>3.2 Key Result</h3>
+  <p>The allowed energy values satisfy the transcendental equation:</p>
+  <p><code>(P sin(&alpha;a))/(&alpha;a) + cos(&alpha;a) = cos(ka)</code></p>
+  <p>where P = m V<sub>0</sub> b a / &hbar;<sup>2</sup> (a measure of barrier strength), &alpha; = &radic;(2mE)/&hbar;, and k is the wave vector (crystal momentum).</p>
+
+  <p>Since the right side (cos(ka)) is bounded between &minus;1 and +1, the left side must also fall in this range. Energies where the left side exceeds this range correspond to <strong>forbidden energy gaps (band gaps)</strong>.</p>
+
+  <h3>3.3 Band Structure Insights</h3>
+  <table>
+    <tr><th>Condition</th><th>Result</th></tr>
+    <tr><td>P &rarr; 0 (no barriers)</td><td>Free electron: E = &hbar;<sup>2</sup>k<sup>2</sup>/2m (continuous parabola)</td></tr>
+    <tr><td>P &rarr; &infin; (infinite barriers)</td><td>Isolated atoms: discrete energy levels, flat bands</td></tr>
+    <tr><td>Finite P</td><td>Allowed energy bands separated by forbidden gaps</td></tr>
+    <tr><td>At Brillouin zone boundary (k = n&pi;/a)</td><td>Energy gaps appear; gap width increases with P</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Physical interpretation:</strong> Band gaps arise from Bragg reflection of electron waves at the periodic lattice. At the zone boundary, the electron wavelength satisfies the Bragg condition 2a sin&theta; = n&lambda;, causing standing waves and energy splitting. The upper band edge corresponds to an electron probability density peaked between atoms (antibonding), while the lower edge peaks at atom positions (bonding).
+  </div>
+
+  <!-- ============ SECTION 4 ============ -->
+  <h2>4. Semiconductor Doping</h2>
+
+  <h3>4.1 Intrinsic Semiconductors</h3>
+  <p>In a pure semiconductor at T &gt; 0 K, thermal excitation creates electron-hole pairs. The intrinsic carrier concentration:</p>
+  <p><code>n<sub>i</sub> = &radic;(N<sub>c</sub>N<sub>v</sub>) &times; exp(&minus;E<sub>g</sub>/(2k<sub>B</sub>T))</code></p>
+  <p>where N<sub>c</sub>, N<sub>v</sub> are effective density of states in conduction and valence bands.</p>
+
+  <table>
+    <tr><th>Property</th><th>Si</th><th>Ge</th><th>GaAs</th></tr>
+    <tr><td>E<sub>g</sub> at 300 K (eV)</td><td>1.12</td><td>0.66</td><td>1.42</td></tr>
+    <tr><td>n<sub>i</sub> at 300 K (cm<sup>&minus;3</sup>)</td><td>1.5 &times; 10<sup>10</sup></td><td>2.4 &times; 10<sup>13</sup></td><td>1.8 &times; 10<sup>6</sup></td></tr>
+    <tr><td>Band gap type</td><td>Indirect</td><td>Indirect</td><td>Direct</td></tr>
+    <tr><td>&mu;<sub>n</sub> (cm<sup>2</sup>/V&middot;s)</td><td>1350</td><td>3900</td><td>8500</td></tr>
+    <tr><td>&mu;<sub>p</sub> (cm<sup>2</sup>/V&middot;s)</td><td>480</td><td>1900</td><td>400</td></tr>
+  </table>
+
+  <h3>4.2 n-Type Doping</h3>
+  <p>Adding Group V elements (P, As, Sb) to Si introduces donor levels just below the conduction band (&Delta;E<sub>d</sub> &asymp; 0.01&ndash;0.05 eV below E<sub>c</sub>). At room temperature, nearly all donors are ionized:</p>
+  <p><code>n &asymp; N<sub>D</sub></code> and <code>p = n<sub>i</sub><sup>2</sup>/N<sub>D</sub></code></p>
+
+  <h3>4.3 p-Type Doping</h3>
+  <p>Adding Group III elements (B, Al, Ga, In) introduces acceptor levels just above the valence band (&Delta;E<sub>a</sub> &asymp; 0.01&ndash;0.05 eV above E<sub>v</sub>):</p>
+  <p><code>p &asymp; N<sub>A</sub></code> and <code>n = n<sub>i</sub><sup>2</sup>/N<sub>A</sub></code></p>
+
+  <h3>4.4 Compensation Doping</h3>
+  <p>When both donors and acceptors are present:</p>
+  <ul>
+    <li>If N<sub>D</sub> &gt; N<sub>A</sub>: n-type, n &asymp; N<sub>D</sub> &minus; N<sub>A</sub></li>
+    <li>If N<sub>A</sub> &gt; N<sub>D</sub>: p-type, p &asymp; N<sub>A</sub> &minus; N<sub>D</sub></li>
+    <li>If N<sub>D</sub> = N<sub>A</sub>: compensated (behaves like intrinsic but with lower mobility due to increased impurity scattering)</li>
+  </ul>
+
+  <div class="example">
+    <strong>Worked Example:</strong> Si is doped with N<sub>D</sub> = 10<sup>16</sup> cm<sup>&minus;3</sup> phosphorus and N<sub>A</sub> = 3 &times; 10<sup>15</sup> cm<sup>&minus;3</sup> boron.<br>
+    Net doping: n-type, n &asymp; N<sub>D</sub> &minus; N<sub>A</sub> = 10<sup>16</sup> &minus; 3 &times; 10<sup>15</sup> = 7 &times; 10<sup>15</sup> cm<sup>&minus;3</sup><br>
+    p = n<sub>i</sub><sup>2</sup>/n = (1.5 &times; 10<sup>10</sup>)<sup>2</sup> / (7 &times; 10<sup>15</sup>) = 3.21 &times; 10<sup>4</sup> cm<sup>&minus;3</sup><br>
+    Fermi level: E<sub>F</sub> &minus; E<sub>i</sub> = k<sub>B</sub>T &times; ln(n/n<sub>i</sub>) = 0.0259 &times; ln(7&times;10<sup>15</sup>/1.5&times;10<sup>10</sup>) = 0.0259 &times; 12.75 = 0.330 eV above E<sub>i</sub>
+  </div>
+
+  <!-- ============ SECTION 5 ============ -->
+  <h2>5. Optical Properties of Materials</h2>
+
+  <h3>5.1 Absorption</h3>
+  <p>When photon energy E<sub>ph</sub> = h&nu; &ge; E<sub>g</sub>, a photon can excite an electron from valence to conduction band (fundamental absorption). The absorption coefficient &alpha; follows:</p>
+  <ul>
+    <li><strong>Direct bandgap:</strong> &alpha; &prop; (h&nu; &minus; E<sub>g</sub>)<sup>1/2</sup> &mdash; strong absorption above E<sub>g</sub></li>
+    <li><strong>Indirect bandgap:</strong> &alpha; &prop; (h&nu; &minus; E<sub>g</sub> &plusmn; E<sub>phonon</sub>)<sup>2</sup> &mdash; weaker absorption (phonon assistance needed)</li>
+  </ul>
+
+  <p>Beer-Lambert law: I(x) = I<sub>0</sub> exp(&minus;&alpha;x), where &alpha; is the absorption coefficient (cm<sup>&minus;1</sup>).</p>
+
+  <h3>5.2 Photoconductivity</h3>
+  <p>Light absorption generates excess carriers &Delta;n = &Delta;p, increasing conductivity:</p>
+  <p><code>&Delta;&sigma; = q(&Delta;n &mu;<sub>n</sub> + &Delta;p &mu;<sub>p</sub>)</code></p>
+  <p>The photocurrent is proportional to the excess carrier concentration, which depends on generation rate G and recombination lifetime &tau;: &Delta;n = G&tau;.</p>
+
+  <h3>5.3 Luminescence</h3>
+  <table>
+    <tr><th>Type</th><th>Excitation Source</th><th>Examples</th></tr>
+    <tr><td>Photoluminescence (PL)</td><td>Photons (UV/visible light)</td><td>Fluorescent lamps, quantum dots</td></tr>
+    <tr><td>Electroluminescence (EL)</td><td>Electric field / current</td><td>LEDs, OLEDs, EL displays</td></tr>
+    <tr><td>Cathodoluminescence</td><td>Electron beam</td><td>CRT screens, SEM imaging</td></tr>
+    <tr><td>Thermoluminescence</td><td>Heating (releases stored energy)</td><td>Dosimetry, geological dating</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Fluorescence vs. Phosphorescence:</strong> Fluorescence has fast decay (&lt; 10<sup>&minus;8</sup> s, direct band-to-band or singlet-singlet transition). Phosphorescence has slow decay (ms to hours, involves triplet states or trap-mediated recombination). Phosphors in CRTs and fluorescent lamps use controlled phosphorescence.
+  </div>
+
+  <!-- ============ SECTION 6 ============ -->
+  <h2>6. Magnetic Materials</h2>
+
+  <h3>6.1 Classification</h3>
+  <table>
+    <tr><th>Type</th><th>Susceptibility &chi;<sub>m</sub></th><th>Relative Permeability &mu;<sub>r</sub></th><th>Mechanism</th><th>Examples</th></tr>
+    <tr><td>Diamagnetic</td><td>Small, negative (&minus;10<sup>&minus;5</sup>)</td><td>&mu;<sub>r</sub> &lt; 1 (slightly)</td><td>Induced moment opposes applied field (Lenz's law for orbiting electrons)</td><td>Cu, Bi, Ag, Au, Si, Ge</td></tr>
+    <tr><td>Paramagnetic</td><td>Small, positive (10<sup>&minus;5</sup> to 10<sup>&minus;3</sup>)</td><td>&mu;<sub>r</sub> &gt; 1 (slightly)</td><td>Alignment of existing magnetic moments with field</td><td>Al, Pt, Mn, O<sub>2</sub></td></tr>
+    <tr><td>Ferromagnetic</td><td>Very large, positive (10<sup>2</sup>&ndash;10<sup>5</sup>)</td><td>&mu;<sub>r</sub> &raquo; 1</td><td>Exchange interaction aligns spins in domains</td><td>Fe, Ni, Co, Gd</td></tr>
+    <tr><td>Antiferromagnetic</td><td>Small, positive</td><td>&mu;<sub>r</sub> &gt; 1 (slightly)</td><td>Adjacent spins antiparallel, net moment &asymp; 0</td><td>MnO, Cr, NiO</td></tr>
+    <tr><td>Ferrimagnetic</td><td>Large, positive</td><td>&mu;<sub>r</sub> &raquo; 1</td><td>Antiparallel spins of unequal magnitude</td><td>Fe<sub>3</sub>O<sub>4</sub>, ferrites</td></tr>
+  </table>
+
+  <h3>6.2 Hysteresis Loop</h3>
+  <p>Ferromagnetic materials exhibit hysteresis in the B-H curve. Key parameters:</p>
+  <table>
+    <tr><th>Parameter</th><th>Symbol</th><th>Description</th></tr>
+    <tr><td>Saturation magnetization</td><td>B<sub>s</sub> (or M<sub>s</sub>)</td><td>Maximum magnetization when all domains are aligned</td></tr>
+    <tr><td>Remanence (retentivity)</td><td>B<sub>r</sub></td><td>Magnetization remaining when H is reduced to zero</td></tr>
+    <tr><td>Coercivity</td><td>H<sub>c</sub></td><td>Reverse field needed to demagnetize the material (B = 0)</td></tr>
+    <tr><td>Hysteresis loss</td><td>W<sub>h</sub></td><td>Energy lost per cycle = area enclosed by B-H loop</td></tr>
+  </table>
+
+  <p><strong>Soft magnetic materials:</strong> Low H<sub>c</sub>, narrow loop, low loss (transformer cores, inductors). Examples: Si-steel, permalloy, ferrites.</p>
+  <p><strong>Hard magnetic materials:</strong> High H<sub>c</sub>, wide loop, high B<sub>r</sub> (permanent magnets). Examples: Alnico, NdFeB, SmCo.</p>
+
+  <h3>6.3 Magnetic Domains</h3>
+  <p>Ferromagnetic materials spontaneously divide into <strong>domains</strong> (regions of uniform magnetization) to minimize total energy. Domain walls (Bloch walls) separate domains with different magnetization directions. Wall thickness &asymp; 10&ndash;100 nm.</p>
+
+  <div class="important">
+    <strong>ESE Key Points:</strong><br>
+    &bull; Above the Curie temperature T<sub>C</sub>, ferromagnetic materials become paramagnetic (thermal energy overcomes exchange interaction). Fe: T<sub>C</sub> = 770&deg;C, Ni: T<sub>C</sub> = 358&deg;C.<br>
+    &bull; Curie-Weiss law for paramagnetic regime: &chi;<sub>m</sub> = C/(T &minus; T<sub>C</sub>).<br>
+    &bull; Ferrites (MFe<sub>2</sub>O<sub>4</sub>) are ferrimagnetic ceramics: high resistivity &rarr; low eddy current losses &rarr; ideal for high-frequency applications.
+  </div>
+
+  <!-- ============ SECTION 7 ============ -->
+  <h2>7. Dielectric Properties</h2>
+
+  <h3>7.1 Polarization Mechanisms</h3>
+  <table>
+    <tr><th>Mechanism</th><th>Description</th><th>Frequency Range</th><th>Response Time</th></tr>
+    <tr><td>Electronic</td><td>Displacement of electron cloud relative to nucleus</td><td>Up to UV (~10<sup>15</sup> Hz)</td><td>~10<sup>&minus;15</sup> s</td></tr>
+    <tr><td>Ionic (Atomic)</td><td>Relative displacement of cations and anions</td><td>Up to IR (~10<sup>13</sup> Hz)</td><td>~10<sup>&minus;13</sup> s</td></tr>
+    <tr><td>Orientational (Dipolar)</td><td>Alignment of permanent dipoles with field</td><td>Up to MW (~10<sup>9</sup> Hz)</td><td>~10<sup>&minus;9</sup> s</td></tr>
+    <tr><td>Interfacial (Space Charge)</td><td>Accumulation of charges at interfaces/grain boundaries</td><td>Up to kHz (~10<sup>3</sup> Hz)</td><td>~10<sup>&minus;3</sup> s</td></tr>
+  </table>
+
+  <p>Total polarization: P = P<sub>electronic</sub> + P<sub>ionic</sub> + P<sub>orientational</sub> + P<sub>interfacial</sub></p>
+  <p>Relative permittivity: &epsilon;<sub>r</sub> = 1 + P/(&epsilon;<sub>0</sub>E) = 1 + &chi;<sub>e</sub></p>
+
+  <h3>7.2 Complex Permittivity and Loss Tangent</h3>
+  <p>Under AC fields, the permittivity becomes complex:</p>
+  <p><code>&epsilon;* = &epsilon;' &minus; j&epsilon;''</code></p>
+  <ul>
+    <li>&epsilon;' = real part (energy storage, relates to capacitance)</li>
+    <li>&epsilon;'' = imaginary part (energy dissipation)</li>
+    <li>Loss tangent: <code>tan &delta; = &epsilon;''/&epsilon;'</code></li>
+    <li>Quality factor: Q = 1/tan &delta;</li>
+  </ul>
+
+  <p><strong>Debye relaxation model:</strong></p>
+  <p><code>&epsilon;*(&omega;) = &epsilon;<sub>&infin;</sub> + (&epsilon;<sub>s</sub> &minus; &epsilon;<sub>&infin;</sub>) / (1 + j&omega;&tau;)</code></p>
+  <p>where &epsilon;<sub>s</sub> = static (DC) permittivity, &epsilon;<sub>&infin;</sub> = high-frequency permittivity, &tau; = relaxation time.</p>
+
+  <div class="example">
+    <strong>Worked Example:</strong> A capacitor uses a dielectric with &epsilon;<sub>r</sub> = 4.0 and tan &delta; = 0.002 at 1 MHz. Find the power dissipated if C = 100 pF and V = 10 V (rms).<br>
+    Capacitive reactance X<sub>C</sub> = 1/(2&pi;fC) = 1/(2&pi; &times; 10<sup>6</sup> &times; 100 &times; 10<sup>&minus;12</sup>) = 1591 &Omega;<br>
+    Reactive power Q<sub>r</sub> = V<sup>2</sup>/X<sub>C</sub> = 100/1591 = 0.0629 VAR<br>
+    Power dissipated = Q<sub>r</sub> &times; tan &delta; = 0.0629 &times; 0.002 = 125.7 &mu;W
+  </div>
+
+  <h3>7.3 Dielectric Breakdown</h3>
+  <table>
+    <tr><th>Mechanism</th><th>Description</th><th>Thickness Dependence</th></tr>
+    <tr><td>Intrinsic (Electronic)</td><td>Electrons gain enough energy from field to ionize lattice atoms (avalanche)</td><td>Independent of thickness (field-dependent)</td></tr>
+    <tr><td>Thermal</td><td>Dielectric loss heats material; thermal runaway occurs</td><td>Depends on cooling conditions</td></tr>
+    <tr><td>Electromechanical</td><td>Electrostatic compression exceeds mechanical strength</td><td>Thickness-dependent</td></tr>
+    <tr><td>Partial discharge</td><td>Ionization of gas in voids/cavities within dielectric</td><td>Depends on defect distribution</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>ESE Key Table &mdash; Dielectric Constants:</strong><br>
+    Vacuum: &epsilon;<sub>r</sub> = 1 | Air: &asymp; 1.0006 | Si: 11.7 | SiO<sub>2</sub>: 3.9 | GaAs: 12.9<br>
+    Water: 80 | BaTiO<sub>3</sub>: 1000&ndash;5000 (ferroelectric) | Mica: 6&ndash;8 | Paper: 3&ndash;4
+  </div>
+
+  <!-- ============ QUIZ ============ -->
+  <h2>8. Practice Quiz</h2>
+  <div class="quiz-section">
+    <details>
+      <summary>Q1: What type of bonding does silicon exhibit?</summary>
+      <p>Silicon exhibits primarily covalent bonding. Each Si atom has 4 valence electrons and forms 4 covalent bonds with neighboring Si atoms in a tetrahedral (diamond cubic) crystal structure. At room temperature, the bond energy is about 1.8 eV per bond.</p>
+    </details>
+
+    <details>
+      <summary>Q2: What is the Fermi energy and its significance?</summary>
+      <p>The Fermi energy E<sub>F</sub> is the highest occupied electron energy level at absolute zero (T = 0 K). At any temperature, the probability of finding an electron at E = E<sub>F</sub> is exactly 1/2. For metals, E<sub>F</sub> determines electrical conductivity, electronic specific heat, and thermionic emission properties. For metals, E<sub>F</sub> is typically 1&ndash;12 eV.</p>
+    </details>
+
+    <details>
+      <summary>Q3: In the Kronig-Penney model, what happens as the barrier strength P approaches zero?</summary>
+      <p>As P &rarr; 0, the periodic potential vanishes, and the model reduces to the free electron case. The energy bands merge (no band gaps), and E = &hbar;<sup>2</sup>k<sup>2</sup>/(2m), which is the continuous free-electron parabola. Conversely, as P &rarr; &infin;, the bands become infinitely narrow (isolated atom energy levels).</p>
+    </details>
+
+    <details>
+      <summary>Q4: Si is doped with 10<sup>17</sup> cm<sup>&minus;3</sup> boron. Find the electron concentration at 300 K.</summary>
+      <p>This is p-type: p &asymp; N<sub>A</sub> = 10<sup>17</sup> cm<sup>&minus;3</sup>.<br>
+      n = n<sub>i</sub><sup>2</sup>/p = (1.5 &times; 10<sup>10</sup>)<sup>2</sup> / 10<sup>17</sup> = 2.25 &times; 10<sup>20</sup> / 10<sup>17</sup> = 2250 cm<sup>&minus;3</sup>.</p>
+    </details>
+
+    <details>
+      <summary>Q5: Why is GaAs preferred over Si for optoelectronic devices?</summary>
+      <p>GaAs has a direct bandgap (1.42 eV), meaning electrons can transition between bands by emitting/absorbing photons without phonon assistance. This makes radiative recombination efficient. Si has an indirect bandgap, so radiative transitions require phonon involvement, making light emission extremely inefficient. Direct bandgap &rarr; high absorption coefficient and efficient luminescence.</p>
+    </details>
+
+    <details>
+      <summary>Q6: Distinguish between soft and hard magnetic materials.</summary>
+      <p>Soft magnetic materials have low coercivity (H<sub>c</sub>), narrow hysteresis loop, low hysteresis loss, and high permeability. Used in transformers, inductors, motors. Examples: Si-steel, permalloy, ferrites.<br>
+      Hard magnetic materials have high coercivity, wide hysteresis loop, high remanence, and large energy product (BH)<sub>max</sub>. Used as permanent magnets. Examples: NdFeB (strongest), SmCo, Alnico.</p>
+    </details>
+
+    <details>
+      <summary>Q7: At what frequency does orientational polarization cease to contribute?</summary>
+      <p>Orientational (dipolar) polarization cannot follow the field above approximately 10<sup>9</sup> Hz (microwave range). This is because permanent dipoles have significant inertia and cannot reorient fast enough. Above this frequency, &epsilon;<sub>r</sub> drops (dispersion) and dielectric loss peaks (relaxation loss). The Debye model describes this: &tau; &asymp; 10<sup>&minus;9</sup> s for water.</p>
+    </details>
+
+    <details>
+      <summary>Q8: What is the Curie temperature for iron, and what happens above it?</summary>
+      <p>The Curie temperature of iron is T<sub>C</sub> = 770&deg;C (1043 K). Above T<sub>C</sub>, thermal energy overcomes the exchange interaction between neighboring magnetic moments, destroying the long-range magnetic order. Iron transitions from ferromagnetic to paramagnetic, following the Curie-Weiss law: &chi;<sub>m</sub> = C/(T &minus; T<sub>C</sub>). Domains disappear and the material can no longer be permanently magnetized.</p>
+    </details>
+  </div>
+
+</article>
+</body>
+</html>

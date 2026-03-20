@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mazidi 8051 Microcontroller - ESE Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Microprocessors &amp; Microcontrollers</span>
+<h1>Mazidi: The 8051 Microcontroller &mdash; Programming &amp; Interfacing</h1>
+<p>Based on <em>The 8051 Microcontroller and Embedded Systems</em> by Muhammad Ali Mazidi. Covers timer modes, serial communication, external interrupts, LCD/keypad interfacing, ADC, sensor interfacing, and Embedded C basics.</p>
+
+<h2>1. 8051 Timer Modes</h2>
+
+<h3>1.1 TMOD Register</h3>
+<pre>
+TMOD (Timer Mode Register) at address 89H:
+  D7  D6  D5  D4  D3  D2  D1  D0
+|GATE|C/T| M1 | M0|GATE|C/T| M1 | M0|
+|&larr;&mdash; Timer 1 &mdash;&rarr;|&larr;&mdash; Timer 0 &mdash;&rarr;|
+
+GATE = 0: Timer runs when TRx = 1
+GATE = 1: Timer runs when TRx = 1 AND INTx&#772; = 1
+C/T&#772; = 0: Timer mode (counts internal clock / 12)
+C/T&#772; = 1: Counter mode (counts external pulses on Tx pin)
+</pre>
+
+<h3>1.2 Mode 0: 13-bit Timer</h3>
+<pre>
+THx = upper 8 bits, TLx = lower 5 bits (total 13 bits)
+Max count: 2<sup>13</sup> = 8192
+Rarely used; exists for backward compatibility with 8048.
+</pre>
+
+<h3>1.3 Mode 1: 16-bit Timer</h3>
+<pre>
+THx:TLx form a 16-bit counter (0000H to FFFFH)
+Overflow sets TFx flag (Timer Flag)
+Must be reloaded manually after overflow.
+
+; Example: Generate exact 50 ms delay using 11.0592 MHz crystal
+; Machine cycle = 12/11.0592 MHz = 1.085 &mu;s
+; Counts for 50 ms = 50000/1.085 = 46082 = B3FEH (approx)
+; Load value = FFFFH &minus; B3FEH + 1 = 4C01H (accounting for overflow)
+
+  MOV TMOD, #01H      ; Timer 0, Mode 1
+  MOV TL0, #01H       ; Low byte
+  MOV TH0, #4CH       ; High byte
+  SETB TR0             ; Start timer
+WAIT: JNB TF0, WAIT    ; Wait for overflow
+  CLR TR0              ; Stop timer
+  CLR TF0              ; Clear overflow flag
+</pre>
+
+<h3>1.4 Mode 2: 8-bit Auto-Reload</h3>
+<pre>
+TLx counts from loaded value to FFH, overflows, auto-reloads from THx.
+Continuous operation &mdash; no need to manually reload.
+Max count: 256 (8-bit)
+
+; Example: Generate continuous square wave on P1.0
+  MOV TMOD, #02H      ; Timer 0, Mode 2
+  MOV TH0, #38H       ; Auto-reload value (256 &minus; 200 = 38H for 200 counts)
+  SETB TR0             ; Start timer
+AGAIN: JNB TF0, AGAIN  ; Wait for overflow
+  CPL P1.0             ; Toggle output
+  CLR TF0              ; Clear flag
+  SJMP AGAIN           ; Repeat
+
+Frequency = f<sub>osc</sub> / (12 &times; 2 &times; (256 &minus; TH0))
+</pre>
+
+<h3>1.5 Mode 3: Split Timer</h3>
+<pre>
+Timer 0 split into two independent 8-bit timers:
+  TL0: 8-bit timer using Timer 0 control bits (TF0, TR0)
+  TH0: 8-bit timer using Timer 1 control bits (TF1, TR1)
+  Timer 1 stops (or runs in Modes 0/1/2 without interrupt)
+
+Used when an additional timer is needed.
+</pre>
+
+<h2>2. Serial Port Communication</h2>
+
+<h3>2.1 SCON Register</h3>
+<pre>
+SCON (Serial Control) at address 98H:
+  D7  D6  D5  D4  D3  D2  D1  D0
+| SM0|SM1|SM2|REN|TB8|RB8| TI | RI |
+
+SM0:SM1 = Serial mode selection
+  00: Mode 0 (shift register, f<sub>osc</sub>/12)
+  01: Mode 1 (8-bit UART, variable baud rate)  &larr; Most common
+  10: Mode 2 (9-bit UART, f<sub>osc</sub>/32 or f<sub>osc</sub>/64)
+  11: Mode 3 (9-bit UART, variable baud rate)
+
+REN = Receive Enable
+TI = Transmit Interrupt flag (set by hardware after TX complete)
+RI = Receive Interrupt flag (set by hardware after RX complete)
+</pre>
+
+<h3>2.2 Mode 1 UART Setup with 11.0592 MHz Crystal</h3>
+<pre>
+Baud rate = (2<sup>SMOD</sup>/32) &times; (f<sub>osc</sub> / (12 &times; (256 &minus; TH1)))
+
+For 9600 baud with 11.0592 MHz and SMOD = 0:
+  9600 = (1/32) &times; (11059200 / (12 &times; (256 &minus; TH1)))
+  256 &minus; TH1 = 11059200 / (12 &times; 32 &times; 9600) = 3
+  TH1 = 253 = FDH
+
+; Setup code for 9600 baud
+  MOV TMOD, #20H      ; Timer 1, Mode 2 (auto-reload)
+  MOV TH1, #0FDH      ; Reload value for 9600 baud
+  MOV SCON, #50H      ; Mode 1, REN enabled (0101 0000)
+  SETB TR1             ; Start Timer 1
+
+; Transmit a character (in A)
+TX:   MOV SBUF, A      ; Load serial buffer
+TXWT: JNB TI, TXWT     ; Wait for transmit complete
+      CLR TI            ; Clear TI flag
+      RET
+
+; Receive a character (returned in A)
+RX:   JNB RI, RX       ; Wait for receive complete
+      MOV A, SBUF      ; Read received byte
+      CLR RI            ; Clear RI flag
+      RET
+</pre>
+
+<h3>2.3 Baud Rate Table</h3>
+<table>
+    <tr><th>Baud Rate</th><th>TH1 (11.0592 MHz, SMOD=0)</th><th>TH1 (11.0592 MHz, SMOD=1)</th></tr>
+    <tr><td>1200</td><td>E8H</td><td>D0H</td></tr>
+    <tr><td>2400</td><td>F4H</td><td>E8H</td></tr>
+    <tr><td>4800</td><td>FAH</td><td>F4H</td></tr>
+    <tr><td>9600</td><td>FDH</td><td>FAH</td></tr>
+    <tr><td>19200</td><td>Not exact</td><td>FDH</td></tr>
+</table>
+
+<div class="important">
+    <strong>Why 11.0592 MHz?</strong> This crystal frequency is chosen because it divides evenly to produce standard baud rates. With 12 MHz crystal, standard baud rates have small errors (e.g., 9600 baud has ~0.16% error with 12 MHz), which can accumulate over multiple bytes.
+</div>
+
+<h2>3. External Interrupts</h2>
+
+<h3>3.1 Interrupt Vector Table</h3>
+<table>
+    <tr><th>Interrupt</th><th>Vector Address</th><th>Priority Bit</th><th>Enable Bit</th></tr>
+    <tr><td>INT0&#772; (External 0)</td><td>0003H</td><td>IP.0 (PX0)</td><td>IE.0 (EX0)</td></tr>
+    <tr><td>Timer 0</td><td>000BH</td><td>IP.1 (PT0)</td><td>IE.1 (ET0)</td></tr>
+    <tr><td>INT1&#772; (External 1)</td><td>0013H</td><td>IP.2 (PX1)</td><td>IE.2 (EX1)</td></tr>
+    <tr><td>Timer 1</td><td>001BH</td><td>IP.3 (PT1)</td><td>IE.3 (ET1)</td></tr>
+    <tr><td>Serial</td><td>0023H</td><td>IP.4 (PS)</td><td>IE.4 (ES)</td></tr>
+</table>
+
+<h3>3.2 Edge vs Level Triggered</h3>
+<pre>
+TCON register controls trigger type:
+  IT0 (TCON.0): 0 = Level triggered, 1 = Edge triggered (for INT0&#772;)
+  IT1 (TCON.2): 0 = Level triggered, 1 = Edge triggered (for INT1&#772;)
+
+Level triggered: ISR executes as long as INTx&#772; is low
+  Must ensure signal goes high before ISR returns (else re-triggers)
+
+Edge triggered: ISR executes on high-to-low transition
+  More reliable; single trigger per event
+  8051 samples INTx&#772; pin once per machine cycle
+
+; Setup edge-triggered INT0&#772;:
+  SETB IT0             ; Edge triggered
+  SETB EX0             ; Enable INT0
+  SETB EA              ; Enable all interrupts
+
+; ISR (at 0003H or jumped to):
+  ORG 0003H
+  LJMP INT0_ISR
+
+INT0_ISR:
+  PUSH ACC
+  PUSH PSW
+  ; ... handle interrupt ...
+  POP PSW
+  POP ACC
+  RETI                 ; Return from interrupt (re-enables interrupt system)
+</pre>
+
+<h2>4. LCD 16&times;2 Interfacing</h2>
+
+<h3>4.1 HD44780 LCD Commands</h3>
+<table>
+    <tr><th>Command</th><th>Hex Code</th><th>Function</th></tr>
+    <tr><td>Clear display</td><td>01H</td><td>Clears display, cursor home</td></tr>
+    <tr><td>Return home</td><td>02H</td><td>Cursor to home position</td></tr>
+    <tr><td>Entry mode set</td><td>06H</td><td>Increment cursor, no shift</td></tr>
+    <tr><td>Display ON, cursor ON</td><td>0EH</td><td>Display on, cursor visible</td></tr>
+    <tr><td>Display ON, cursor blink</td><td>0FH</td><td>Display on, cursor blinks</td></tr>
+    <tr><td>Function set (8-bit, 2-line)</td><td>38H</td><td>8-bit mode, 2 lines, 5&times;7 font</td></tr>
+    <tr><td>Set cursor line 1</td><td>80H + position</td><td>DDRAM address line 1</td></tr>
+    <tr><td>Set cursor line 2</td><td>C0H + position</td><td>DDRAM address line 2</td></tr>
+</table>
+
+<pre>
+; LCD initialization sequence (8-bit mode):
+  ACALL DELAY15MS      ; Wait &gt;15 ms after power on
+  MOV A, #38H          ; Function set: 8-bit, 2-line, 5&times;7
+  ACALL CMD_WRITE
+  MOV A, #0EH          ; Display ON, cursor ON
+  ACALL CMD_WRITE
+  MOV A, #01H          ; Clear display
+  ACALL CMD_WRITE
+  ACALL DELAY2MS       ; Clear needs 1.64 ms
+  MOV A, #06H          ; Entry mode: increment, no shift
+  ACALL CMD_WRITE
+
+; Write command (RS=0):
+CMD_WRITE:
+  MOV P1, A            ; Data on P1
+  CLR P3.5             ; RS = 0 (command)
+  CLR P3.6             ; RW = 0 (write)
+  SETB P3.7            ; E = 1
+  ACALL SHORTDELAY     ; Pulse width
+  CLR P3.7             ; E = 0
+  ACALL DELAY2MS
+  RET
+
+; Write data (RS=1):
+DATA_WRITE:
+  MOV P1, A            ; Data on P1
+  SETB P3.5            ; RS = 1 (data)
+  CLR P3.6             ; RW = 0 (write)
+  SETB P3.7            ; E = 1
+  ACALL SHORTDELAY
+  CLR P3.7             ; E = 0
+  ACALL DELAY2MS
+  RET
+</pre>
+
+<h2>5. Keypad 4&times;4 Scanning</h2>
+
+<pre>
+; 4&times;4 keypad connected to P2
+; P2.0&ndash;P2.3 = columns (output), P2.4&ndash;P2.7 = rows (input with pull-ups)
+
+SCAN_KEY:
+  MOV P2, #0FFH        ; All high initially
+  MOV P2, #0FH         ; Columns low (P2.0&ndash;P2.3 = 0), rows pulled up
+  MOV A, P2
+  ANL A, #0F0H         ; Read rows
+  CJNE A, #0F0H, KEY_PRESSED
+  SJMP SCAN_KEY        ; No key pressed
+
+KEY_PRESSED:
+  ACALL DELAY20MS      ; Debounce
+  MOV A, P2
+  ANL A, #0F0H
+  CJNE A, #0F0H, FIND_COL
+  SJMP SCAN_KEY        ; Was a bounce
+
+FIND_COL:
+  MOV P2, #0EFH        ; Ground column 0 (P2.4=0)
+  MOV A, P2
+  ANL A, #0FH
+  CJNE A, #0FH, COL0
+  ; ... repeat for columns 1, 2, 3 ...
+
+COL0:
+  ; Decode row from A to get key code
+  ; Use lookup table for key-to-ASCII mapping
+</pre>
+
+<h2>6. ADC0804 Interfacing</h2>
+
+<pre>
+; ADC0804 connected to 8051:
+;   Data bus: P1 (D0&ndash;D7)
+;   CS&#772;: P3.4, RD&#772;: P3.5, WR&#772;: P3.6, INTR&#772;: P3.2 (INT0)
+
+READ_ADC:
+  CLR P3.4              ; CS = 0
+  CLR P3.6              ; WR = 0 (start conversion)
+  SETB P3.6             ; WR = 1 (rising edge starts conversion)
+WAIT_EOC:
+  JB P3.2, WAIT_EOC    ; Wait for INTR&#772; to go low (conversion done)
+  CLR P3.5              ; RD = 0 (enable output)
+  MOV A, P1             ; Read digital data
+  SETB P3.5             ; RD = 1
+  SETB P3.4             ; CS = 1
+  RET                   ; Result in A
+</pre>
+
+<h2>7. Sensor Interfacing &mdash; LM35 Temperature</h2>
+
+<pre>
+LM35 output: 10 mV/&deg;C
+  0&deg;C  &rarr; 0 mV
+  25&deg;C &rarr; 250 mV
+  100&deg;C &rarr; 1000 mV
+
+With ADC0804 (V<sub>ref</sub>/2 = 1.28V, V<sub>ref</sub> = 2.56V):
+  Step size = 2560 mV / 256 = 10 mV
+  ADC output = Temperature in &deg;C (direct reading!)
+
+  25&deg;C &rarr; 250 mV &rarr; ADC output = 25 (19H)
+  100&deg;C &rarr; 1000 mV &rarr; ADC output = 100 (64H)
+
+; Read temperature and display on LCD:
+  ACALL READ_ADC       ; A = temperature in &deg;C
+  MOV B, #10
+  DIV AB               ; A = tens digit, B = units digit
+  ADD A, #30H          ; Convert to ASCII
+  ACALL DATA_WRITE     ; Display tens
+  MOV A, B
+  ADD A, #30H
+  ACALL DATA_WRITE     ; Display units
+</pre>
+
+<h2>8. Embedded C Basics</h2>
+
+<h3>8.1 Special Keywords for 8051</h3>
+<pre>
+sfr   P0 = 0x80;          // Special Function Register at address 80H
+sfr   TMOD = 0x89;        // Timer mode register
+sbit  LED = P1^0;         // Single bit of port P1 bit 0
+sbit  TF0 = TCON^5;       // Timer 0 overflow flag
+
+// Data memory types:
+data  unsigned char x;    // Direct addressing (first 128 bytes)
+idata unsigned char y;    // Indirect addressing (all 256 bytes)
+xdata unsigned char z;    // External data memory
+code  unsigned char table[] = {0,1,2};  // Program memory (ROM)
+bit   flag;               // Bit-addressable memory
+</pre>
+
+<h3>8.2 Interrupt Function Syntax</h3>
+<pre>
+void timer0_isr(void) interrupt 1 {   // Interrupt number
+    TH0 = 0x4C;    // Reload timer
+    TL0 = 0x01;
+    count++;        // Increment counter
+}
+
+// Interrupt numbers:
+//   0 = External INT0 (0003H)
+//   1 = Timer 0      (000BH)
+//   2 = External INT1 (0013H)
+//   3 = Timer 1      (001BH)
+//   4 = Serial       (0023H)
+
+// Optional: using keyword specifies register bank
+void ext0_isr(void) interrupt 0 using 1 {
+    // Uses register bank 1 (saves context automatically)
+}
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Embedded C program to toggle LED at 1-second interval using Timer 0 interrupt.
+    <br><br>
+    <pre>
+#include &lt;reg51.h&gt;
+sbit LED = P1^0;
+unsigned int count = 0;
+
+void timer0_isr(void) interrupt 1 {
+    TH0 = 0x4C;          // Reload for 50 ms
+    TL0 = 0x00;
+    count++;
+    if (count == 20) {    // 20 &times; 50 ms = 1 second
+        LED = ~LED;       // Toggle LED
+        count = 0;
+    }
+}
+
+void main(void) {
+    TMOD = 0x01;          // Timer 0, Mode 1
+    TH0 = 0x4C;
+    TL0 = 0x00;
+    IE = 0x82;            // Enable Timer 0 interrupt + global
+    TR0 = 1;              // Start Timer 0
+    while(1);             // Infinite loop (ISR handles LED)
+}
+    </pre>
+</div>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> In Timer Mode 2, what happens automatically when TLx overflows?
+        <br><em>Answer: TLx is automatically reloaded with the value stored in THx (auto-reload), and the TFx flag is set. No software intervention is needed for reloading.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> Calculate the TH1 value for 2400 baud with 11.0592 MHz crystal (SMOD = 0).
+        <br><em>Answer: 256 &minus; TH1 = 11059200/(12 &times; 32 &times; 2400) = 12. TH1 = 244 = F4H.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> What is the difference between RET and RETI in the 8051?
+        <br><em>Answer: RET simply pops the return address. RETI pops the return address AND re-enables the interrupt system (clears the in-service flag). Using RET in an ISR would permanently block same-priority interrupts.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> How do you position the LCD cursor at the beginning of the second line?
+        <br><em>Answer: Send command C0H (which is 80H + 40H, where 40H is the DDRAM address of line 2).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> Why is a 20 ms debounce delay used in keypad scanning?
+        <br><em>Answer: Mechanical switches bounce for 5&ndash;20 ms after contact. The 20 ms delay allows the switch to settle before reading the key state, preventing multiple false detections from a single key press.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> With LM35 and ADC0804 (V<sub>ref</sub> = 2.56V), what ADC output corresponds to 37&deg;C?
+        <br><em>Answer: LM35 output = 37 &times; 10 = 370 mV. ADC output = 370/10 = 37 (25H). The step size of 10 mV matches the LM35 sensitivity perfectly.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> In Embedded C for 8051, what does <code>sbit LED = P1^0;</code> declare?
+        <br><em>Answer: It declares a single bit variable called LED that refers to bit 0 of Port 1. It can be used directly: LED = 1 (set) or LED = 0 (clear), and the compiler generates SETB P1.0 or CLR P1.0 instructions.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> What is the advantage of level-triggered interrupts over edge-triggered in certain applications?
+        <br><em>Answer: Level-triggered interrupts remain active as long as the source is asserted, so they cannot be missed due to sampling timing. However, the source must be deasserted before the ISR completes to prevent re-triggering. They are preferred for shared interrupt lines.</em>
+    </div>
+</div>
+
+</body>
+</html>

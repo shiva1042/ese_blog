@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kraus Electromagnetics &amp; Antennas - ESE Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Electromagnetic Theory</span>
+<h1>Kraus: Electromagnetics with Applications &mdash; Antennas &amp; EMC</h1>
+<p>Based on <em>Electromagnetics with Applications</em> by John D. Kraus and <em>Antennas</em> by Kraus &amp; Marhefka. Covers field mapping, radiation mechanisms, antenna effective length, Friis equation, radar equation, reflector antennas, and EMC concepts.</p>
+
+<h2>1. Field Mapping Techniques</h2>
+
+<h3>1.1 Graphical Field Mapping</h3>
+<p>Field lines and equipotential lines form an orthogonal curvilinear grid in 2D electrostatic problems:</p>
+<pre>
+Rules for field mapping:
+1. Field lines are perpendicular to equipotential lines
+2. Field lines start on positive charges, end on negative charges
+3. Adjacent equipotentials have equal voltage increment &Delta;V
+4. Curvilinear squares: each cell approximately square
+5. No two field lines cross; no two equipotentials cross
+
+Capacitance from field map:
+  C = &epsilon; &times; (number of flux tubes N<sub>f</sub>) / (number of potential increments N<sub>p</sub>)
+  C = &epsilon; N<sub>f</sub> / N<sub>p</sub>  (per unit depth for 2D problems)
+</pre>
+
+<h3>1.2 Numerical Methods Overview</h3>
+<table>
+    <tr><th>Method</th><th>Approach</th><th>Best For</th></tr>
+    <tr><td>Finite Difference (FD)</td><td>&nabla;<sup>2</sup>V = 0 on grid, V<sub>0</sub> = average of 4 neighbors</td><td>Regular geometries, Laplace/Poisson</td></tr>
+    <tr><td>Finite Element (FEM)</td><td>Minimize energy functional over triangular mesh</td><td>Irregular boundaries, inhomogeneous media</td></tr>
+    <tr><td>Method of Moments (MoM)</td><td>Integral equation solved as matrix equation</td><td>Open boundary, antenna problems</td></tr>
+    <tr><td>FDTD</td><td>Maxwell's equations on Yee grid, time-stepped</td><td>Broadband, transient problems</td></tr>
+</table>
+
+<h2>2. Radiation Mechanism</h2>
+
+<h3>2.1 Accelerating Charges</h3>
+<p>Electromagnetic radiation is produced by <strong>accelerating charges</strong>. A charge moving at constant velocity produces only Coulomb and velocity fields (which fall off as 1/r<sup>2</sup>). Only the acceleration component produces a radiation field (1/r):</p>
+<pre>
+Radiation field (far field): E<sub>rad</sub> &prop; q &times; a &times; sin&theta; / (c<sup>2</sup> r)
+
+  where q = charge, a = acceleration
+        &theta; = angle from acceleration direction
+        r = distance from charge
+
+Key insight:
+  - Static charge: no radiation
+  - Constant velocity: no radiation (in free space)
+  - Accelerating charge: radiates
+  - Time-varying current in wire = accelerating charges = radiation
+
+Radiation from a wire antenna:
+  - Bends, discontinuities, and ends cause current acceleration
+  - These are the primary radiation sources
+</pre>
+
+<h3>2.2 Near Field vs Far Field</h3>
+<pre>
+Near field (Fresnel region): r &lt; 2D<sup>2</sup>/&lambda;
+  - Reactive energy storage dominates
+  - E and H not in phase
+  - Wave impedance &ne; 377 &Omega;
+
+Far field (Fraunhofer region): r &gt; 2D<sup>2</sup>/&lambda;
+  - Radiation dominates
+  - E and H in phase, transverse to propagation
+  - E/H = &eta;<sub>0</sub> = 377 &Omega;
+  - Power density falls as 1/r<sup>2</sup>
+
+D = largest antenna dimension
+</pre>
+
+<h2>3. Antenna Effective Length</h2>
+
+<h3>3.1 Definition</h3>
+<pre>
+The effective length l<sub>e</sub> relates the open-circuit voltage at the antenna terminals
+to the incident electric field:
+
+  V<sub>oc</sub> = E<sub>i</sub> &middot; l<sub>e</sub>
+
+For a short dipole of length L (L &lt;&lt; &lambda;):
+  l<sub>e</sub> = L/2 (uniform current &rarr; triangular distribution)
+
+For a half-wave dipole:
+  l<sub>e</sub> = &lambda;/&pi; = 0.318&lambda;
+
+Relationship to effective area:
+  A<sub>e</sub> = l<sub>e</sub><sup>2</sup> &lambda;<sup>2</sup> / (4 R<sub>rad</sub> &eta;) = &lambda;<sup>2</sup> G / (4&pi;)
+</pre>
+
+<h2>4. Friis Transmission Equation</h2>
+
+<h3>4.1 Derivation</h3>
+<pre>
+Step 1: Power density at distance R from transmitter:
+  S = P<sub>t</sub> G<sub>t</sub> / (4&pi;R<sup>2</sup>)
+
+Step 2: Power captured by receiving antenna:
+  P<sub>r</sub> = S &times; A<sub>er</sub> = P<sub>t</sub> G<sub>t</sub> A<sub>er</sub> / (4&pi;R<sup>2</sup>)
+
+Step 3: Express A<sub>er</sub> in terms of gain:
+  A<sub>er</sub> = G<sub>r</sub> &lambda;<sup>2</sup> / (4&pi;)
+
+Step 4: Combine:
+  P<sub>r</sub>/P<sub>t</sub> = G<sub>t</sub> G<sub>r</sub> (&lambda; / 4&pi;R)<sup>2</sup>
+
+Friis Equation: P<sub>r</sub> = P<sub>t</sub> G<sub>t</sub> G<sub>r</sub> (&lambda; / 4&pi;R)<sup>2</sup>
+
+In dB: P<sub>r</sub>(dBm) = P<sub>t</sub>(dBm) + G<sub>t</sub>(dBi) + G<sub>r</sub>(dBi) &minus; 20log(4&pi;R/&lambda;)
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> A 2.4 GHz WiFi link has P<sub>t</sub> = 20 dBm, G<sub>t</sub> = G<sub>r</sub> = 5 dBi, distance = 100 m. Find received power.
+    <br><br>
+    &lambda; = 3 &times; 10<sup>8</sup> / 2.4 &times; 10<sup>9</sup> = 0.125 m
+    <br>Free space loss = 20log(4&pi; &times; 100/0.125) = 20log(10053) = 80.05 dB
+    <br>P<sub>r</sub> = 20 + 5 + 5 &minus; 80.05 = &minus;50.05 dBm
+    <br>P<sub>r</sub> = 10<sup>&minus;5.005</sup> mW &asymp; 9.89 nW
+</div>
+
+<h2>5. Radar Cross Section and Radar Equation</h2>
+
+<h3>5.1 Radar Cross Section (RCS)</h3>
+<pre>
+&sigma; = lim<sub>R&rarr;&infin;</sub> 4&pi;R<sup>2</sup> |E<sub>s</sub>|<sup>2</sup> / |E<sub>i</sub>|<sup>2</sup>  (m<sup>2</sup>)
+
+RCS depends on: target size, shape, material, frequency, polarization, aspect angle
+
+Typical values:
+  Insect:         10<sup>&minus;5</sup> m<sup>2</sup> (&minus;50 dBsm)
+  Bird:           10<sup>&minus;2</sup> m<sup>2</sup> (&minus;20 dBsm)
+  Fighter aircraft: 1&ndash;5 m<sup>2</sup> (0 to 7 dBsm)
+  Bomber:         10&ndash;100 m<sup>2</sup>
+  Stealth aircraft: 10<sup>&minus;3</sup> to 10<sup>&minus;1</sup> m<sup>2</sup>
+  Conducting sphere (&gt;&gt;&lambda;): &sigma; = &pi;a<sup>2</sup>
+  Flat plate (normal): &sigma; = 4&pi;A<sup>2</sup>/&lambda;<sup>2</sup>
+</pre>
+
+<h3>5.2 Radar Range Equation</h3>
+<pre>
+Bistatic: P<sub>r</sub> = P<sub>t</sub>G<sub>t</sub>&sigma;A<sub>r</sub> / ((4&pi;)<sup>2</sup> R<sub>t</sub><sup>2</sup> R<sub>r</sub><sup>2</sup>)
+
+Monostatic (R<sub>t</sub> = R<sub>r</sub> = R, same antenna):
+  P<sub>r</sub> = P<sub>t</sub>G<sup>2</sup>&lambda;<sup>2</sup>&sigma; / ((4&pi;)<sup>3</sup> R<sup>4</sup>)
+
+Maximum range: R<sub>max</sub> = [P<sub>t</sub>G<sup>2</sup>&lambda;<sup>2</sup>&sigma; / ((4&pi;)<sup>3</sup> S<sub>min</sub>)]<sup>1/4</sup>
+
+Pulse integration (N pulses):
+  R<sub>max</sub> = [N &times; P<sub>t</sub>G<sup>2</sup>&lambda;<sup>2</sup>&sigma; / ((4&pi;)<sup>3</sup> S<sub>min</sub>)]<sup>1/4</sup>
+  (coherent integration: &radic;N improvement in SNR &rArr; R<sub>max</sub> &prop; N<sup>1/4</sup>)
+</pre>
+
+<h2>6. Reflector Antennas</h2>
+
+<h3>6.1 Parabolic Reflector</h3>
+<pre>
+Principle: Parabolic surface converts spherical wave from feed to plane wave.
+
+Gain: G = &eta;<sub>ap</sub> (4&pi;/&lambda;<sup>2</sup>) &times; (&pi;D<sup>2</sup>/4) = &eta;<sub>ap</sub> (&pi;D/&lambda;)<sup>2</sup>
+
+where &eta;<sub>ap</sub> = aperture efficiency (typically 0.55&ndash;0.75)
+      D = dish diameter
+
+Beamwidth: &theta;<sub>3dB</sub> &asymp; 70&lambda;/D degrees
+
+f/D ratio:  f/D = 0.25 to 0.5 typical
+  f/D = 0.25: deep dish, feed at vertex level
+  f/D = 0.5: shallow dish, less spillover
+</pre>
+
+<h3>6.2 Cassegrain Reflector</h3>
+<pre>
+Two-reflector system:
+  Main reflector: Paraboloid
+  Subreflector: Hyperboloid
+
+Advantages:
+  - Feed at vertex (short waveguide run, low loss)
+  - Equivalent focal length longer than physical &rArr; easier to illuminate
+  - Better control of sidelobes
+  - Can add shaped subreflector for uniform aperture illumination
+
+Disadvantage:
+  - Subreflector blocks aperture (aperture blockage)
+  - Minimum size: D &gt; 100&lambda; for &lt;1 dB blockage loss
+</pre>
+
+<h3>6.3 Offset Reflector</h3>
+<pre>
+Feed is offset from aperture center:
+  - Eliminates aperture blockage (no feed/strut shadows)
+  - Lower sidelobes, improved efficiency
+  - Asymmetric geometry (cross-polarization must be managed)
+  - Used in DBS satellite dishes, modern radar antennas
+</pre>
+
+<h2>7. EMC Concepts</h2>
+
+<h3>7.1 Shielding Effectiveness (SE)</h3>
+<pre>
+SE (dB) = A + R + M
+
+where:
+  A = Absorption loss (dB) = 8.686 t/&delta; = 8.686 t &radic;(&pi;f&mu;&sigma;)
+      t = shield thickness, &delta; = skin depth
+      A increases with frequency and thickness
+
+  R = Reflection loss (dB) = 20 log<sub>10</sub>|(&eta;<sub>0</sub> + &eta;<sub>s</sub>)<sup>2</sup> / (4&eta;<sub>0</sub>&eta;<sub>s</sub>)|
+      For good conductors: R &asymp; 168 &minus; 10 log<sub>10</sub>(f&mu;<sub>r</sub>/&sigma;<sub>r</sub>)
+      R decreases with frequency
+
+  M = Multiple reflection correction (dB)
+      M = 20 log<sub>10</sub>|1 &minus; e<sup>&minus;2t/&delta;</sup> e<sup>&minus;j2&beta;t</sup>|
+      Negligible when A &gt; 15 dB (thick shield)
+      Can be negative (reduces SE) for thin shields at low frequency
+</pre>
+
+<h3>7.2 SE for Different Sources</h3>
+<table>
+    <tr><th>Source Type</th><th>Near Field Impedance</th><th>Dominant SE Component</th></tr>
+    <tr><td>Electric field (high-Z)</td><td>Z<sub>w</sub> &gt;&gt; 377 &Omega;</td><td>Reflection loss (large R)</td></tr>
+    <tr><td>Magnetic field (low-Z)</td><td>Z<sub>w</sub> &lt;&lt; 377 &Omega;</td><td>Absorption loss (R is small)</td></tr>
+    <tr><td>Plane wave</td><td>Z<sub>w</sub> = 377 &Omega;</td><td>Both R and A contribute</td></tr>
+</table>
+
+<div class="example">
+    <strong>Worked Example:</strong> Calculate the SE of a 1 mm copper shield (&sigma; = 5.8 &times; 10<sup>7</sup> S/m, &mu;<sub>r</sub> = 1) at 1 MHz for a plane wave.
+    <br><br>
+    &delta; = 1/&radic;(&pi; &times; 10<sup>6</sup> &times; 4&pi;&times;10<sup>&minus;7</sup> &times; 5.8&times;10<sup>7</sup>) = 66.1 &mu;m
+    <br>A = 8.686 &times; 0.001/66.1&times;10<sup>&minus;6</sup> = 131.4 dB
+    <br>R &asymp; 168 &minus; 10log(10<sup>6</sup> &times; 1/1) = 168 &minus; 60 = 108 dB (approx, &sigma;<sub>r</sub> relative to Cu)
+    <br>Since A &gt; 15 dB, M &asymp; 0.
+    <br>SE = 131.4 + 108 = 239.4 dB (extremely high for copper)
+</div>
+
+<h2>8. Grounding and Bonding</h2>
+
+<h3>8.1 Grounding Topologies</h3>
+<pre>
+Single-point ground: All circuits connect to one ground point
+  - Best for low frequency (&lt; 1 MHz)
+  - Avoids ground loops
+  - Star configuration preferred
+
+Multi-point ground: Each circuit grounded to nearest point on ground plane
+  - Best for high frequency (&gt; 10 MHz)
+  - Short ground connections minimize inductance
+  - Ground plane essential
+
+Hybrid: Single-point at low frequency, multi-point at high frequency
+  - Achieved with capacitors from local ground to chassis
+  - Capacitors short at HF, open at LF
+</pre>
+
+<h3>8.2 Bonding</h3>
+<pre>
+Purpose: Low-impedance connection between metallic parts
+
+Bond impedance: Z<sub>b</sub> = R<sub>b</sub> + j&omega;L<sub>b</sub>
+  At high frequency: Z &asymp; &omega;L (inductance dominates)
+  Keep bonds short to minimize inductance
+
+Types: Direct bond (metal-to-metal), indirect bond (jumper strap)
+Target: Z<sub>b</sub> &lt; 2.5 m&Omega; (MIL-STD-1310)
+
+Ground strap inductance: L &asymp; &mu;<sub>0</sub> l / (2&pi;) &times; [ln(2l/w) + 0.5]
+  Use wide, flat straps (low L/R ratio)
+</pre>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> A curvilinear square field map of a coaxial cable cross-section has 8 flux tubes and 4 potential divisions. If &epsilon;<sub>r</sub> = 2.5, find capacitance per unit length.
+        <br><em>Answer: C = &epsilon;<sub>0</sub>&epsilon;<sub>r</sub> N<sub>f</sub>/N<sub>p</sub> = 8.854&times;10<sup>&minus;12</sup> &times; 2.5 &times; 8/4 = 44.27 pF/m.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> Why does a charge moving at constant velocity in free space not radiate?
+        <br><em>Answer: In the rest frame of the charge, the field is purely Coulombic. A Lorentz transformation to the lab frame gives velocity-dependent fields (Coulomb + velocity fields) that fall off as 1/r<sup>2</sup>, not 1/r. Only acceleration produces the 1/r radiation field component.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> What is the effective length of a half-wave dipole?
+        <br><em>Answer: l<sub>e</sub> = &lambda;/&pi; &asymp; 0.318&lambda;. For a 1 GHz antenna (&lambda; = 0.3 m), l<sub>e</sub> = 95.5 mm.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> Two identical antennas with G = 20 dBi communicate at 10 GHz over 5 km. If P<sub>t</sub> = 1 W, find P<sub>r</sub>.
+        <br><em>Answer: &lambda; = 0.03 m. FSPL = 20log(4&pi;&times;5000/0.03) = 146.4 dB. P<sub>r</sub> = 0 + 20 + 20 &minus; 146.4 = &minus;106.4 dBW = &minus;76.4 dBm.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> A flat conducting plate of area 1 m<sup>2</sup> is illuminated normally at 10 GHz. What is its RCS?
+        <br><em>Answer: &sigma; = 4&pi;A<sup>2</sup>/&lambda;<sup>2</sup> = 4&pi;(1)<sup>2</sup>/(0.03)<sup>2</sup> = 13,963 m<sup>2</sup> = 41.4 dBsm.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> A 3 m parabolic dish operates at 12 GHz with 60% aperture efficiency. Find the gain and beamwidth.
+        <br><em>Answer: G = 0.6(&pi;&times;3/0.025)<sup>2</sup> = 0.6 &times; (376.99)<sup>2</sup> = 85,263 = 49.3 dBi. &theta;<sub>3dB</sub> &asymp; 70 &times; 0.025/3 = 0.583&deg;.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> At what frequency does the absorption loss equal the reflection loss in a steel shield (&sigma; = 10<sup>6</sup> S/m, &mu;<sub>r</sub> = 200, t = 0.5 mm)?
+        <br><em>Answer: A increases with &radic;f while R decreases with &radic;f. They cross at moderate frequencies. At the crossover: 8.686t&radic;(&pi;f&mu;&sigma;) &asymp; 168 &minus; 10log(f&mu;<sub>r</sub>/&sigma;<sub>r</sub>). This requires numerical solution, typically in the kHz range for steel.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> Why is multi-point grounding preferred over single-point grounding at high frequencies?
+        <br><em>Answer: At high frequencies, ground wire inductance (&omega;L) dominates impedance. Longer wires to a single point create significant voltage drops and can form resonant structures. Multi-point grounding with a ground plane minimizes path lengths and inductance.</em>
+    </div>
+</div>
+
+</body>
+</html>

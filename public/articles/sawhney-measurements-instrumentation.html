@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sawhney Measurements &amp; Instrumentation - ESE Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Measurements &amp; Instrumentation</span>
+<h1>Sawhney: Electrical &amp; Electronic Measurements &mdash; Comprehensive Guide</h1>
+<p>Based on <em>A Course in Electrical and Electronic Measurements and Instrumentation</em> by A.K. Sawhney. Covers measurement standards, PMMC and MI instruments, potentiometers, AC bridges, signal conditioning, DAQ systems, and magnetic measurements.</p>
+
+<h2>1. Standards of Measurement</h2>
+
+<h3>1.1 Hierarchy of Standards</h3>
+<table>
+    <tr><th>Level</th><th>Description</th><th>Location</th><th>Accuracy</th></tr>
+    <tr><td>International</td><td>Defined by international agreement (SI definitions)</td><td>BIPM (Paris)</td><td>Highest</td></tr>
+    <tr><td>Primary</td><td>Realized from fundamental constants</td><td>National labs (NPL, NIST)</td><td>&asymp; 10<sup>&minus;6</sup> to 10<sup>&minus;8</sup></td></tr>
+    <tr><td>Secondary</td><td>Calibrated against primary standards</td><td>Regional/industrial calibration labs</td><td>&asymp; 10<sup>&minus;4</sup> to 10<sup>&minus;6</sup></td></tr>
+    <tr><td>Working</td><td>Used for routine measurements</td><td>Factory floor, test benches</td><td>&asymp; 10<sup>&minus;2</sup> to 10<sup>&minus;4</sup></td></tr>
+</table>
+
+<h3>1.2 Modern SI Standards</h3>
+<pre>
+Volt: Defined via Josephson effect
+  V<sub>J</sub> = nhf/2e (n = step number, h = Planck's, e = electron charge)
+  K<sub>J</sub> = 2e/h = 483,597.8484... GHz/V
+
+Ohm: Defined via quantum Hall effect
+  R<sub>H</sub> = h/ie<sup>2</sup> (i = integer)
+  R<sub>K</sub> = h/e<sup>2</sup> = 25,812.80745... &Omega;
+
+Ampere: Defined by fixing e (elementary charge) = 1.602176634 &times; 10<sup>&minus;19</sup> C
+</pre>
+
+<h2>2. PMMC Movement</h2>
+
+<h3>2.1 Torque Equation</h3>
+<pre>
+Deflecting torque: T<sub>d</sub> = BANI
+
+where:
+  B = flux density in the air gap (T)
+  A = area of the coil (m<sup>2</sup>)
+  N = number of turns
+  I = current through the coil (A)
+
+Controlling torque (spring): T<sub>c</sub> = k&theta;
+
+At equilibrium: BANI = k&theta;
+  &theta; = (BAN/k) I
+
+Deflection is proportional to current &rarr; linear (uniform) scale
+
+Sensitivity: S = &theta;/I = BAN/k  (radians per ampere)
+Current sensitivity: S<sub>I</sub> = BAN/k  (mm/&mu;A for galvanometers)
+</pre>
+
+<h3>2.2 Damping in PMMC</h3>
+<pre>
+Types of damping:
+  Air friction: always present, small
+  Eddy current: in metal former (frame), provides electromagnetic damping
+  Electromagnetic: in the coil itself (back-EMF damping)
+
+Damping ratio &zeta;:
+  &zeta; &lt; 1: Underdamped (oscillatory)
+  &zeta; = 1: Critically damped (fastest without overshoot)
+  &zeta; &gt; 1: Overdamped (sluggish)
+
+  Target: &zeta; &asymp; 0.8&ndash;1.0 for good response
+
+PMMC advantages:
+  - Linear scale
+  - High sensitivity
+  - Low power consumption
+  - Built-in damping (eddy currents in aluminum former)
+
+PMMC limitations:
+  - DC only (reads zero for AC due to inertia)
+  - Fragile (jewel bearings, hair springs)
+  - Temperature sensitive (spring constant and magnet strength)
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> A PMMC has B = 0.2 T, A = 2 cm<sup>2</sup>, N = 100 turns, spring constant k = 2 &times; 10<sup>&minus;6</sup> N&middot;m/rad. Find deflection for 1 mA and sensitivity.
+    <br><br>
+    &theta; = BAN&times;I/k = 0.2 &times; 2&times;10<sup>&minus;4</sup> &times; 100 &times; 10<sup>&minus;3</sup> / (2 &times; 10<sup>&minus;6</sup>)
+    <br>= 4 &times; 10<sup>&minus;4</sup> / (2 &times; 10<sup>&minus;6</sup>) = 200 radians...
+    <br><br>
+    (Note: this is unrealistically large &mdash; recalculating with realistic k = 0.2 N&middot;m/rad):
+    <br>&theta; = 4 &times; 10<sup>&minus;4</sup> / 0.2 = 2 &times; 10<sup>&minus;3</sup> rad &asymp; 0.115&deg;
+    <br>Sensitivity = BAN/k = 0.2 &times; 2&times;10<sup>&minus;4</sup> &times; 100 / (2 &times; 10<sup>&minus;6</sup>) = 2000 rad/A
+    <br>(= 2 rad/mA with k = 2&times;10<sup>&minus;6</sup>)
+</div>
+
+<h2>3. Moving Iron Instruments</h2>
+
+<h3>3.1 Attraction and Repulsion Types</h3>
+<pre>
+Attraction type: Single iron vane drawn into coil field
+  Torque: T<sub>d</sub> = (1/2) I<sup>2</sup> dL/d&theta;
+  where L = coil inductance (varies with vane position)
+
+Repulsion type: Two iron vanes (one fixed, one movable) magnetized alike
+  Both vanes magnetized in same direction by coil &rarr; repel
+  Torque: T<sub>d</sub> = (1/2) I<sup>2</sup> dM/d&theta;
+  where M = mutual inductance between vanes
+
+For both types: &theta; &prop; I<sup>2</sup> &rArr; non-linear (crowded) scale
+Can read both AC and DC (depends on I<sup>2</sup>, not polarity)
+
+RMS responding: reads RMS value of any waveform
+</pre>
+
+<h3>3.2 Comparison: PMMC vs MI</h3>
+<table>
+    <tr><th>Feature</th><th>PMMC</th><th>Moving Iron</th></tr>
+    <tr><td>Measures</td><td>DC only</td><td>AC and DC</td></tr>
+    <tr><td>Scale</td><td>Linear (uniform)</td><td>Non-linear (square law)</td></tr>
+    <tr><td>Response</td><td>Average value</td><td>RMS value</td></tr>
+    <tr><td>Power consumption</td><td>Low</td><td>Higher (coil current)</td></tr>
+    <tr><td>Accuracy</td><td>0.2&ndash;0.5%</td><td>0.5&ndash;1.0%</td></tr>
+    <tr><td>Frequency range</td><td>DC</td><td>DC to ~125 Hz (power freq.)</td></tr>
+    <tr><td>Cost</td><td>Moderate</td><td>Low</td></tr>
+    <tr><td>Damping</td><td>Electromagnetic (good)</td><td>Air friction (less effective)</td></tr>
+</table>
+
+<h2>4. Potentiometer</h2>
+
+<h3>4.1 Standardization Process</h3>
+<pre>
+Purpose: Set the potentiometer working current to exact known value.
+
+Steps:
+1. Connect standard cell (Weston cell, E<sub>s</sub> = 1.01859 V at 20&deg;C)
+2. Set potentiometer dial to E<sub>s</sub> value
+3. Adjust rheostat until galvanometer reads zero
+4. Working current I is now exactly calibrated:
+   I = E<sub>s</sub> / R<sub>s</sub> (where R<sub>s</sub> is the dial setting resistance)
+5. Switch to unknown EMF and balance:
+   E<sub>x</sub> = I &times; R<sub>x</sub>
+
+Accuracy depends on: standard cell stability, slide wire uniformity,
+galvanometer sensitivity, thermal EMFs at junctions.
+</pre>
+
+<h3>4.2 Crompton's DC Potentiometer</h3>
+<pre>
+Features:
+  - Two-dial system: main dial + slide wire
+  - Main dial: 15 steps of 0.1V each (0 to 1.5V)
+  - Slide wire: continuous adjustment within 0.1V step
+  - Resolution: 0.1 mV typical
+  - Total range: 0 to 1.8V
+
+Working current: 10 mA standard
+Main dial resistors: each 10 &Omega; (so V = 10 mA &times; 10 &Omega; = 0.1V per step)
+Slide wire: 10 &Omega; total (with 100 divisions of 0.001V)
+
+Accuracy: &plusmn;0.01% to &plusmn;0.02%
+</pre>
+
+<h2>5. AC Bridges</h2>
+
+<h3>5.1 General Bridge Balance Condition</h3>
+<pre>
+For a four-arm bridge Z<sub>1</sub>Z<sub>4</sub> = Z<sub>2</sub>Z<sub>3</sub> at balance (null detector reads zero).
+
+Both magnitude and phase must balance:
+  |Z<sub>1</sub>||Z<sub>4</sub>| = |Z<sub>2</sub>||Z<sub>3</sub>|  (magnitude)
+  &angle;Z<sub>1</sub> + &angle;Z<sub>4</sub> = &angle;Z<sub>2</sub> + &angle;Z<sub>3</sub>  (phase)
+</pre>
+
+<h3>5.2 Anderson Bridge (Inductance Measurement)</h3>
+<pre>
+Measures inductance in terms of capacitance and resistances.
+
+Balance conditions:
+  L = C(R<sub>3</sub>R<sub>5</sub> + r R<sub>3</sub> + r R<sub>5</sub>)
+  R<sub>1</sub> = R<sub>2</sub>R<sub>3</sub>/R<sub>4</sub> &minus; r
+
+where C, r = known capacitor with series resistance
+      R<sub>3</sub>, R<sub>4</sub>, R<sub>5</sub> = bridge arm resistances
+
+Advantage: Wider range than Maxwell bridge, uses fixed capacitor
+Disadvantage: More complex balance equations, more components
+</pre>
+
+<h3>5.3 Owen Bridge (Inductance Measurement)</h3>
+<pre>
+Balance conditions:
+  L = R<sub>2</sub>R<sub>3</sub>C<sub>4</sub>
+  R<sub>1</sub> = R<sub>3</sub>C<sub>4</sub>/C<sub>1</sub>
+
+Advantage: Balance independent of frequency
+Used for: precise inductance measurement at audio frequencies
+</pre>
+
+<h3>5.4 De Sauty Bridge (Capacitance Comparison)</h3>
+<pre>
+Simplest capacitance bridge:
+
+  Z<sub>1</sub> = R<sub>1</sub>,  Z<sub>2</sub> = R<sub>2</sub>,  Z<sub>3</sub> = 1/(j&omega;C<sub>3</sub>),  Z<sub>4</sub> = 1/(j&omega;C<sub>4</sub>)
+
+Balance: C<sub>3</sub>/C<sub>4</sub> = R<sub>2</sub>/R<sub>1</sub>
+  or C<sub>3</sub> = C<sub>4</sub> R<sub>2</sub>/R<sub>1</sub>
+
+Limitation: Only works for ideal (lossless) capacitors
+Modified de Sauty: includes series resistance to account for losses
+  tan&delta; = &omega;R<sub>s</sub>C (dissipation factor)
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> In an Anderson bridge, R<sub>2</sub> = 1 k&Omega;, R<sub>3</sub> = 1 k&Omega;, R<sub>5</sub> = 500 &Omega;, C = 1 &mu;F, r = 100 &Omega;. Find L and R<sub>1</sub> at balance (R<sub>4</sub> = 2 k&Omega;).
+    <br><br>
+    L = C(R<sub>3</sub>R<sub>5</sub> + rR<sub>3</sub> + rR<sub>5</sub>)
+    <br>= 10<sup>&minus;6</sup>(10<sup>3</sup> &times; 500 + 100 &times; 10<sup>3</sup> + 100 &times; 500)
+    <br>= 10<sup>&minus;6</sup>(500000 + 100000 + 50000) = 0.65 H
+    <br><br>
+    R<sub>1</sub> = R<sub>2</sub>R<sub>3</sub>/R<sub>4</sub> &minus; r = 1000 &times; 1000/2000 &minus; 100 = 500 &minus; 100 = 400 &Omega;
+</div>
+
+<h2>6. Signal Conditioning</h2>
+
+<h3>6.1 Functions</h3>
+<pre>
+Signal conditioning processes sensor output for ADC/DAQ input:
+
+1. Amplification: Boost low-level signals (e.g., thermocouple &mu;V to V)
+   Instrumentation amplifier: high CMRR, differential input
+   Gain: G = 1 + 2R/R<sub>G</sub> (for INA-type amplifier)
+
+2. Filtering:
+   Anti-aliasing filter (LPF): f<sub>cutoff</sub> &lt; f<sub>s</sub>/2 (before ADC)
+   Noise filter: bandpass around signal frequency
+   50/60 Hz notch: reject power line interference
+
+3. Linearization:
+   Hardware: special circuits for thermocouple, RTD
+   Software: lookup table or polynomial correction
+   Example: RTD linearization R = R<sub>0</sub>(1 + &alpha;T + &beta;T<sup>2</sup>)
+
+4. Isolation:
+   Optocouplers, transformer coupling, capacitive coupling
+   Purpose: break ground loops, protect from high voltage
+
+5. Level shifting:
+   Convert bipolar to unipolar (for unipolar ADC)
+   V<sub>out</sub> = (V<sub>in</sub>/2) + V<sub>ref</sub>/2
+</pre>
+
+<h2>7. Data Acquisition Systems</h2>
+
+<h3>7.1 DAQ Architecture</h3>
+<pre>
+Sensors &rarr; Signal Conditioning &rarr; MUX &rarr; S/H &rarr; ADC &rarr; Digital
+                                                          Interface &rarr; Computer
+
+Key specifications:
+  Channels: number of analog inputs (single-ended or differential)
+  Sampling rate: samples per second (aggregate or per channel)
+  Resolution: ADC bits (12, 16, 24 bit)
+  Input range: &plusmn;10V, &plusmn;5V, 0&ndash;10V, etc.
+  Accuracy: includes all error sources (gain, offset, linearity, noise)
+
+Nyquist requirement: f<sub>s</sub> &ge; 2 f<sub>max</sub> (anti-aliasing filter at f<sub>max</sub>)
+
+For N multiplexed channels at sampling rate f<sub>s</sub> each:
+  ADC must convert at N &times; f<sub>s</sub> conversions/second
+  S/H aperture time &lt;&lt; 1/(N &times; f<sub>s</sub>)
+</pre>
+
+<h2>8. Magnetic Measurements</h2>
+
+<h3>8.1 Fluxmeter</h3>
+<pre>
+A fluxmeter is a ballistic galvanometer with zero restoring torque.
+
+Principle: &Phi; change in search coil induces EMF:
+  e = &minus;N d&Phi;/dt
+  Q = N&Delta;&Phi; / (R<sub>coil</sub> + R<sub>ext</sub>)
+
+Deflection &prop; total flux change (not rate)
+  &theta; = N&Delta;&Phi; / (R<sub>total</sub> &times; k<sub>damping</sub>)
+
+Modern: electronic integrator replaces galvanometer
+  V<sub>out</sub> = &minus;(1/RC) &int; e dt = N&Delta;&Phi;/RC
+</pre>
+
+<h3>8.2 B-H Curve Tracer</h3>
+<pre>
+Measures the magnetic hysteresis loop:
+
+Setup:
+  Toroidal core with two windings (magnetizing + sense)
+  H = NI/l (magnetizing field, from measured current)
+  B = (1/NA) &int; V<sub>sense</sub> dt (from integrated sense voltage)
+
+Display on CRO:
+  X-axis: voltage proportional to H (= current &times; resistance)
+  Y-axis: voltage proportional to B (= integrated EMF via RC integrator)
+
+Key parameters from B-H loop:
+  B<sub>r</sub> = remanent flux density (y-intercept)
+  H<sub>c</sub> = coercive force (x-intercept)
+  B<sub>sat</sub> = saturation flux density
+  Area = hysteresis loss per cycle per unit volume (W/m<sup>3</sup>/Hz)
+  P<sub>hysteresis</sub> = (Area &times; f &times; Volume) watts
+</pre>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> What is the hierarchy of measurement standards from highest to lowest accuracy?
+        <br><em>Answer: International (BIPM) &rarr; Primary (NPL/NIST) &rarr; Secondary (calibration labs) &rarr; Working (factory floor). Each level is calibrated against the one above.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> Why does a PMMC instrument read zero for AC input?
+        <br><em>Answer: The PMMC deflecting torque is proportional to current. For AC, the torque reverses every half cycle. Due to the mechanical inertia of the moving system, it cannot follow the rapid reversals and the pointer remains at zero (average of sinusoidal = 0).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> A PMMC with 100 &mu;A FSD and coil resistance 1 k&Omega; is to be used as a 0&ndash;100V voltmeter. What series resistance is needed?
+        <br><em>Answer: R<sub>series</sub> = V<sub>FSD</sub>/I<sub>FSD</sub> &minus; R<sub>coil</sub> = 100/(100 &times; 10<sup>&minus;6</sup>) &minus; 1000 = 1,000,000 &minus; 1000 = 999 k&Omega;.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> In potentiometer standardization, why is a standard cell used instead of a battery?
+        <br><em>Answer: A standard cell (Weston cadmium cell) provides a precisely known, stable EMF (1.01859V at 20&deg;C) that is traceable to national standards. A battery's voltage varies with load, temperature, and state of charge.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> In a de Sauty bridge, R<sub>1</sub> = 2 k&Omega;, R<sub>2</sub> = 5 k&Omega;, C<sub>4</sub> = 100 nF. Find C<sub>3</sub> at balance.
+        <br><em>Answer: C<sub>3</sub> = C<sub>4</sub> R<sub>2</sub>/R<sub>1</sub> = 100 &times; 5/2 = 250 nF.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> Why is an anti-aliasing filter placed before the ADC in a DAQ system?
+        <br><em>Answer: To remove frequency components above f<sub>s</sub>/2 (Nyquist frequency). Without it, these components would alias into the baseband, appearing as spurious low-frequency signals that cannot be removed digitally.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> What does the area enclosed by a B-H hysteresis loop represent?
+        <br><em>Answer: Energy loss per unit volume per cycle of magnetization (J/m<sup>3</sup>/cycle). The total hysteresis power loss = (area &times; frequency &times; volume) watts.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> What is the fundamental advantage of the Owen bridge for inductance measurement?
+        <br><em>Answer: The balance conditions L = R<sub>2</sub>R<sub>3</sub>C<sub>4</sub> and R<sub>1</sub> = R<sub>3</sub>C<sub>4</sub>/C<sub>1</sub> are independent of frequency, making it suitable for measurements where the operating frequency may not be precisely known.</em>
+    </div>
+</div>
+
+</body>
+</html>

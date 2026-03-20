@@ -19,11 +19,14 @@ mermaid.initialize({ startOnLoad: false, theme: 'default' })
 
 // Sanitize HTML while preserving quiz data scripts (type="application/json")
 function sanitizeArticleHtml(rawHtml) {
+  // Strip <style> tags — article styling is handled by Article.css
+  let html = rawHtml.replace(/<style[\s\S]*?<\/style>/gi, '')
+
   // Extract quiz scripts before sanitizing — handle both attribute orderings:
   // <script class="quiz-data" type="application/json"> AND
   // <script type="application/json" class="quiz-data">
   const quizScripts = []
-  const stripped = rawHtml.replace(/<script\s+(?:class="quiz-data"\s+type="application\/json"|type="application\/json"\s+class="quiz-data")>([\s\S]*?)<\/script>/gi, (match, content) => {
+  const stripped = html.replace(/<script\s+(?:class="quiz-data"\s+type="application\/json"|type="application\/json"\s+class="quiz-data")>([\s\S]*?)<\/script>/gi, (match, content) => {
     const placeholder = `<div class="quiz-data-placeholder" data-quiz-index="${quizScripts.length}"></div>`
     quizScripts.push(content)
     return placeholder

@@ -1,14 +1,16 @@
 .article-page-wrapper {
   display: flex;
   gap: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
   animation: fadeIn 0.4s ease;
 }
 
 .article-page {
   min-width: 0;
   flex: 1;
+  width: 100%;
 }
 
 .article-progress-row {
@@ -71,6 +73,21 @@
 
 .article-content {
   background: #ffffff;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 2rem !important;
+}
+
+/* Override inline styles from article HTML files */
+.article-content article,
+.article-content body,
+.article-content > article {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
 }
 
 /* Force all text black */

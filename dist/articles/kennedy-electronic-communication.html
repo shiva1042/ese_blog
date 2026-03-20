@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kennedy Electronic Communication Systems - ESE Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { color: #0d47a1; border-bottom: 3px solid #0d47a1; padding-bottom: 10px; margin-bottom: 20px; font-size: 2em; }
+        h2 { color: #1565c0; margin-top: 35px; margin-bottom: 15px; font-size: 1.5em; border-left: 4px solid #1565c0; padding-left: 12px; }
+        h3 { color: #1976d2; margin-top: 25px; margin-bottom: 10px; font-size: 1.2em; }
+        .article-section-tag { display: inline-block; background: #0d47a1; color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85em; margin-bottom: 18px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: left; }
+        th { background: #e3f2fd; color: #0d47a1; }
+        code { background: #e8eaf6; padding: 2px 6px; border-radius: 3px; font-family: 'Courier New', monospace; font-size: 0.95em; }
+        pre { background: #263238; color: #e0e0e0; padding: 16px; border-radius: 6px; overflow-x: auto; margin: 14px 0; font-size: 0.92em; }
+        .note { background: #e3f2fd; border-left: 4px solid #1565c0; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .example { background: #fff3e0; border-left: 4px solid #ff9800; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .important { background: #fce4ec; border-left: 4px solid #c62828; padding: 14px; margin: 16px 0; border-radius: 4px; }
+        .quiz-section { background: #f3e5f5; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .quiz-section h3 { color: #7b1fa2; }
+        .quiz-question { margin: 12px 0; padding: 10px; background: white; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<span class="article-section-tag">Communication Systems</span>
+<h1>Kennedy: Electronic Communication Systems &mdash; Classical Topics</h1>
+<p>Based on <em>Electronic Communication Systems</em> by George Kennedy. Covers radio transmitters, receiver characteristics, antenna matching, SSB/DSB/ISB transmission, FDM, TDM, TV systems, and pulse radar.</p>
+
+<h2>1. Radio Transmitter Architecture</h2>
+
+<h3>1.1 Oscillator-Amplifier Chain</h3>
+<p>A typical radio transmitter consists of the following chain:</p>
+<pre>
+Crystal    &rarr;  Buffer   &rarr;  Frequency    &rarr;  Driver    &rarr;  Power      &rarr;  Antenna
+Oscillator    Amplifier    Multiplier(s)    Amplifier    Amplifier     Matching
+                                 &uarr;
+                            Modulation
+                            Input
+</pre>
+
+<h3>1.2 Oscillator Requirements</h3>
+<table>
+    <tr><th>Parameter</th><th>Requirement</th><th>Typical Specification</th></tr>
+    <tr><td>Frequency stability</td><td>Must be within allocated band</td><td>&plusmn;10<sup>&minus;6</sup> to &plusmn;10<sup>&minus;9</sup> (crystal)</td></tr>
+    <tr><td>Phase noise</td><td>Low for clean transmission</td><td>&minus;100 to &minus;140 dBc/Hz at 10 kHz offset</td></tr>
+    <tr><td>Harmonic content</td><td>Suppressed by buffer/filter</td><td>&lt; &minus;40 dBc after filtering</td></tr>
+    <tr><td>Temperature coefficient</td><td>Compensated (TCXO or OCXO)</td><td>&plusmn;0.5 ppm (TCXO), &plusmn;0.01 ppm (OCXO)</td></tr>
+</table>
+
+<h3>1.3 Power Amplifier Classes</h3>
+<pre>
+Class A: Conduction angle = 360&deg;, Efficiency &le; 50%, Most linear
+Class B: Conduction angle = 180&deg;, Efficiency &le; 78.5%, Push-pull needed
+Class C: Conduction angle &lt; 180&deg;, Efficiency up to 85%, For FM/CW only
+Class D/E/F: Switching modes, Efficiency &gt; 90%, Digital/pulse modulation
+</pre>
+
+<div class="note">
+    <strong>Note:</strong> For AM transmitters, the final PA must be linear (Class A or B). Class C can be used with high-level (collector/plate) modulation where the supply voltage is varied by the modulating signal.
+</div>
+
+<h2>2. Receiver Characteristics</h2>
+
+<h3>2.1 Sensitivity</h3>
+<p>The minimum input signal level required to produce a specified output SNR:</p>
+<pre>
+Sensitivity = kT<sub>0</sub>BF &times; SNR<sub>min</sub>
+
+In dBm: P<sub>min</sub> = &minus;174 + 10log<sub>10</sub>(B) + NF + SNR<sub>min</sub>
+
+where &minus;174 dBm/Hz is kT<sub>0</sub> at 290 K
+      B = receiver noise bandwidth (Hz)
+      NF = noise figure (dB)
+      SNR<sub>min</sub> = minimum required SNR (dB)
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Find the sensitivity of a receiver with NF = 8 dB, bandwidth 10 kHz, requiring SNR<sub>min</sub> = 10 dB.
+    <br><br>
+    P<sub>min</sub> = &minus;174 + 10log<sub>10</sub>(10000) + 8 + 10
+    <br>= &minus;174 + 40 + 8 + 10 = &minus;116 dBm
+    <br>= 2.51 &times; 10<sup>&minus;12</sup> mW = 0.355 &mu;V across 50 &Omega;
+</div>
+
+<h3>2.2 Selectivity</h3>
+<p>The ability to reject adjacent channel signals while passing the desired signal:</p>
+<pre>
+Shape factor = BW at &minus;60 dB / BW at &minus;3 dB
+
+Ideal shape factor = 1.0
+Typical values: Single-tuned: 20&ndash;100
+                Crystal filter: 1.5&ndash;3
+                Mechanical filter: 1.5&ndash;2
+</pre>
+
+<h3>2.3 Fidelity</h3>
+<p>The ability to reproduce the original modulating signal without distortion. Requires:</p>
+<ul>
+    <li>Flat amplitude response across the signal bandwidth</li>
+    <li>Linear phase response (constant group delay)</li>
+    <li>Adequate dynamic range (spurious-free dynamic range, SFDR)</li>
+</ul>
+
+<h2>3. Antenna Matching Networks</h2>
+
+<h3>3.1 L-Network</h3>
+<pre>
+Configuration 1 (step-up):        Configuration 2 (step-down):
+  jX<sub>1</sub>                                jX<sub>1</sub>
+R<sub>s</sub> ---[===]---+--- R<sub>L</sub>          R<sub>s</sub> ---+---[===]--- R<sub>L</sub>
+                 |                        |
+               [jX<sub>2</sub>]                    [jX<sub>2</sub>]
+                 |                        |
+                GND                      GND
+
+Design equations (R<sub>s</sub> &lt; R<sub>L</sub>):
+Q = &radic;(R<sub>L</sub>/R<sub>s</sub> &minus; 1)
+X<sub>2</sub> = R<sub>L</sub>/Q
+X<sub>1</sub> = Q &times; R<sub>s</sub>
+</pre>
+
+<h3>3.2 T-Network</h3>
+<pre>
+   jX<sub>1</sub>       jX<sub>3</sub>
+---[===]---+---[===]---
+           |
+         [jX<sub>2</sub>]
+           |
+          GND
+
+Advantage: Higher Q possible, better harmonic suppression
+Disadvantage: Higher losses, narrower bandwidth
+Design: Split into two L-sections back-to-back with virtual resistance R<sub>v</sub>
+</pre>
+
+<h3>3.3 Pi-Network</h3>
+<pre>
+       jX<sub>2</sub>
+---+---[===]---+---
+   |           |
+ [jX<sub>1</sub>]     [jX<sub>3</sub>]
+   |           |
+  GND         GND
+
+Advantage: Good for impedance step-down (tube/transistor to antenna)
+Used extensively in vacuum tube transmitter output stages
+Design: Dual L-section with virtual resistance R<sub>v</sub> at center node
+
+Q<sub>loaded</sub> = &radic;(R<sub>high</sub>/R<sub>v</sub> &minus; 1)
+For harmonic suppression: Q &ge; 10 recommended
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> Design an L-network to match 50 &Omega; source to 200 &Omega; antenna at 10 MHz.
+    <br><br>
+    Q = &radic;(200/50 &minus; 1) = &radic;3 = 1.732
+    <br>X<sub>2</sub> = 200/1.732 = 115.5 &Omega; &rArr; C<sub>2</sub> = 1/(2&pi; &times; 10<sup>7</sup> &times; 115.5) = 137.8 pF
+    <br>X<sub>1</sub> = 1.732 &times; 50 = 86.6 &Omega; &rArr; L<sub>1</sub> = 86.6/(2&pi; &times; 10<sup>7</sup>) = 1.378 &mu;H
+    <br>Bandwidth = f<sub>0</sub>/Q = 10 MHz/1.732 = 5.77 MHz
+</div>
+
+<h2>4. SSB, DSB, and ISB Transmission</h2>
+
+<h3>4.1 Comparison</h3>
+<table>
+    <tr><th>Feature</th><th>DSB-FC (AM)</th><th>DSB-SC</th><th>SSB</th><th>ISB</th></tr>
+    <tr><td>Carrier</td><td>Present</td><td>Suppressed</td><td>Suppressed</td><td>Suppressed</td></tr>
+    <tr><td>Sidebands</td><td>Both</td><td>Both</td><td>One</td><td>Two independent</td></tr>
+    <tr><td>Bandwidth</td><td>2W</td><td>2W</td><td>W</td><td>2W</td></tr>
+    <tr><td>Power efficiency</td><td>Low (&le;33%)</td><td>High</td><td>Highest</td><td>High</td></tr>
+    <tr><td>Receiver</td><td>Simple (envelope)</td><td>Coherent</td><td>Coherent</td><td>Coherent + filters</td></tr>
+    <tr><td>Application</td><td>AM broadcast</td><td>Data modems</td><td>HF radio (amateur, military)</td><td>HF point-to-point</td></tr>
+</table>
+
+<h3>4.2 ISB (Independent Sideband)</h3>
+<p>ISB transmits two independent audio channels, one on each sideband. The carrier is suppressed. A pilot carrier may be reinserted at reduced level (&minus;20 dB) for receiver synchronization.</p>
+<pre>
+Applications: HF point-to-point telephony, diplomatic communications
+Advantage: Two voice channels in bandwidth of one DSB signal
+Receiver: Requires carrier recovery + two sideband filters
+</pre>
+
+<h2>5. Frequency Division Multiplexing (FDM)</h2>
+
+<h3>5.1 FDM Structure</h3>
+<pre>
+Channel 1: f<sub>1</sub> &plusmn; W     [guard band]     Channel 2: f<sub>2</sub> &plusmn; W
+|&larr;&mdash; 2W &mdash;&rarr;|&larr;&mdash; guard &mdash;&rarr;|&larr;&mdash; 2W &mdash;&rarr;|
+
+CCITT Standard Groups:
+  Basic Group: 12 voice channels (4 kHz each) &rarr; 60&ndash;108 kHz
+  Super Group: 5 groups (60 channels) &rarr; 312&ndash;552 kHz
+  Master Group: 10 super groups (600 channels) &rarr; 812&ndash;2044 kHz
+  Super Master Group: 3 master groups (1800 channels)
+</pre>
+
+<h3>5.2 Guard Bands</h3>
+<p>Guard bands between adjacent channels prevent overlap due to non-ideal filter roll-off:</p>
+<pre>
+Voice channel: 300&ndash;3400 Hz allocated in 4 kHz slot
+Guard band: 4000 &minus; 3100 = 900 Hz per channel
+Purpose: Prevents crosstalk between adjacent channels
+</pre>
+
+<div class="note">
+    <strong>Note:</strong> Modern systems use sharper filters (e.g., digital filters), reducing the need for wide guard bands, thus improving spectral efficiency.
+</div>
+
+<h2>6. Time Division Multiplexing (TDM)</h2>
+
+<h3>6.1 TDM Frame Structure</h3>
+<pre>
+|&larr;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash; Frame (T<sub>f</sub> = 1/f<sub>s</sub>) &mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&mdash;&rarr;|
+[Sync][Ch1][Ch2][Ch3]...[ChN][Signaling]
+
+T1 (DS-1): 24 channels &times; 8 bits + 1 framing bit = 193 bits/frame
+           Frame rate = 8000 frames/sec
+           Bit rate = 193 &times; 8000 = 1.544 Mbps
+
+E1 (CEPT): 32 time slots &times; 8 bits = 256 bits/frame
+           30 voice channels + 1 sync + 1 signaling
+           Bit rate = 256 &times; 8000 = 2.048 Mbps
+</pre>
+
+<h3>6.2 TDM Hierarchy</h3>
+<table>
+    <tr><th>Level</th><th>North American (T)</th><th>European (E)</th></tr>
+    <tr><td>1</td><td>T1: 1.544 Mbps (24 ch)</td><td>E1: 2.048 Mbps (30 ch)</td></tr>
+    <tr><td>2</td><td>T2: 6.312 Mbps (96 ch)</td><td>E2: 8.448 Mbps (120 ch)</td></tr>
+    <tr><td>3</td><td>T3: 44.736 Mbps (672 ch)</td><td>E3: 34.368 Mbps (480 ch)</td></tr>
+    <tr><td>4</td><td>T4: 274.176 Mbps (4032 ch)</td><td>E4: 139.264 Mbps (1920 ch)</td></tr>
+</table>
+
+<h2>7. Television System Basics</h2>
+
+<h3>7.1 Composite Video Signal</h3>
+<pre>
+|&larr; Horizontal blanking &rarr;|&larr;&mdash;&mdash;&mdash; Active video &mdash;&mdash;&mdash;&rarr;|
+[Front porch][Sync][Back porch + burst][Video lines]
+
+Key parameters (NTSC/PAL):
+  NTSC: 525 lines, 30 fps (interlaced), f<sub>v</sub> = 15.734 kHz, video BW = 4.2 MHz
+  PAL:  625 lines, 25 fps (interlaced), f<sub>v</sub> = 15.625 kHz, video BW = 5.0 MHz
+
+Signal levels:
+  Blanking level = 0 IRE (reference)
+  Peak white = 100 IRE
+  Sync tip = &minus;40 IRE
+  Color burst: 8&ndash;10 cycles of subcarrier at blanking level
+</pre>
+
+<h3>7.2 Scanning</h3>
+<pre>
+Interlaced scanning (2:1):
+  Field 1: Lines 1, 3, 5, ... (odd field)
+  Field 2: Lines 2, 4, 6, ... (even field)
+
+  Active lines (NTSC) = 525 &minus; 2 &times; 21 (VBI) = 483 active lines
+  Horizontal frequency: f<sub>H</sub> = lines &times; frames = 525 &times; 30 = 15750 Hz
+  Aspect ratio: 4:3 (standard), 16:9 (widescreen)
+</pre>
+
+<h2>8. Pulse Radar Range Equation</h2>
+
+<h3>8.1 Basic Radar Equation</h3>
+<pre>
+P<sub>r</sub> = (P<sub>t</sub> G<sub>t</sub> G<sub>r</sub> &lambda;<sup>2</sup> &sigma;) / ((4&pi;)<sup>3</sup> R<sup>4</sup>)
+
+where:
+  P<sub>r</sub> = received power (W)
+  P<sub>t</sub> = transmitted power (W)
+  G<sub>t</sub> = transmit antenna gain
+  G<sub>r</sub> = receive antenna gain
+  &lambda; = wavelength (m)
+  &sigma; = radar cross section (m<sup>2</sup>)
+  R = range to target (m)
+</pre>
+
+<h3>8.2 Maximum Detection Range</h3>
+<pre>
+R<sub>max</sub> = [(P<sub>t</sub> G<sup>2</sup> &lambda;<sup>2</sup> &sigma;) / ((4&pi;)<sup>3</sup> S<sub>min</sub>)]<sup>1/4</sup>
+
+where S<sub>min</sub> = minimum detectable signal = kT<sub>0</sub>BF &times; SNR<sub>min</sub>
+
+Range resolution: &Delta;R = c&tau;/2  (where &tau; = pulse width)
+Maximum unambiguous range: R<sub>ua</sub> = cT<sub>PRI</sub>/2  (T<sub>PRI</sub> = pulse repetition interval)
+</pre>
+
+<div class="example">
+    <strong>Worked Example:</strong> A radar transmits 200 kW peak power at 3 GHz with antenna gain 30 dB, pulse width 1 &mu;s. Find maximum range for a target with &sigma; = 10 m<sup>2</sup> and S<sub>min</sub> = 10<sup>&minus;13</sup> W.
+    <br><br>
+    &lambda; = c/f = 3 &times; 10<sup>8</sup>/3 &times; 10<sup>9</sup> = 0.1 m
+    <br>G = 10<sup>3</sup> = 1000 (30 dB)
+    <br><br>
+    R<sub>max</sub><sup>4</sup> = (200 &times; 10<sup>3</sup> &times; 1000<sup>2</sup> &times; 0.01 &times; 10) / ((4&pi;)<sup>3</sup> &times; 10<sup>&minus;13</sup>)
+    <br>= (2 &times; 10<sup>10</sup>) / (1984 &times; 10<sup>&minus;13</sup>) = 1.008 &times; 10<sup>20</sup>
+    <br>R<sub>max</sub> = (1.008 &times; 10<sup>20</sup>)<sup>0.25</sup> = 178 km
+    <br><br>
+    Range resolution: &Delta;R = 3 &times; 10<sup>8</sup> &times; 10<sup>&minus;6</sup> / 2 = 150 m
+</div>
+
+<div class="important">
+    <strong>Key Point:</strong> The R<sup>4</sup> dependency means doubling the detection range requires 16 times (12 dB) more power. This is the fundamental challenge of radar system design.
+</div>
+
+<div class="quiz-section">
+    <h3>Practice Quiz</h3>
+
+    <div class="quiz-question">
+        <strong>Q1:</strong> Why is a buffer amplifier placed between the oscillator and frequency multiplier in a transmitter chain?
+        <br><em>Answer: To isolate the oscillator from load variations in subsequent stages, preventing frequency pulling and maintaining oscillator stability.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q2:</strong> A receiver has a shape factor of 2.5 and 3 dB bandwidth of 6 kHz. What is the &minus;60 dB bandwidth?
+        <br><em>Answer: BW<sub>&minus;60dB</sub> = 2.5 &times; 6 = 15 kHz.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q3:</strong> Design a pi-network to match 2000 &Omega; to 50 &Omega; at 7 MHz with Q = 10.
+        <br><em>Answer: R<sub>v</sub> = R<sub>high</sub>/(Q<sup>2</sup>+1) = 2000/101 = 19.8 &Omega;. X<sub>1</sub>(shunt, high side) = R<sub>high</sub>/Q = 200 &Omega;. Q<sub>2</sub> = &radic;(50/19.8 &minus; 1) = 1.23. X<sub>3</sub>(shunt, low side) = 50/1.23 = 40.65 &Omega;. X<sub>2</sub>(series) = 19.8(10 + 1.23) = 222.3 &Omega;.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q4:</strong> What advantage does ISB have over standard SSB for HF communication?
+        <br><em>Answer: ISB carries two independent audio channels (one per sideband), effectively doubling channel capacity in the same bandwidth as DSB, while being more bandwidth-efficient than two separate SSB channels.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q5:</strong> In the CCITT FDM hierarchy, how many voice channels does a super group carry?
+        <br><em>Answer: 60 voice channels (5 basic groups &times; 12 channels per group).</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q6:</strong> Why is interlaced scanning used in television?
+        <br><em>Answer: Interlacing reduces flicker by doubling the field rate (50/60 Hz) while keeping the frame rate at 25/30 fps, thus halving the required bandwidth compared to progressive scanning at the same flicker-free rate.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q7:</strong> A T1 link carries 24 channels. If 8 T1 links are multiplexed, how many voice channels result and what TDM level is this?
+        <br><em>Answer: In practice, 4 T1 lines form a T2 (96 channels at 6.312 Mbps). 8 T1 = 192 voice channels, but the exact multiplexing uses bit-stuffing for synchronization at the T2/T3 level.</em>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Q8:</strong> A radar with PRF of 1000 Hz has what maximum unambiguous range?
+        <br><em>Answer: T<sub>PRI</sub> = 1/1000 = 1 ms. R<sub>ua</sub> = cT<sub>PRI</sub>/2 = 3 &times; 10<sup>8</sup> &times; 10<sup>&minus;3</sup>/2 = 150 km.</em>
+    </div>
+</div>
+
+</body>
+</html>

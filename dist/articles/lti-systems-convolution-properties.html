@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LTI Systems, Convolution &amp; Properties | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>LTI Systems, Convolution &amp; Properties</h1>
+  <p class="article-section-tag">Signals &amp; Systems &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Linear Time-Invariant (LTI) systems are the most important class of systems in signal processing and communication engineering. Their behavior is completely characterized by the impulse response, and the output for any input is obtained through convolution. This article covers the theory, properties, and practical computation of LTI system analysis.</p>
+
+  <h2>1. System Properties</h2>
+
+  <h3>Linearity</h3>
+  <p>A system T is linear if it satisfies both <strong>additivity</strong> and <strong>homogeneity</strong> (scaling):</p>
+  <p><code>T{a&middot;x<sub>1</sub>(t) + b&middot;x<sub>2</sub>(t)} = a&middot;T{x<sub>1</sub>(t)} + b&middot;T{x<sub>2</sub>(t)}</code></p>
+  <p>This is the <strong>superposition principle</strong>.</p>
+
+  <div class="example">
+    <strong>Example &mdash; Testing linearity:</strong><br>
+    y(t) = 3x(t) + 2: Let x(t) = ax1(t) + bx2(t)<br>
+    y(t) = 3[ax1(t) + bx2(t)] + 2 = 3ax1(t) + 3bx2(t) + 2<br>
+    But ay1(t) + by2(t) = a[3x1(t) + 2] + b[3x2(t) + 2] = 3ax1(t) + 3bx2(t) + 2a + 2b<br>
+    Since 2 != 2a + 2b in general, the system is <strong>NOT linear</strong>. The constant term +2 violates linearity.
+  </div>
+
+  <h3>Time-Invariance</h3>
+  <p>A system is time-invariant if a time shift in the input causes an identical time shift in the output:</p>
+  <p>If <code>T{x(t)} = y(t)</code>, then <code>T{x(t - t<sub>0</sub>)} = y(t - t<sub>0</sub>)</code> for all t<sub>0</sub>.</p>
+
+  <div class="example">
+    <strong>Example &mdash; Testing time-invariance:</strong><br>
+    y(t) = x(2t). Apply shift: x(t) &rarr; x(t - t0), then apply system: y(t) = x(2t - t0).<br>
+    But shifting the output: y(t - t0) = x(2(t - t0)) = x(2t - 2t0).<br>
+    Since x(2t - t0) != x(2t - 2t0), the system is <strong>NOT time-invariant</strong>.
+  </div>
+
+  <h3>Causality</h3>
+  <p>A system is causal if the output at any time t depends only on present and past inputs (not future inputs).</p>
+  <p><strong>For LTI systems:</strong> Causal if and only if <code>h(t) = 0 for t &lt; 0</code> (continuous) or <code>h[n] = 0 for n &lt; 0</code> (discrete).</p>
+
+  <h3>Stability</h3>
+  <p>A system is <strong>BIBO (Bounded-Input Bounded-Output) stable</strong> if every bounded input produces a bounded output.</p>
+  <p><strong>For LTI systems:</strong> BIBO stable if and only if the impulse response is absolutely integrable/summable:</p>
+  <p>Continuous: <code>&int;<sub>-&infin;</sub><sup>&infin;</sup> |h(t)| dt &lt; &infin;</code></p>
+  <p>Discrete: <code>&Sigma;<sub>n=-&infin;</sub><sup>&infin;</sup> |h[n]| &lt; &infin;</code></p>
+
+  <div class="example">
+    <strong>Example:</strong> Is h(t) = e<sup>-2t</sup>u(t) stable?<br>
+    &int;<sub>0</sub><sup>&infin;</sup> |e<sup>-2t</sup>| dt = &int;<sub>0</sub><sup>&infin;</sup> e<sup>-2t</sup> dt = [-e<sup>-2t</sup>/2]<sub>0</sub><sup>&infin;</sup> = 1/2 &lt; &infin;<br>
+    <strong>Yes, the system is BIBO stable.</strong>
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Is h(t) = e<sup>2t</sup>u(t) stable?<br>
+    &int;<sub>0</sub><sup>&infin;</sup> e<sup>2t</sup> dt = [e<sup>2t</sup>/2]<sub>0</sub><sup>&infin;</sup> = &infin;<br>
+    <strong>No, the system is NOT BIBO stable.</strong>
+  </div>
+
+  <h2>2. Impulse Response</h2>
+  <p>The impulse response h(t) (or h[n]) is the output of an LTI system when the input is a unit impulse &delta;(t) (or &delta;[n]).</p>
+  <p><code>h(t) = T{&delta;(t)}</code></p>
+  <p>The impulse response completely characterizes an LTI system. All system properties can be determined from h(t).</p>
+
+  <h3>System Properties from Impulse Response</h3>
+  <table>
+    <tr><th>Property</th><th>Condition on h(t)</th></tr>
+    <tr><td>Causal</td><td>h(t) = 0 for t &lt; 0</td></tr>
+    <tr><td>BIBO Stable</td><td>&int; |h(t)| dt &lt; &infin;</td></tr>
+    <tr><td>Memoryless</td><td>h(t) = k&delta;(t) for some constant k</td></tr>
+    <tr><td>Invertible</td><td>&exist; h<sub>inv</sub>(t) such that h(t) * h<sub>inv</sub>(t) = &delta;(t)</td></tr>
+  </table>
+
+  <h2>3. Convolution Integral (Continuous-Time)</h2>
+  <p>For a continuous-time LTI system with impulse response h(t) and input x(t):</p>
+  <p><code>y(t) = x(t) * h(t) = &int;<sub>-&infin;</sub><sup>&infin;</sup> x(&tau;) h(t - &tau;) d&tau;</code></p>
+
+  <h3>Graphical Convolution Steps</h3>
+  <ol>
+    <li><strong>Flip:</strong> Reflect h(&tau;) about the origin to get h(-&tau;).</li>
+    <li><strong>Shift:</strong> Shift h(-&tau;) by t to get h(t - &tau;).</li>
+    <li><strong>Multiply:</strong> Compute x(&tau;) &middot; h(t - &tau;) for each &tau;.</li>
+    <li><strong>Integrate:</strong> Integrate the product over all &tau; to get y(t).</li>
+    <li><strong>Repeat:</strong> Vary t over the range of interest.</li>
+  </ol>
+
+  <div class="example">
+    <strong>Worked Example:</strong> Compute y(t) = x(t) * h(t) where x(t) = u(t) - u(t-2) (rectangular pulse, width 2) and h(t) = e<sup>-t</sup>u(t).<br><br>
+    y(t) = &int;<sub>-&infin;</sub><sup>&infin;</sup> x(&tau;) h(t-&tau;) d&tau; = &int;<sub>0</sub><sup>min(t,2)</sup> e<sup>-(t-&tau;)</sup> d&tau;<br><br>
+    <strong>Case 1: t &lt; 0:</strong> y(t) = 0 (no overlap)<br><br>
+    <strong>Case 2: 0 &le; t &lt; 2:</strong><br>
+    y(t) = &int;<sub>0</sub><sup>t</sup> e<sup>-(t-&tau;)</sup> d&tau; = e<sup>-t</sup> &int;<sub>0</sub><sup>t</sup> e<sup>&tau;</sup> d&tau; = e<sup>-t</sup>[e<sup>&tau;</sup>]<sub>0</sub><sup>t</sup> = e<sup>-t</sup>(e<sup>t</sup> - 1) = <strong>1 - e<sup>-t</sup></strong><br><br>
+    <strong>Case 3: t &ge; 2:</strong><br>
+    y(t) = &int;<sub>0</sub><sup>2</sup> e<sup>-(t-&tau;)</sup> d&tau; = e<sup>-t</sup>[e<sup>&tau;</sup>]<sub>0</sub><sup>2</sup> = e<sup>-t</sup>(e<sup>2</sup> - 1) = <strong>(e<sup>2</sup> - 1)e<sup>-t</sup></strong>
+  </div>
+
+  <h2>4. Convolution Sum (Discrete-Time)</h2>
+  <p>For a discrete-time LTI system:</p>
+  <p><code>y[n] = x[n] * h[n] = &Sigma;<sub>k=-&infin;</sub><sup>&infin;</sup> x[k] h[n - k]</code></p>
+
+  <div class="example">
+    <strong>Worked Example:</strong> x[n] = {1, 2, 3} (starting at n=0) and h[n] = {1, 1, 1} (starting at n=0).<br><br>
+    Tabular method:<br>
+    <table>
+      <tr><th>n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+      <tr><td>1&times;h[n]</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td>2&times;h[n-1]</td><td>0</td><td>2</td><td>2</td><td>2</td><td>0</td></tr>
+      <tr><td>3&times;h[n-2]</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td></tr>
+      <tr><td><strong>y[n]</strong></td><td><strong>1</strong></td><td><strong>3</strong></td><td><strong>6</strong></td><td><strong>5</strong></td><td><strong>3</strong></td></tr>
+    </table>
+    Result: y[n] = {1, 3, 6, 5, 3}<br>
+    Note: Length of y = Length of x + Length of h - 1 = 3 + 3 - 1 = 5.
+  </div>
+
+  <h2>5. Properties of Convolution</h2>
+  <table>
+    <tr><th>Property</th><th>Expression</th></tr>
+    <tr><td>Commutative</td><td>x * h = h * x</td></tr>
+    <tr><td>Associative</td><td>(x * h1) * h2 = x * (h1 * h2)</td></tr>
+    <tr><td>Distributive</td><td>x * (h1 + h2) = x*h1 + x*h2</td></tr>
+    <tr><td>Identity</td><td>x(t) * &delta;(t) = x(t)</td></tr>
+    <tr><td>Shift</td><td>x(t) * &delta;(t - T) = x(t - T)</td></tr>
+    <tr><td>Width</td><td>If x has duration T1 and h has duration T2, y has duration T1+T2</td></tr>
+    <tr><td>Area</td><td>Area(y) = Area(x) &times; Area(h)</td></tr>
+  </table>
+
+  <h2>6. LTI System Interconnections</h2>
+
+  <h3>Series (Cascade) Connection</h3>
+  <p>Two LTI systems in series with impulse responses h1(t) and h2(t) have an overall impulse response:</p>
+  <p><code>h(t) = h1(t) * h2(t)</code></p>
+
+  <h3>Parallel Connection</h3>
+  <p>Two LTI systems in parallel have an overall impulse response:</p>
+  <p><code>h(t) = h1(t) + h2(t)</code></p>
+
+  <h3>Feedback Connection</h3>
+  <p>For a system with forward path H1 and feedback path H2 (negative feedback):</p>
+  <p><code>H(s) = H1(s) / (1 + H1(s)H2(s))</code> (in the transform domain)</p>
+
+  <h2>7. Step Response</h2>
+  <p>The step response s(t) is the output when the input is the unit step u(t):</p>
+  <p><code>s(t) = h(t) * u(t) = &int;<sub>-&infin;</sub><sup>t</sup> h(&tau;) d&tau;</code></p>
+  <p>Conversely: <code>h(t) = ds(t)/dt</code></p>
+
+  <h2>8. Eigenfunctions of LTI Systems</h2>
+  <p>Complex exponentials are eigenfunctions of LTI systems:</p>
+  <p>If input is <code>x(t) = e<sup>st</sup></code>, the output is <code>y(t) = H(s)e<sup>st</sup></code></p>
+  <p>where <code>H(s) = &int;<sub>-&infin;</sub><sup>&infin;</sup> h(&tau;)e<sup>-s&tau;</sup> d&tau;</code> is the system function (transfer function).</p>
+  <p>Similarly for discrete-time: input z<sup>n</sup> produces output H(z)z<sup>n</sup>.</p>
+
+  <div class="note">
+    <strong>Significance:</strong> This eigenfunction property is the fundamental reason why Fourier, Laplace, and Z-transforms are so powerful for LTI system analysis. They decompose signals into eigenfunctions, converting convolution into simple multiplication.
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: LTI Systems & Convolution",
+    "questions": [
+      {
+        "question": "A system y(t) = x(t)^2 is:",
+        "options": ["Linear and time-invariant", "Linear but not time-invariant", "Nonlinear and time-invariant", "Nonlinear and not time-invariant"],
+        "answer": 2,
+        "explanation": "Squaring violates superposition (nonlinear), but a time shift in input produces the same shift in output (time-invariant)."
+      },
+      {
+        "question": "An LTI system is BIBO stable if and only if:",
+        "options": [
+          "h(t) = 0 for t < 0",
+          "The integral of |h(t)| over all time is finite",
+          "h(t) is bounded",
+          "h(t) has finite duration"
+        ],
+        "answer": 1,
+        "explanation": "BIBO stability requires the impulse response to be absolutely integrable (or summable in discrete time)."
+      },
+      {
+        "question": "The output length of convolving two sequences of lengths M and N is:",
+        "options": ["M + N", "M + N - 1", "max(M, N)", "M x N"],
+        "answer": 1,
+        "explanation": "The convolution of sequences of length M and N produces a sequence of length M + N - 1."
+      },
+      {
+        "question": "If h(t) = delta(t - 3), the output y(t) for input x(t) is:",
+        "options": ["x(t) + 3", "x(t - 3)", "x(t + 3)", "3x(t)"],
+        "answer": 1,
+        "explanation": "Convolving with delta(t-3) shifts the signal by 3: y(t) = x(t) * delta(t-3) = x(t-3)."
+      },
+      {
+        "question": "Two LTI systems h1 and h2 in series are equivalent to a single system with impulse response:",
+        "options": ["h1 + h2", "h1 * h2 (convolution)", "h1 x h2 (multiplication)", "h1 / h2"],
+        "answer": 1,
+        "explanation": "Series (cascade) connection of LTI systems produces an overall impulse response that is the convolution of individual impulse responses."
+      },
+      {
+        "question": "A causal LTI system has an impulse response that is:",
+        "options": ["Always positive", "Zero for t < 0", "Finite duration", "Zero for t > 0"],
+        "answer": 1,
+        "explanation": "Causality means the system cannot respond before the input is applied, so h(t) = 0 for t < 0."
+      },
+      {
+        "question": "The step response s(t) is related to the impulse response h(t) by:",
+        "options": ["s(t) = h(t)", "s(t) = dh/dt", "s(t) = integral of h(tau) from -inf to t", "s(t) = h(t) * h(t)"],
+        "answer": 2,
+        "explanation": "s(t) = h(t) * u(t) = integral from -infinity to t of h(tau) d(tau), i.e., the running integral of h(t)."
+      },
+      {
+        "question": "Complex exponentials are eigenfunctions of LTI systems because:",
+        "options": [
+          "They have infinite energy",
+          "An exponential input produces an exponential output scaled by H(s)",
+          "They are periodic",
+          "They satisfy the BIBO condition"
+        ],
+        "answer": 1,
+        "explanation": "When e^(st) is input to an LTI system, the output is H(s)e^(st) - the same function scaled by the eigenvalue H(s)."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

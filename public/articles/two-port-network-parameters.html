@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two-Port Network Parameters | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true});</script>
+</head>
+<body>
+<article>
+  <h1>Two-Port Network Parameters</h1>
+  <p class="article-section-tag">Network Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Two-port networks are fundamental building blocks in circuit theory, used extensively in amplifier design, filter design, transmission lines, and communication systems. A two-port has four terminal variables (V<sub>1</sub>, I<sub>1</sub>, V<sub>2</sub>, I<sub>2</sub>), and any two can be expressed in terms of the other two, giving rise to six sets of parameters.</p>
+
+  <h2>1. Two-Port Network Conventions</h2>
+  <pre><code>Port 1 (Input):   V_1, I_1  (I_1 enters the + terminal)
+Port 2 (Output):  V_2, I_2  (I_2 enters the + terminal)
+
+        I_1 &rarr;          I_2 &rarr;
+    +---+----[  Two-Port  ]----+---+
+    |   +                      +   |
+   V_1      Network            V_2
+    |   &minus;                      &minus;   |
+    +---+----------------------+---+</code></pre>
+
+  <div class="note">
+    <strong>Port Condition:</strong> The current entering one terminal of a port must equal the current leaving the other terminal of the same port. This is the fundamental constraint for a valid two-port network.
+  </div>
+
+  <!-- Z Parameters -->
+  <h2>2. Z-Parameters (Open-Circuit Impedance Parameters)</h2>
+  <pre><code>V_1 = Z_11 I_1 + Z_12 I_2
+V_2 = Z_21 I_1 + Z_22 I_2
+
+Matrix form:  [V] = [Z][I]
+
+| V_1 |   | Z_11  Z_12 | | I_1 |
+|     | = |            | |     |
+| V_2 |   | Z_21  Z_22 | | I_2 |</code></pre>
+
+  <h3>How to Find Z-Parameters</h3>
+  <table>
+    <tr><th>Parameter</th><th>Condition</th><th>Definition</th><th>Meaning</th></tr>
+    <tr><td>Z<sub>11</sub></td><td>I<sub>2</sub> = 0 (port 2 open)</td><td>V<sub>1</sub>/I<sub>1</sub></td><td>Input impedance with output open</td></tr>
+    <tr><td>Z<sub>12</sub></td><td>I<sub>1</sub> = 0 (port 1 open)</td><td>V<sub>1</sub>/I<sub>2</sub></td><td>Reverse transfer impedance</td></tr>
+    <tr><td>Z<sub>21</sub></td><td>I<sub>2</sub> = 0 (port 2 open)</td><td>V<sub>2</sub>/I<sub>1</sub></td><td>Forward transfer impedance</td></tr>
+    <tr><td>Z<sub>22</sub></td><td>I<sub>1</sub> = 0 (port 1 open)</td><td>V<sub>2</sub>/I<sub>2</sub></td><td>Output impedance with input open</td></tr>
+  </table>
+
+  <!-- Y Parameters -->
+  <h2>3. Y-Parameters (Short-Circuit Admittance Parameters)</h2>
+  <pre><code>I_1 = Y_11 V_1 + Y_12 V_2
+I_2 = Y_21 V_1 + Y_22 V_2
+
+Matrix form:  [I] = [Y][V]
+
+[Y] = [Z]^(&minus;1)</code></pre>
+
+  <h3>How to Find Y-Parameters</h3>
+  <table>
+    <tr><th>Parameter</th><th>Condition</th><th>Definition</th><th>Meaning</th></tr>
+    <tr><td>Y<sub>11</sub></td><td>V<sub>2</sub> = 0 (port 2 shorted)</td><td>I<sub>1</sub>/V<sub>1</sub></td><td>Input admittance with output shorted</td></tr>
+    <tr><td>Y<sub>12</sub></td><td>V<sub>1</sub> = 0 (port 1 shorted)</td><td>I<sub>1</sub>/V<sub>2</sub></td><td>Reverse transfer admittance</td></tr>
+    <tr><td>Y<sub>21</sub></td><td>V<sub>2</sub> = 0 (port 2 shorted)</td><td>I<sub>2</sub>/V<sub>1</sub></td><td>Forward transfer admittance</td></tr>
+    <tr><td>Y<sub>22</sub></td><td>V<sub>1</sub> = 0 (port 1 shorted)</td><td>I<sub>2</sub>/V<sub>2</sub></td><td>Output admittance with input shorted</td></tr>
+  </table>
+
+  <!-- h Parameters -->
+  <h2>4. h-Parameters (Hybrid Parameters)</h2>
+  <p>Widely used for transistor modeling because they mix impedance and admittance measurements.</p>
+  <pre><code>V_1 = h_11 I_1 + h_12 V_2
+I_2 = h_21 I_1 + h_22 V_2
+
+| V_1 |   | h_11  h_12 | | I_1 |
+|     | = |            | |     |
+| I_2 |   | h_21  h_22 | | V_2 |</code></pre>
+
+  <h3>How to Find h-Parameters</h3>
+  <table>
+    <tr><th>Parameter</th><th>Condition</th><th>Definition</th><th>Unit</th><th>Name</th></tr>
+    <tr><td>h<sub>11</sub> (h<sub>i</sub>)</td><td>V<sub>2</sub> = 0</td><td>V<sub>1</sub>/I<sub>1</sub></td><td>&Omega;</td><td>Input impedance (output shorted)</td></tr>
+    <tr><td>h<sub>12</sub> (h<sub>r</sub>)</td><td>I<sub>1</sub> = 0</td><td>V<sub>1</sub>/V<sub>2</sub></td><td>dimensionless</td><td>Reverse voltage gain (input open)</td></tr>
+    <tr><td>h<sub>21</sub> (h<sub>f</sub>)</td><td>V<sub>2</sub> = 0</td><td>I<sub>2</sub>/I<sub>1</sub></td><td>dimensionless</td><td>Forward current gain (output shorted)</td></tr>
+    <tr><td>h<sub>22</sub> (h<sub>o</sub>)</td><td>I<sub>1</sub> = 0</td><td>I<sub>2</sub>/V<sub>2</sub></td><td>S (siemens)</td><td>Output admittance (input open)</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Note:</strong> The h-parameters are called "hybrid" because they have mixed units &mdash; h<sub>11</sub> is in ohms, h<sub>22</sub> is in siemens, and h<sub>12</sub>, h<sub>21</sub> are dimensionless.
+  </div>
+
+  <!-- ABCD Parameters -->
+  <h2>5. ABCD Parameters (Transmission Parameters)</h2>
+  <p>Used extensively in transmission line and cascaded network analysis. Note: I<sub>2</sub> is defined as leaving port 2 in the ABCD convention.</p>
+  <pre><code>V_1 = A V_2 &minus; B I_2
+I_1 = C V_2 &minus; D I_2
+
+or equivalently (with I_2 entering):
+V_1 = A V_2 + B (&minus;I_2)
+I_1 = C V_2 + D (&minus;I_2)
+
+| V_1 |   | A  B | | V_2  |
+|     | = |      | |      |
+| I_1 |   | C  D | |&minus;I_2  |
+
+Constraint:  AD &minus; BC = 1  (for reciprocal networks)</code></pre>
+
+  <h3>How to Find ABCD Parameters</h3>
+  <table>
+    <tr><th>Parameter</th><th>Condition</th><th>Definition</th><th>Unit</th></tr>
+    <tr><td>A</td><td>I<sub>2</sub> = 0 (port 2 open)</td><td>V<sub>1</sub>/V<sub>2</sub></td><td>dimensionless</td></tr>
+    <tr><td>B</td><td>V<sub>2</sub> = 0 (port 2 shorted)</td><td>&minus;V<sub>1</sub>/I<sub>2</sub></td><td>&Omega;</td></tr>
+    <tr><td>C</td><td>I<sub>2</sub> = 0 (port 2 open)</td><td>I<sub>1</sub>/V<sub>2</sub></td><td>S</td></tr>
+    <tr><td>D</td><td>V<sub>2</sub> = 0 (port 2 shorted)</td><td>&minus;I<sub>1</sub>/I<sub>2</sub></td><td>dimensionless</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Key Advantage of ABCD:</strong> For cascaded (series-connected) two-port networks, the overall ABCD matrix is simply the product of individual ABCD matrices:
+    <pre><code>[T_total] = [T_1][T_2][T_3]...[T_n]</code></pre>
+  </div>
+
+  <!-- Interconnections -->
+  <h2>6. Interconnection of Two-Port Networks</h2>
+  <table>
+    <tr><th>Interconnection</th><th>Parameters to Use</th><th>Combination Rule</th></tr>
+    <tr><td>Series-Series</td><td>Z-parameters</td><td>[Z] = [Z<sub>a</sub>] + [Z<sub>b</sub>]</td></tr>
+    <tr><td>Parallel-Parallel</td><td>Y-parameters</td><td>[Y] = [Y<sub>a</sub>] + [Y<sub>b</sub>]</td></tr>
+    <tr><td>Series-Parallel</td><td>h-parameters</td><td>[h] = [h<sub>a</sub>] + [h<sub>b</sub>]</td></tr>
+    <tr><td>Parallel-Series</td><td>g-parameters</td><td>[g] = [g<sub>a</sub>] + [g<sub>b</sub>]</td></tr>
+    <tr><td>Cascade</td><td>ABCD-parameters</td><td>[T] = [T<sub>a</sub>][T<sub>b</sub>]</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Brune's Test:</strong> Before adding parameter matrices for series/parallel interconnections, verify that the port conditions are maintained after interconnection using Brune's test. Cascade connection always maintains port conditions.
+  </div>
+
+  <!-- T and Pi Networks -->
+  <h2>7. T-Network and Pi-Network</h2>
+
+  <h3>T-Network (Y-configuration)</h3>
+  <pre><code>        Z_1         Z_2
+  o----[   ]---+---[   ]----o
+  Port 1       |         Port 2
+              [Z_3]
+               |
+  o------------+------------o
+
+Z-parameters:
+  Z_11 = Z_1 + Z_3
+  Z_12 = Z_21 = Z_3
+  Z_22 = Z_2 + Z_3</code></pre>
+
+  <h3>Pi-Network (&Delta;-configuration)</h3>
+  <pre><code>            Z_b
+  o----+---[   ]---+----o
+  Port 1   |           |   Port 2
+         [Z_a]       [Z_c]
+           |           |
+  o--------+-----------+----o
+
+Y-parameters:
+  Y_11 = 1/Z_a + 1/Z_b
+  Y_12 = Y_21 = &minus;1/Z_b
+  Y_22 = 1/Z_b + 1/Z_c</code></pre>
+
+  <!-- Reciprocity and Symmetry -->
+  <h2>8. Reciprocity and Symmetry Conditions</h2>
+  <table>
+    <tr><th>Property</th><th>Z-params</th><th>Y-params</th><th>h-params</th><th>ABCD-params</th></tr>
+    <tr><td><strong>Reciprocity</strong></td><td>Z<sub>12</sub> = Z<sub>21</sub></td><td>Y<sub>12</sub> = Y<sub>21</sub></td><td>h<sub>12</sub> = &minus;h<sub>21</sub></td><td>AD &minus; BC = 1</td></tr>
+    <tr><td><strong>Symmetry</strong></td><td>Z<sub>11</sub> = Z<sub>22</sub></td><td>Y<sub>11</sub> = Y<sub>22</sub></td><td>&Delta;h = 1</td><td>A = D</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Reciprocal Network:</strong> A network made entirely of passive bilateral elements (R, L, C, transformers) is reciprocal. Networks with dependent sources or active devices are generally non-reciprocal.<br><br>
+    <strong>Symmetric Network:</strong> A network that looks identical from both ports. If you swap input and output, the network is unchanged.
+  </div>
+
+  <!-- Conversion Table -->
+  <h2>9. Parameter Conversion Table</h2>
+  <p>The following shows how to convert between Z and Y parameters (most commonly needed):</p>
+  <pre><code>Z to Y:  [Y] = [Z]^(&minus;1)
+  Y_11 = Z_22 / &Delta;Z
+  Y_12 = &minus;Z_12 / &Delta;Z
+  Y_21 = &minus;Z_21 / &Delta;Z
+  Y_22 = Z_11 / &Delta;Z
+  where &Delta;Z = Z_11 Z_22 &minus; Z_12 Z_21
+
+Y to Z:  [Z] = [Y]^(&minus;1)
+  Z_11 = Y_22 / &Delta;Y
+  Z_12 = &minus;Y_12 / &Delta;Y
+  Z_21 = &minus;Y_21 / &Delta;Y
+  Z_22 = Y_11 / &Delta;Y
+  where &Delta;Y = Y_11 Y_22 &minus; Y_12 Y_21</code></pre>
+
+  <div class="example">
+    <strong>Example 1:</strong> A T-network has Z<sub>1</sub> = 10 &Omega;, Z<sub>2</sub> = 20 &Omega;, Z<sub>3</sub> = 5 &Omega;. Find the Z-parameters and verify reciprocity and symmetry.<br><br>
+    <code>Z<sub>11</sub> = Z<sub>1</sub> + Z<sub>3</sub> = 10 + 5 = 15 &Omega;</code><br>
+    <code>Z<sub>12</sub> = Z<sub>21</sub> = Z<sub>3</sub> = 5 &Omega;</code><br>
+    <code>Z<sub>22</sub> = Z<sub>2</sub> + Z<sub>3</sub> = 20 + 5 = 25 &Omega;</code><br><br>
+    <strong>Reciprocity:</strong> Z<sub>12</sub> = Z<sub>21</sub> = 5 &Omega; &#10003; (Reciprocal)<br>
+    <strong>Symmetry:</strong> Z<sub>11</sub> = 15 &ne; Z<sub>22</sub> = 25 &#10007; (Not symmetric, since Z<sub>1</sub> &ne; Z<sub>2</sub>)
+  </div>
+
+  <div class="example">
+    <strong>Example 2:</strong> Find the ABCD parameters of a series impedance Z.<br><br>
+    A series impedance Z between port 1 and port 2 (with nothing else):<br>
+    <code>V<sub>1</sub> = V<sub>2</sub> + Z I<sub>1</sub></code> and <code>I<sub>1</sub> = &minus;I<sub>2</sub></code> (by convention)<br><br>
+    Comparing with <code>V<sub>1</sub> = AV<sub>2</sub> &minus; BI<sub>2</sub></code> and <code>I<sub>1</sub> = CV<sub>2</sub> &minus; DI<sub>2</sub></code>:<br>
+    <code>A = 1, B = Z, C = 0, D = 1</code><br><br>
+    Verify: AD &minus; BC = 1 &times; 1 &minus; Z &times; 0 = 1 &#10003;
+  </div>
+
+  <h2>10. ABCD Parameters of Common Elements</h2>
+  <table>
+    <tr><th>Network</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+    <tr><td>Series impedance Z</td><td>1</td><td>Z</td><td>0</td><td>1</td></tr>
+    <tr><td>Shunt admittance Y</td><td>1</td><td>0</td><td>Y</td><td>1</td></tr>
+    <tr><td>Ideal transformer (n:1)</td><td>n</td><td>0</td><td>0</td><td>1/n</td></tr>
+    <tr><td>T-network</td><td>1+Z<sub>1</sub>Y<sub>3</sub></td><td>Z<sub>1</sub>+Z<sub>2</sub>+Z<sub>1</sub>Z<sub>2</sub>Y<sub>3</sub></td><td>Y<sub>3</sub></td><td>1+Z<sub>2</sub>Y<sub>3</sub></td></tr>
+    <tr><td>Pi-network</td><td>1+Z<sub>b</sub>Y<sub>c</sub></td><td>Z<sub>b</sub></td><td>Y<sub>a</sub>+Y<sub>c</sub>+Y<sub>a</sub>Y<sub>c</sub>Z<sub>b</sub></td><td>1+Z<sub>b</sub>Y<sub>a</sub></td></tr>
+  </table>
+
+  <div class="important">
+    <strong>ESE Exam Tips:</strong>
+    <ul>
+      <li>For cascade connections, always use ABCD parameters &mdash; just multiply the matrices.</li>
+      <li>Memorize ABCD for series Z, shunt Y, and ideal transformer.</li>
+      <li>For T and Pi networks, derive Z or Y parameters directly from the circuit, then convert if needed.</li>
+      <li>The reciprocity condition for ABCD (AD &minus; BC = 1) is frequently tested.</li>
+      <li>h-parameters are most important for transistor circuit analysis.</li>
+    </ul>
+  </div>
+
+  <!-- Quiz -->
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Two-Port Network Parameters",
+    "questions": [
+      {
+        "question": "Z-parameters are also called:",
+        "options": ["Short-circuit parameters", "Open-circuit impedance parameters", "Hybrid parameters", "Transmission parameters"],
+        "answer": 1,
+        "explanation": "Z-parameters are measured under open-circuit conditions (I = 0), hence called open-circuit impedance parameters."
+      },
+      {
+        "question": "For cascaded two-port networks, which parameters are most convenient?",
+        "options": ["Z-parameters", "Y-parameters", "h-parameters", "ABCD (transmission) parameters"],
+        "answer": 3,
+        "explanation": "ABCD parameters are multiplied directly for cascade connections: [T_total] = [T_1][T_2]...[T_n]."
+      },
+      {
+        "question": "For a reciprocal two-port network, the Z-parameter condition is:",
+        "options": ["Z_11 = Z_22", "Z_12 = Z_21", "Z_11 = Z_12", "Z_11 × Z_22 = Z_12 × Z_21"],
+        "answer": 1,
+        "explanation": "Reciprocity requires Z_12 = Z_21 (the transfer impedances are equal in both directions)."
+      },
+      {
+        "question": "The symmetry condition for ABCD parameters is:",
+        "options": ["A = B", "C = D", "A = D", "AD - BC = 1"],
+        "answer": 2,
+        "explanation": "For a symmetric two-port, A = D. The condition AD - BC = 1 is for reciprocity, not symmetry."
+      },
+      {
+        "question": "In a T-network with Z_1 = Z_2 = Z_3 = 10 Ω, Z_11 equals:",
+        "options": ["10 Ω", "20 Ω", "30 Ω", "5 Ω"],
+        "answer": 1,
+        "explanation": "For a T-network, Z_11 = Z_1 + Z_3 = 10 + 10 = 20 Ω."
+      },
+      {
+        "question": "For a series-series interconnection of two-port networks, which parameters add directly?",
+        "options": ["Y-parameters", "h-parameters", "Z-parameters", "ABCD-parameters"],
+        "answer": 2,
+        "explanation": "In series-series connection, Z-parameters add: [Z_total] = [Z_a] + [Z_b]."
+      },
+      {
+        "question": "The h-parameter h_21 (h_f) for a transistor represents:",
+        "options": ["Input impedance", "Output admittance", "Forward current gain", "Reverse voltage gain"],
+        "answer": 2,
+        "explanation": "h_21 = I_2/I_1 with V_2 = 0 (output shorted). This is the short-circuit forward current gain, commonly denoted as β for BJTs."
+      },
+      {
+        "question": "For a shunt admittance Y, the ABCD parameters are:",
+        "options": ["A=1, B=0, C=Y, D=1", "A=1, B=Y, C=0, D=1", "A=Y, B=0, C=0, D=Y", "A=1, B=1/Y, C=0, D=1"],
+        "answer": 0,
+        "explanation": "For a shunt element: A=1 (voltage unchanged when open), B=0 (no series element), C=Y (current through shunt), D=1."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

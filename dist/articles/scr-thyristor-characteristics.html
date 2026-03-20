@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCR &amp; Thyristor Characteristics | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>SCR &amp; Thyristor Characteristics</h1>
+  <p class="article-section-tag">Power Electronics &mdash; Thyristor Family Devices</p>
+
+  <h2>1. Structure of a Silicon Controlled Rectifier (SCR)</h2>
+  <p>The SCR is a four-layer (PNPN) semiconductor device with three terminals: <strong>Anode (A)</strong>, <strong>Cathode (K)</strong>, and <strong>Gate (G)</strong>. It is also called a thyristor.</p>
+  <p>The four layers form three junctions:</p>
+  <ul>
+    <li><strong>J1</strong> &mdash; between outer P and first N layer (anode side)</li>
+    <li><strong>J2</strong> &mdash; between first N and inner P layer (central junction)</li>
+    <li><strong>J3</strong> &mdash; between inner P and outer N layer (cathode side)</li>
+  </ul>
+
+  <h3>Two-Transistor Analogy</h3>
+  <p>The SCR can be modelled as a complementary pair of transistors &mdash; a PNP transistor (T1) and an NPN transistor (T2) connected in a regenerative feedback loop. The collector current of each transistor feeds into the base of the other.</p>
+  <p>Anode current: <code>I_A = (I_CO) / (1 - (alpha_1 + alpha_2))</code></p>
+  <p>When <code>alpha_1 + alpha_2 &rarr; 1</code>, the anode current increases rapidly and the device turns on (latches).</p>
+
+  <h2>2. V-I Characteristics of SCR</h2>
+  <p>The V-I characteristic of an SCR has three distinct regions:</p>
+
+  <h3>Forward Blocking Region</h3>
+  <p>When the anode is positive w.r.t. cathode and no gate current is applied, junctions J1 and J3 are forward biased but J2 is reverse biased. Only a small leakage current flows. The SCR behaves like an open switch.</p>
+
+  <h3>Forward Conduction Region</h3>
+  <p>When the forward voltage exceeds the <strong>forward breakover voltage (V_BO)</strong>, or when a gate pulse is applied, the SCR turns on. The voltage across the device drops to about 1&ndash;2 V (on-state voltage V_T). The device carries load current limited only by the external circuit.</p>
+
+  <h3>Reverse Blocking Region</h3>
+  <p>When the anode is negative w.r.t. cathode, junctions J1 and J3 are reverse biased and J2 is forward biased. Only reverse leakage current flows until the reverse breakdown voltage (V_BR) is reached.</p>
+
+  <table>
+    <tr><th>Parameter</th><th>Symbol</th><th>Typical Range</th></tr>
+    <tr><td>Forward breakover voltage</td><td>V_BO</td><td>100 V &ndash; 6 kV</td></tr>
+    <tr><td>Holding current</td><td>I_H</td><td>5 mA &ndash; 500 mA</td></tr>
+    <tr><td>Latching current</td><td>I_L</td><td>10 mA &ndash; 1 A</td></tr>
+    <tr><td>On-state voltage</td><td>V_T</td><td>1 &ndash; 2 V</td></tr>
+    <tr><td>Turn-on time</td><td>t_on</td><td>1 &ndash; 5 &mu;s</td></tr>
+    <tr><td>Turn-off time</td><td>t_off</td><td>5 &ndash; 100 &mu;s</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Key Distinction:</strong> <em>Latching current (I_L)</em> is the minimum anode current required to keep the SCR in on-state immediately after the gate trigger pulse is removed. <em>Holding current (I_H)</em> is the minimum anode current below which the SCR turns off during steady-state operation. Always <code>I_L &gt; I_H</code>.
+  </div>
+
+  <h2>3. Turn-On Methods for SCR</h2>
+  <ol>
+    <li><strong>Forward voltage triggering:</strong> Increasing V_AK beyond V_BO causes avalanche breakdown at J2.</li>
+    <li><strong>Gate triggering:</strong> Most common method. A positive gate current pulse is applied (I_G &gt; I_GT). The higher the gate current, the lower the breakover voltage required.</li>
+    <li><strong>dv/dt triggering:</strong> A rapidly rising anode voltage causes capacitive charging current through junction J2 that can turn on the device. This is an undesirable triggering mode.</li>
+    <li><strong>Temperature triggering:</strong> At high temperatures, leakage current increases enough to initiate regeneration.</li>
+    <li><strong>Light triggering:</strong> Photons incident on the junction create electron-hole pairs (used in LASCR for high-voltage applications).</li>
+  </ol>
+
+  <h3>Gate Triggering Circuit Requirements</h3>
+  <p>The gate signal must supply sufficient current (I_G &ge; I_GT) and voltage (V_G &ge; V_GT) to turn on the SCR reliably. The gate power dissipation must not exceed the rated value:</p>
+  <p><code>P_G = V_G &times; I_G &le; P_G(max)</code></p>
+  <p>The gate characteristic is plotted on a V_G vs I_G plane, and the operating point must lie within the permissible region bounded by maximum gate power hyperbola, minimum V_GT, minimum I_GT, and maximum V_G/I_G lines.</p>
+
+  <h2>4. Turn-Off (Commutation) of SCR</h2>
+  <p>Since the SCR is a latching device, it cannot be turned off via the gate terminal. Turn-off requires reducing the anode current below the holding current I_H and applying reverse voltage for a duration exceeding the turn-off time t_q.</p>
+
+  <h3>Natural Commutation (Class F)</h3>
+  <p>Occurs automatically in AC circuits when the supply voltage reverses. Used in line-commutated rectifiers and inverters.</p>
+
+  <h3>Forced Commutation Techniques</h3>
+  <table>
+    <tr><th>Class</th><th>Name</th><th>Method</th></tr>
+    <tr><td>A</td><td>Self commutation</td><td>LC circuit causes anode current to oscillate and pass through zero</td></tr>
+    <tr><td>B</td><td>Resonant-pulse commutation</td><td>LC oscillation forces reverse current through SCR</td></tr>
+    <tr><td>C</td><td>Complementary commutation</td><td>Charged capacitor from one SCR is used to turn off the other</td></tr>
+    <tr><td>D</td><td>Impulse commutation</td><td>Pre-charged capacitor is switched across the SCR using an auxiliary SCR</td></tr>
+    <tr><td>E</td><td>External pulse commutation</td><td>External pulse source forces reverse voltage across SCR</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example &mdash; Class C Commutation:</strong> Two SCRs (T1, T2) share a capacitor C. When T1 is on, C charges to V_s with polarity (+) on T2 side. When T2 is fired, C discharges through T1, applying reverse voltage and turning it off. The circuit is self-resetting.
+  </div>
+
+  <h2>5. SCR Ratings and Protection</h2>
+  <h3>Voltage Ratings</h3>
+  <ul>
+    <li><strong>V_DRM</strong> &mdash; Peak repetitive forward blocking voltage</li>
+    <li><strong>V_DSM</strong> &mdash; Peak non-repetitive (surge) forward voltage</li>
+    <li><strong>V_RRM</strong> &mdash; Peak repetitive reverse voltage</li>
+  </ul>
+
+  <h3>Current Ratings</h3>
+  <ul>
+    <li><strong>I_T(avg)</strong> &mdash; Average on-state current</li>
+    <li><strong>I_T(rms)</strong> &mdash; RMS on-state current</li>
+    <li><strong>I&sup2;t Rating</strong> &mdash; Fuse coordination parameter for short-circuit protection</li>
+    <li><strong>di/dt rating</strong> &mdash; Maximum rate of rise of on-state current (typically 50&ndash;200 A/&mu;s). Excessive di/dt causes localized heating near the gate.</li>
+  </ul>
+
+  <h3>Protection Circuits</h3>
+  <p><strong>Snubber circuit</strong> (R-C network across SCR) limits dv/dt. Design: <code>C &ge; I_T / (dv/dt)</code> and <code>R = sqrt(L/C) &times; damping_factor</code>.</p>
+
+  <h2>6. TRIAC (Triode for AC)</h2>
+  <p>A TRIAC is a bidirectional thyristor &mdash; equivalent to two SCRs connected in anti-parallel. It has three terminals: MT1, MT2, and Gate.</p>
+  <p>The TRIAC can be triggered in all four quadrants (combinations of MT2 polarity and gate polarity):</p>
+  <table>
+    <tr><th>Mode</th><th>V_MT2</th><th>I_G</th><th>Sensitivity</th></tr>
+    <tr><td>I+</td><td>+</td><td>+</td><td>Most sensitive</td></tr>
+    <tr><td>I&minus;</td><td>+</td><td>&minus;</td><td>Sensitive</td></tr>
+    <tr><td>III+</td><td>&minus;</td><td>+</td><td>Less sensitive</td></tr>
+    <tr><td>III&minus;</td><td>&minus;</td><td>&minus;</td><td>Sensitive</td></tr>
+  </table>
+  <p>TRIACs are widely used in light dimmers, fan speed controllers, and heating controls. They are limited to low-frequency (50/60 Hz) applications because of poor commutation characteristics.</p>
+
+  <div class="note">
+    <strong>Note:</strong> TRIACs have lower dv/dt and di/dt ratings compared to SCRs. For high-power or high-frequency applications, two SCRs in anti-parallel are preferred.
+  </div>
+
+  <h2>7. DIAC (Diode for AC)</h2>
+  <p>A DIAC is a two-terminal bidirectional trigger device. It conducts in both directions when the voltage across it exceeds the breakover voltage V_BO (typically 28&ndash;36 V). It is commonly used to trigger TRIACs reliably in both half-cycles.</p>
+  <p>The DIAC has a symmetric V-I characteristic with a negative resistance region beyond V_BO. It ensures symmetric triggering of the TRIAC, reducing even harmonic content in the load current.</p>
+
+  <h2>8. Gate Turn-Off Thyristor (GTO)</h2>
+  <p>The GTO is a modified thyristor that can be turned off by a <strong>negative gate current pulse</strong>. It eliminates the need for external commutation circuits.</p>
+
+  <h3>Turn-Off Mechanism</h3>
+  <p>A large negative gate current (typically 20&ndash;30% of anode current) extracts carriers from the gate-cathode junction, breaking the regenerative feedback. The turn-off gain is:</p>
+  <p><code>&beta;_off = I_A / I_G(off)</code>, typically 3&ndash;5.</p>
+
+  <h3>GTO vs SCR Comparison</h3>
+  <table>
+    <tr><th>Parameter</th><th>SCR</th><th>GTO</th></tr>
+    <tr><td>Gate turn-off</td><td>Not possible</td><td>Possible</td></tr>
+    <tr><td>On-state voltage</td><td>Lower (1&ndash;2 V)</td><td>Higher (2&ndash;4 V)</td></tr>
+    <tr><td>Switching speed</td><td>Lower</td><td>Higher</td></tr>
+    <tr><td>Gate drive complexity</td><td>Simple</td><td>Complex (negative pulse needed)</td></tr>
+    <tr><td>Voltage rating</td><td>Up to 10 kV</td><td>Up to 6 kV</td></tr>
+    <tr><td>Commutation circuit</td><td>Required (forced)</td><td>Not required</td></tr>
+    <tr><td>Snubber</td><td>RC type</td><td>RCD type (polarized)</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>ESE Exam Tip:</strong> GTOs require a polarized RCD snubber circuit (with diode) to limit the rate of rise of reapplied forward voltage. The snubber capacitor must handle the full load current during turn-off.
+  </div>
+
+  <h2>9. Thyristor Turn-On and Turn-Off Time Analysis</h2>
+  <h3>Turn-On Time (t_on)</h3>
+  <p>Total turn-on time consists of three intervals:</p>
+  <ol>
+    <li><strong>Delay time (t_d):</strong> Time from gate pulse application to when anode current reaches 10% of final value (0.5&ndash;1 &mu;s).</li>
+    <li><strong>Rise time (t_r):</strong> Time for current to rise from 10% to 90% of final value (1&ndash;3 &mu;s).</li>
+    <li><strong>Spread time (t_s):</strong> Time for conduction to spread across the entire junction area (1&ndash;5 &mu;s).</li>
+  </ol>
+  <p><code>t_on = t_d + t_r + t_s</code></p>
+
+  <h3>Turn-Off Time (t_off = t_q)</h3>
+  <p>The turn-off time is the minimum time for which the SCR must be reverse-biased to ensure successful commutation:</p>
+  <ol>
+    <li><strong>Reverse recovery time (t_rr):</strong> Time for reverse current to cease as stored charge is removed.</li>
+    <li><strong>Gate recovery time (t_gr):</strong> Time for J2 to regain forward blocking capability after recombination of residual carriers.</li>
+  </ol>
+  <p><code>t_off = t_rr + t_gr</code></p>
+
+  <div class="note">
+    <strong>Design Rule:</strong> The circuit turn-off time (t_c) provided by the commutation circuit must be greater than the device turn-off time: <code>t_c &gt; t_off</code>. A safety margin of 50&ndash;100% is typical.
+  </div>
+
+  <h2>10. Series and Parallel Operation of SCRs</h2>
+  <h3>Series Connection (for higher voltage)</h3>
+  <p>Static voltage sharing: Use equalizing resistors across each SCR. Dynamic voltage sharing: Use RC snubbers with matched components.</p>
+  <p>Derating factor: <code>V_string = n &times; V_D &times; (derating)</code>, where derating is typically 0.8&ndash;0.9.</p>
+
+  <h3>Parallel Connection (for higher current)</h3>
+  <p>Current sharing is ensured by using SCRs with matched V-I characteristics and by adding small inductors or resistors in series. The total current rating is derated:</p>
+  <p><code>I_total = n &times; I_SCR &times; (derating)</code>, derating typically 0.7&ndash;0.9.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: SCR & Thyristor Characteristics",
+    "questions": [
+      {
+        "question": "In the two-transistor model of an SCR, the device turns on when:",
+        "options": ["alpha_1 + alpha_2 = 0", "alpha_1 + alpha_2 approaches 1", "alpha_1 * alpha_2 = 1", "alpha_1 - alpha_2 = 1"],
+        "answer": 1
+      },
+      {
+        "question": "Which junction is reverse biased in the forward blocking state of an SCR?",
+        "options": ["J1 only", "J2 only", "J3 only", "J1 and J3"],
+        "answer": 1
+      },
+      {
+        "question": "The latching current I_L of an SCR is always:",
+        "options": ["Less than holding current I_H", "Equal to holding current I_H", "Greater than holding current I_H", "Independent of I_H"],
+        "answer": 2
+      },
+      {
+        "question": "Class C commutation uses:",
+        "options": ["LC resonant circuit", "External pulse source", "Complementary SCR with capacitor", "Natural AC reversal"],
+        "answer": 2
+      },
+      {
+        "question": "The turn-off gain of a GTO is typically:",
+        "options": ["50-100", "20-30", "3-5", "0.1-0.5"],
+        "answer": 2
+      },
+      {
+        "question": "A DIAC is primarily used to:",
+        "options": ["Rectify AC", "Regulate voltage", "Trigger TRIACs symmetrically", "Amplify signals"],
+        "answer": 2
+      },
+      {
+        "question": "The purpose of a snubber circuit across an SCR is to:",
+        "options": ["Increase gate current", "Limit dv/dt across the device", "Increase holding current", "Reduce on-state voltage"],
+        "answer": 1
+      },
+      {
+        "question": "Which TRIAC triggering mode is the most sensitive?",
+        "options": ["Mode I+ (MT2+, IG+)", "Mode I- (MT2+, IG-)", "Mode III+ (MT2-, IG+)", "Mode III- (MT2-, IG-)"],
+        "answer": 0
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

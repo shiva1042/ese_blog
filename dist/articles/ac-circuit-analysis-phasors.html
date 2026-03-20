@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC Circuit Analysis &amp; Phasors | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true});</script>
+</head>
+<body>
+<article>
+  <h1>AC Circuit Analysis &amp; Phasors</h1>
+  <p class="article-section-tag">Network Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>AC circuit analysis is central to electrical engineering. Phasor representation transforms differential equations of sinusoidal steady-state circuits into algebraic equations, making analysis tractable. This article covers phasor fundamentals, impedance, admittance, and AC power analysis in depth.</p>
+
+  <!-- Sinusoidal Signals -->
+  <h2>1. Sinusoidal Signals &amp; Their Parameters</h2>
+  <pre><code>v(t) = V_m sin(&omega;t + &phi;)
+
+Where:
+  V_m = Peak (amplitude) value
+  &omega; = 2&pi;f = Angular frequency (rad/s)
+  f = Frequency (Hz)
+  T = 1/f = Time period (s)
+  &phi; = Phase angle (radians or degrees)</code></pre>
+
+  <h3>Important RMS and Average Values</h3>
+  <table>
+    <tr><th>Waveform</th><th>RMS Value</th><th>Average Value (full cycle)</th><th>Average (half cycle)</th><th>Form Factor</th><th>Peak Factor</th></tr>
+    <tr><td>Sinusoidal</td><td>V<sub>m</sub>/&radic;2 = 0.707 V<sub>m</sub></td><td>0</td><td>2V<sub>m</sub>/&pi; = 0.637 V<sub>m</sub></td><td>1.11</td><td>1.414</td></tr>
+    <tr><td>Square wave</td><td>V<sub>m</sub></td><td>0 (symmetric)</td><td>V<sub>m</sub></td><td>1.0</td><td>1.0</td></tr>
+    <tr><td>Triangular</td><td>V<sub>m</sub>/&radic;3</td><td>0</td><td>V<sub>m</sub>/2</td><td>1.155</td><td>1.732</td></tr>
+    <tr><td>Sawtooth</td><td>V<sub>m</sub>/&radic;3</td><td>0 (symmetric)</td><td>V<sub>m</sub>/2</td><td>1.155</td><td>1.732</td></tr>
+  </table>
+
+  <pre><code>Form Factor = RMS Value / Average Value (half-cycle)
+Peak Factor (Crest Factor) = Peak Value / RMS Value</code></pre>
+
+  <!-- Phasor Representation -->
+  <h2>2. Phasor Representation</h2>
+  <p>A phasor is a complex number that represents the amplitude and phase of a sinusoidal signal in the frequency domain. The time-varying factor e<sup>j&omega;t</sup> is suppressed.</p>
+
+  <pre><code>Time domain:    v(t) = V_m cos(&omega;t + &phi;)
+Phasor domain:  V = V_m &angle;&phi;  (peak phasor)
+           or:  V = (V_m/&radic;2) &angle;&phi;  (RMS phasor)
+
+Rectangular form:  V = V_m cos&phi; + j V_m sin&phi;
+Polar form:        V = V_m &angle;&phi;
+Exponential form:  V = V_m e^(j&phi;)</code></pre>
+
+  <div class="note">
+    <strong>Convention:</strong> In power engineering, RMS phasors are standard. In circuit analysis textbooks, peak phasors are common. Always check which convention is being used.
+  </div>
+
+  <h3>Phasor Relationships for Circuit Elements</h3>
+  <table>
+    <tr><th>Element</th><th>Time Domain</th><th>Phasor Domain</th><th>Impedance Z</th><th>Phase Relationship</th></tr>
+    <tr><td>Resistor R</td><td>v = iR</td><td>V = IR</td><td>R</td><td>V and I in phase</td></tr>
+    <tr><td>Inductor L</td><td>v = L di/dt</td><td>V = j&omega;L &middot; I</td><td>j&omega;L = jX<sub>L</sub></td><td>V leads I by 90&deg;</td></tr>
+    <tr><td>Capacitor C</td><td>i = C dv/dt</td><td>V = I/(j&omega;C)</td><td>1/(j&omega;C) = &minus;jX<sub>C</sub></td><td>I leads V by 90&deg;</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Memory Aid &mdash; ELI the ICE man:</strong><br>
+    <strong>ELI</strong>: In an inductor (L), voltage (E) leads current (I).<br>
+    <strong>ICE</strong>: In a capacitor (C), current (I) leads voltage (E).
+  </div>
+
+  <!-- Impedance and Admittance -->
+  <h2>3. Impedance and Admittance</h2>
+
+  <h3>Impedance (Z)</h3>
+  <pre><code>Z = V/I = R + jX  (ohms, &Omega;)
+
+Where:
+  R = Resistance (real part)
+  X = Reactance (imaginary part)
+  |Z| = &radic;(R&sup2; + X&sup2;)  (magnitude)
+  &theta; = arctan(X/R)  (phase angle)
+
+  X > 0: Inductive (X_L = &omega;L)
+  X < 0: Capacitive (X_C = &minus;1/(&omega;C))</code></pre>
+
+  <h3>Admittance (Y)</h3>
+  <pre><code>Y = I/V = 1/Z = G + jB  (siemens, S)
+
+Where:
+  G = Conductance (real part)
+  B = Susceptance (imaginary part)
+
+  Note: G &ne; 1/R and B &ne; 1/X in general!
+  G = R/(R&sup2; + X&sup2;)
+  B = &minus;X/(R&sup2; + X&sup2;)</code></pre>
+
+  <h3>Series and Parallel Combinations</h3>
+  <table>
+    <tr><th>Configuration</th><th>Impedance</th><th>Admittance</th></tr>
+    <tr><td>Series</td><td>Z<sub>eq</sub> = Z<sub>1</sub> + Z<sub>2</sub> + ... + Z<sub>n</sub></td><td>Use Z first, then Y = 1/Z<sub>eq</sub></td></tr>
+    <tr><td>Parallel</td><td>1/Z<sub>eq</sub> = 1/Z<sub>1</sub> + 1/Z<sub>2</sub> + ...</td><td>Y<sub>eq</sub> = Y<sub>1</sub> + Y<sub>2</sub> + ... + Y<sub>n</sub></td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example 1:</strong> Find the impedance of a series R-L-C circuit with R = 10 &Omega;, L = 50 mH, C = 100 &mu;F at &omega; = 1000 rad/s.<br><br>
+    <code>X<sub>L</sub> = &omega;L = 1000 &times; 0.05 = 50 &Omega;</code><br>
+    <code>X<sub>C</sub> = 1/(&omega;C) = 1/(1000 &times; 100 &times; 10<sup>&minus;6</sup>) = 10 &Omega;</code><br>
+    <code>Z = R + j(X<sub>L</sub> &minus; X<sub>C</sub>) = 10 + j(50 &minus; 10) = 10 + j40 &Omega;</code><br>
+    <code>|Z| = &radic;(100 + 1600) = &radic;1700 = 41.23 &Omega;</code><br>
+    <code>&theta; = arctan(40/10) = 75.96&deg;</code><br>
+    The circuit is inductive (positive reactance), and voltage leads current by 75.96&deg;.
+  </div>
+
+  <!-- AC Power -->
+  <h2>4. AC Power Analysis</h2>
+
+  <h3>Instantaneous Power</h3>
+  <pre><code>p(t) = v(t) &times; i(t)
+     = V_m I_m cos(&omega;t) cos(&omega;t &minus; &theta;)
+     = (V_m I_m / 2)[cos&theta; + cos(2&omega;t &minus; &theta;)]
+
+where &theta; = phase angle of impedance (angle between V and I)</code></pre>
+
+  <h3>Types of AC Power</h3>
+  <table>
+    <tr><th>Power Type</th><th>Symbol</th><th>Formula</th><th>Unit</th><th>Significance</th></tr>
+    <tr><td>Real (Active) Power</td><td>P</td><td>V<sub>rms</sub> I<sub>rms</sub> cos&theta;</td><td>Watts (W)</td><td>Actual power consumed</td></tr>
+    <tr><td>Reactive Power</td><td>Q</td><td>V<sub>rms</sub> I<sub>rms</sub> sin&theta;</td><td>VAR</td><td>Power oscillating in L and C</td></tr>
+    <tr><td>Apparent Power</td><td>S</td><td>V<sub>rms</sub> I<sub>rms</sub></td><td>VA</td><td>Total power "apparent" to source</td></tr>
+    <tr><td>Complex Power</td><td>S</td><td>V &times; I* = P + jQ</td><td>VA</td><td>Full power information</td></tr>
+  </table>
+
+  <h3>Power Factor</h3>
+  <pre><code>Power Factor (pf) = cos&theta; = P/S = R/|Z|
+
+  pf = 1       &rarr; Purely resistive (unity pf)
+  pf = 0       &rarr; Purely reactive
+  0 < pf < 1   &rarr; Lagging (inductive) or Leading (capacitive)
+
+  Lagging pf: Current lags voltage (inductive load, Q > 0)
+  Leading pf: Current leads voltage (capacitive load, Q < 0)</code></pre>
+
+  <h3>Power Triangle</h3>
+  <pre><code>        /|
+    S / |
+     /  | Q (reactive)
+    /   |
+   /&theta;   |
+  +-----+
+     P (real)
+
+  S&sup2; = P&sup2; + Q&sup2;
+  S = P + jQ  (complex power)
+  &theta; = arctan(Q/P)</code></pre>
+
+  <div class="example">
+    <strong>Example 2:</strong> A load draws 5 A (rms) from a 230 V (rms) supply at 0.8 lagging power factor. Find P, Q, and S.<br><br>
+    <code>S = V &times; I = 230 &times; 5 = 1150 VA</code><br>
+    <code>P = S &times; cos&theta; = 1150 &times; 0.8 = 920 W</code><br>
+    <code>&theta; = arccos(0.8) = 36.87&deg;</code><br>
+    <code>Q = S &times; sin&theta; = 1150 &times; sin(36.87&deg;) = 1150 &times; 0.6 = 690 VAR (lagging)</code><br>
+    <code>S = 920 + j690 VA</code>
+  </div>
+
+  <h2>5. Power Factor Correction</h2>
+  <p>Industrial loads are typically inductive (motors, transformers) with lagging power factor. Power factor is improved by connecting capacitors in parallel.</p>
+
+  <pre><code>Required capacitive reactive power:
+  Q_C = P(tan&theta;_old &minus; tan&theta;_new)
+
+Required capacitance:
+  C = Q_C / (&omega; V&sup2;_rms)</code></pre>
+
+  <div class="example">
+    <strong>Example 3:</strong> A 10 kW load operates at 0.7 lagging pf on a 230 V, 50 Hz supply. Find the capacitor needed to improve pf to 0.95 lagging.<br><br>
+    <code>&theta;<sub>old</sub> = arccos(0.7) = 45.57&deg;, tan&theta;<sub>old</sub> = 1.02</code><br>
+    <code>&theta;<sub>new</sub> = arccos(0.95) = 18.19&deg;, tan&theta;<sub>new</sub> = 0.329</code><br>
+    <code>Q<sub>C</sub> = 10000 &times; (1.02 &minus; 0.329) = 6910 VAR</code><br>
+    <code>C = 6910 / (2&pi; &times; 50 &times; 230&sup2;) = 6910 / 16,619,290 = 415.8 &mu;F</code>
+  </div>
+
+  <h2>6. Complex Power in Circuit Elements</h2>
+  <table>
+    <tr><th>Element</th><th>Real Power P</th><th>Reactive Power Q</th><th>Power Factor</th></tr>
+    <tr><td>Resistor</td><td>I&sup2;R</td><td>0</td><td>1 (unity)</td></tr>
+    <tr><td>Inductor</td><td>0</td><td>+I&sup2;X<sub>L</sub> (absorbed)</td><td>0 lagging</td></tr>
+    <tr><td>Capacitor</td><td>0</td><td>&minus;I&sup2;X<sub>C</sub> (supplied)</td><td>0 leading</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Conservation of Complex Power:</strong> In any network, the total complex power delivered by all sources equals the total complex power absorbed by all passive elements. This applies separately to both P and Q: &Sigma;P<sub>sources</sub> = &Sigma;P<sub>loads</sub> and &Sigma;Q<sub>sources</sub> = &Sigma;Q<sub>loads</sub>.
+  </div>
+
+  <h2>7. Key Formulas at a Glance</h2>
+  <table>
+    <tr><th>Quantity</th><th>Formula</th></tr>
+    <tr><td>Impedance</td><td>Z = R + jX = |Z|&angle;&theta;</td></tr>
+    <tr><td>Admittance</td><td>Y = G + jB = 1/Z</td></tr>
+    <tr><td>Ohm's Law (phasor)</td><td>V = Z &middot; I</td></tr>
+    <tr><td>Complex Power</td><td>S = VI* = P + jQ</td></tr>
+    <tr><td>Power Factor</td><td>pf = cos&theta; = P/|S|</td></tr>
+    <tr><td>Inductive Reactance</td><td>X<sub>L</sub> = &omega;L = 2&pi;fL</td></tr>
+    <tr><td>Capacitive Reactance</td><td>X<sub>C</sub> = 1/(&omega;C) = 1/(2&pi;fC)</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>ESE Exam Tips:</strong>
+    <ul>
+      <li>Complex power uses the conjugate of current: S = VI*, not S = V*I.</li>
+      <li>Q is positive for inductive loads (lagging pf) and negative for capacitive loads (leading pf) by standard convention.</li>
+      <li>The power triangle is similar to the impedance triangle.</li>
+      <li>When adding loads, add their complex powers: S<sub>total</sub> = S<sub>1</sub> + S<sub>2</sub> + ...</li>
+    </ul>
+  </div>
+
+  <!-- Quiz -->
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: AC Circuit Analysis & Phasors",
+    "questions": [
+      {
+        "question": "The RMS value of a sinusoidal voltage with peak value V_m is:",
+        "options": ["V_m", "V_m / 2", "V_m / sqrt(2)", "V_m / sqrt(3)"],
+        "answer": 2,
+        "explanation": "For a sinusoidal waveform, V_rms = V_m / sqrt(2) = 0.707 V_m."
+      },
+      {
+        "question": "In a pure inductor, voltage:",
+        "options": ["Lags current by 90 degrees", "Leads current by 90 degrees", "Is in phase with current", "Leads current by 180 degrees"],
+        "answer": 1,
+        "explanation": "In an inductor, V = jωL·I. The j factor represents a 90° lead. Hence voltage leads current by 90° (ELI)."
+      },
+      {
+        "question": "The impedance of a capacitor at angular frequency ω is:",
+        "options": ["jωC", "1/(jωC)", "ωC", "jωL"],
+        "answer": 1,
+        "explanation": "Capacitor impedance Z_C = 1/(jωC) = -j/(ωC), which is purely imaginary and negative (capacitive reactance)."
+      },
+      {
+        "question": "Power factor is defined as:",
+        "options": ["sin(θ)", "cos(θ)", "tan(θ)", "1/cos(θ)"],
+        "answer": 1,
+        "explanation": "Power factor = cos(θ) where θ is the phase angle between voltage and current. It represents the ratio of real power to apparent power."
+      },
+      {
+        "question": "Complex power S is calculated as:",
+        "options": ["V × I", "V* × I", "V × I*", "V* × I*"],
+        "answer": 2,
+        "explanation": "Complex power S = V × I* (voltage phasor times conjugate of current phasor). This ensures correct signs for P and Q."
+      },
+      {
+        "question": "A lagging power factor indicates a predominantly:",
+        "options": ["Capacitive load", "Resistive load", "Inductive load", "Open circuit"],
+        "answer": 2,
+        "explanation": "Lagging pf means current lags voltage, which occurs in inductive loads (motors, transformers). Q is positive."
+      },
+      {
+        "question": "The form factor of a sinusoidal wave is approximately:",
+        "options": ["1.0", "1.11", "1.414", "1.732"],
+        "answer": 1,
+        "explanation": "Form factor = RMS/Average(half-cycle) = (V_m/√2)/(2V_m/π) = π/(2√2) ≈ 1.11."
+      },
+      {
+        "question": "To improve power factor of an inductive load, we connect:",
+        "options": ["Inductor in series", "Capacitor in parallel", "Resistor in series", "Inductor in parallel"],
+        "answer": 1,
+        "explanation": "A parallel capacitor supplies reactive power locally, reducing the reactive power drawn from the source, thus improving the power factor."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

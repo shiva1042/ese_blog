@@ -1,0 +1,285 @@
+[
+  {
+    "id": "network-theory-formulas",
+    "name": "Network Theory Formulas",
+    "section": "Network Theory",
+    "cards": [
+      { "front": "State Kirchhoff's Voltage Law (KVL)", "back": "The algebraic sum of all voltages around any closed loop in a circuit is zero: Sum(V_k) = 0. Equivalently, the sum of voltage drops equals the sum of voltage rises around a loop." },
+      { "front": "State Kirchhoff's Current Law (KCL)", "back": "The algebraic sum of all currents entering (or leaving) any node in a circuit is zero: Sum(I_k) = 0. Total current entering a node equals total current leaving." },
+      { "front": "Thevenin's Theorem: What are V_th and R_th?", "back": "V_th = Open-circuit voltage across the load terminals. R_th = Equivalent resistance seen from the load terminals with all independent sources deactivated (voltage sources shorted, current sources opened)." },
+      { "front": "Norton's Theorem: What are I_N and R_N?", "back": "I_N = Short-circuit current through the load terminals. R_N = Equivalent resistance seen from the load terminals (same as R_th). Norton current I_N = V_th / R_th." },
+      { "front": "Impedance of a series RLC circuit", "back": "Z = R + j(wL - 1/wC). Magnitude |Z| = sqrt(R^2 + (wL - 1/wC)^2). Resonant frequency w_0 = 1/sqrt(LC) where imaginary part is zero." },
+      { "front": "Maximum Power Transfer Theorem", "back": "Maximum power is delivered to the load when Z_L = Z_th* (conjugate of Thevenin impedance). For purely resistive circuits, R_L = R_th. Maximum power P_max = V_th^2 / (4 * R_th)." },
+      { "front": "Quality factor of a series RLC circuit", "back": "Q = w_0 * L / R = 1 / (w_0 * C * R) = (1/R) * sqrt(L/C). Bandwidth BW = w_0 / Q = R / L. Higher Q means sharper resonance and narrower bandwidth." },
+      { "front": "Superposition Theorem", "back": "In a linear circuit with multiple independent sources, the response (voltage or current) at any element equals the algebraic sum of responses caused by each independent source acting alone, with all other independent sources deactivated." },
+      { "front": "Millman's Theorem for parallel voltage sources", "back": "V_eq = (V1/Z1 + V2/Z2 + ... + Vn/Zn) / (1/Z1 + 1/Z2 + ... + 1/Zn). Z_eq = 1 / (1/Z1 + 1/Z2 + ... + 1/Zn). Useful for finding voltage across parallel branches." },
+      { "front": "Time constant of RL and RC circuits", "back": "RL circuit: tau = L/R. RC circuit: tau = RC. After one time constant, the response reaches 63.2% of its final value. After 5 time constants, the response is within 1% of its final value." },
+      { "front": "Star-Delta (Y-Delta) Transformation", "back": "Delta to Star: R1 = (R_ab * R_ca) / (R_ab + R_bc + R_ca), and cyclic permutations. Star to Delta: R_ab = R1*R2 + R2*R3 + R3*R1) / R3, and cyclic permutations." },
+      { "front": "Reciprocity Theorem", "back": "In a linear bilateral network with a single source, if a voltage source V in branch A produces a current I in branch B, then the same voltage source V placed in branch B will produce the same current I in branch A. Applies only to single-source circuits." }
+    ]
+  },
+  {
+    "id": "semiconductor-physics",
+    "name": "Semiconductor Physics",
+    "section": "Electronic Devices",
+    "cards": [
+      { "front": "Band gap of Silicon (Si) and Germanium (Ge) at 300K", "back": "Silicon: E_g = 1.12 eV (indirect band gap). Germanium: E_g = 0.66 eV (indirect band gap). GaAs: E_g = 1.42 eV (direct band gap)." },
+      { "front": "Intrinsic carrier concentration formula", "back": "n_i = sqrt(N_c * N_v) * exp(-E_g / 2kT). At 300K: n_i(Si) = 1.5 x 10^10 /cm^3, n_i(Ge) = 2.4 x 10^13 /cm^3. Mass action law: n * p = n_i^2." },
+      { "front": "Drift velocity and mobility relationship", "back": "v_d = mu * E, where v_d is drift velocity, mu is mobility, E is electric field. Electron mobility in Si at 300K: mu_n ~ 1350 cm^2/Vs. Hole mobility: mu_p ~ 480 cm^2/Vs." },
+      { "front": "Conductivity of a semiconductor", "back": "sigma = q * (n * mu_n + p * mu_p). For intrinsic: sigma = q * n_i * (mu_n + mu_p). Resistivity rho = 1/sigma. Current density J = sigma * E." },
+      { "front": "Fermi level position in n-type and p-type semiconductors", "back": "n-type: E_F = E_i + kT * ln(N_D / n_i), Fermi level moves toward conduction band. p-type: E_F = E_i - kT * ln(N_A / n_i), Fermi level moves toward valence band." },
+      { "front": "Built-in potential of a pn junction", "back": "V_bi = (kT/q) * ln(N_A * N_D / n_i^2). At 300K, kT/q = 26 mV (thermal voltage). V_bi is typically 0.6-0.7V for Si and 0.2-0.3V for Ge." },
+      { "front": "Depletion width of a pn junction", "back": "W = sqrt(2 * epsilon_s * (V_bi - V_A) * (1/N_A + 1/N_D) / q). For one-sided junction (N_A >> N_D): W ~ sqrt(2 * epsilon_s * (V_bi - V_A) / (q * N_D))." },
+      { "front": "Diffusion current density", "back": "J_n(diff) = q * D_n * (dn/dx). J_p(diff) = -q * D_p * (dp/dx). Einstein relation: D/mu = kT/q = 26 mV at 300K. D_n(Si) ~ 35 cm^2/s, D_p(Si) ~ 12.5 cm^2/s." },
+      { "front": "Diode current equation (Shockley equation)", "back": "I = I_s * (exp(V / (n*V_T)) - 1). I_s = reverse saturation current, n = ideality factor (1 for diffusion, 2 for recombination), V_T = kT/q = 26 mV at 300K." },
+      { "front": "Junction capacitance of a pn diode", "back": "Depletion capacitance: C_j = C_j0 / (1 - V/V_bi)^m, where m = 1/2 for abrupt junction, m = 1/3 for graded junction. Diffusion capacitance: C_d = tau * I / (n * V_T), dominant in forward bias." },
+      { "front": "Hall Effect and Hall coefficient", "back": "Hall voltage V_H = R_H * I * B / t, where R_H = 1/(n*q) for n-type, R_H = -1/(p*q) for p-type, t = thickness. Used to determine carrier type, concentration, and mobility (mu = |R_H| * sigma)." },
+      { "front": "Breakdown mechanisms in pn junctions", "back": "Zener breakdown: occurs at V < 5V, due to quantum tunneling across narrow depletion region in heavily doped junctions. Avalanche breakdown: occurs at V > 7V, due to impact ionization in lightly doped junctions. 5-7V region: both mechanisms." }
+    ]
+  },
+  {
+    "id": "bjt-mosfet-parameters",
+    "name": "BJT & MOSFET Key Parameters",
+    "section": "Electronic Devices",
+    "cards": [
+      { "front": "BJT current gain: alpha and beta relationship", "back": "alpha (common base gain) = I_C / I_E. beta (common emitter gain) = I_C / I_B. Relationship: beta = alpha / (1 - alpha), alpha = beta / (1 + beta). Typically beta = 50-300." },
+      { "front": "BJT collector current in active mode", "back": "I_C = I_S * exp(V_BE / V_T). I_B = I_C / beta. I_E = I_C / alpha = I_C * (1 + 1/beta). For Si BJT, V_BE ~ 0.7V in active mode." },
+      { "front": "BJT transconductance (g_m)", "back": "g_m = I_C / V_T = I_C / (kT/q). At 300K: g_m = I_C / 26mV = 38.5 * I_C (in A/V when I_C is in amps). g_m is independent of device geometry." },
+      { "front": "BJT hybrid-pi model small signal parameters", "back": "g_m = I_C / V_T. r_pi = beta / g_m = V_T / I_B. r_o = V_A / I_C (Early effect). Voltage gain (CE): A_v = -g_m * (R_C || r_o)." },
+      { "front": "BJT cutoff frequency (f_T)", "back": "f_T = g_m / (2*pi*(C_pi + C_mu)). f_T is the frequency where |h_fe| = 1. f_beta = f_T / beta (3dB frequency of current gain). Gain-bandwidth product = beta * f_beta = f_T." },
+      { "front": "MOSFET drain current in saturation", "back": "I_D = (mu_n * C_ox * W) / (2L) * (V_GS - V_th)^2 * (1 + lambda*V_DS). k_n = mu_n * C_ox (process transconductance). K_n = k_n * W/(2L). Short form: I_D = K_n * (V_GS - V_th)^2." },
+      { "front": "MOSFET regions of operation", "back": "Cutoff: V_GS < V_th, I_D = 0. Linear/Triode: V_GS > V_th and V_DS < V_GS - V_th, I_D = k_n*(W/L)*[(V_GS-V_th)*V_DS - V_DS^2/2]. Saturation: V_GS > V_th and V_DS >= V_GS - V_th." },
+      { "front": "MOSFET transconductance (g_m)", "back": "g_m = 2*I_D / (V_GS - V_th) = sqrt(2 * k_n * (W/L) * I_D). In saturation, g_m is proportional to sqrt(I_D), unlike BJT where g_m is directly proportional to I_C." },
+      { "front": "MOSFET output resistance and channel length modulation", "back": "r_o = 1 / (lambda * I_D) = V_A / I_D, where lambda = channel length modulation parameter, V_A = 1/lambda = Early voltage. Smaller L gives larger lambda (more CLM)." },
+      { "front": "MOSFET threshold voltage components", "back": "V_th = V_FB + 2*phi_F + Q_dep/C_ox. V_FB = phi_ms - Q_ox/C_ox (flatband voltage). Body effect: V_th = V_th0 + gamma*(sqrt(2*phi_F + V_SB) - sqrt(2*phi_F)), gamma = body effect coefficient." },
+      { "front": "CMOS inverter switching threshold", "back": "V_M = (V_DD + V_tp + V_tn*sqrt(k_n/k_p)) / (1 + sqrt(k_n/k_p)). For symmetric inverter (V_M = V_DD/2): (W/L)_p / (W/L)_n = mu_n/mu_p ~ 2.5 to 3." },
+      { "front": "Miller effect in amplifiers", "back": "For a CE/CS amplifier with voltage gain A_v, the input capacitance due to feedback capacitor C_f is: C_in(Miller) = C_f * (1 - A_v). Since A_v is negative, this significantly increases effective input capacitance, limiting bandwidth." }
+    ]
+  },
+  {
+    "id": "op-amp-configurations",
+    "name": "Op-Amp Configurations",
+    "section": "Analog Circuits",
+    "cards": [
+      { "front": "Inverting amplifier gain formula", "back": "V_out/V_in = -R_f / R_1. Input impedance = R_1. The negative sign indicates 180-degree phase inversion. Virtual ground exists at the inverting input." },
+      { "front": "Non-inverting amplifier gain formula", "back": "V_out/V_in = 1 + R_f / R_1. Input impedance is very high (ideally infinite). Minimum gain is 1 (when R_f = 0 or R_1 = infinity), which gives a voltage follower." },
+      { "front": "Voltage follower (unity gain buffer)", "back": "V_out = V_in (gain = 1). 100% negative feedback (output connected directly to inverting input). Very high input impedance, very low output impedance. Used for impedance matching." },
+      { "front": "Summing amplifier (inverting)", "back": "V_out = -R_f * (V_1/R_1 + V_2/R_2 + V_3/R_3 + ...). If R_1 = R_2 = R_3 = R, then V_out = -(R_f/R) * (V_1 + V_2 + V_3). Used in DACs and audio mixers." },
+      { "front": "Difference amplifier", "back": "V_out = (R_f/R_1) * (V_2 - V_1), when R_2/R_3 = R_f/R_1. General: V_out = -R_f/R_1 * V_1 + (1 + R_f/R_1) * R_3/(R_2 + R_3) * V_2. CMRR depends on resistor matching." },
+      { "front": "Integrator circuit output", "back": "V_out = -(1/(R*C)) * integral(V_in dt). In frequency domain: gain = -1/(jwRC). Acts as a low-pass filter. Corner frequency f_c = 1/(2*pi*R*C). Practical integrator adds R_f in parallel with C to limit DC gain." },
+      { "front": "Differentiator circuit output", "back": "V_out = -R*C * dV_in/dt. In frequency domain: gain = -jwRC. Acts as a high-pass filter. Susceptible to high-frequency noise. Practical differentiator adds R_s in series with C to limit high-frequency gain." },
+      { "front": "Instrumentation amplifier gain", "back": "V_out = (1 + 2R/R_G) * (R_f/R_1) * (V_2 - V_1). Three op-amp topology. First stage provides differential gain and high CMRR. Gain is adjustable via single resistor R_G. Very high input impedance on both inputs." },
+      { "front": "Op-amp slew rate and its effect", "back": "Slew Rate (SR) = maximum rate of change of output voltage, in V/us. Full-power bandwidth: f_max = SR / (2*pi*V_peak). For 741: SR = 0.5 V/us. Slew rate limits large-signal bandwidth." },
+      { "front": "Op-amp gain-bandwidth product (GBW)", "back": "GBW = A_OL * f_OL = A_CL * f_CL = constant (for single-pole op-amps). For 741: GBW ~ 1 MHz. If closed-loop gain = 10, bandwidth = 100 kHz. Unity gain bandwidth = GBW." },
+      { "front": "Schmitt Trigger (inverting) thresholds", "back": "Upper Threshold: V_UT = V_ref * R_1/(R_1+R_f) + V_sat * R_1/(R_1+R_f). Lower Threshold: V_LT = V_ref * R_1/(R_1+R_f) - V_sat * R_1/(R_1+R_f). Hysteresis = V_UT - V_LT = 2*V_sat*R_1/(R_1+R_f)." },
+      { "front": "Active low-pass filter (first order) transfer function", "back": "H(s) = -R_f/R_1 * 1/(1 + sR_fC). DC gain = -R_f/R_1. Cutoff frequency f_c = 1/(2*pi*R_f*C). Roll-off = -20 dB/decade beyond f_c. Second order (Sallen-Key) gives -40 dB/decade." }
+    ]
+  },
+  {
+    "id": "digital-logic-essentials",
+    "name": "Digital Logic Essentials",
+    "section": "Digital Electronics",
+    "cards": [
+      { "front": "De Morgan's Theorems", "back": "Theorem 1: (A.B)' = A' + B' (complement of AND = OR of complements). Theorem 2: (A+B)' = A'.B' (complement of OR = AND of complements). Generalizes to n variables. Essential for NAND/NOR implementations." },
+      { "front": "Key Boolean algebra simplification identities", "back": "Consensus: AB + A'C + BC = AB + A'C. Absorption: A + AB = A, A(A+B) = A. Redundancy: A + A'B = A + B. Idempotent: A + A = A, A.A = A." },
+      { "front": "SR Flip-Flop characteristic equation", "back": "Q(n+1) = S + R'Q(n), with constraint SR = 0 (S and R cannot both be 1). S=R=0: hold. S=1,R=0: set (Q=1). S=0,R=1: reset (Q=0). S=R=1: forbidden/undefined." },
+      { "front": "JK Flip-Flop characteristic equation", "back": "Q(n+1) = JQ'(n) + K'Q(n). J=K=0: hold. J=1,K=0: set. J=0,K=1: reset. J=K=1: toggle. No forbidden state. Master-slave or edge-triggered to avoid race conditions." },
+      { "front": "D Flip-Flop and T Flip-Flop characteristic equations", "back": "D Flip-Flop: Q(n+1) = D. Output follows input at clock edge. T Flip-Flop: Q(n+1) = T XOR Q(n). T=0: hold, T=1: toggle. T flip-flop is JK with J=K=T." },
+      { "front": "Modulo-N counter design using flip-flops", "back": "Number of flip-flops needed: n = ceil(log2(N)). Synchronous counter: all FFs clocked simultaneously, combinational logic determines next state. Asynchronous (ripple): each FF clocked by previous FF output, slower due to propagation delay accumulation." },
+      { "front": "Ring counter vs Johnson counter", "back": "Ring counter: N flip-flops give N states (mod-N), sequence has single 1 circulating. Johnson (twisted ring): N flip-flops give 2N states, complement of last FF fed back. Ring needs N FFs for N states; Johnson needs N/2 FFs for N states." },
+      { "front": "Number of minterms and maxterms for n variables", "back": "Total minterms = Total maxterms = 2^n. Each minterm is a product term with all variables (ANDed). Each maxterm is a sum term with all variables (ORed). Minterm m_i and maxterm M_i are complements: m_i = M_i'." },
+      { "front": "Multiplexer as universal function generator", "back": "A 2^n-to-1 MUX can implement any n-variable Boolean function. Connect variables to select lines and 0/1 to data inputs per truth table. A 2^(n-1)-to-1 MUX can also work using one variable on data lines." },
+      { "front": "Karnaugh Map grouping rules", "back": "Groups must be powers of 2 (1, 2, 4, 8...). Groups must be rectangular. K-map wraps around edges. Larger groups give simpler terms. Each 1 must be covered. Don't-cares (X) can be included if they simplify. Each group eliminates variables that change within the group." },
+      { "front": "Full adder: sum and carry equations", "back": "Sum = A XOR B XOR C_in. Carry_out = AB + BC_in + AC_in = AB + C_in(A XOR B). Propagate: P = A XOR B, Generate: G = AB. Carry-lookahead: C_i = G_i + P_i*C_{i-1}." },
+      { "front": "State minimization: number of equivalent states", "back": "Two states are equivalent if: (1) they have the same output for every input, AND (2) their next states are equivalent for every input. Use implication table or partition method. Minimum states reduces hardware complexity." }
+    ]
+  },
+  {
+    "id": "signals-systems-transforms",
+    "name": "Signals & Systems Transforms",
+    "section": "Signals & Systems",
+    "cards": [
+      { "front": "Fourier Transform of a rectangular pulse rect(t/T)", "back": "F{rect(t/T)} = T * sinc(fT) = T * sin(pi*f*T)/(pi*f*T). Width T in time domain gives first zero-crossing at f = 1/T. Wider pulse = narrower spectrum (time-frequency uncertainty)." },
+      { "front": "Fourier Transform: time-shifting property", "back": "F{x(t - t_0)} = X(f) * exp(-j*2*pi*f*t_0). Time shift introduces a linear phase shift in frequency domain. Magnitude spectrum |X(f)| is unchanged. Only phase is affected." },
+      { "front": "Fourier Transform: convolution theorem", "back": "Convolution in time = multiplication in frequency: F{x(t)*h(t)} = X(f).H(f). Multiplication in time = convolution in frequency: F{x(t).h(t)} = X(f)*H(f). Fundamental to LTI system analysis." },
+      { "front": "Parseval's Theorem (Fourier Transform)", "back": "integral |x(t)|^2 dt = integral |X(f)|^2 df. Total energy in time domain equals total energy in frequency domain. |X(f)|^2 is the energy spectral density (ESD)." },
+      { "front": "Laplace Transform of common functions", "back": "L{u(t)} = 1/s. L{e^(-at)u(t)} = 1/(s+a). L{t^n * u(t)} = n!/s^(n+1). L{sin(wt)u(t)} = w/(s^2+w^2). L{cos(wt)u(t)} = s/(s^2+w^2). ROC: Re(s) > -a for causal signals." },
+      { "front": "Laplace Transform: initial and final value theorems", "back": "Initial value: x(0+) = lim(s->inf) s*X(s). Final value: x(inf) = lim(s->0) s*X(s), valid only if all poles of s*X(s) are in left half plane. Final value theorem is crucial for steady-state analysis." },
+      { "front": "Z-Transform of common sequences", "back": "Z{delta[n]} = 1. Z{u[n]} = z/(z-1). Z{a^n * u[n]} = z/(z-a). Z{n*a^n * u[n]} = az/(z-a)^2. ROC: |z| > |a| for causal (right-sided) sequences." },
+      { "front": "Z-Transform: time-shifting property", "back": "Z{x[n-k]} = z^(-k) * X(z) (delay by k samples). Z{x[n+k]} = z^k * [X(z) - sum from n=0 to k-1 of x[n]*z^(-n)] (advance). Delay property is fundamental to digital filter design." },
+      { "front": "Relationship between Laplace and Z-Transform", "back": "z = e^(sT), where T is sampling period. Left half s-plane maps to inside unit circle in z-plane. jw axis maps to unit circle. s = sigma + jw maps to z = e^(sigma*T) * e^(jwT). Bilinear transform: s = (2/T)(z-1)/(z+1)." },
+      { "front": "Nyquist Sampling Theorem", "back": "A bandlimited signal with maximum frequency f_m can be perfectly reconstructed if sampled at f_s >= 2*f_m. f_N = 2*f_m is the Nyquist rate. If f_s < 2*f_m, aliasing occurs. Anti-aliasing filter required before sampling." },
+      { "front": "Properties of the Discrete-Time Fourier Transform (DTFT)", "back": "DTFT is periodic with period 2*pi. X(e^jw) = sum x[n]*e^(-jwn). Linearity, time-shift (multiplication by e^(-jwn_0)), frequency-shift, convolution, and Parseval's theorem all apply. Exists for absolutely summable sequences." },
+      { "front": "DFT relationship and properties", "back": "X[k] = sum_{n=0}^{N-1} x[n]*e^(-j2*pi*k*n/N). Frequency resolution: delta_f = f_s/N. Circular convolution in time = multiplication in DFT domain. DFT of real sequence has conjugate symmetry: X[k] = X*[N-k]." }
+    ]
+  },
+  {
+    "id": "control-systems-stability",
+    "name": "Control Systems Stability",
+    "section": "Control Systems",
+    "cards": [
+      { "front": "Routh-Hurwitz stability criterion", "back": "A system is stable if all elements in the first column of the Routh array are positive (for a polynomial with positive leading coefficient). Number of sign changes in first column = number of RHP roots. Special cases: zero in first column (use epsilon method), entire row of zeros (auxiliary polynomial)." },
+      { "front": "Gain Margin definition and calculation", "back": "GM = 1/|G(jw_pc)|, where w_pc is the phase crossover frequency (where phase = -180 degrees). In dB: GM(dB) = -20*log10|G(jw_pc)|. Positive GM (in dB) indicates stability. GM represents how much gain can increase before instability." },
+      { "front": "Phase Margin definition and calculation", "back": "PM = 180 + angle(G(jw_gc)), where w_gc is the gain crossover frequency (where |G(jw)| = 1 or 0 dB). Positive PM indicates stability. For good transient response, PM ~ 45-60 degrees. PM relates to damping ratio: zeta ~ PM/100 for PM < 70 degrees." },
+      { "front": "Steady-state error for unity feedback system", "back": "e_ss = 1/(1 + K_p) for step input. e_ss = 1/K_v for ramp input. e_ss = 1/K_a for parabolic input. K_p = lim(s->0) G(s), K_v = lim(s->0) s*G(s), K_a = lim(s->0) s^2*G(s)." },
+      { "front": "System Type and steady-state error constants", "back": "Type 0: K_p = finite, K_v = 0, K_a = 0 (finite step error, infinite ramp error). Type 1: K_p = inf, K_v = finite, K_a = 0 (zero step error, finite ramp error). Type 2: K_p = inf, K_v = inf, K_a = finite." },
+      { "front": "Root locus rules: starting and ending points", "back": "Root locus starts at open-loop poles (K=0) and ends at open-loop zeros (K=inf). Number of branches = number of open-loop poles. Branches going to infinity follow asymptotes. Number of asymptotes = P - Z (poles minus zeros)." },
+      { "front": "Root locus: asymptote angles and centroid", "back": "Asymptote angles: theta = (2q+1)*180/(P-Z), q = 0, 1, ..., P-Z-1. Centroid (intersection point): sigma_a = (sum of poles - sum of zeros) / (P - Z). Asymptotes radiate from centroid." },
+      { "front": "Characteristic equation of a closed-loop system", "back": "1 + G(s)H(s) = 0 (for negative feedback). Closed-loop transfer function: T(s) = G(s)/(1 + G(s)H(s)). Stability depends on roots of characteristic equation: all roots must be in left half plane." },
+      { "front": "Second-order system standard form parameters", "back": "T(s) = w_n^2 / (s^2 + 2*zeta*w_n*s + w_n^2). w_n = natural frequency, zeta = damping ratio. Poles: s = -zeta*w_n +/- w_n*sqrt(zeta^2-1). Underdamped (0<zeta<1): w_d = w_n*sqrt(1-zeta^2)." },
+      { "front": "Time domain specifications for second-order underdamped system", "back": "Rise time: t_r ~ (pi - arccos(zeta))/w_d. Peak time: t_p = pi/w_d. Settling time (2%): t_s = 4/(zeta*w_n). Percent overshoot: %OS = exp(-zeta*pi/sqrt(1-zeta^2)) * 100%." },
+      { "front": "Nyquist stability criterion", "back": "N = P - Z, where N = number of clockwise encirclements of (-1,0) point, P = number of open-loop RHP poles, Z = number of closed-loop RHP poles. For stability: Z = 0, so N = P. For open-loop stable system (P=0): N must be 0 (no encirclements)." },
+      { "front": "Bode plot: effect of adding a pole or zero", "back": "Adding a pole at s = -a: magnitude drops -20 dB/dec above w = a, phase goes from 0 to -90 degrees. Adding a zero at s = -a: magnitude rises +20 dB/dec above w = a, phase goes from 0 to +90 degrees. Each pole/zero affects phase over ~2 decades centered at break frequency." }
+    ]
+  },
+  {
+    "id": "communication-systems-formulas",
+    "name": "Communication Systems Formulas",
+    "section": "Communication Systems",
+    "cards": [
+      { "front": "AM modulation index and bandwidth", "back": "Modulation index: m = E_m/E_c (ratio of message amplitude to carrier amplitude). Bandwidth: BW = 2*f_m (twice the highest message frequency). Total power: P_t = P_c * (1 + m^2/2). Overmodulation: m > 1 causes envelope distortion." },
+      { "front": "AM power in sidebands and carrier", "back": "Carrier power: P_c. Each sideband: P_sb = m^2*P_c/4. Total sideband power: m^2*P_c/2. Efficiency: eta = m^2/(2+m^2). Maximum efficiency at m=1: eta = 33.33%. DSB-SC eliminates carrier: eta = 100%." },
+      { "front": "FM modulation index and bandwidth", "back": "Modulation index: beta = delta_f / f_m (frequency deviation / message frequency). Carson's rule bandwidth: BW = 2*(delta_f + f_m) = 2*f_m*(beta + 1). Narrowband FM: beta << 1, BW ~ 2*f_m. Wideband FM: beta >> 1, BW ~ 2*delta_f." },
+      { "front": "Shannon-Hartley Channel Capacity", "back": "C = B * log2(1 + SNR) bits/sec, where B = channel bandwidth in Hz, SNR = signal-to-noise ratio (linear, not dB). Theoretical maximum error-free data rate. Bandwidth-SNR tradeoff: doubling B approximately doubles C." },
+      { "front": "Noise Figure and Noise Temperature", "back": "Noise Figure: NF = SNR_in / SNR_out (linear) = 10*log10(SNR_in/SNR_out) dB. Noise Temperature: T_e = T_0*(NF - 1), where T_0 = 290K. Friis formula for cascaded stages: NF_total = NF_1 + (NF_2-1)/G_1 + (NF_3-1)/(G_1*G_2) + ..." },
+      { "front": "Thermal noise power", "back": "N = kTB, where k = 1.38 x 10^-23 J/K (Boltzmann constant), T = temperature in Kelvin, B = bandwidth in Hz. Noise voltage: V_n = sqrt(4kTRB). At 290K, kT = 4 x 10^-21 W/Hz = -174 dBm/Hz." },
+      { "front": "PCM (Pulse Code Modulation) parameters", "back": "Number of quantization levels: L = 2^n (n = number of bits). Step size: delta = (V_max - V_min)/L. Bit rate: R_b = n * f_s. Bandwidth: BW >= R_b/2 = n*f_s/2. Quantization SNR: SNR_q = 1.76 + 6.02*n dB (for uniform quantization)." },
+      { "front": "Matched filter and its properties", "back": "Impulse response: h(t) = s(T-t), matched to signal s(t). Maximizes output SNR at sampling instant T. Maximum SNR = 2E/N_0, where E = signal energy, N_0 = noise PSD. Output is autocorrelation of signal at t = T." },
+      { "front": "Probability of bit error for BPSK and QPSK", "back": "BPSK: P_e = Q(sqrt(2*E_b/N_0)). QPSK: P_e = Q(sqrt(2*E_b/N_0)), same BER as BPSK but double bandwidth efficiency. BFSK: P_e = Q(sqrt(E_b/N_0)). BPSK is 3 dB better than BFSK." },
+      { "front": "Superheterodyne receiver: image frequency", "back": "f_image = f_s + 2*f_IF (for high-side LO) or f_s - 2*f_IF (for low-side LO), where f_s = signal frequency, f_IF = intermediate frequency. Image rejection depends on RF filter selectivity. Higher IF improves image rejection but reduces adjacent channel selectivity." },
+      { "front": "Sampling theorem and quantization", "back": "Nyquist rate: f_s >= 2*f_m. Oversampling ratio: OSR = f_s/(2*f_m). Quantization noise power: sigma_q^2 = delta^2/12. Signal-to-Quantization-Noise Ratio improves by ~6 dB per additional bit. Companding (mu-law, A-law) improves dynamic range." },
+      { "front": "Link budget equation", "back": "P_rx(dBm) = P_tx(dBm) + G_tx(dBi) - L_path(dB) + G_rx(dBi) - L_other(dB). Free-space path loss: L_path = 20*log10(4*pi*d/lambda) dB. Link margin = P_rx - Sensitivity. Positive margin required for reliable communication." }
+    ]
+  },
+  {
+    "id": "electromagnetic-theory",
+    "name": "Electromagnetic Theory",
+    "section": "Electromagnetics",
+    "cards": [
+      { "front": "Maxwell's first equation (Gauss's Law for E)", "back": "Differential form: div(D) = rho_v, or nabla . D = rho_v. Integral form: closed_surface_integral D.dS = Q_enclosed. D = epsilon*E. Electric flux through a closed surface equals the enclosed charge." },
+      { "front": "Maxwell's second equation (Gauss's Law for B)", "back": "Differential form: div(B) = 0, or nabla . B = 0. Integral form: closed_surface_integral B.dS = 0. No magnetic monopoles exist. Magnetic flux lines always form closed loops." },
+      { "front": "Maxwell's third equation (Faraday's Law)", "back": "Differential form: curl(E) = -dB/dt, or nabla x E = -dB/dt. Integral form: line_integral E.dl = -d/dt surface_integral B.dS. Time-varying magnetic field produces an electric field." },
+      { "front": "Maxwell's fourth equation (Ampere-Maxwell Law)", "back": "Differential form: curl(H) = J + dD/dt. Integral form: line_integral H.dl = I_enclosed + d/dt surface_integral D.dS. Conduction current J and displacement current dD/dt both produce magnetic field." },
+      { "front": "Wave equation in free space", "back": "nabla^2 E = mu_0*epsilon_0 * d^2E/dt^2. Phase velocity: v = 1/sqrt(mu_0*epsilon_0) = c = 3 x 10^8 m/s. Intrinsic impedance: eta_0 = sqrt(mu_0/epsilon_0) = 377 ohms ~ 120*pi ohms." },
+      { "front": "Poynting vector and power flow", "back": "Poynting vector: P = E x H (W/m^2). Represents instantaneous power flow per unit area. Direction is the direction of wave propagation. Average power: P_avg = (1/2)*Re(E x H*). For plane wave: P_avg = |E_0|^2 / (2*eta)." },
+      { "front": "Boundary conditions at a dielectric interface", "back": "Tangential E: E_t1 = E_t2 (continuous). Normal D: D_n1 - D_n2 = rho_s (surface charge). Tangential H: H_t1 - H_t2 = J_s (surface current, zero for dielectrics). Normal B: B_n1 = B_n2 (continuous)." },
+      { "front": "Skin depth in a conductor", "back": "delta = 1/sqrt(pi*f*mu*sigma) = sqrt(2/(w*mu*sigma)). Current density decreases as J = J_0 * e^(-z/delta). At one skin depth, current drops to 37% (1/e). Surface resistance: R_s = 1/(sigma*delta) = sqrt(pi*f*mu/sigma)." },
+      { "front": "Plane wave in lossy medium: attenuation and phase constants", "back": "Propagation constant: gamma = alpha + j*beta. alpha (attenuation) = w*sqrt(mu*epsilon/2) * sqrt(sqrt(1 + (sigma/w*epsilon)^2) - 1). beta (phase) = w*sqrt(mu*epsilon/2) * sqrt(sqrt(1 + (sigma/w*epsilon)^2) + 1). Good conductor: alpha ~ beta ~ sqrt(pi*f*mu*sigma)." },
+      { "front": "Snell's Laws for EM wave at an interface", "back": "Law of reflection: theta_i = theta_r. Snell's law of refraction: n_1*sin(theta_i) = n_2*sin(theta_r), where n = sqrt(epsilon_r * mu_r). Critical angle: theta_c = arcsin(n_2/n_1) for n_1 > n_2. Total internal reflection occurs for theta_i > theta_c." },
+      { "front": "Coulomb's Law and electric field of a point charge", "back": "F = q_1*q_2 / (4*pi*epsilon_0*r^2) * r_hat. E = Q / (4*pi*epsilon_0*r^2) * r_hat. epsilon_0 = 8.854 x 10^-12 F/m. Superposition applies for multiple charges. Field is conservative: curl(E) = 0 for static fields." },
+      { "front": "Biot-Savart Law", "back": "dH = (I * dl x r_hat) / (4*pi*r^2). Magnetic field due to a current element. For infinite straight wire: H = I/(2*pi*rho) * phi_hat. For circular loop at center: H = I/(2*a) * z_hat, where a = loop radius." }
+    ]
+  },
+  {
+    "id": "transmission-lines",
+    "name": "Transmission Lines",
+    "section": "Electromagnetics",
+    "cards": [
+      { "front": "Characteristic impedance of a lossless transmission line", "back": "Z_0 = sqrt(L/C), where L = inductance per unit length, C = capacitance per unit length. For coaxial cable: Z_0 = (60/sqrt(epsilon_r)) * ln(b/a). For microstrip: Z_0 depends on w/h ratio and epsilon_r." },
+      { "front": "Propagation constant and phase velocity on a transmission line", "back": "gamma = alpha + j*beta. Lossless: gamma = j*beta = j*w*sqrt(LC). Phase velocity: v_p = w/beta = 1/sqrt(LC) = c/sqrt(epsilon_r). Wavelength: lambda = v_p/f = 2*pi/beta." },
+      { "front": "Reflection coefficient at the load", "back": "Gamma_L = (Z_L - Z_0) / (Z_L + Z_0). |Gamma_L| ranges from 0 (matched) to 1 (total reflection). Gamma_L = 0 when Z_L = Z_0. Gamma_L = +1 for open circuit. Gamma_L = -1 for short circuit." },
+      { "front": "VSWR (Voltage Standing Wave Ratio)", "back": "VSWR = V_max/V_min = (1 + |Gamma_L|) / (1 - |Gamma_L|). VSWR ranges from 1 (perfect match) to infinity (total reflection). Return loss = -20*log10|Gamma_L| dB. VSWR = 1 means no standing wave, all power delivered to load." },
+      { "front": "Input impedance of a transmission line", "back": "Z_in = Z_0 * (Z_L + j*Z_0*tan(beta*l)) / (Z_0 + j*Z_L*tan(beta*l)). Short circuit load (Z_L=0): Z_in = j*Z_0*tan(beta*l). Open circuit load (Z_L=inf): Z_in = -j*Z_0*cot(beta*l)." },
+      { "front": "Quarter-wave transformer", "back": "Length = lambda/4. Input impedance: Z_in = Z_0^2 / Z_L. For impedance matching: Z_0(transformer) = sqrt(Z_in * Z_L). Transforms a real load impedance to another real impedance. Used for matching between different impedance levels." },
+      { "front": "Half-wave transmission line property", "back": "Length = lambda/2. Input impedance: Z_in = Z_L (impedance repeats). The half-wave line acts as a 1:1 impedance transformer. This property repeats every lambda/2. Useful in impedance measurement setups." },
+      { "front": "Smith Chart: key features", "back": "Center = Z_0 (matched condition, Gamma = 0). Right edge = open circuit (Gamma = +1). Left edge = short circuit (Gamma = -1). Upper half = inductive impedance. Lower half = capacitive impedance. Constant-r circles and constant-x arcs." },
+      { "front": "Stub matching: single stub", "back": "Short-circuited or open-circuited stub placed at distance d from load. Stub length and position determined using Smith chart. Single stub: one stub matches the load at one frequency. Double stub: more flexible but has forbidden region." },
+      { "front": "Return loss and mismatch loss", "back": "Return loss = -20*log10|Gamma| dB (always positive for passive loads). Mismatch loss = -10*log10(1 - |Gamma|^2) dB. Power delivered to load = P_incident * (1 - |Gamma|^2). Power reflected = P_incident * |Gamma|^2." },
+      { "front": "Transmission line losses", "back": "Conductor loss (alpha_c): due to finite conductivity, proportional to sqrt(f) (skin effect). Dielectric loss (alpha_d): due to loss tangent, proportional to f. Total: alpha = alpha_c + alpha_d. Loss increases with frequency." },
+      { "front": "Telegrapher's equations", "back": "dV/dz = -(R + jwL)*I. dI/dz = -(G + jwC)*V. R = series resistance/length, L = series inductance/length, G = shunt conductance/length, C = shunt capacitance/length. Combine to get wave equation: d^2V/dz^2 = gamma^2 * V." }
+    ]
+  },
+  {
+    "id": "antenna-parameters",
+    "name": "Antenna Parameters",
+    "section": "Antennas & Wave Propagation",
+    "cards": [
+      { "front": "Antenna directivity definition", "back": "D = maximum radiation intensity / average radiation intensity = U_max / (P_rad / 4*pi). For isotropic antenna: D = 1 (0 dBi). For half-wave dipole: D = 1.64 (2.15 dBi). Directivity is a dimensionless ratio." },
+      { "front": "Antenna gain vs directivity", "back": "G = eta_r * D, where eta_r = radiation efficiency = P_rad / P_input. Gain accounts for ohmic losses. G(dBi) = 10*log10(G) referenced to isotropic. G(dBd) = G(dBi) - 2.15, referenced to half-wave dipole." },
+      { "front": "Friis transmission equation", "back": "P_r/P_t = G_t * G_r * (lambda / (4*pi*d))^2. In dB: P_r(dBm) = P_t(dBm) + G_t(dBi) + G_r(dBi) - FSPL(dB). FSPL = 20*log10(4*pi*d/lambda). Valid in far-field with matched polarization and impedance." },
+      { "front": "Effective aperture of an antenna", "back": "A_e = G * lambda^2 / (4*pi). Relates physical capture area to gain. For a parabolic dish: A_e = eta_ap * A_physical, where eta_ap ~ 0.55-0.7 (aperture efficiency). P_received = A_e * S (power density)." },
+      { "front": "Half-wave dipole parameters", "back": "Length = lambda/2. Radiation resistance: R_r = 73 ohms. Input impedance: Z_in = 73 + j42.5 ohms. Directivity: D = 1.64 (2.15 dBi). Beamwidth (HPBW): 78 degrees. Pattern: figure-8 in E-plane, omnidirectional in H-plane." },
+      { "front": "Hertzian (short) dipole parameters", "back": "Length dl << lambda. Radiation resistance: R_r = 80*pi^2*(dl/lambda)^2 (very small). Directivity: D = 1.5 (1.76 dBi). Pattern: sin(theta) variation. Very low efficiency due to high ohmic losses relative to radiation resistance." },
+      { "front": "Antenna beamwidth and its relation to directivity", "back": "Approximate directivity: D ~ 41253 / (theta_HP * phi_HP) degrees, or D ~ 4*pi / (theta_HP * phi_HP) radians. theta_HP, phi_HP are half-power beamwidths in two principal planes. Narrower beam = higher directivity." },
+      { "front": "Antenna array factor for uniform linear array", "back": "AF = sin(N*psi/2) / sin(psi/2), where psi = beta*d*cos(theta) + alpha. beta = 2*pi/lambda, d = element spacing, alpha = progressive phase shift, N = number of elements. Broadside: alpha = 0. Endfire: alpha = -beta*d." },
+      { "front": "Radar range equation", "back": "P_r = (P_t * G^2 * lambda^2 * sigma) / ((4*pi)^3 * R^4). sigma = radar cross-section. Maximum range: R_max = [(P_t * G^2 * lambda^2 * sigma) / ((4*pi)^3 * S_min)]^(1/4). R depends on fourth root of power." },
+      { "front": "Polarization types and mismatch", "back": "Linear (horizontal/vertical), circular (RHCP/LHCP), elliptical. Polarization loss factor: PLF = |rho_a . rho_w|^2. Matched polarization: PLF = 1 (0 dB). Cross-polarized: PLF = 0 (-inf dB). Circular to linear: PLF = 0.5 (-3 dB)." },
+      { "front": "Radiation pattern regions (field zones)", "back": "Reactive near-field: R < 0.62*sqrt(D^3/lambda). Radiating near-field (Fresnel): 0.62*sqrt(D^3/lambda) < R < 2*D^2/lambda. Far-field (Fraunhofer): R > 2*D^2/lambda. D = largest antenna dimension. Pattern measurements done in far-field." }
+    ]
+  },
+  {
+    "id": "microwave-devices",
+    "name": "Microwave Devices",
+    "section": "Microwave Engineering",
+    "cards": [
+      { "front": "Klystron: principle and types", "back": "Uses velocity modulation of electron beam. Reflex klystron: single cavity, oscillator, low power (10 mW - 2W), tunable. Multi-cavity klystron: amplifier, high power (up to MW), high gain (30-60 dB), narrow bandwidth (1-5%). Used in radar transmitters and satellite uplinks." },
+      { "front": "Reflex klystron: mode of oscillation", "back": "Oscillation occurs when round-trip transit time = (n + 3/4) cycles, n = 0, 1, 2... Mode number = n + 3/4. Maximum power output occurs at n = 1 (mode 1-3/4). Higher modes give progressively less power. Repeller voltage controls oscillation frequency." },
+      { "front": "Magnetron: principle and parameters", "back": "Crossed E and B fields cause electrons to spiral. Cavity resonators provide tuned circuits. High efficiency: 40-70%. High peak power: up to MW range. Frequency: 1-40 GHz. Used in radar and microwave ovens. Pi-mode operation is most common for stable oscillation." },
+      { "front": "Traveling Wave Tube (TWT): principle", "back": "Slow-wave structure (helix) reduces phase velocity of EM wave to match electron beam velocity. Continuous interaction between beam and wave over the helix length. Broadband amplifier: 1-2 octave bandwidth. Gain: 40-60 dB. Used in satellite transponders and ECM systems." },
+      { "front": "Gunn diode: principle and parameters", "back": "Transferred Electron Device (TED). Uses Gunn effect in GaAs/InP: negative differential resistance due to electron transfer from lower to upper valley. Frequency: 1-100 GHz. Power: 5 mW to 1 W CW. Used as local oscillators and low-power transmitters." },
+      { "front": "IMPATT diode: principle", "back": "Impact Ionization Avalanche Transit Time device. Operates in reverse breakdown. Negative resistance from avalanche delay and transit time effects. Highest power solid-state microwave source. Frequency: 3-300 GHz. High noise figure. Efficiency: 5-15% (Si), up to 30% (GaAs)." },
+      { "front": "S-parameters: definition of S11, S21, S12, S22", "back": "S11 = input reflection coefficient (return loss). S21 = forward transmission coefficient (gain/insertion loss). S12 = reverse transmission coefficient (isolation). S22 = output reflection coefficient. Measured with ports terminated in Z_0. |S11|^2 + |S21|^2 = 1 for lossless network." },
+      { "front": "Microwave circulator: properties", "back": "Three-port non-reciprocal device using ferrite. Signal flows: port 1->2, 2->3, 3->1. Isolation between non-adjacent ports: 20-30 dB. Used for duplexing (transmit/receive on same antenna) and protecting sources from reflections. Insertion loss: 0.5-1 dB." },
+      { "front": "Rectangular waveguide: dominant mode cutoff", "back": "Dominant mode: TE_10. Cutoff frequency: f_c = c/(2a), where a = broader dimension. Cutoff wavelength: lambda_c = 2a. Operating range: f_c(TE10) < f < f_c(TE20) = c/a, i.e., single-mode bandwidth is one octave. Guide wavelength: lambda_g = lambda/sqrt(1 - (f_c/f)^2)." },
+      { "front": "Waveguide wave impedance", "back": "For TE mode: Z_TE = eta / sqrt(1 - (f_c/f)^2), higher than free-space impedance. For TM mode: Z_TM = eta * sqrt(1 - (f_c/f)^2), lower than free-space impedance. At cutoff: Z_TE -> infinity, Z_TM -> 0." },
+      { "front": "Magic Tee (hybrid tee) properties", "back": "Four-port waveguide junction combining E-plane and H-plane tees. Signal at sum port (H): splits equally in-phase to collinear arms. Signal at difference port (E): splits equally with 180-degree phase difference. Sum and difference ports are isolated. Used in balanced mixers and duplexers." },
+      { "front": "Directional coupler parameters", "back": "Coupling (C) = -10*log10(P_3/P_1) dB. Directivity (D) = 10*log10(P_3/P_4) dB. Isolation (I) = -10*log10(P_4/P_1) dB = C + D. Insertion loss = -10*log10(P_2/P_1). Ideal: infinite directivity and isolation." }
+    ]
+  },
+  {
+    "id": "power-electronics-formulas",
+    "name": "Power Electronics Formulas",
+    "section": "Power Electronics",
+    "cards": [
+      { "front": "Single-phase half-wave rectifier: output voltage", "back": "V_dc = V_m / pi (with resistive load). V_rms = V_m / 2. Ripple factor = sqrt((V_rms/V_dc)^2 - 1) = 1.21. PIV = V_m. Efficiency = 40.6%. Form factor = V_rms/V_dc = pi/2 = 1.57." },
+      { "front": "Single-phase full-wave bridge rectifier: output voltage", "back": "V_dc = 2*V_m / pi. V_rms = V_m / sqrt(2). Ripple factor = 0.48. PIV = V_m. Efficiency = 81.2%. Ripple frequency = 2*f_input. Form factor = pi/(2*sqrt(2)) = 1.11." },
+      { "front": "Three-phase full-wave (6-pulse) rectifier", "back": "V_dc = 3*sqrt(3)*V_m / pi = 3*V_mL / pi (V_mL = peak line voltage). Ripple frequency = 6*f_input. Very low ripple factor = 0.042. Most common industrial rectifier. PIV = V_mL = sqrt(3)*V_m." },
+      { "front": "Controlled rectifier: output voltage with firing angle", "back": "Single-phase full bridge: V_dc = (2*V_m/pi) * cos(alpha). Three-phase full bridge: V_dc = (3*V_mL/pi) * cos(alpha). Inversion mode: alpha > 90 degrees (V_dc becomes negative). Power factor decreases with increasing alpha." },
+      { "front": "Step-down (buck) chopper: output voltage", "back": "V_o = D * V_s, where D = T_on/T = duty cycle (0 to 1). Output is always less than input. Inductor current ripple: delta_I_L = (V_s - V_o)*D*T / L. Critical inductance for CCM: L_crit = (1-D)*R/(2*f)." },
+      { "front": "Step-up (boost) chopper: output voltage", "back": "V_o = V_s / (1 - D). Output is always greater than input. Inductor current ripple: delta_I_L = V_s*D*T/L. Critical inductance: L_crit = D*(1-D)^2*R/(2*f). Voltage gain theoretically approaches infinity as D->1." },
+      { "front": "Buck-boost converter: output voltage", "back": "V_o = V_s * D / (1 - D). Output voltage polarity is inverted. D < 0.5: step-down. D > 0.5: step-up. D = 0.5: |V_o| = V_s. Input-output isolation possible with flyback topology." },
+      { "front": "Single-phase voltage source inverter: output", "back": "Square wave output: V_1(rms) = 4*V_dc/(pi*sqrt(2)) (fundamental). THD of square wave ~ 48.3%. Quasi-square wave: pulse width controls fundamental. PWM inverter: switching frequency >> fundamental, lower harmonics, better filtering." },
+      { "front": "PWM techniques for inverters", "back": "Sinusoidal PWM: modulation index m_a = V_control/V_triangle. Linear range: m_a <= 1, V_1 = m_a * V_dc/sqrt(2). Overmodulation: m_a > 1, increases harmonics. Frequency ratio m_f = f_carrier/f_fundamental. Space vector PWM gives 15% higher DC utilization." },
+      { "front": "SCR (thyristor): turn-on and turn-off conditions", "back": "Turn-on: forward biased (V_AK > 0) AND gate trigger pulse. Once on, gate loses control. Turn-off: reduce anode current below holding current I_H, OR apply reverse voltage for time > t_q (turn-off time). Turn-off methods: natural (AC) or forced commutation (DC)." },
+      { "front": "AC voltage controller: output voltage", "back": "Single-phase with resistive load: V_o(rms) = V_m/sqrt(2) * sqrt((pi-alpha)/pi + sin(2*alpha)/(2*pi)). For alpha = 0: V_o = V_s (full voltage). For alpha = pi: V_o = 0. Power factor = V_o/V_s. Used in light dimmers, heating, and soft starters." },
+      { "front": "Power factor in controlled rectifiers", "back": "Displacement Power Factor (DPF) = cos(alpha) for fully controlled rectifier. Total Power Factor = DPF * Distortion Factor. Distortion factor = I_1/I_rms. For 6-pulse rectifier: PF = (3/pi)*cos(alpha). Poor PF at large firing angles." }
+    ]
+  },
+  {
+    "id": "measurement-bridges",
+    "name": "Measurement Bridges",
+    "section": "Measurements & Instrumentation",
+    "cards": [
+      { "front": "Wheatstone Bridge balance condition", "back": "At balance: R1*R3 = R2*R4 (product of opposite arms are equal). No current flows through the galvanometer. Sensitivity is maximum when all four arms have equal resistance. Used for measuring unknown resistance (1 ohm to 10 Mohm)." },
+      { "front": "Kelvin Double Bridge: purpose and advantage", "back": "Used for measuring very low resistances (below 1 ohm). Eliminates errors due to contact and lead resistance by using a second set of ratio arms. Balance condition: R_x = R_s * (P/Q), where R_s is standard resistance, P and Q are ratio arms." },
+      { "front": "Maxwell's Inductance Bridge", "back": "Measures unknown inductance. Balance conditions: L_x = R_2*R_3*C_4 and R_x = R_2*R_3/R_4. Uses a standard capacitor C_4 in parallel with R_4. Suitable for medium-Q coils (1 < Q < 10). Limited for high-Q coils due to R_4 becoming very large." },
+      { "front": "Maxwell's Inductance-Capacitance Bridge balance", "back": "Arms: Z1 = R1+jwL1 (unknown), Z2 = R2, Z3 = R3, Z4 = R4 in parallel with C4. Balance: L1 = R2*R3*C4, R1 = R2*R3/R4. Advantage: balance equations are independent. Disadvantage: not suitable for Q > 10." },
+      { "front": "Hay Bridge: for high-Q inductors", "back": "Used for Q > 10. R_4 and C_4 are in series (unlike Maxwell where they are in parallel). Balance: L_x = R_2*R_3*C_4/(1 + w^2*C_4^2*R_4^2) and R_x = w^2*C_4^2*R_4*R_2*R_3/(1 + w^2*C_4^2*R_4^2). Frequency-dependent balance." },
+      { "front": "Wien Bridge: balance condition", "back": "Used for measuring frequency or capacitance. Balance: f = 1/(2*pi*R*C) when R_1=R_2=R and C_1=C_2=C, with R_3/R_4 = 2. Also used in Wien bridge oscillators. Provides a frequency-selective network for oscillator feedback." },
+      { "front": "Schering Bridge: for capacitance measurement", "back": "Measures capacitance and dissipation factor of capacitors. Balance: C_x = C_2*R_4/R_3, D_x = tan(delta) = w*C_4*R_4. Used for measuring insulation properties of cables and capacitors. High-voltage Schering bridge used for HV capacitor testing." },
+      { "front": "Anderson Bridge: for inductance measurement", "back": "Modified Maxwell bridge with better balance convergence. Uses a standard capacitor. Balance: L_x = C*R_3*(r*R_4 + R_2*(r + R_4 + R_3))/R_4 and R_x is determined by resistance balance. Easier to balance than Maxwell bridge." },
+      { "front": "De Sauty Bridge: for capacitance comparison", "back": "Simplest bridge for comparing two capacitors. Balance: C_1/C_2 = R_2/R_1. Only suitable for ideal (lossless) capacitors. Modified De Sauty bridge adds resistors in series with capacitors to account for dielectric losses." },
+      { "front": "Owen Bridge: for inductance measurement", "back": "Balance conditions: L_x = R_2*R_3*C_1 and R_x = R_3*C_1/C_2. Advantage: balance equations are independent of frequency. Uses two capacitors. Balance is easy to achieve. Suitable for a wide range of inductance values." },
+      { "front": "Measurement errors in bridges", "back": "Sources: residual impedance in leads, stray capacitance, thermoelectric EMFs, component tolerances. Wagner ground eliminates stray capacitance effects. Shielding reduces external field interference. Four-terminal measurement eliminates lead resistance for low-R measurements." }
+    ]
+  },
+  {
+    "id": "engineering-mathematics",
+    "name": "Engineering Mathematics",
+    "section": "General Aptitude & Mathematics",
+    "cards": [
+      { "front": "Laplace Transform properties for solving ODEs", "back": "L{f'(t)} = sF(s) - f(0). L{f''(t)} = s^2*F(s) - s*f(0) - f'(0). Converts ODE to algebraic equation. Convolution: L{f*g} = F(s).G(s). Used extensively in control systems and circuit analysis." },
+      { "front": "Eigenvalues and eigenvectors", "back": "Eigenvalue equation: A*x = lambda*x, or (A - lambda*I)*x = 0. Characteristic equation: det(A - lambda*I) = 0. Sum of eigenvalues = trace(A). Product of eigenvalues = det(A). Matrix is singular iff lambda = 0 is an eigenvalue." },
+      { "front": "Cayley-Hamilton Theorem", "back": "Every square matrix satisfies its own characteristic equation. If p(lambda) = det(A - lambda*I) = 0 is the characteristic polynomial, then p(A) = 0. Used to find A^(-1) and higher powers of A without direct computation." },
+      { "front": "Bayes' Theorem", "back": "P(A|B) = P(B|A) * P(A) / P(B). Extended form: P(A_i|B) = P(B|A_i)*P(A_i) / sum_j P(B|A_j)*P(A_j). Updates prior probability with new evidence. Fundamental to statistical inference and detection theory." },
+      { "front": "Mean and variance of common distributions", "back": "Binomial: mean = np, var = npq. Poisson: mean = lambda, var = lambda. Gaussian: mean = mu, var = sigma^2. Uniform [a,b]: mean = (a+b)/2, var = (b-a)^2/12. Exponential: mean = 1/lambda, var = 1/lambda^2." },
+      { "front": "Taylor series of common functions", "back": "e^x = 1 + x + x^2/2! + x^3/3! + ... sin(x) = x - x^3/3! + x^5/5! - ... cos(x) = 1 - x^2/2! + x^4/4! - ... ln(1+x) = x - x^2/2 + x^3/3 - ... (|x| < 1). (1+x)^n = 1 + nx + n(n-1)x^2/2! + ..." },
+      { "front": "Gradient, Divergence, and Curl in Cartesian", "back": "Gradient: nabla(f) = df/dx*x_hat + df/dy*y_hat + df/dz*z_hat. Divergence: nabla.F = dFx/dx + dFy/dy + dFz/dz. Curl: nabla x F = determinant of [x_hat, y_hat, z_hat; d/dx, d/dy, d/dz; Fx, Fy, Fz]. Laplacian: nabla^2(f) = d^2f/dx^2 + d^2f/dy^2 + d^2f/dz^2." },
+      { "front": "Stokes' Theorem and Divergence Theorem", "back": "Stokes: line_integral F.dl = surface_integral (curl F).dS. Relates line integral to surface integral. Divergence: surface_integral F.dS = volume_integral (div F) dV. Relates surface integral to volume integral. Fundamental in EM theory." },
+      { "front": "Rank of a matrix and system of equations", "back": "Rank = number of linearly independent rows/columns = number of non-zero rows in row echelon form. For Ax = b: unique solution if rank(A) = rank(A|b) = n. Infinite solutions if rank(A) = rank(A|b) < n. No solution if rank(A) != rank(A|b)." },
+      { "front": "Partial differential equations: classification", "back": "A*u_xx + B*u_xy + C*u_yy + ... = 0. Discriminant: B^2 - 4AC. Elliptic: B^2-4AC < 0 (Laplace, Poisson). Parabolic: B^2-4AC = 0 (heat/diffusion equation). Hyperbolic: B^2-4AC > 0 (wave equation). Classification determines solution behavior." },
+      { "front": "Residue theorem for complex integration", "back": "closed_integral f(z) dz = 2*pi*j * sum of residues inside the contour. For simple pole at z_0: Res = lim(z->z_0) (z-z_0)*f(z). For pole of order n: Res = (1/(n-1)!) * lim d^(n-1)/dz^(n-1) [(z-z_0)^n * f(z)]. Used for evaluating real integrals." },
+      { "front": "Fourier series: coefficients formulas", "back": "f(t) = a_0/2 + sum [a_n*cos(nw_0t) + b_n*sin(nw_0t)]. a_0 = (2/T)*integral f(t) dt. a_n = (2/T)*integral f(t)*cos(nw_0t) dt. b_n = (2/T)*integral f(t)*sin(nw_0t) dt. Even functions: b_n = 0. Odd functions: a_n = 0." }
+    ]
+  }
+]

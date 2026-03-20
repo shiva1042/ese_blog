@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optical Fiber Types &amp; Propagation | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Optical Fiber Types &amp; Propagation</h1>
+  <p class="article-section-tag">Optical Communication &mdash; Fiber Fundamentals</p>
+
+  <h2>1. Basic Structure of Optical Fiber</h2>
+  <p>An optical fiber consists of three concentric layers:</p>
+  <ul>
+    <li><strong>Core:</strong> Central region where light propagates. Made of high-purity silica glass (SiO2) doped with GeO2 to increase refractive index. Diameter: 8&ndash;62.5 &mu;m.</li>
+    <li><strong>Cladding:</strong> Surrounds the core with slightly lower refractive index. Pure silica or fluorine-doped silica. Diameter: 125 &mu;m (standard).</li>
+    <li><strong>Coating (buffer):</strong> Protective polymer layer (250 &mu;m typical). Provides mechanical protection.</li>
+  </ul>
+
+  <p>Light is guided in the core by total internal reflection (TIR) at the core-cladding interface.</p>
+
+  <h2>2. Total Internal Reflection and Acceptance</h2>
+  <h3>Critical Angle</h3>
+  <p>TIR occurs when light in the core hits the core-cladding boundary at an angle greater than the critical angle:</p>
+  <p><code>&theta;_c = sin^(-1)(n_2/n_1)</code></p>
+  <p>where n_1 = core refractive index, n_2 = cladding refractive index.</p>
+
+  <h3>Numerical Aperture (NA)</h3>
+  <p>The NA defines the light-gathering ability of the fiber:</p>
+  <p><code>NA = sin(&theta;_a) = &radic;(n_1&sup2; &minus; n_2&sup2;) = n_1 &radic;(2&Delta;)</code></p>
+  <p>where &theta;_a is the maximum acceptance half-angle and <code>&Delta; = (n_1 &minus; n_2)/n_1</code> is the relative refractive index difference.</p>
+
+  <h3>Acceptance Angle</h3>
+  <p>Light launched into the fiber at angles less than &theta;_a (with respect to the fiber axis) will be guided. Light at larger angles will leak out.</p>
+
+  <div class="example">
+    <strong>Example:</strong> A step-index fiber has n_1 = 1.48 and n_2 = 1.46.<br>
+    &Delta; = (1.48 &minus; 1.46)/1.48 = 0.0135<br>
+    NA = &radic;(1.48&sup2; &minus; 1.46&sup2;) = &radic;(2.1904 &minus; 2.1316) = &radic;0.0588 = 0.242<br>
+    &theta;_a = sin^(-1)(0.242) = 14.0&deg;
+  </div>
+
+  <h2>3. Types of Optical Fibers</h2>
+
+  <h3>3.1 Step-Index Multimode Fiber</h3>
+  <p>Uniform refractive index in the core with an abrupt change at the core-cladding boundary.</p>
+  <table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Core diameter</td><td>50&ndash;200 &mu;m</td></tr>
+    <tr><td>Cladding diameter</td><td>125&ndash;400 &mu;m</td></tr>
+    <tr><td>NA</td><td>0.2&ndash;0.5</td></tr>
+    <tr><td>&Delta;</td><td>1&ndash;3%</td></tr>
+    <tr><td>Bandwidth</td><td>6&ndash;50 MHz&middot;km</td></tr>
+    <tr><td>Application</td><td>Short-distance, low-cost links</td></tr>
+  </table>
+  <p>Suffers from high modal dispersion because different modes travel different path lengths.</p>
+
+  <h3>3.2 Graded-Index Multimode Fiber</h3>
+  <p>The refractive index decreases gradually from the center of the core to the cladding:</p>
+  <p><code>n(r) = n_1 [1 &minus; 2&Delta;(r/a)^&alpha;]^(1/2)</code> for r &le; a</p>
+  <p>where &alpha; is the profile parameter (optimum &alpha; &asymp; 2 &minus; &Delta; for minimum modal dispersion).</p>
+  <table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Core diameter</td><td>50 or 62.5 &mu;m</td></tr>
+    <tr><td>Cladding diameter</td><td>125 &mu;m</td></tr>
+    <tr><td>NA</td><td>0.2&ndash;0.3</td></tr>
+    <tr><td>Bandwidth</td><td>100 MHz&middot;km &ndash; 3 GHz&middot;km</td></tr>
+    <tr><td>Application</td><td>LAN, campus networks (OM3, OM4, OM5)</td></tr>
+  </table>
+  <p>The parabolic index profile equalizes the transit times of different modes, greatly reducing modal dispersion.</p>
+
+  <h3>3.3 Single-Mode Fiber</h3>
+  <p>Only the fundamental mode (LP_01 / HE_11) propagates. Achieved by reducing the core diameter and &Delta;.</p>
+  <table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Core diameter</td><td>8&ndash;10 &mu;m</td></tr>
+    <tr><td>Cladding diameter</td><td>125 &mu;m</td></tr>
+    <tr><td>NA</td><td>0.08&ndash;0.15</td></tr>
+    <tr><td>&Delta;</td><td>0.2&ndash;0.5%</td></tr>
+    <tr><td>Bandwidth</td><td>&gt; 100 GHz&middot;km</td></tr>
+    <tr><td>Application</td><td>Long-haul telecom, submarine cables, FTTH</td></tr>
+  </table>
+  <p>No modal dispersion. Bandwidth limited by chromatic and polarization mode dispersion.</p>
+
+  <div class="important">
+    <strong>Key Comparison:</strong> Single-mode fiber has the highest bandwidth and lowest loss, but requires precision alignment and expensive laser sources. Multimode fiber is easier to handle (larger core) but has limited bandwidth.
+  </div>
+
+  <h2>4. V-Number (Normalized Frequency)</h2>
+  <p>The V-number determines the number of modes supported by the fiber:</p>
+  <p><code>V = (2&pi;a / &lambda;) &times; NA = (&pi;d / &lambda;) &times; NA</code></p>
+  <p>where a = core radius, d = core diameter.</p>
+
+  <h3>Single-Mode Condition</h3>
+  <p>For step-index fiber, single-mode operation requires: <code>V &lt; 2.405</code></p>
+  <p>The cutoff wavelength: <code>&lambda;_cutoff = (2&pi;a &times; NA) / 2.405</code></p>
+  <p>For &lambda; &gt; &lambda;_cutoff: single-mode. For &lambda; &lt; &lambda;_cutoff: multimode.</p>
+
+  <h3>Number of Modes</h3>
+  <p>Approximate number of modes for V &raquo; 1:</p>
+  <p>Step-index: <code>M &asymp; V&sup2; / 2</code></p>
+  <p>Graded-index (parabolic): <code>M &asymp; V&sup2; / 4</code></p>
+
+  <div class="example">
+    <strong>Example:</strong> Step-index fiber with a = 25 &mu;m, NA = 0.24, &lambda; = 850 nm.<br>
+    V = 2&pi; &times; 25 / 0.85 &times; 0.24 = 44.4<br>
+    Number of modes M &asymp; 44.4&sup2; / 2 &asymp; 986 modes<br>
+    Cutoff for single-mode: &lambda;_c = 2&pi; &times; 25 &times; 0.24 / 2.405 = 15.7 &mu;m (far infrared &mdash; impractical)
+  </div>
+
+  <h2>5. Mode Theory (Wave Optics Approach)</h2>
+  <p>The ray optics approach is valid only for multimode fibers (V &raquo; 1). For single-mode and few-mode fibers, electromagnetic wave theory must be used.</p>
+
+  <h3>LP Modes</h3>
+  <p>In weakly guiding fibers (&Delta; &laquo; 1), the exact modes (HE, EH, TE, TM) can be approximated by linearly polarized (LP) modes. The fundamental mode is LP_01.</p>
+
+  <h3>Mode Field Diameter (MFD)</h3>
+  <p>For single-mode fibers, the mode field extends into the cladding. The MFD (2w) is defined as the diameter where the field amplitude drops to 1/e:</p>
+  <p><code>MFD &asymp; 2a (0.65 + 1.619/V^(3/2) + 2.879/V^6)</code> (Marcuse approximation)</p>
+  <p>Typical MFD: 9&ndash;10 &mu;m at 1310 nm, 10&ndash;11 &mu;m at 1550 nm (for standard SMF-28).</p>
+
+  <h2>6. Fiber Types by ITU Standards</h2>
+  <table>
+    <tr><th>ITU Standard</th><th>Type</th><th>Description</th></tr>
+    <tr><td>G.651</td><td>MMF 50/125</td><td>Graded-index multimode</td></tr>
+    <tr><td>G.652</td><td>Standard SMF</td><td>Zero-dispersion at 1310 nm (SMF-28)</td></tr>
+    <tr><td>G.653</td><td>DSF</td><td>Dispersion-shifted fiber, zero-dispersion at 1550 nm</td></tr>
+    <tr><td>G.654</td><td>Cutoff-shifted</td><td>Ultra-low loss for submarine cables</td></tr>
+    <tr><td>G.655</td><td>NZDSF</td><td>Non-zero dispersion-shifted (small D at 1550 nm)</td></tr>
+    <tr><td>G.657</td><td>Bend-insensitive</td><td>Reduced bend loss for FTTH</td></tr>
+  </table>
+
+  <h2>7. Specialty Fibers</h2>
+  <ul>
+    <li><strong>Dispersion-compensating fiber (DCF):</strong> Large negative dispersion to compensate for standard fiber's positive dispersion at 1550 nm.</li>
+    <li><strong>Photonic crystal fiber (PCF):</strong> Microstructured cladding with air holes. Can achieve endlessly single-mode operation, large mode area, or extremely small mode area.</li>
+    <li><strong>Polarization-maintaining fiber (PMF):</strong> Built-in birefringence (stress rods or elliptical core) maintains linear polarization. Used in fiber optic gyroscopes and coherent systems.</li>
+    <li><strong>Erbium-doped fiber (EDF):</strong> Core doped with Er3+ ions for optical amplification at 1530&ndash;1565 nm.</li>
+    <li><strong>Multi-core fiber:</strong> Multiple cores in single cladding for space-division multiplexing.</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Optical Fiber Types",
+    "questions": [
+      {
+        "question": "The V-number for single-mode operation in a step-index fiber must be less than:",
+        "options": ["1.0", "2.405", "3.832", "5.0"],
+        "answer": 1
+      },
+      {
+        "question": "Numerical aperture is defined as:",
+        "options": ["n_1 + n_2", "n_1 - n_2", "sqrt(n_1^2 - n_2^2)", "n_1 * n_2"],
+        "answer": 2
+      },
+      {
+        "question": "The optimum profile parameter alpha for minimum modal dispersion in graded-index fiber is approximately:",
+        "options": ["1", "2", "3", "Infinity"],
+        "answer": 1
+      },
+      {
+        "question": "Standard single-mode fiber (G.652) has zero dispersion at:",
+        "options": ["850 nm", "1310 nm", "1550 nm", "1625 nm"],
+        "answer": 1
+      },
+      {
+        "question": "The number of modes in a step-index fiber is approximately:",
+        "options": ["V", "V^2/2", "V^2/4", "2V"],
+        "answer": 1
+      },
+      {
+        "question": "Graded-index fiber reduces modal dispersion by:",
+        "options": ["Reducing core size", "Equalizing transit times via varying refractive index", "Increasing NA", "Using single-mode operation"],
+        "answer": 1
+      },
+      {
+        "question": "The mode field diameter of SMF is typically _____ than the core diameter.",
+        "options": ["Smaller", "Larger", "Equal to", "Unrelated to"],
+        "answer": 1
+      },
+      {
+        "question": "Polarization-maintaining fiber uses _____ to maintain polarization.",
+        "options": ["Larger core", "Built-in birefringence", "Higher NA", "Graded index"],
+        "answer": 1
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

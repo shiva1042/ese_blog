@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiber Optic System Design &amp; Budget | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Fiber Optic System Design &amp; Link Budget</h1>
+  <p class="article-section-tag">Optical Communication &mdash; System Engineering</p>
+
+  <h2>1. System Design Overview</h2>
+  <p>Designing a fiber optic communication system requires two fundamental analyses: the <strong>power budget</strong> (ensuring enough optical power reaches the receiver) and the <strong>rise time budget</strong> (ensuring the system has adequate bandwidth for the data rate).</p>
+
+  <h2>2. Power Budget Analysis</h2>
+  <p>The power budget ensures that the received optical power exceeds the receiver sensitivity by a sufficient margin.</p>
+  <p><code>P_T &minus; P_R(min) &ge; Total_Losses + System_Margin</code></p>
+
+  <h3>Loss Components</h3>
+  <table>
+    <tr><th>Loss Source</th><th>Typical Value</th></tr>
+    <tr><td>Fiber attenuation (SMF at 1310 nm)</td><td>0.35 dB/km</td></tr>
+    <tr><td>Fiber attenuation (SMF at 1550 nm)</td><td>0.2 dB/km</td></tr>
+    <tr><td>Fiber attenuation (MMF at 850 nm)</td><td>2.5 dB/km</td></tr>
+    <tr><td>Connector loss</td><td>0.3&ndash;0.5 dB each</td></tr>
+    <tr><td>Splice loss (fusion)</td><td>0.05&ndash;0.1 dB each</td></tr>
+    <tr><td>Splice loss (mechanical)</td><td>0.2&ndash;0.5 dB each</td></tr>
+    <tr><td>System margin (aging, repairs)</td><td>3&ndash;6 dB</td></tr>
+  </table>
+
+  <h3>Power Budget Equation</h3>
+  <p><code>P_T &minus; P_R = &alpha; L + n_c L_c + n_s L_s + M_s</code></p>
+  <p>where:<br>
+  P_T = transmitter output power (dBm)<br>
+  P_R = receiver sensitivity (dBm)<br>
+  &alpha; = fiber attenuation (dB/km)<br>
+  L = fiber length (km)<br>
+  n_c, L_c = number and loss of connectors<br>
+  n_s, L_s = number and loss of splices<br>
+  M_s = system margin</p>
+
+  <div class="example">
+    <strong>Example: 1550 nm SMF Link</strong><br>
+    P_T = 0 dBm (1 mW DFB laser)<br>
+    P_R = &minus;28 dBm (InGaAs PIN at 2.5 Gbps, BER = 10^-9)<br>
+    Available power budget = 0 &minus; (&minus;28) = 28 dB<br>
+    Fiber loss: 0.2 dB/km &times; 80 km = 16 dB<br>
+    Connectors: 2 &times; 0.5 dB = 1 dB<br>
+    Splices: 16 &times; 0.1 dB = 1.6 dB (one splice every 5 km)<br>
+    System margin: 6 dB<br>
+    Total required = 16 + 1 + 1.6 + 6 = 24.6 dB<br>
+    Link margin = 28 &minus; 24.6 = 3.4 dB (feasible)
+  </div>
+
+  <h2>3. Rise Time Budget</h2>
+  <p>The rise time budget ensures the system bandwidth is adequate. The total system rise time must be less than a maximum value determined by the data rate and coding.</p>
+
+  <p>Total system rise time (RSS method):</p>
+  <p><code>t_sys = &radic;(t_tx&sup2; + t_fiber&sup2; + t_rx&sup2;)</code></p>
+
+  <h3>Rise Time Components</h3>
+  <table>
+    <tr><th>Component</th><th>Rise Time</th></tr>
+    <tr><td>Transmitter (t_tx)</td><td>0.2&ndash;2 ns (LED: 2&ndash;5 ns, Laser: 0.1&ndash;1 ns)</td></tr>
+    <tr><td>Fiber - modal dispersion</td><td><code>t_modal = &Delta;n L / c</code> (step-index) or much smaller for graded-index</td></tr>
+    <tr><td>Fiber - chromatic dispersion</td><td><code>t_chrom = D &times; &sigma;_&lambda; &times; L</code></td></tr>
+    <tr><td>Receiver (t_rx)</td><td><code>t_rx = 0.35 / BW_rx</code></td></tr>
+  </table>
+
+  <h3>Maximum Allowed Rise Time</h3>
+  <p>For NRZ coding: <code>t_sys &le; 0.7 / B</code> (where B is the bit rate)</p>
+  <p>For RZ coding: <code>t_sys &le; 0.35 / B</code></p>
+
+  <h2>4. BER and Q-Factor</h2>
+  <p>The bit error rate is related to the Q-factor:</p>
+  <p><code>BER = (1/2) erfc(Q/&radic;2) &asymp; exp(&minus;Q&sup2;/2) / (Q&radic;(2&pi;))</code></p>
+
+  <table>
+    <tr><th>Q-Factor</th><th>BER</th></tr>
+    <tr><td>6</td><td>10^-9</td></tr>
+    <tr><td>7</td><td>1.28 &times; 10^-12</td></tr>
+    <tr><td>8</td><td>6.2 &times; 10^-16</td></tr>
+  </table>
+
+  <p>With forward error correction (FEC), a pre-FEC BER of 10^-3 (Q &asymp; 3.1) can be corrected to post-FEC BER &lt; 10^-15, providing ~6 dB coding gain.</p>
+
+  <h2>5. Optical Amplifiers</h2>
+
+  <h3>EDFA (Erbium-Doped Fiber Amplifier)</h3>
+  <p>The EDFA is the most important enabling technology for long-haul optical networks. Er3+ ions in silica fiber are pumped at 980 nm or 1480 nm and provide gain at 1530&ndash;1565 nm (C-band) and 1565&ndash;1610 nm (L-band).</p>
+  <table>
+    <tr><th>Parameter</th><th>Typical Value</th></tr>
+    <tr><td>Gain</td><td>20&ndash;40 dB</td></tr>
+    <tr><td>Bandwidth</td><td>30&ndash;80 nm (C+L band)</td></tr>
+    <tr><td>Noise figure</td><td>4&ndash;6 dB</td></tr>
+    <tr><td>Saturation output power</td><td>+13 to +23 dBm</td></tr>
+    <tr><td>Polarization sensitivity</td><td>&lt;0.5 dB</td></tr>
+  </table>
+
+  <h3>Amplifier Configurations</h3>
+  <ul>
+    <li><strong>Booster (power) amplifier:</strong> After transmitter to increase launch power</li>
+    <li><strong>In-line amplifier:</strong> Along the fiber to compensate span loss (most common)</li>
+    <li><strong>Pre-amplifier:</strong> Before receiver to improve sensitivity (low-noise design)</li>
+  </ul>
+
+  <h3>ASE Noise</h3>
+  <p>Amplified spontaneous emission (ASE) adds noise. The optical signal-to-noise ratio (OSNR) after a cascade of N amplifiers:</p>
+  <p><code>OSNR = P_out / (N &times; 2 n_sp h&nu; (G&minus;1) B_opt)</code></p>
+  <p>where n_sp is the spontaneous emission factor (&asymp; NF/2 in linear).</p>
+
+  <h2>6. DWDM Systems</h2>
+  <p>Dense Wavelength Division Multiplexing combines multiple wavelengths on a single fiber to multiply capacity.</p>
+
+  <h3>ITU Grid</h3>
+  <p>Standard channel spacing: 100 GHz (0.8 nm) or 50 GHz (0.4 nm) centered on 193.1 THz (1552.52 nm).</p>
+  <p>Channel frequencies: <code>f = 193.1 + n &times; 0.1 THz</code> (for 100 GHz grid)</p>
+
+  <h3>Capacity</h3>
+  <p>80&ndash;96 channels at 100 GHz spacing, each at 10&ndash;100 Gbps. Total capacity per fiber: 800 Gbps &ndash; 10+ Tbps.</p>
+
+  <h2>7. SONET/SDH</h2>
+  <table>
+    <tr><th>SONET</th><th>SDH</th><th>Bit Rate</th></tr>
+    <tr><td>STS-1 / OC-1</td><td>&mdash;</td><td>51.84 Mbps</td></tr>
+    <tr><td>STS-3 / OC-3</td><td>STM-1</td><td>155.52 Mbps</td></tr>
+    <tr><td>STS-12 / OC-12</td><td>STM-4</td><td>622.08 Mbps</td></tr>
+    <tr><td>STS-48 / OC-48</td><td>STM-16</td><td>2.488 Gbps</td></tr>
+    <tr><td>STS-192 / OC-192</td><td>STM-64</td><td>9.953 Gbps</td></tr>
+    <tr><td>STS-768 / OC-768</td><td>STM-256</td><td>39.813 Gbps</td></tr>
+  </table>
+
+  <h2>8. Repeater Spacing</h2>
+  <p>For amplified systems, the repeater (amplifier) spacing is determined by the power budget per span:</p>
+  <p><code>L_span = (P_amp_out &minus; P_amp_in(min) &minus; M_s) / &alpha;</code></p>
+  <p>Typical spans: 60&ndash;100 km for terrestrial, 40&ndash;80 km for submarine systems.</p>
+  <p>Total reach is limited by accumulated ASE noise (OSNR degradation) and fiber nonlinearities.</p>
+
+  <h2>9. System Performance Metrics</h2>
+  <ul>
+    <li><strong>OSNR:</strong> Optical signal-to-noise ratio. Minimum 15&ndash;20 dB for 10G NRZ.</li>
+    <li><strong>Eye diagram:</strong> Overlaid bit transitions showing signal quality. Q-factor extracted from eye opening.</li>
+    <li><strong>Dispersion penalty:</strong> Power penalty due to pulse broadening. Typically 1&ndash;2 dB.</li>
+    <li><strong>Nonlinear penalty:</strong> Due to SPM, XPM, FWM, SBS, SRS. Managed by controlling launch power and fiber type.</li>
+  </ul>
+
+  <div class="important">
+    <strong>Design Rule of Thumb:</strong> For a 10 Gbps NRZ system at 1550 nm on standard SMF (D = 17 ps/nm/km), the dispersion-limited distance is approximately 60&ndash;80 km without compensation. Dispersion compensation extends this to thousands of km.
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Fiber Optic System Design",
+    "questions": [
+      {
+        "question": "A Q-factor of 6 corresponds to a BER of:",
+        "options": ["10^-3", "10^-6", "10^-9", "10^-12"],
+        "answer": 2
+      },
+      {
+        "question": "The system margin in a power budget is typically:",
+        "options": ["0.5-1 dB", "3-6 dB", "10-15 dB", "20+ dB"],
+        "answer": 1
+      },
+      {
+        "question": "EDFA operates in which wavelength band?",
+        "options": ["850 nm", "980 nm", "1310 nm", "1530-1565 nm (C-band)"],
+        "answer": 3
+      },
+      {
+        "question": "The noise figure of a practical EDFA is typically:",
+        "options": ["0 dB", "2-3 dB", "4-6 dB", "10-15 dB"],
+        "answer": 2
+      },
+      {
+        "question": "Standard DWDM channel spacing on the ITU grid is:",
+        "options": ["10 GHz", "50 or 100 GHz", "1 THz", "10 THz"],
+        "answer": 1
+      },
+      {
+        "question": "For NRZ coding, the maximum system rise time should be less than:",
+        "options": ["0.35/B", "0.5/B", "0.7/B", "1/B"],
+        "answer": 2
+      },
+      {
+        "question": "OC-48 (STM-16) operates at:",
+        "options": ["155 Mbps", "622 Mbps", "2.488 Gbps", "9.953 Gbps"],
+        "answer": 2
+      },
+      {
+        "question": "FEC provides approximately _____ dB of coding gain.",
+        "options": ["1 dB", "3 dB", "6 dB", "10 dB"],
+        "answer": 2
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

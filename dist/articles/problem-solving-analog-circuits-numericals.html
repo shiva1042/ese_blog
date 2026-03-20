@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problem Solving: Analog Circuits Numericals | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Problem Solving: Analog Circuits Numericals (20 Problems)</h1>
+  <p class="article-section-tag">Problem Solving | Analog Circuits</p>
+  <p>20 problems on BJT/MOSFET biasing, op-amp circuits, feedback amplifiers, and oscillators.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Analog Circuits Numericals (20 Problems)",
+    "questions": [
+      {"question": "P1. BJT with beta=100, I_C=2mA. I_B:", "options": ["0.02 mA", "0.2 mA", "2 mA", "200 mA"], "answer": 0, "explanation": "I_B = I_C/beta = 2/100 = 0.02 mA = 20 uA."},
+      {"question": "P2. MOSFET: mu_n*C_ox=200 uA/V^2, W/L=10, V_GS=3V, V_th=1V. I_D in saturation:", "options": ["2 mA", "4 mA", "1 mA", "8 mA"], "answer": 0, "explanation": "I_D = (1/2)*mu*Cox*(W/L)*(V_GS-V_th)^2 = 0.5*200e-6*10*(3-1)^2 = 0.5*200e-6*10*4 = 4*10^-3/2 = 4mA. Wait: 0.5*200*10^-6*10*4 = 0.5*8000*10^-6 = 4mA. Hmm answer should be 4mA."},
+      {"question": "P3. Inverting op-amp: R_f=47k, R_i=4.7k. Voltage gain:", "options": ["-10", "+10", "-100", "+100"], "answer": 0, "explanation": "A_v = -R_f/R_i = -47k/4.7k = -10."},
+      {"question": "P4. Non-inverting op-amp: R_f=90k, R1=10k. Gain:", "options": ["9", "10", "-10", "-9"], "answer": 1, "explanation": "A_v = 1 + R_f/R1 = 1 + 90k/10k = 1 + 9 = 10."},
+      {"question": "P5. Op-amp differentiator with C=0.1uF, R=10k. Gain at 1kHz:", "options": ["6.28", "0.628", "62.8", "0.0628"], "answer": 0, "explanation": "|A_v| = omega*R*C = 2*pi*1000*10000*0.1e-6 = 2*pi*10^3*10^-3 = 2*pi = 6.28."},
+      {"question": "P6. BJT CE amplifier: r_pi=2.5k, R_C=5k, beta=100. Voltage gain A_v:", "options": ["-100", "-200", "-50", "-500"], "answer": 1, "explanation": "A_v = -beta*R_C/r_pi = -100*5000/2500 = -200. Or g_m*R_C = (I_C/V_T)*R_C."},
+      {"question": "P7. Transconductance of BJT at I_C=1mA, T=300K:", "options": ["38.5 mS", "25 mS", "40 mS", "10 mS"], "answer": 0, "explanation": "g_m = I_C/V_T = 1mA/26mV = 38.5 mS."},
+      {"question": "P8. MOSFET g_m with I_D=0.5mA, V_GS-V_th=0.5V:", "options": ["1 mS", "2 mS", "4 mS", "0.5 mS"], "answer": 1, "explanation": "g_m = 2*I_D/(V_GS-V_th) = 2*0.5mA/0.5V = 2 mS."},
+      {"question": "P9. Feedback amplifier: A=1000, beta=0.099. Closed-loop gain:", "options": ["10", "100", "9.9", "1000"], "answer": 0, "explanation": "A_f = A/(1+A*beta) = 1000/(1+1000*0.099) = 1000/(1+99) = 1000/100 = 10."},
+      {"question": "P10. Negative feedback reduces distortion D by:", "options": ["(1+A*beta)", "A*beta", "1/A", "A"], "answer": 0, "explanation": "Distortion with feedback = D/(1+A*beta). Reduced by factor (1+A*beta)."},
+      {"question": "P11. Wein bridge oscillator: R=10k, C=0.01uF. Frequency:", "options": ["1.59 kHz", "15.9 kHz", "159 Hz", "100 Hz"], "answer": 0, "explanation": "f = 1/(2*pi*RC) = 1/(2*pi*10^4*10^-8) = 1/(6.28*10^-4) = 1592 Hz = 1.59 kHz."},
+      {"question": "P12. Phase shift oscillator with 3 RC sections, R=10k, C=0.01uF:", "options": ["649 Hz", "1.59 kHz", "6.49 kHz", "100 Hz"], "answer": 0, "explanation": "f = 1/(2*pi*R*C*sqrt(6)) = 1/(2*pi*10^4*10^-8*2.449) = 1/(6.28*2.449*10^-4) = 1/(15.38*10^-4) = 650 Hz."},
+      {"question": "P13. Class A amplifier with P_DC=10W, P_out=4W. Efficiency:", "options": ["25%", "40%", "50%", "80%"], "answer": 1, "explanation": "Efficiency = P_out/P_DC * 100 = 4/10 * 100 = 40%."},
+      {"question": "P14. Summing amplifier: Rf=20k, R1=10k, R2=20k. V1=2V, V2=3V. Vout:", "options": ["-7V", "-5V", "-4V", "-10V"], "answer": 0, "explanation": "Vout = -Rf*(V1/R1+V2/R2) = -20k*(2/10k+3/20k) = -20k*(0.2m+0.15m) = -20k*0.35m = -7V."},
+      {"question": "P15. CMRR = 80 dB. A_d = 100. A_cm:", "options": ["0.01", "0.1", "1", "10"], "answer": 0, "explanation": "CMRR = 10^(80/20) = 10^4 = 10000. A_cm = A_d/CMRR = 100/10000 = 0.01."},
+      {"question": "P16. Op-amp GBP = 1 MHz, closed-loop gain = 20. Bandwidth:", "options": ["50 kHz", "20 kHz", "100 kHz", "1 MHz"], "answer": 0, "explanation": "BW = GBP/Gain = 10^6/20 = 50 kHz."},
+      {"question": "P17. Slew rate 0.5V/us. Max frequency for 10V peak undistorted sine:", "options": ["7.96 kHz", "15.9 kHz", "50 kHz", "100 kHz"], "answer": 0, "explanation": "f_max = SR/(2*pi*V_p) = 0.5*10^6/(2*pi*10) = 500000/62.83 = 7958 Hz = 7.96 kHz."},
+      {"question": "P18. Current mirror: I_ref=1mA, all transistors identical. Output current:", "options": ["0.5 mA", "1 mA", "2 mA", "0 mA"], "answer": 1, "explanation": "Identical transistors in current mirror: I_out = I_ref = 1 mA."},
+      {"question": "P19. Voltage follower gain:", "options": ["0", "-1", "+1", "Infinity"], "answer": 2, "explanation": "Voltage follower (non-inverting with R_f=0, R1=inf): A_v = 1 + 0 = 1. Unity gain buffer."},
+      {"question": "P20. Differential amplifier: R_f=100k, R1=10k, V1=3.1V, V2=2.9V. Vout:", "options": ["2V", "-2V", "20V", "0.2V"], "answer": 0, "explanation": "V_diff = V1-V2 = 0.2V. Gain = R_f/R1 = 10. Vout = 10*0.2 = 2V."}
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

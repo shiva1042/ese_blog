@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARM Processor: Basics & Architecture | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ARM Processor: Basics &amp; Architecture</h1>
+  <p class="article-section-tag">Microprocessors &amp; Microcontrollers &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>ARM (Advanced RISC Machines) processors dominate the embedded systems and mobile computing space. Understanding ARM architecture is increasingly important for ESE, as ARM-based microcontrollers are used extensively in modern embedded systems, IoT devices, and smartphones.</p>
+
+  <h2>1. RISC Philosophy</h2>
+
+  <p>ARM is a RISC (Reduced Instruction Set Computer) architecture. Key RISC principles include:</p>
+
+  <table>
+    <tr><th>RISC Feature</th><th>ARM Implementation</th></tr>
+    <tr><td>Fixed-length instructions</td><td>32-bit ARM instructions, 16-bit Thumb instructions</td></tr>
+    <tr><td>Load-store architecture</td><td>Only LDR/STR access memory; ALU operates on registers only</td></tr>
+    <tr><td>Large register file</td><td>16 general-purpose registers (R0-R15)</td></tr>
+    <tr><td>Simple addressing modes</td><td>Limited but efficient addressing modes</td></tr>
+    <tr><td>Single-cycle execution</td><td>Most instructions execute in one clock cycle</td></tr>
+    <tr><td>Hardwired control</td><td>No microcode; faster decode</td></tr>
+    <tr><td>Pipelined execution</td><td>3-stage (ARM7), 5-stage (ARM9), deeper in later cores</td></tr>
+  </table>
+
+  <h2>2. RISC vs. CISC Comparison</h2>
+
+  <table>
+    <tr><th>Feature</th><th>RISC (ARM)</th><th>CISC (x86)</th></tr>
+    <tr><td>Instruction length</td><td>Fixed (32-bit or 16-bit)</td><td>Variable (1-15 bytes)</td></tr>
+    <tr><td>Instruction count</td><td>Fewer, simpler instructions</td><td>Many complex instructions</td></tr>
+    <tr><td>Memory access</td><td>Load/Store only</td><td>Any instruction can access memory</td></tr>
+    <tr><td>Registers</td><td>Many (16-31)</td><td>Few (8 in x86)</td></tr>
+    <tr><td>Clock cycles per instruction</td><td>Mostly 1 cycle</td><td>Variable (1 to many)</td></tr>
+    <tr><td>Control unit</td><td>Hardwired</td><td>Microprogrammed</td></tr>
+    <tr><td>Code density</td><td>Lower (fixed-width)</td><td>Higher (variable-width)</td></tr>
+    <tr><td>Power consumption</td><td>Lower</td><td>Higher</td></tr>
+    <tr><td>Pipeline efficiency</td><td>Higher (uniform instructions)</td><td>Lower (variable decode)</td></tr>
+  </table>
+
+  <h2>3. ARM Architecture Versions</h2>
+
+  <table>
+    <tr><th>Architecture</th><th>Core Examples</th><th>Key Features</th></tr>
+    <tr><td>ARMv4T</td><td>ARM7TDMI</td><td>Thumb instruction set, 3-stage pipeline</td></tr>
+    <tr><td>ARMv5TE</td><td>ARM9E, ARM10E</td><td>Enhanced DSP, 5-stage pipeline</td></tr>
+    <tr><td>ARMv6</td><td>ARM11</td><td>SIMD, Thumb-2, TrustZone</td></tr>
+    <tr><td>ARMv7-A</td><td>Cortex-A8, A9, A15</td><td>Application processors, NEON SIMD</td></tr>
+    <tr><td>ARMv7-R</td><td>Cortex-R4, R5</td><td>Real-time processors</td></tr>
+    <tr><td>ARMv7-M</td><td>Cortex-M0, M3, M4</td><td>Microcontrollers, Thumb-2 only</td></tr>
+    <tr><td>ARMv8-A</td><td>Cortex-A53, A57, A72</td><td>64-bit (AArch64), backward compatible</td></tr>
+    <tr><td>ARMv9</td><td>Cortex-A510, A710, X2</td><td>SVE2, Confidential Computing</td></tr>
+  </table>
+
+  <h2>4. ARM7TDMI Register Set</h2>
+
+  <h3>General-Purpose Registers</h3>
+  <table>
+    <tr><th>Register</th><th>Alias</th><th>Purpose</th></tr>
+    <tr><td>R0-R3</td><td>a1-a4</td><td>Arguments/results, scratch registers</td></tr>
+    <tr><td>R4-R11</td><td>v1-v8</td><td>Variable registers (callee-saved)</td></tr>
+    <tr><td>R12</td><td>IP</td><td>Intra-procedure call scratch register</td></tr>
+    <tr><td>R13</td><td>SP</td><td>Stack Pointer</td></tr>
+    <tr><td>R14</td><td>LR</td><td>Link Register (return address)</td></tr>
+    <tr><td>R15</td><td>PC</td><td>Program Counter</td></tr>
+  </table>
+
+  <h3>Current Program Status Register (CPSR)</h3>
+  <pre><code>Bits 31-28: Condition flags (N, Z, C, V)
+  N = Negative (bit 31 of result)
+  Z = Zero (result is zero)
+  C = Carry (carry/borrow from ALU)
+  V = Overflow (signed overflow)
+Bits 7-0: Control bits
+  I = IRQ disable
+  F = FIQ disable
+  T = Thumb state (0=ARM, 1=Thumb)
+  M[4:0] = Processor mode</code></pre>
+
+  <h3>Processor Modes</h3>
+  <table>
+    <tr><th>Mode</th><th>Code</th><th>Description</th><th>Banked Registers</th></tr>
+    <tr><td>User (USR)</td><td>10000</td><td>Normal program execution</td><td>None (base set)</td></tr>
+    <tr><td>FIQ</td><td>10001</td><td>Fast interrupt handling</td><td>R8-R14, SPSR</td></tr>
+    <tr><td>IRQ</td><td>10010</td><td>Normal interrupt handling</td><td>R13, R14, SPSR</td></tr>
+    <tr><td>Supervisor (SVC)</td><td>10011</td><td>OS kernel, reset</td><td>R13, R14, SPSR</td></tr>
+    <tr><td>Abort (ABT)</td><td>10111</td><td>Memory access violation</td><td>R13, R14, SPSR</td></tr>
+    <tr><td>Undefined (UND)</td><td>11011</td><td>Undefined instruction</td><td>R13, R14, SPSR</td></tr>
+    <tr><td>System (SYS)</td><td>11111</td><td>Privileged user mode</td><td>Same as User</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>FIQ Advantage:</strong> FIQ mode has 7 banked registers (R8-R14), meaning the ISR can use these registers without saving/restoring them. This makes FIQ much faster than IRQ for interrupt handling.
+  </div>
+
+  <h2>5. ARM Pipeline</h2>
+
+  <h3>ARM7 (3-Stage Pipeline)</h3>
+  <pre><code>Fetch &rarr; Decode &rarr; Execute
+
+Instruction 1:  [F] [D] [E]
+Instruction 2:      [F] [D] [E]
+Instruction 3:          [F] [D] [E]</code></pre>
+
+  <p>Because of the 3-stage pipeline, <code>PC = current instruction address + 8</code> (two instructions ahead).</p>
+
+  <h3>ARM9 (5-Stage Pipeline)</h3>
+  <pre><code>Fetch &rarr; Decode &rarr; Execute &rarr; Memory &rarr; Write-back</code></pre>
+
+  <p>Benefits: Higher clock frequency possible, better throughput. Drawback: More pipeline hazards to manage.</p>
+
+  <h3>Pipeline Hazards</h3>
+  <ul>
+    <li><strong>Data hazard:</strong> Instruction needs result of previous instruction (resolved by forwarding/interlocking)</li>
+    <li><strong>Control hazard:</strong> Branch instruction changes PC (pipeline flush, branch prediction helps)</li>
+    <li><strong>Structural hazard:</strong> Two instructions need same hardware resource</li>
+  </ul>
+
+  <h2>6. ARM Instruction Set</h2>
+
+  <h3>Conditional Execution</h3>
+  <p>A unique ARM feature: almost every instruction can be conditionally executed based on the condition flags. The top 4 bits of each 32-bit instruction encode the condition:</p>
+
+  <table>
+    <tr><th>Suffix</th><th>Condition</th><th>Flags</th></tr>
+    <tr><td>EQ</td><td>Equal</td><td>Z=1</td></tr>
+    <tr><td>NE</td><td>Not equal</td><td>Z=0</td></tr>
+    <tr><td>CS/HS</td><td>Carry set / unsigned higher or same</td><td>C=1</td></tr>
+    <tr><td>CC/LO</td><td>Carry clear / unsigned lower</td><td>C=0</td></tr>
+    <tr><td>GT</td><td>Signed greater than</td><td>Z=0 and N=V</td></tr>
+    <tr><td>LT</td><td>Signed less than</td><td>N!=V</td></tr>
+    <tr><td>GE</td><td>Signed greater or equal</td><td>N=V</td></tr>
+    <tr><td>LE</td><td>Signed less or equal</td><td>Z=1 or N!=V</td></tr>
+    <tr><td>AL</td><td>Always (default)</td><td>Any</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> Conditional execution replaces short branches:<br>
+    <pre><code>; Instead of:           ; Use:
+CMP R0, #0             CMP R0, #0
+BEQ skip               ADDNE R1, R1, R0
+ADD R1, R1, R0         ; No branch, no pipeline flush
+skip:</code></pre>
+  </div>
+
+  <h3>Data Processing Instructions</h3>
+  <pre><code>ADD R0, R1, R2       ; R0 = R1 + R2
+SUB R0, R1, #10      ; R0 = R1 - 10
+AND R0, R1, R2       ; R0 = R1 AND R2
+ORR R0, R1, R2       ; R0 = R1 OR R2
+MOV R0, R1           ; R0 = R1
+MVN R0, R1           ; R0 = NOT R1
+CMP R0, R1           ; Set flags for R0 - R1
+TST R0, R1           ; Set flags for R0 AND R1
+RSB R0, R1, #0       ; R0 = 0 - R1 (negate)</code></pre>
+
+  <h3>Barrel Shifter</h3>
+  <p>ARM has an inline barrel shifter that can shift/rotate the second operand before the ALU operation, at no extra cycle cost:</p>
+  <pre><code>ADD R0, R1, R2, LSL #3   ; R0 = R1 + (R2 << 3) = R1 + 8*R2
+MOV R0, R1, ROR #16      ; R0 = R1 rotated right by 16</code></pre>
+
+  <h3>Load/Store Instructions</h3>
+  <pre><code>LDR R0, [R1]           ; R0 = memory[R1]
+STR R0, [R1]           ; memory[R1] = R0
+LDR R0, [R1, #4]      ; R0 = memory[R1 + 4] (pre-indexed)
+LDR R0, [R1], #4      ; R0 = memory[R1]; R1 += 4 (post-indexed)
+LDR R0, [R1, #4]!     ; R1 += 4; R0 = memory[R1] (pre-indexed with writeback)
+LDM/STM                ; Load/Store multiple registers (block transfer)</code></pre>
+
+  <h2>7. Thumb Instruction Set</h2>
+
+  <p>Thumb is a 16-bit instruction set that provides better code density (smaller program size) at some performance cost:</p>
+
+  <table>
+    <tr><th>Feature</th><th>ARM</th><th>Thumb</th></tr>
+    <tr><td>Instruction width</td><td>32-bit</td><td>16-bit</td></tr>
+    <tr><td>Code density</td><td>Lower</td><td>~65% of ARM code size</td></tr>
+    <tr><td>Performance</td><td>Higher (more operations per instruction)</td><td>~70-80% of ARM performance</td></tr>
+    <tr><td>Register access</td><td>Full (R0-R15)</td><td>Most instructions: R0-R7 only</td></tr>
+    <tr><td>Conditional execution</td><td>All instructions</td><td>Only branch instructions</td></tr>
+    <tr><td>Barrel shifter</td><td>Inline with ALU</td><td>Separate shift instructions</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>ARM/Thumb Interworking:</strong> The processor can switch between ARM and Thumb states using the BX (Branch and Exchange) instruction. The T bit in CPSR indicates the current state. Thumb-2 (in ARMv6T2+) mixes 16-bit and 32-bit instructions for the best of both worlds.
+  </div>
+
+  <h2>8. ARM Exception Handling</h2>
+
+  <table>
+    <tr><th>Exception</th><th>Mode</th><th>Vector Address</th><th>Priority</th></tr>
+    <tr><td>Reset</td><td>SVC</td><td>0x00000000</td><td>Highest (1)</td></tr>
+    <tr><td>Undefined Instruction</td><td>UND</td><td>0x00000004</td><td>6</td></tr>
+    <tr><td>Software Interrupt (SWI)</td><td>SVC</td><td>0x00000008</td><td>6</td></tr>
+    <tr><td>Prefetch Abort</td><td>ABT</td><td>0x0000000C</td><td>5</td></tr>
+    <tr><td>Data Abort</td><td>ABT</td><td>0x00000010</td><td>2</td></tr>
+    <tr><td>IRQ</td><td>IRQ</td><td>0x00000018</td><td>4</td></tr>
+    <tr><td>FIQ</td><td>FIQ</td><td>0x0000001C</td><td>3</td></tr>
+  </table>
+
+  <h2>9. Applications of ARM in Embedded Systems</h2>
+
+  <table>
+    <tr><th>ARM Core</th><th>Typical Application</th></tr>
+    <tr><td>Cortex-M0/M0+</td><td>Low-power IoT sensors, simple controllers</td></tr>
+    <tr><td>Cortex-M3/M4</td><td>Industrial automation, motor control, wearables</td></tr>
+    <tr><td>Cortex-M7</td><td>High-performance MCU, DSP applications</td></tr>
+    <tr><td>Cortex-R</td><td>Automotive (ABS, airbags), hard disk controllers</td></tr>
+    <tr><td>Cortex-A</td><td>Smartphones, tablets, automotive infotainment</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: ARM Processor Architecture",
+    "questions": [
+      {
+        "question": "ARM is based on which architecture philosophy?",
+        "options": ["CISC", "RISC", "VLIW", "EPIC"],
+        "answer": 1,
+        "explanation": "ARM is a RISC (Reduced Instruction Set Computer) architecture with fixed-length instructions and load-store design."
+      },
+      {
+        "question": "In ARM7TDMI, the 3-stage pipeline means PC points to:",
+        "options": ["Current instruction", "Next instruction (PC+4)", "Two instructions ahead (PC+8)", "Previous instruction"],
+        "answer": 2,
+        "explanation": "Due to the 3-stage pipeline (Fetch, Decode, Execute), when an instruction is executing, PC has already advanced by 2 instructions, so PC = current address + 8."
+      },
+      {
+        "question": "The Link Register (LR) in ARM stores:",
+        "options": ["Stack pointer", "Return address after subroutine call", "Program status", "Memory address of data"],
+        "answer": 1,
+        "explanation": "R14 (LR) stores the return address when a BL (Branch with Link) instruction is executed for subroutine calls."
+      },
+      {
+        "question": "The Thumb instruction set uses instructions of width:",
+        "options": ["8-bit", "16-bit", "32-bit", "64-bit"],
+        "answer": 1,
+        "explanation": "Thumb instructions are 16-bit wide, providing better code density (~65% code size) compared to 32-bit ARM instructions."
+      },
+      {
+        "question": "FIQ mode in ARM has how many banked registers?",
+        "options": ["2", "3", "5", "7"],
+        "answer": 3,
+        "explanation": "FIQ mode banks R8-R14 (7 registers), allowing fast interrupt handling without saving/restoring registers."
+      },
+      {
+        "question": "The unique ARM feature where most instructions can be conditionally executed is achieved by:",
+        "options": ["Special branch instructions", "Top 4 bits of instruction encoding", "A separate condition register", "Hardware branch prediction"],
+        "answer": 1,
+        "explanation": "The top 4 bits (bits 31-28) of every ARM instruction encode the condition, allowing conditional execution without branches."
+      },
+      {
+        "question": "The ARM barrel shifter allows:",
+        "options": ["Only left shifts", "Shift/rotate of second operand at no extra cost", "Only power-of-2 shifts", "Multi-cycle shift operations"],
+        "answer": 1,
+        "explanation": "The inline barrel shifter can perform LSL, LSR, ASR, ROR on the second operand before the ALU operation, all within the same clock cycle."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

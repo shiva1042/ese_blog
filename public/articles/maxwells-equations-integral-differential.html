@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maxwell's Equations: Integral & Differential Forms | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Maxwell's Equations: Integral and Differential Forms</h1>
+  <p class="article-section-tag">Electromagnetic Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Maxwell's equations are the four fundamental equations that describe all classical electromagnetic phenomena. James Clerk Maxwell unified electricity, magnetism, and optics into a single theoretical framework. These equations are essential for ESE preparation, as they form the backbone of electromagnetic theory questions.</p>
+
+  <h2>1. Overview of Maxwell's Equations</h2>
+
+  <p>Maxwell's four equations relate the electric field <strong>E</strong>, magnetic field <strong>H</strong>, electric flux density <strong>D</strong>, magnetic flux density <strong>B</strong>, charge density &rho;, and current density <strong>J</strong>. The constitutive relations linking these are:</p>
+  <ul>
+    <li><code>D = &epsilon;E</code> (permittivity relates D and E)</li>
+    <li><code>B = &mu;H</code> (permeability relates B and H)</li>
+    <li><code>J = &sigma;E</code> (Ohm's law in point form)</li>
+  </ul>
+
+  <h2>2. Maxwell's First Equation &mdash; Gauss's Law for Electric Fields</h2>
+
+  <h3>Integral Form</h3>
+  <p>The total electric flux through a closed surface equals the total charge enclosed:</p>
+  <pre><code>&oint; D &middot; dS = Q_enclosed = &int;&int;&int; &rho;_v dv</code></pre>
+
+  <h3>Differential Form</h3>
+  <pre><code>&nabla; &middot; D = &rho;_v</code></pre>
+  <p>This is obtained by applying the divergence theorem to the integral form. It states that the divergence of the electric flux density equals the volume charge density at that point.</p>
+
+  <div class="note">
+    <strong>Key Point:</strong> For a charge-free region, &nabla; &middot; D = 0, meaning the electric flux lines neither originate nor terminate inside the region.
+  </div>
+
+  <h3>Physical Interpretation</h3>
+  <p>Electric field lines originate on positive charges and terminate on negative charges. The net flux through any closed surface is proportional to the enclosed charge. This is a statement of the fact that electric charges are sources (or sinks) of the electric field.</p>
+
+  <h2>3. Maxwell's Second Equation &mdash; Gauss's Law for Magnetic Fields</h2>
+
+  <h3>Integral Form</h3>
+  <pre><code>&oint; B &middot; dS = 0</code></pre>
+
+  <h3>Differential Form</h3>
+  <pre><code>&nabla; &middot; B = 0</code></pre>
+
+  <p>This equation states that magnetic monopoles do not exist. Magnetic field lines always form closed loops &mdash; they have no beginning or end. The net magnetic flux through any closed surface is always zero.</p>
+
+  <div class="important">
+    <strong>ESE Exam Tip:</strong> This equation is the reason we say "magnetic poles always come in pairs." If you cut a magnet in half, you get two smaller magnets, each with a north and south pole.
+  </div>
+
+  <h2>4. Maxwell's Third Equation &mdash; Faraday's Law of Electromagnetic Induction</h2>
+
+  <h3>Integral Form</h3>
+  <pre><code>&oint; E &middot; dl = -d/dt &int;&int; B &middot; dS = -d&Phi;_B/dt</code></pre>
+  <p>The electromotive force (EMF) around a closed loop equals the negative rate of change of magnetic flux through the loop.</p>
+
+  <h3>Differential Form</h3>
+  <pre><code>&nabla; &times; E = -&part;B/&part;t</code></pre>
+
+  <p>This is obtained using Stokes' theorem. The curl of the electric field equals the negative time rate of change of the magnetic flux density. A time-varying magnetic field produces an electric field.</p>
+
+  <div class="example">
+    <strong>Example:</strong> If B = B_0 cos(&omega;t) a_z in a region, then:<br>
+    &nabla; &times; E = -&part;B/&part;t = &omega;B_0 sin(&omega;t) a_z<br>
+    This shows that a sinusoidally varying magnetic field induces a sinusoidal electric field.
+  </div>
+
+  <h3>Lenz's Law</h3>
+  <p>The negative sign in Faraday's law represents Lenz's law: the induced EMF opposes the change in flux that produces it. This ensures conservation of energy.</p>
+
+  <h2>5. Maxwell's Fourth Equation &mdash; Ampere's Circuital Law (Modified)</h2>
+
+  <h3>Original Ampere's Law</h3>
+  <pre><code>&oint; H &middot; dl = I_enclosed = &int;&int; J &middot; dS</code></pre>
+
+  <h3>Maxwell's Modification: Displacement Current</h3>
+  <p>Maxwell noticed that the original Ampere's law was inconsistent for time-varying fields. Consider a capacitor being charged: the conduction current flows in the wire but not between the plates. However, the electric field (and thus D) between the plates is changing with time.</p>
+
+  <p>Maxwell introduced the <strong>displacement current density</strong>:</p>
+  <pre><code>J_d = &part;D/&part;t</code></pre>
+
+  <h3>Modified Integral Form</h3>
+  <pre><code>&oint; H &middot; dl = &int;&int; (J + &part;D/&part;t) &middot; dS</code></pre>
+
+  <h3>Differential Form</h3>
+  <pre><code>&nabla; &times; H = J + &part;D/&part;t</code></pre>
+
+  <div class="important">
+    <strong>Displacement Current Significance:</strong> The displacement current term &part;D/&part;t was Maxwell's key contribution. Without it, electromagnetic waves could not be predicted. It ensures continuity of current even through regions where no conduction current flows (like between capacitor plates).
+  </div>
+
+  <h3>Displacement Current Example</h3>
+  <div class="example">
+    <strong>Example:</strong> A parallel plate capacitor with plate area A = 0.01 m&sup2; and plate separation d = 1 mm is being charged. If dV/dt = 10&sup6; V/s and &epsilon;_r = 1, find the displacement current.<br><br>
+    E = V/d, so dE/dt = (1/d)(dV/dt) = 10&sup6;/0.001 = 10&sup9; V/m/s<br>
+    J_d = &epsilon;_0 (dE/dt) = 8.854 &times; 10&sup-;&sup1;&sup2; &times; 10&sup9; = 8.854 &times; 10&sup-;&sup3; A/m&sup2;<br>
+    I_d = J_d &times; A = 8.854 &times; 10&sup-;&sup3; &times; 0.01 = 88.54 &mu;A
+  </div>
+
+  <h2>6. Summary Table: All Four Maxwell's Equations</h2>
+
+  <table>
+    <tr>
+      <th>Equation</th>
+      <th>Integral Form</th>
+      <th>Differential Form</th>
+      <th>Physical Meaning</th>
+    </tr>
+    <tr>
+      <td>Gauss's Law (E)</td>
+      <td>&oint; D &middot; dS = Q_enc</td>
+      <td>&nabla; &middot; D = &rho;_v</td>
+      <td>Charges produce electric fields</td>
+    </tr>
+    <tr>
+      <td>Gauss's Law (B)</td>
+      <td>&oint; B &middot; dS = 0</td>
+      <td>&nabla; &middot; B = 0</td>
+      <td>No magnetic monopoles</td>
+    </tr>
+    <tr>
+      <td>Faraday's Law</td>
+      <td>&oint; E &middot; dl = -d&Phi;_B/dt</td>
+      <td>&nabla; &times; E = -&part;B/&part;t</td>
+      <td>Time-varying B creates E</td>
+    </tr>
+    <tr>
+      <td>Ampere-Maxwell</td>
+      <td>&oint; H &middot; dl = I + I_d</td>
+      <td>&nabla; &times; H = J + &part;D/&part;t</td>
+      <td>Currents and time-varying D create H</td>
+    </tr>
+  </table>
+
+  <h2>7. Maxwell's Equations for Special Cases</h2>
+
+  <h3>Free Space (No charges, no currents)</h3>
+  <table>
+    <tr><th>Equation</th><th>Form</th></tr>
+    <tr><td>&nabla; &middot; E = 0</td><td>No free charges</td></tr>
+    <tr><td>&nabla; &middot; B = 0</td><td>No magnetic monopoles</td></tr>
+    <tr><td>&nabla; &times; E = -&part;B/&part;t</td><td>Faraday's law</td></tr>
+    <tr><td>&nabla; &times; H = &part;D/&part;t</td><td>No conduction current</td></tr>
+  </table>
+
+  <h3>Static Fields (Time-invariant)</h3>
+  <p>When &part;/&part;t = 0, Maxwell's equations decouple into electrostatics and magnetostatics:</p>
+  <ul>
+    <li>&nabla; &times; E = 0 (E is conservative / irrotational)</li>
+    <li>&nabla; &times; H = J (original Ampere's law)</li>
+  </ul>
+
+  <h3>Harmonically Varying Fields (Phasor Form)</h3>
+  <p>For time-harmonic fields with e^(j&omega;t) dependence, &part;/&part;t &rarr; j&omega;:</p>
+  <pre><code>&nabla; &times; E = -j&omega;B = -j&omega;&mu;H
+&nabla; &times; H = J + j&omega;D = (&sigma; + j&omega;&epsilon;)E
+&nabla; &middot; D = &rho;_v
+&nabla; &middot; B = 0</code></pre>
+
+  <h2>8. Derivation of the Electromagnetic Wave Equation</h2>
+
+  <p>Starting from Maxwell's equations in free space (source-free region):</p>
+
+  <p><strong>Step 1:</strong> Take the curl of Faraday's law:</p>
+  <pre><code>&nabla; &times; (&nabla; &times; E) = -&mu;_0 &part;/&part;t (&nabla; &times; H)</code></pre>
+
+  <p><strong>Step 2:</strong> Use the vector identity: &nabla; &times; (&nabla; &times; E) = &nabla;(&nabla; &middot; E) - &nabla;&sup2;E</p>
+
+  <p><strong>Step 3:</strong> Since &nabla; &middot; E = 0 in free space, and &nabla; &times; H = &epsilon;_0 &part;E/&part;t:</p>
+  <pre><code>-&nabla;&sup2;E = -&mu;_0 &epsilon;_0 &part;&sup2;E/&part;t&sup2;</code></pre>
+
+  <p><strong>Step 4:</strong> The wave equation for E:</p>
+  <pre><code>&nabla;&sup2;E = &mu;_0 &epsilon;_0 &part;&sup2;E/&part;t&sup2;</code></pre>
+
+  <p>Similarly for H:</p>
+  <pre><code>&nabla;&sup2;H = &mu;_0 &epsilon;_0 &part;&sup2;H/&part;t&sup2;</code></pre>
+
+  <p>The velocity of propagation is:</p>
+  <pre><code>v = 1/&radic;(&mu;_0 &epsilon;_0) = 3 &times; 10&sup8; m/s = c (speed of light)</code></pre>
+
+  <div class="note">
+    <strong>Key Result:</strong> Maxwell's equations predict electromagnetic waves that travel at the speed of light. This was the theoretical evidence that light is an electromagnetic wave.
+  </div>
+
+  <h2>9. Poynting Vector and Power Flow</h2>
+
+  <p>The <strong>Poynting vector</strong> represents the instantaneous power flow per unit area (power density) of an electromagnetic wave:</p>
+  <pre><code>S = E &times; H  (W/m&sup2;)</code></pre>
+
+  <p>The direction of <strong>S</strong> gives the direction of power flow, and its magnitude gives the power density.</p>
+
+  <h3>Poynting's Theorem (Conservation of Energy)</h3>
+  <pre><code>-&oint; (E &times; H) &middot; dS = &part;/&part;t &int;&int;&int; (&frac12;&epsilon;E&sup2; + &frac12;&mu;H&sup2;) dv + &int;&int;&int; &sigma;E&sup2; dv</code></pre>
+
+  <p>This states that the power flowing into a closed surface equals the rate of increase of stored energy plus the ohmic power dissipated.</p>
+
+  <h3>Time-Average Poynting Vector</h3>
+  <p>For sinusoidal steady-state fields, the time-averaged power density is:</p>
+  <pre><code>S_avg = &frac12; Re(E &times; H*)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> For a uniform plane wave in free space with E_0 = 100 V/m:<br>
+    H_0 = E_0/&eta;_0 = 100/377 = 0.265 A/m<br>
+    S_avg = &frac12; E_0 H_0 = &frac12; &times; 100 &times; 0.265 = 13.26 W/m&sup2;<br>
+    Or equivalently: S_avg = E_0&sup2;/(2&eta;_0) = 10000/754 = 13.26 W/m&sup2;
+  </div>
+
+  <h2>10. Continuity Equation</h2>
+
+  <p>Taking the divergence of the Ampere-Maxwell equation and using Gauss's law:</p>
+  <pre><code>&nabla; &middot; J = -&part;&rho;_v/&part;t</code></pre>
+  <p>This is the continuity equation, expressing conservation of charge. In integral form:</p>
+  <pre><code>&oint; J &middot; dS = -dQ/dt</code></pre>
+
+  <h2>11. Boundary Conditions from Maxwell's Equations</h2>
+
+  <table>
+    <tr>
+      <th>Condition</th>
+      <th>Tangential Components</th>
+      <th>Normal Components</th>
+    </tr>
+    <tr>
+      <td>Electric Field</td>
+      <td>E_t1 = E_t2</td>
+      <td>D_n1 - D_n2 = &rho;_s</td>
+    </tr>
+    <tr>
+      <td>Magnetic Field</td>
+      <td>H_t1 - H_t2 = J_s</td>
+      <td>B_n1 = B_n2</td>
+    </tr>
+  </table>
+
+  <p>At a perfect conductor surface: E_t = 0, H_t = J_s, D_n = &rho;_s, B_n = 0.</p>
+
+  <h2>12. Wave Equation in Conducting Media</h2>
+
+  <p>For a conducting medium with conductivity &sigma;, the wave equation becomes:</p>
+  <pre><code>&nabla;&sup2;E = &mu;&sigma; &part;E/&part;t + &mu;&epsilon; &part;&sup2;E/&part;t&sup2;</code></pre>
+
+  <p>The first term on the right represents attenuation (loss), and the second represents wave propagation. The propagation constant is:</p>
+  <pre><code>&gamma; = &alpha; + j&beta; = j&omega;&radic;(&mu;&epsilon;) &radic;(1 - j&sigma;/(&omega;&epsilon;))</code></pre>
+
+  <p>where &alpha; is the attenuation constant (Np/m) and &beta; is the phase constant (rad/m).</p>
+
+  <h3>Good Conductor Approximation (&sigma; >> &omega;&epsilon;)</h3>
+  <pre><code>&alpha; &asymp; &beta; &asymp; &radic;(&pi;f&mu;&sigma;)
+Skin depth: &delta; = 1/&alpha; = 1/&radic;(&pi;f&mu;&sigma;)</code></pre>
+
+  <div class="note">
+    <strong>Skin Depth:</strong> At one skin depth, the wave amplitude reduces to 1/e (36.8%) of its surface value. For copper at 1 GHz, &delta; &asymp; 2.1 &mu;m.
+  </div>
+
+  <h2>13. Energy Stored in Electromagnetic Fields</h2>
+
+  <p>The energy densities stored in electric and magnetic fields are:</p>
+  <pre><code>w_e = &frac12; &epsilon; E&sup2;  (J/m&sup3;)  &mdash; Electric energy density
+w_m = &frac12; &mu; H&sup2;  (J/m&sup3;)  &mdash; Magnetic energy density
+w_total = &frac12; &epsilon; E&sup2; + &frac12; &mu; H&sup2;</code></pre>
+
+  <p>For a uniform plane wave, the electric and magnetic energy densities are equal: w_e = w_m.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Maxwell's Equations",
+    "questions": [
+      {
+        "question": "Which Maxwell's equation states that magnetic monopoles do not exist?",
+        "options": ["Gauss's law for E", "Gauss's law for B", "Faraday's law", "Ampere-Maxwell law"],
+        "answer": 1,
+        "explanation": "Gauss's law for magnetic fields (nabla dot B = 0) states that the net magnetic flux through any closed surface is zero, implying no isolated magnetic poles exist."
+      },
+      {
+        "question": "What is the displacement current density introduced by Maxwell?",
+        "options": ["J = sigma * E", "J_d = dD/dt", "J_d = dB/dt", "J_d = nabla x H"],
+        "answer": 1,
+        "explanation": "Maxwell introduced the displacement current density J_d = partial D / partial t to make Ampere's law consistent for time-varying fields."
+      },
+      {
+        "question": "The speed of electromagnetic waves in free space is given by:",
+        "options": ["sqrt(mu_0 * epsilon_0)", "1/sqrt(mu_0 * epsilon_0)", "mu_0 * epsilon_0", "1/(mu_0 * epsilon_0)"],
+        "answer": 1,
+        "explanation": "From the wave equation, the velocity v = 1/sqrt(mu_0 * epsilon_0) = 3 x 10^8 m/s."
+      },
+      {
+        "question": "The Poynting vector S = E x H represents:",
+        "options": ["Energy stored per unit volume", "Power dissipated per unit volume", "Power flow per unit area", "Force per unit charge"],
+        "answer": 2,
+        "explanation": "The Poynting vector gives the instantaneous power flow per unit area (W/m^2) in the direction of wave propagation."
+      },
+      {
+        "question": "In the phasor form of Maxwell's equations, the time derivative d/dt is replaced by:",
+        "options": ["omega", "j*omega", "-j*omega", "omega^2"],
+        "answer": 1,
+        "explanation": "For time-harmonic fields with e^(j*omega*t) dependence, the partial time derivative becomes multiplication by j*omega."
+      },
+      {
+        "question": "At the boundary between two dielectric media (with no surface charge), which condition holds?",
+        "options": ["E_n is continuous", "D_t is continuous", "E_t is continuous", "B_t is continuous"],
+        "answer": 2,
+        "explanation": "The tangential component of E is continuous across the boundary: E_t1 = E_t2. The normal component of D is continuous only when there is no surface charge."
+      },
+      {
+        "question": "For a good conductor, the skin depth delta is proportional to:",
+        "options": ["1/sqrt(f)", "sqrt(f)", "f", "1/f"],
+        "answer": 0,
+        "explanation": "Skin depth delta = 1/sqrt(pi*f*mu*sigma), so it is inversely proportional to the square root of frequency."
+      },
+      {
+        "question": "The continuity equation nabla . J = -d(rho_v)/dt is derived from which two Maxwell's equations?",
+        "options": ["Gauss's law (E) and Faraday's law", "Gauss's law (B) and Ampere-Maxwell law", "Gauss's law (E) and Ampere-Maxwell law", "Faraday's law and Ampere-Maxwell law"],
+        "answer": 2,
+        "explanation": "Taking the divergence of Ampere-Maxwell law and substituting Gauss's law (nabla . D = rho_v) yields the continuity equation."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Previous Year: Control Systems Solved | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ESE Previous Year: Control Systems Solved (15 Questions)</h1>
+  <p class="article-section-tag">Previous Years | Control Systems</p>
+  <p>15 ESE-style questions on transfer functions, stability, root locus, Bode plot, Nyquist, and state space with detailed solutions.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "ESE Previous Year: Control Systems",
+    "questions": [
+      {"question": "PY1. Unity feedback system with G(s)=20/(s(s+4)). Steady-state error for unit ramp:", "options": ["0", "0.2", "1", "Infinity"], "answer": 1, "explanation": "Type 1 system. K_v = lim s*G(s) = lim s*20/(s(s+4)) = 20/4 = 5. e_ss = 1/K_v = 0.2."},
+      {"question": "PY2. Characteristic equation: s^3+6s^2+11s+6+K=0. Range of K for stability:", "options": ["K > 0", "0 < K < 60", "-6 < K < 60", "K > -6"], "answer": 2, "explanation": "Routh: s^3:1,11; s^2:6,6+K; s^1:(66-6-K)/6=(60-K)/6; s^0:6+K. For stability: (60-K)/6>0 and 6+K>0. So -6<K<60."},
+      {"question": "PY3. Second-order system poles at -2+j2 and -2-j2. Damping ratio:", "options": ["0.5", "0.707", "0.866", "1.0"], "answer": 1, "explanation": "omega_n = sqrt(4+4) = 2*sqrt(2). sigma = 2. zeta = sigma/omega_n = 2/(2*sqrt(2)) = 1/sqrt(2) = 0.707."},
+      {"question": "PY4. Number of asymptotes for G(s)=K/((s+1)(s+2)(s+3)), no zeros:", "options": ["1", "2", "3", "0"], "answer": 2, "explanation": "Asymptotes = P-Z = 3-0 = 3."},
+      {"question": "PY5. Gain margin of system with |G(j*omega_pc)| = 0.5:", "options": ["2 (6 dB)", "0.5 (-6 dB)", "4 (12 dB)", "1 (0 dB)"], "answer": 0, "explanation": "GM = 1/|G(j*omega_pc)| = 1/0.5 = 2 = 6 dB."},
+      {"question": "PY6. Phase margin is positive when:", "options": ["System is unstable", "System is marginally stable", "System is stable", "Cannot be determined"], "answer": 2, "explanation": "Positive phase margin indicates stability. PM > 0 means phase at gain crossover is greater than -180."},
+      {"question": "PY7. Settling time (2%) for zeta=0.4, omega_n=5:", "options": ["2 s", "1 s", "4 s", "0.5 s"], "answer": 0, "explanation": "t_s = 4/(zeta*omega_n) = 4/(0.4*5) = 4/2 = 2 s."},
+      {"question": "PY8. Lead compensator maximum phase lead occurs at:", "options": ["omega = sqrt(zero * pole)", "omega = zero", "omega = pole", "omega = 0"], "answer": 0, "explanation": "For lead compensator (s+z)/(s+p), max phase occurs at omega_m = sqrt(z*p)."},
+      {"question": "PY9. A system with all poles in LHP is:", "options": ["Unstable", "Marginally stable", "Asymptotically stable", "Conditionally stable"], "answer": 2, "explanation": "All poles in left-half s-plane: system is asymptotically stable (all modes decay to zero)."},
+      {"question": "PY10. Transfer function from state space: C(sI-A)^(-1)B + D. If D=0 and system is 1st order with A=[-3], B=[2], C=[1]:", "options": ["2/(s+3)", "1/(s+3)", "3/(s+2)", "2/(s-3)"], "answer": 0, "explanation": "G(s) = C*(sI-A)^(-1)*B = 1*(s+3)^(-1)*2 = 2/(s+3)."},
+      {"question": "PY11. In Nyquist criterion, P=0, N=0 implies:", "options": ["Z=0, system is stable", "Z=P, system is unstable", "Cannot determine", "System is marginally stable"], "answer": 0, "explanation": "N=P-Z. If P=0, N=0, then Z=0. No closed-loop RHP poles. System is stable."},
+      {"question": "PY12. Peak overshoot of 0% occurs when:", "options": ["zeta = 0", "zeta >= 1", "zeta = 0.5", "omega_n = 0"], "answer": 1, "explanation": "When zeta >= 1 (critically damped or overdamped), there is no oscillation, hence 0% overshoot."},
+      {"question": "PY13. The Bode magnitude plot of K/s has slope:", "options": ["-20 dB/decade", "-40 dB/decade", "+20 dB/decade", "0 dB/decade"], "answer": 0, "explanation": "K/s: magnitude = 20*log(K) - 20*log(omega). Slope = -20 dB/decade."},
+      {"question": "PY14. For controllability, the matrix [B AB] must have:", "options": ["Determinant zero", "Full rank", "All positive elements", "Symmetric form"], "answer": 1, "explanation": "System is controllable iff controllability matrix [B AB A^2B...] has full rank (rank n)."},
+      {"question": "PY15. Centroid of asymptotes for G(s)=K/s(s+2)(s+6):", "options": ["-2", "-8/3", "-4", "-6"], "answer": 1, "explanation": "Centroid = (0+(-2)+(-6))/(3-0) = -8/3 = -2.67."}
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback Amplifiers &amp; Topologies | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Feedback Amplifiers: Topologies, Effects &amp; Stability Analysis</h1>
+  <div class="article-section-tag">Analog Circuits &mdash; ESE Electronics &amp; Telecom</div>
+
+  <h2>1. Fundamentals of Feedback</h2>
+  <p>A feedback amplifier consists of a basic amplifier with gain <code>A</code> and a feedback network with feedback factor <code>beta</code> (not to be confused with BJT current gain). The feedback signal is subtracted from (negative feedback) or added to (positive feedback) the input signal.</p>
+
+  <h3>1.1 Closed-Loop Gain</h3>
+  <pre><code>A_f = A / (1 + A*beta)        (Negative feedback)
+A_f = A / (1 - A*beta)        (Positive feedback)
+
+where:
+  A = open-loop gain of the basic amplifier
+  beta = feedback factor (fraction of output fed back)
+  A*beta = loop gain (return ratio)
+  (1 + A*beta) = desensitivity factor D
+
+If A*beta >> 1:  A_f ≈ 1/beta  (gain depends only on feedback network)</code></pre>
+
+  <div class="important">
+    <strong>ESE Critical Concept:</strong> With sufficient loop gain (A*beta >> 1), the closed-loop gain becomes <strong>independent of the amplifier gain A</strong> and depends only on the feedback factor beta (typically set by passive resistor ratios). This is the fundamental advantage of negative feedback.
+  </div>
+
+  <h2>2. Effects of Negative Feedback</h2>
+  <table>
+    <tr><th>Parameter</th><th>Effect of Negative Feedback</th><th>Formula</th></tr>
+    <tr><td>Gain</td><td>Reduced by factor (1 + A*beta)</td><td>A_f = A / (1 + A*beta)</td></tr>
+    <tr><td>Gain sensitivity</td><td>Reduced by factor (1 + A*beta)</td><td>dA_f/A_f = (1/(1+A*beta)) * dA/A</td></tr>
+    <tr><td>Bandwidth</td><td>Increased by factor (1 + A*beta)</td><td>BW_f = BW * (1 + A_mid*beta)</td></tr>
+    <tr><td>Gain-Bandwidth Product</td><td>Constant (approximately)</td><td>A_f * BW_f ≈ A * BW</td></tr>
+    <tr><td>Nonlinear distortion</td><td>Reduced by factor (1 + A*beta)</td><td>D_f = D / (1 + A*beta)</td></tr>
+    <tr><td>Noise (at input)</td><td>Not improved at the input stage</td><td>SNR at input stage unchanged</td></tr>
+    <tr><td>Output noise</td><td>Reduced if noise source is within the loop</td><td>N_out_f = N_out / (1 + A*beta)</td></tr>
+    <tr><td>Input impedance</td><td>Depends on feedback topology (series/shunt)</td><td>See Section 3</td></tr>
+    <tr><td>Output impedance</td><td>Depends on feedback topology (series/shunt)</td><td>See Section 3</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> An amplifier has A = 10,000, beta = 0.01. Find the closed-loop gain and gain sensitivity.<br>
+    A_f = 10000 / (1 + 10000*0.01) = 10000/101 = <strong>99.01</strong><br>
+    If A changes by 20%: dA_f/A_f = (1/101) * 0.20 = <strong>0.198%</strong><br>
+    The gain variation is reduced from 20% to less than 0.2%.
+  </div>
+
+  <h2>3. Four Feedback Topologies</h2>
+  <p>Feedback is classified by how the output is <strong>sampled</strong> (voltage or current) and how the feedback signal is <strong>mixed</strong> with the input (series or shunt):</p>
+
+  <table>
+    <tr><th>Topology</th><th>Alternate Name</th><th>Samples</th><th>Mixes</th><th>Stabilizes</th></tr>
+    <tr><td><strong>Voltage-Series</strong></td><td>Series-Shunt</td><td>Output voltage</td><td>In series with input</td><td>Voltage gain (V/V)</td></tr>
+    <tr><td><strong>Voltage-Shunt</strong></td><td>Shunt-Shunt</td><td>Output voltage</td><td>In shunt (parallel) with input</td><td>Transresistance (V/I)</td></tr>
+    <tr><td><strong>Current-Series</strong></td><td>Series-Series</td><td>Output current</td><td>In series with input</td><td>Transconductance (I/V)</td></tr>
+    <tr><td><strong>Current-Shunt</strong></td><td>Shunt-Series</td><td>Output current</td><td>In shunt with input</td><td>Current gain (I/I)</td></tr>
+  </table>
+
+  <h3>3.1 Voltage-Series (Series-Shunt) Feedback</h3>
+  <pre><code>Feedback samples OUTPUT VOLTAGE, feeds back in SERIES with input.
+Stabilizes: Voltage gain A_vf = A_v / (1 + A_v * beta)
+
+Input impedance:   Z_if = Z_in * (1 + A*beta)    (INCREASED)
+Output impedance:  Z_of = Z_out / (1 + A*beta)   (DECREASED)
+
+Example: Non-inverting op-amp amplifier, CE amplifier with unbypassed R_E.
+
+Identification: Feedback signal appears in series with V_in (voltage addition at input).
+                Output is sampled across the load (voltage sensing).</code></pre>
+
+  <h3>3.2 Voltage-Shunt (Shunt-Shunt) Feedback</h3>
+  <pre><code>Feedback samples OUTPUT VOLTAGE, feeds back in SHUNT (parallel) with input.
+Stabilizes: Transresistance A_Rf = V_out/I_in
+
+Input impedance:   Z_if = Z_in / (1 + A*beta)    (DECREASED)
+Output impedance:  Z_of = Z_out / (1 + A*beta)   (DECREASED)
+
+Example: Inverting op-amp amplifier, transimpedance amplifier.
+
+Identification: Feedback current is subtracted from input current.
+                Output voltage is sensed.</code></pre>
+
+  <h3>3.3 Current-Series (Series-Series) Feedback</h3>
+  <pre><code>Feedback samples OUTPUT CURRENT, feeds back in SERIES with input.
+Stabilizes: Transconductance A_Gf = I_out/V_in
+
+Input impedance:   Z_if = Z_in * (1 + A*beta)    (INCREASED)
+Output impedance:  Z_of = Z_out * (1 + A*beta)   (INCREASED)
+
+Example: CE amplifier with R_E (unbypassed) sensing collector current through emitter.
+
+Identification: Feedback voltage is subtracted from input voltage.
+                Output current is sensed (usually via a resistor in the output path).</code></pre>
+
+  <h3>3.4 Current-Shunt (Shunt-Series) Feedback</h3>
+  <pre><code>Feedback samples OUTPUT CURRENT, feeds back in SHUNT with input.
+Stabilizes: Current gain A_if = I_out/I_in
+
+Input impedance:   Z_if = Z_in / (1 + A*beta)    (DECREASED)
+Output impedance:  Z_of = Z_out * (1 + A*beta)   (INCREASED)
+
+Example: BJT current mirror feedback, common-base stage providing current feedback.
+
+Identification: Feedback current is subtracted from input current.
+                Output current is sensed.</code></pre>
+
+  <h2>4. Summary of Impedance Effects</h2>
+  <table>
+    <tr><th>Topology</th><th>Input Z</th><th>Output Z</th><th>Memory Aid</th></tr>
+    <tr><td>Voltage-Series</td><td>Increases</td><td>Decreases</td><td>Ideal voltage amplifier: high Z_in, low Z_out</td></tr>
+    <tr><td>Voltage-Shunt</td><td>Decreases</td><td>Decreases</td><td>Transresistance: low Z_in (current input), low Z_out (voltage output)</td></tr>
+    <tr><td>Current-Series</td><td>Increases</td><td>Increases</td><td>Transconductance: high Z_in (voltage input), high Z_out (current output)</td></tr>
+    <tr><td>Current-Shunt</td><td>Decreases</td><td>Increases</td><td>Ideal current amplifier: low Z_in, high Z_out</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Memory Rule:</strong><br>
+    <strong>Series</strong> mixing at input &rarr; Input impedance <strong>INCREASES</strong> (series impedances add).<br>
+    <strong>Shunt</strong> mixing at input &rarr; Input impedance <strong>DECREASES</strong> (parallel impedances reduce).<br>
+    <strong>Voltage</strong> sampling at output &rarr; Output impedance <strong>DECREASES</strong> (approaches ideal voltage source).<br>
+    <strong>Current</strong> sampling at output &rarr; Output impedance <strong>INCREASES</strong> (approaches ideal current source).
+  </div>
+
+  <h2>5. Identifying Feedback Topology</h2>
+  <p>Follow these steps to identify the feedback topology in a circuit:</p>
+  <ol>
+    <li><strong>Identify the feedback network:</strong> Find the path from output back to input.</li>
+    <li><strong>Determine output sampling:</strong>
+      <ul>
+        <li>If the feedback network is connected in <em>parallel</em> with the load (across the output terminals) &rarr; <strong>Voltage sampling</strong>.</li>
+        <li>If the feedback network is connected in <em>series</em> with the load (senses output current) &rarr; <strong>Current sampling</strong>.</li>
+        <li><strong>Test:</strong> Set V_out = 0 (short output). If feedback signal vanishes, it is voltage sampling.</li>
+      </ul>
+    </li>
+    <li><strong>Determine input mixing:</strong>
+      <ul>
+        <li>If the feedback signal is in <em>series</em> with V_in (voltages add/subtract) &rarr; <strong>Series mixing</strong>.</li>
+        <li>If the feedback signal is in <em>shunt</em> with I_in (currents add/subtract) &rarr; <strong>Shunt mixing</strong>.</li>
+        <li><strong>Test:</strong> Set V_in = 0 (short input source). If feedback signal still reaches the amplifier input, it is shunt mixing.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2>6. Barkhausen Criterion for Oscillation</h2>
+  <p>A feedback system oscillates (becomes an oscillator) when the feedback becomes positive and sufficient to sustain oscillations. The conditions are:</p>
+  <pre><code>Barkhausen Criterion:
+  1. |A * beta| = 1           (Loop gain magnitude = 1)
+  2. angle(A * beta) = 0 degrees or 360 degrees  (Loop gain phase = 0 or multiple of 360 degrees)
+
+Equivalently: A * beta = 1 + j0  (the loop gain is exactly unity with zero phase)</code></pre>
+
+  <div class="important">
+    <strong>ESE Critical:</strong> The Barkhausen criterion gives the <em>necessary condition</em> for sustained oscillation. In practice, the loop gain must be slightly greater than 1 at startup for oscillations to build up, and then some nonlinearity (amplitude limiting) reduces it to exactly 1 for steady-state oscillation.
+  </div>
+
+  <h2>7. Stability Analysis</h2>
+  <h3>7.1 Gain Margin and Phase Margin</h3>
+  <pre><code>Phase margin (PM): The additional phase shift at the frequency where |A*beta| = 1 (gain crossover)
+  before reaching -180 degrees.
+  PM = 180 + angle(A*beta) at |A*beta| = 1
+
+  PM > 0: Stable
+  PM = 0: Marginally stable (oscillates)
+  PM < 0: Unstable
+
+  Rule of thumb: PM >= 45 degrees for adequate stability (60 degrees preferred).
+
+Gain margin (GM): The amount by which |A*beta| must increase at the frequency where
+  the phase of A*beta = -180 degrees, to reach |A*beta| = 1.
+  GM = 1 / |A*beta| at angle = -180 degrees  (usually expressed in dB)
+  GM = -20*log|A*beta| at phase = -180 degrees
+
+  GM > 0 dB: Stable
+  GM = 0 dB: Marginally stable
+  GM < 0 dB: Unstable</code></pre>
+
+  <h3>7.2 Nyquist Stability Criterion</h3>
+  <p>Plot the loop gain A(jw)*beta(jw) on the complex plane (Nyquist plot) as frequency varies from 0 to infinity. The number of encirclements of the point (-1, 0) determines stability:</p>
+  <pre><code>N = P - Z
+
+where:
+  N = number of clockwise encirclements of (-1, 0)
+  P = number of right-half-plane poles of A*beta (usually 0 for stable open-loop system)
+  Z = number of right-half-plane poles of the closed-loop system
+
+For stability: Z = 0, so N = P. For a stable open-loop system (P=0), the Nyquist plot must NOT encircle (-1, 0).</code></pre>
+
+  <h2>8. Compensation Techniques</h2>
+  <ul>
+    <li><strong>Dominant pole compensation:</strong> Add a capacitor to create a dominant low-frequency pole that rolls off the gain to unity before additional phase shifts accumulate. Used in 741 op-amp (30 pF internal capacitor).</li>
+    <li><strong>Lead compensation:</strong> Add a zero before the second pole to increase phase margin.</li>
+    <li><strong>Miller compensation:</strong> Use a capacitor across a gain stage (Miller effect) to split poles apart. The dominant pole moves lower, the non-dominant pole moves higher.</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> An amplifier has two poles at f_1 = 1 MHz and f_2 = 10 MHz, and DC gain of 80 dB. Find if it is stable with unity feedback (beta = 1).<br><br>
+    At f_1 = 1 MHz, gain starts rolling off at -20 dB/dec.<br>
+    At f_2 = 10 MHz, rolloff becomes -40 dB/dec, and phase reaches -180 degrees.<br>
+    Gain at f_2 = 80 - 20*log(10M/1M) = 80 - 20 = 60 dB. Still above 0 dB at -180 degrees phase.<br>
+    <strong>Unstable!</strong> Gain margin = -60 dB. Compensation is needed to reduce the gain below 0 dB before -180 degrees of phase shift.
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Feedback Amplifiers & Topologies",
+    "questions": [
+      {
+        "question": "Negative feedback reduces the voltage gain of an amplifier by a factor of:",
+        "options": ["A*beta", "1 + A*beta", "1 - A*beta", "beta"],
+        "answer": 1,
+        "explanation": "With negative feedback, A_f = A/(1 + A*beta). The gain is reduced by the desensitivity factor (1 + A*beta)."
+      },
+      {
+        "question": "Which feedback topology increases both input and output impedance?",
+        "options": ["Voltage-Series", "Voltage-Shunt", "Current-Series", "Current-Shunt"],
+        "answer": 2,
+        "explanation": "Current-Series (Series-Series) feedback: series mixing increases input impedance, current sampling increases output impedance. It stabilizes transconductance."
+      },
+      {
+        "question": "An inverting op-amp amplifier is an example of which feedback topology?",
+        "options": ["Voltage-Series", "Voltage-Shunt", "Current-Series", "Current-Shunt"],
+        "answer": 1,
+        "explanation": "In an inverting amplifier, the feedback network (R_f) connects the output voltage to the inverting input in shunt (currents add at the summing junction). It samples output voltage and mixes in shunt."
+      },
+      {
+        "question": "Negative feedback bandwidth improvement means the new bandwidth is:",
+        "options": ["BW / (1 + A*beta)", "BW * (1 + A*beta)", "BW * A*beta", "BW / A"],
+        "answer": 1,
+        "explanation": "Negative feedback increases the bandwidth by the factor (1 + A*beta). The gain-bandwidth product remains approximately constant."
+      },
+      {
+        "question": "The Barkhausen criterion for sustained oscillation requires:",
+        "options": ["|A*beta| > 1 and phase = 0", "|A*beta| = 1 and phase = 0 (or 360 degrees)", "|A*beta| < 1 and phase = 180 degrees", "|A*beta| = 0"],
+        "answer": 1,
+        "explanation": "The Barkhausen criterion requires the loop gain magnitude to be exactly 1 and the total phase shift around the loop to be 0 (or a multiple of 360 degrees)."
+      },
+      {
+        "question": "A phase margin of 60 degrees indicates:",
+        "options": ["The system is unstable", "The system is marginally stable", "The system is stable with good transient response", "The system will oscillate"],
+        "answer": 2,
+        "explanation": "A phase margin of 60 degrees means there is 60 degrees of additional phase shift available before the system reaches instability (-180 degrees). This is considered good stability with minimal ringing."
+      },
+      {
+        "question": "Series mixing at the input of a feedback amplifier causes the input impedance to:",
+        "options": ["Decrease", "Remain unchanged", "Increase", "Become zero"],
+        "answer": 2,
+        "explanation": "Series mixing means the feedback voltage appears in series with the input. The effective impedance seen by the source is multiplied by (1 + A*beta), increasing the input impedance."
+      },
+      {
+        "question": "If the open-loop gain of an amplifier changes by 50% but A*beta = 99, the closed-loop gain changes by approximately:",
+        "options": ["50%", "5%", "0.5%", "0.05%"],
+        "answer": 2,
+        "explanation": "dA_f/A_f = (1/(1+A*beta)) * dA/A = (1/100) * 50% = 0.5%. The desensitivity factor of 100 reduces the gain variation by 100 times."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Devices: ROM &amp; RAM | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Memory Devices: ROM &amp; RAM</h1>
+  <p class="article-section-tag">Digital Electronics &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Memory devices are essential components in all digital systems. They store data and instructions, forming the foundation of computer architecture. This article covers the different types of semiconductor memory, their internal organization, and address decoding techniques.</p>
+
+  <h2>1. Memory Classification</h2>
+  <pre><code>Semiconductor Memory
+├── Read-Only Memory (ROM) — Non-volatile
+│   ├── Mask ROM
+│   ├── PROM (One-Time Programmable)
+│   ├── EPROM (UV Erasable)
+│   ├── EEPROM (Electrically Erasable)
+│   └── Flash Memory
+└── Read-Write Memory (RAM) — Volatile
+    ├── Static RAM (SRAM)
+    └── Dynamic RAM (DRAM)</code></pre>
+
+  <h2>2. Read-Only Memory (ROM)</h2>
+
+  <h3>ROM as a Combinational Circuit</h3>
+  <p>ROM is fundamentally a fixed lookup table. With n address inputs and m data outputs, a ROM stores 2<sup>n</sup> words of m bits each. It can implement any combinational function without minimization.</p>
+
+  <div class="note">
+    <strong>ROM Size Notation:</strong> A ROM with 10 address lines and 8 data lines is a 1K &times; 8 ROM (1024 words, 8 bits each = 8 Kbits = 1 KB).
+  </div>
+
+  <h3>Internal ROM Structure</h3>
+  <p>A ROM consists of:</p>
+  <ul>
+    <li><strong>Address decoder:</strong> n-to-2<sup>n</sup> decoder selects one word line</li>
+    <li><strong>Memory array:</strong> 2<sup>n</sup> &times; m array of connections (programmed data)</li>
+    <li><strong>Output buffers:</strong> m output lines with tri-state buffers</li>
+  </ul>
+
+  <h3>ROM Types Comparison</h3>
+  <table>
+    <tr><th>Type</th><th>Programming</th><th>Erasure</th><th>Write Cycles</th><th>Use Case</th></tr>
+    <tr><td>Mask ROM</td><td>Factory (photolithography)</td><td>Not possible</td><td>0 (fixed)</td><td>High-volume production</td></tr>
+    <tr><td>PROM</td><td>User (fuse blowing)</td><td>Not possible</td><td>1 (OTP)</td><td>Small-volume, prototyping</td></tr>
+    <tr><td>EPROM</td><td>Electrical (hot electron injection)</td><td>UV light (bulk, 20 min)</td><td>~1000</td><td>Development, firmware</td></tr>
+    <tr><td>EEPROM</td><td>Electrical (Fowler-Nordheim tunneling)</td><td>Electrical (byte-level)</td><td>~100,000</td><td>Configuration data, parameters</td></tr>
+    <tr><td>Flash</td><td>Electrical</td><td>Electrical (block/sector)</td><td>~100,000 - 1M</td><td>Mass storage, firmware</td></tr>
+  </table>
+
+  <h3>EPROM and EEPROM Cell Structure</h3>
+  <p><strong>Floating-gate MOSFET:</strong> Both EPROM and EEPROM use a floating-gate transistor. Charge trapped on the floating gate shifts the threshold voltage, determining whether the cell reads as 0 or 1.</p>
+  <ul>
+    <li><strong>EPROM programming:</strong> Hot electron injection applies a high voltage (~12.5V) to inject electrons onto the floating gate.</li>
+    <li><strong>EPROM erasure:</strong> UV light through a quartz window provides photons with enough energy to discharge the floating gate (erases entire chip).</li>
+    <li><strong>EEPROM:</strong> Uses Fowler-Nordheim tunneling for both programming and erasure. Supports byte-level erase.</li>
+  </ul>
+
+  <h3>Flash Memory</h3>
+  <p>Flash memory is a variant of EEPROM with block-level (sector-level) erasure, trading byte-level granularity for higher density and lower cost.</p>
+  <table>
+    <tr><th>Feature</th><th>NOR Flash</th><th>NAND Flash</th></tr>
+    <tr><td>Access</td><td>Random (byte-addressable)</td><td>Sequential (page-based)</td></tr>
+    <tr><td>Read speed</td><td>Fast (execute-in-place)</td><td>Slower random, fast sequential</td></tr>
+    <tr><td>Write speed</td><td>Slower</td><td>Faster</td></tr>
+    <tr><td>Density</td><td>Lower</td><td>Higher</td></tr>
+    <tr><td>Cost/bit</td><td>Higher</td><td>Lower</td></tr>
+    <tr><td>Application</td><td>Code storage (BIOS, firmware)</td><td>Data storage (SSD, USB drives)</td></tr>
+  </table>
+
+  <h2>3. Static RAM (SRAM)</h2>
+  <p>SRAM stores each bit in a bistable flip-flop circuit, typically using 6 transistors (6T cell). Data is retained as long as power is supplied.</p>
+
+  <h3>6T SRAM Cell</h3>
+  <p>The 6T cell consists of:</p>
+  <ul>
+    <li>2 cross-coupled inverters (4 transistors) forming the storage element</li>
+    <li>2 access transistors controlled by the word line (WL)</li>
+    <li>Connected to complementary bit lines (BL and BL')</li>
+  </ul>
+
+  <h3>SRAM Operations</h3>
+  <table>
+    <tr><th>Operation</th><th>WL</th><th>BL/BL'</th><th>Description</th></tr>
+    <tr><td>Hold</td><td>0 (off)</td><td>Precharged</td><td>Access transistors off, data held by cross-coupled inverters</td></tr>
+    <tr><td>Read</td><td>1 (on)</td><td>Sense small differential</td><td>Cell drives small voltage difference on bit lines; sense amplifier detects</td></tr>
+    <tr><td>Write</td><td>1 (on)</td><td>Driven to desired value</td><td>External driver overrides cell through access transistors</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Read Stability:</strong> During read, the access transistor and the pull-down transistor form a voltage divider. The cell ratio (W/L ratio of pull-down to access transistor) must be large enough (typically > 1.5) to prevent the stored value from being flipped during read.
+  </div>
+
+  <h2>4. Dynamic RAM (DRAM)</h2>
+  <p>DRAM stores each bit as a charge on a capacitor, using only 1 transistor and 1 capacitor per cell (1T1C). This gives 4-6x higher density than SRAM but requires periodic refresh.</p>
+
+  <h3>DRAM Operations</h3>
+  <table>
+    <tr><th>Operation</th><th>Description</th></tr>
+    <tr><td>Write</td><td>Word line activated, bit line driven high (1) or low (0) to charge/discharge the capacitor</td></tr>
+    <tr><td>Read</td><td>Bit line precharged to V<sub>DD</sub>/2, word line activated. Charge sharing between capacitor and bit line causes small voltage change. Sense amplifier detects and amplifies.</td></tr>
+    <tr><td>Refresh</td><td>Read operation followed by write-back. Must occur every 32-64 ms for all rows.</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Destructive Read:</strong> DRAM read is destructive &mdash; charge sharing partially discharges the capacitor. The sense amplifier must restore (write back) the data after every read operation.
+  </div>
+
+  <h3>SRAM vs. DRAM Comparison</h3>
+  <table>
+    <tr><th>Feature</th><th>SRAM</th><th>DRAM</th></tr>
+    <tr><td>Cell structure</td><td>6 transistors</td><td>1 transistor + 1 capacitor</td></tr>
+    <tr><td>Density</td><td>Lower</td><td>4-6x higher</td></tr>
+    <tr><td>Speed</td><td>Faster (0.5-5 ns)</td><td>Slower (30-70 ns)</td></tr>
+    <tr><td>Power</td><td>Higher (static current)</td><td>Lower (but refresh power)</td></tr>
+    <tr><td>Refresh</td><td>Not needed</td><td>Required (every 32-64 ms)</td></tr>
+    <tr><td>Cost/bit</td><td>Higher</td><td>Lower</td></tr>
+    <tr><td>Application</td><td>Cache (L1, L2, L3)</td><td>Main memory</td></tr>
+  </table>
+
+  <h2>5. Memory Organization</h2>
+
+  <h3>Word-Organized Memory</h3>
+  <p>A memory with 2<sup>n</sup> words of m bits has n address lines and m data lines. Total capacity = 2<sup>n</sup> &times; m bits.</p>
+
+  <div class="example">
+    <strong>Example:</strong> A 4K &times; 8 memory:<br>
+    &bull; 4K = 4096 = 2<sup>12</sup> words &rarr; 12 address lines<br>
+    &bull; 8-bit data width &rarr; 8 data lines<br>
+    &bull; Total capacity = 4096 &times; 8 = 32,768 bits = 32 Kbits = 4 KB
+  </div>
+
+  <h3>Address Decoding</h3>
+  <p>For large memories, a two-dimensional decoding scheme reduces decoder complexity:</p>
+  <ul>
+    <li><strong>Row address:</strong> Selects a row of cells (word line)</li>
+    <li><strong>Column address:</strong> Selects specific bits from the selected row (via column MUX)</li>
+  </ul>
+  <p>For a 2<sup>n</sup> cell array organized as 2<sup>n/2</sup> rows &times; 2<sup>n/2</sup> columns, each decoder has only 2<sup>n/2</sup> outputs instead of 2<sup>n</sup>.</p>
+
+  <h2>6. Memory Expansion</h2>
+
+  <h3>Word-Length Expansion</h3>
+  <p>To increase the data width, connect multiple memory chips in parallel with common address and control signals, but separate data lines.</p>
+  <div class="example">
+    <strong>Example:</strong> Build a 1K &times; 8 memory from 1K &times; 4 chips:<br>
+    Use 2 chips. Connect address lines (A0-A9) to both chips. Connect D0-D3 from chip 1 and D4-D7 from chip 2 to form the 8-bit data bus. Both chips share CS and R/W signals.
+  </div>
+
+  <h3>Address-Space Expansion</h3>
+  <p>To increase the number of words, use additional address bits for chip select decoding.</p>
+  <div class="example">
+    <strong>Example:</strong> Build a 4K &times; 8 memory from 1K &times; 8 chips:<br>
+    Use 4 chips. A0-A9 (10 bits) go to each chip's address inputs. A10-A11 (2 bits) go to a 2-to-4 decoder whose outputs drive the individual chip select (CS) lines. Only one chip is active at a time.
+  </div>
+
+  <h2>7. Memory Hierarchy</h2>
+  <table>
+    <tr><th>Level</th><th>Technology</th><th>Size</th><th>Access Time</th><th>Cost/bit</th></tr>
+    <tr><td>Registers</td><td>SRAM (flip-flops)</td><td>~1 KB</td><td>&lt; 1 ns</td><td>Highest</td></tr>
+    <tr><td>L1 Cache</td><td>SRAM</td><td>32-64 KB</td><td>1-2 ns</td><td>Very high</td></tr>
+    <tr><td>L2 Cache</td><td>SRAM</td><td>256 KB - 1 MB</td><td>3-10 ns</td><td>High</td></tr>
+    <tr><td>L3 Cache</td><td>SRAM</td><td>2-64 MB</td><td>10-30 ns</td><td>Moderate</td></tr>
+    <tr><td>Main Memory</td><td>DRAM</td><td>4-128 GB</td><td>30-100 ns</td><td>Low</td></tr>
+    <tr><td>SSD</td><td>NAND Flash</td><td>128 GB - 4 TB</td><td>25-100 &mu;s</td><td>Very low</td></tr>
+    <tr><td>HDD</td><td>Magnetic</td><td>500 GB - 20 TB</td><td>3-10 ms</td><td>Lowest</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Locality Principle:</strong> The memory hierarchy exploits temporal locality (recently accessed data is likely to be accessed again) and spatial locality (nearby addresses are likely to be accessed soon). Cache hit rates of 95%+ make the hierarchy effective.
+  </div>
+
+  <h2>8. Timing Diagrams</h2>
+
+  <h3>SRAM Read Cycle</h3>
+  <pre><code>Address:  ====|  Valid Address  |====
+CS (low): ‾‾‾‾|________________|‾‾‾‾
+OE (low): ‾‾‾‾‾‾|____________|‾‾‾‾‾‾
+Data:     -------|  Valid Data |------
+              tAA     tOE
+tAA = Address Access Time
+tOE = Output Enable to Valid Data</code></pre>
+
+  <h3>SRAM Write Cycle</h3>
+  <pre><code>Address:  ====|  Valid Address  |====
+CS (low): ‾‾‾‾|________________|‾‾‾‾
+WE (low): ‾‾‾‾‾‾|__________|‾‾‾‾‾‾‾‾
+Data In:  --------|  Valid  |--------
+                tWP    tDS  tDH
+tWP = Write Pulse Width
+tDS = Data Setup Time, tDH = Data Hold Time</code></pre>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Memory Devices",
+    "questions": [
+      {
+        "question": "How many address lines does a 64K x 16 memory require?",
+        "options": ["14", "16", "18", "20"],
+        "answer": 1,
+        "explanation": "64K = 65536 = 2^16 words, so 16 address lines are needed."
+      },
+      {
+        "question": "Which memory type requires periodic refresh?",
+        "options": ["SRAM", "DRAM", "EPROM", "Flash"],
+        "answer": 1,
+        "explanation": "DRAM stores data as charge on capacitors, which leak over time and must be refreshed every 32-64 ms."
+      },
+      {
+        "question": "The 6T SRAM cell uses how many transistors?",
+        "options": ["1", "4", "6", "8"],
+        "answer": 2,
+        "explanation": "The standard SRAM cell uses 6 transistors: 4 for the cross-coupled inverter pair and 2 access transistors."
+      },
+      {
+        "question": "EPROM is erased using:",
+        "options": ["Electrical signals", "Ultraviolet light", "Magnetic field", "Heat"],
+        "answer": 1,
+        "explanation": "EPROM uses UV light through a quartz window to erase the entire chip by discharging floating gates."
+      },
+      {
+        "question": "To build a 2K x 8 memory from 1K x 4 chips, how many chips are needed?",
+        "options": ["2", "4", "6", "8"],
+        "answer": 1,
+        "explanation": "2 chips in parallel for word-length expansion (4+4=8 bits), then 2 such pairs for address expansion (1K+1K=2K), giving 2 x 2 = 4 chips."
+      },
+      {
+        "question": "NOR Flash is preferred over NAND Flash for:",
+        "options": ["Mass storage applications", "Execute-in-place code storage", "Sequential data access", "Cost-sensitive designs"],
+        "answer": 1,
+        "explanation": "NOR Flash supports random byte-level access, enabling execute-in-place (XIP) for firmware and BIOS code."
+      },
+      {
+        "question": "DRAM read is called 'destructive' because:",
+        "options": [
+          "The data is permanently lost",
+          "Charge sharing partially discharges the storage capacitor",
+          "The access transistor is damaged",
+          "The sense amplifier consumes the signal"
+        ],
+        "answer": 1,
+        "explanation": "During read, charge sharing between the small storage capacitor and the larger bit line capacitance disturbs the stored charge, requiring write-back after every read."
+      },
+      {
+        "question": "In the memory hierarchy, which has the lowest access time?",
+        "options": ["L1 Cache", "Main memory (DRAM)", "CPU Registers", "L2 Cache"],
+        "answer": 2,
+        "explanation": "CPU registers are the fastest storage, with sub-nanosecond access times, sitting at the top of the memory hierarchy."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

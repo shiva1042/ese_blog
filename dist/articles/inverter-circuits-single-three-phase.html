@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inverter Circuits: Single &amp; Three Phase | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Inverter Circuits: Single &amp; Three Phase</h1>
+  <p class="article-section-tag">Power Electronics &mdash; DC-AC Converters</p>
+
+  <h2>1. Introduction</h2>
+  <p>An inverter converts DC to AC. Inverters are essential in UPS systems, solar grid-tie systems, variable frequency drives (VFDs), and induction heating. They are classified as Voltage Source Inverters (VSI) or Current Source Inverters (CSI) based on the DC source type.</p>
+
+  <h3>VSI vs CSI</h3>
+  <table>
+    <tr><th>Feature</th><th>VSI</th><th>CSI</th></tr>
+    <tr><td>DC source</td><td>Voltage source (capacitor on DC bus)</td><td>Current source (inductor on DC bus)</td></tr>
+    <tr><td>Output waveform</td><td>Voltage is controlled</td><td>Current is controlled</td></tr>
+    <tr><td>Freewheeling diodes</td><td>Required (anti-parallel)</td><td>Not required</td></tr>
+    <tr><td>Short circuit on output</td><td>Dangerous (shoot-through)</td><td>Inherently safe</td></tr>
+    <tr><td>Open circuit on output</td><td>Safe</td><td>Dangerous (voltage spike)</td></tr>
+    <tr><td>Multi-motor drive</td><td>Not straightforward</td><td>Possible with series connection</td></tr>
+  </table>
+
+  <h2>2. Single-Phase Half-Bridge Inverter</h2>
+  <p>Uses two switches (S1, S2) and two equal DC source capacitors (C1, C2) creating a center tap. Each switch conducts for 180&deg;.</p>
+  <p>Output voltage is a square wave of amplitude &plusmn;V_dc/2.</p>
+  <p>RMS value: <code>V_o(rms) = V_dc/2</code></p>
+  <p>Fundamental component: <code>V_1 = (4/&pi;)(V_dc/2) &times; (1/&radic;2) = 0.9 V_dc/2</code></p>
+
+  <h2>3. Single-Phase Full-Bridge Inverter</h2>
+  <p>Uses four switches (S1&ndash;S4) in an H-bridge configuration. This is the most common single-phase inverter topology.</p>
+
+  <h3>Square Wave Operation (180&deg; conduction)</h3>
+  <p>S1,S2 ON &rarr; V_o = +V_dc; S3,S4 ON &rarr; V_o = &minus;V_dc</p>
+  <p>The output is a square wave of amplitude &plusmn;V_dc.</p>
+  <p>Fourier series: <code>v_o(t) = &sum; (4V_dc / n&pi;) sin(n&omega;t)</code>, for n = 1, 3, 5, ...</p>
+  <p>RMS of fundamental: <code>V_1 = 4V_dc / (&pi;&radic;2) = 0.9 V_dc</code></p>
+  <p>THD of square wave: <code>THD = &radic;(V_rms&sup2; - V_1&sup2;) / V_1 = 48.3%</code></p>
+
+  <h3>Quasi-Square Wave (Notched Waveform)</h3>
+  <p>By introducing a zero-voltage period of angle &beta; on each side, selective harmonic elimination is possible. To eliminate the nth harmonic:</p>
+  <p><code>&beta;_n = 180&deg;/n</code></p>
+  <p>For example, to eliminate the 3rd harmonic: &beta; = 60&deg;, giving a notch of 60&deg; in each half-cycle.</p>
+
+  <h2>4. PWM Techniques for Voltage Control</h2>
+
+  <h3>4.1 Sinusoidal PWM (SPWM)</h3>
+  <p>A sinusoidal reference (modulating) signal is compared with a high-frequency triangular carrier signal. The intersections determine the switching instants.</p>
+
+  <p><strong>Key parameters:</strong></p>
+  <ul>
+    <li><strong>Modulation index (m_a):</strong> <code>m_a = V_ref / V_carrier</code> (amplitude modulation ratio)</li>
+    <li><strong>Frequency ratio (m_f):</strong> <code>m_f = f_carrier / f_ref</code></li>
+  </ul>
+
+  <p><strong>Linear modulation (m_a &le; 1):</strong></p>
+  <p><code>V_1 = m_a &times; V_dc / 2</code> (half-bridge) or <code>V_1 = m_a &times; V_dc / &radic;2</code> (peak fundamental)</p>
+  <p>The fundamental output voltage varies linearly with m_a.</p>
+
+  <p><strong>Overmodulation (m_a &gt; 1):</strong> Output voltage increases beyond the linear range but lower-order harmonics appear. At m_a &rarr; &infin;, the output becomes a square wave.</p>
+
+  <div class="note">
+    <strong>Harmonic Spectrum of SPWM:</strong> In the linear region, harmonics appear at frequencies: <code>f_n = (j &times; m_f &plusmn; k) &times; f_1</code>, where j and k are integers with j + k = odd. The dominant harmonics are centered around m_f and its multiples. For m_f &ge; 9 (odd), all lower harmonics including 3rd, 5th, 7th are eliminated.
+  </div>
+
+  <h3>4.2 Modified (Trapezoidal) PWM</h3>
+  <p>Uses a trapezoidal or stepped reference instead of a pure sine wave. This allows higher fundamental output at the cost of increased low-order harmonics.</p>
+
+  <h3>4.3 Space Vector PWM (SVPWM)</h3>
+  <p>Used primarily in three-phase inverters. It provides 15% higher DC bus utilization than SPWM. The reference voltage vector is synthesized using the nearest three switching vectors and their dwell times.</p>
+  <p>Maximum linear output: <code>V_1(max) = V_dc / &radic;3</code> (line-to-line RMS)</p>
+
+  <h3>4.4 Selective Harmonic Elimination (SHE-PWM)</h3>
+  <p>Pre-calculated switching angles are used to eliminate specific harmonics. For N switching angles per quarter-wave, N-1 harmonics can be eliminated while controlling the fundamental amplitude.</p>
+
+  <h2>5. Three-Phase Inverters</h2>
+
+  <h3>5.1 Three-Phase VSI (180&deg; Conduction)</h3>
+  <p>Six switches, each conducting for 180&deg;. At any instant, three switches are ON. The switching sequence is: S1-S2-S3, S2-S3-S4, S3-S4-S5, S4-S5-S6, S5-S6-S1, S6-S1-S2.</p>
+
+  <p>Line-to-line output voltage is a six-step waveform.</p>
+  <p>Fundamental RMS (line-to-line): <code>V_LL1 = (&radic;6/&pi;) V_dc = 0.78 V_dc</code></p>
+  <p>The output contains harmonics of order 6k &plusmn; 1 (5, 7, 11, 13, ...). No triplen harmonics in line voltage.</p>
+
+  <h3>5.2 Three-Phase VSI (120&deg; Conduction)</h3>
+  <p>Each switch conducts for 120&deg;. Only two switches are ON at any time. This provides a 60&deg; dead zone between positive and negative conduction.</p>
+  <p>Fundamental RMS (line-to-line): <code>V_LL1 = (&radic;6/2&pi;) V_dc = 0.39 V_dc</code> (lower than 180&deg; mode)</p>
+
+  <table>
+    <tr><th>Parameter</th><th>180&deg; Conduction</th><th>120&deg; Conduction</th></tr>
+    <tr><td>Switches ON at any time</td><td>3</td><td>2</td></tr>
+    <tr><td>V_LL1 (fundamental)</td><td>0.78 V_dc</td><td>0.39 V_dc</td></tr>
+    <tr><td>Phase voltage steps</td><td>2V_dc/3 and V_dc/3</td><td>V_dc and 0</td></tr>
+    <tr><td>Shoot-through risk</td><td>Higher</td><td>Lower (natural dead time)</td></tr>
+  </table>
+
+  <h2>6. Three-Phase SPWM Inverter</h2>
+  <p>Three sinusoidal references (120&deg; apart) are compared with a common triangular carrier.</p>
+  <p>Linear range fundamental (line-to-line RMS): <code>V_LL1 = (&radic;3/2&radic;2) &times; m_a &times; V_dc = 0.612 m_a V_dc</code></p>
+  <p>Maximum in linear range (m_a = 1): <code>V_LL1 = 0.612 V_dc</code></p>
+  <p>With SVPWM: <code>V_LL1(max) = 0.707 V_dc</code> (15.5% improvement)</p>
+
+  <h2>7. Harmonic Analysis</h2>
+
+  <h3>Total Harmonic Distortion (THD)</h3>
+  <p><code>THD = &radic;(&sum; V_n&sup2;) / V_1 = &radic;(V_rms&sup2; - V_1&sup2;) / V_1</code></p>
+
+  <h3>Weighted THD (WTHD)</h3>
+  <p>More relevant for inductive loads (motor drives):</p>
+  <p><code>WTHD = &radic;(&sum; (V_n/n)&sup2;) / V_1</code></p>
+
+  <h3>Distortion Factor (DF)</h3>
+  <p><code>DF = V_1 / V_rms = 1 / &radic;(1 + THD&sup2;)</code></p>
+
+  <div class="example">
+    <strong>Example:</strong> A three-phase SPWM inverter has V_dc = 600V, m_a = 0.8, m_f = 21.<br>
+    V_LL1(rms) = 0.612 &times; 0.8 &times; 600 = 293.8 V<br>
+    The dominant harmonics appear at: 21 &plusmn; 2 (19th, 23rd), 42 &plusmn; 1 (41st, 43rd), etc.<br>
+    All harmonics below the 19th order are eliminated.
+  </div>
+
+  <h2>8. Output Voltage Control Methods</h2>
+  <ol>
+    <li><strong>PWM control:</strong> Vary m_a to control fundamental amplitude (most common)</li>
+    <li><strong>DC bus voltage control:</strong> Vary V_dc (used in two-stage inverters)</li>
+    <li><strong>Phase-shift control:</strong> Two H-bridges with phase-shifted outputs</li>
+    <li><strong>Multilevel inverter:</strong> Multiple voltage levels for better waveform quality</li>
+  </ol>
+
+  <h2>9. Multilevel Inverters</h2>
+  <p>Multilevel inverters synthesize the output voltage from multiple DC levels, reducing THD and dv/dt stress.</p>
+  <h3>Common topologies:</h3>
+  <ul>
+    <li><strong>Diode-Clamped (NPC):</strong> Uses clamping diodes. N levels require (N-1) capacitors and (N-1)(N-2) clamping diodes.</li>
+    <li><strong>Flying Capacitor:</strong> Uses floating capacitors. Self-balancing with proper PWM.</li>
+    <li><strong>Cascaded H-Bridge:</strong> Series-connected H-bridges with separate DC sources. Modular and scalable. Widely used in STATCOM and medium-voltage drives.</li>
+  </ul>
+  <p>For an N-level inverter: Number of line-to-line voltage levels = 2N &minus; 1</p>
+
+  <h2>10. Dead Time and Shoot-Through Protection</h2>
+  <p>In a VSI, the two switches in each leg must never be ON simultaneously (shoot-through). A dead time (0.5&ndash;5 &mu;s) is inserted between turn-off of one switch and turn-on of the other.</p>
+  <p>Dead time causes output voltage distortion, especially at low voltages. The error voltage per switching cycle:</p>
+  <p><code>&Delta;V = &plusmn; V_dc &times; t_dead &times; f_s</code></p>
+  <p>Dead time compensation algorithms are implemented in the controller to mitigate this effect.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Inverter Circuits",
+    "questions": [
+      {
+        "question": "The fundamental RMS line voltage of a 180-degree three-phase inverter is:",
+        "options": ["0.45 V_dc", "0.612 V_dc", "0.78 V_dc", "0.9 V_dc"],
+        "answer": 2
+      },
+      {
+        "question": "In sinusoidal PWM, harmonics are centered around:",
+        "options": ["f_1", "m_f * f_1 and multiples", "2f_1", "All odd harmonics"],
+        "answer": 1
+      },
+      {
+        "question": "SVPWM provides how much more DC bus utilization compared to SPWM?",
+        "options": ["5%", "10%", "15.5%", "25%"],
+        "answer": 2
+      },
+      {
+        "question": "The THD of a square wave inverter output is approximately:",
+        "options": ["10%", "25%", "48.3%", "100%"],
+        "answer": 2
+      },
+      {
+        "question": "In a CSI, which condition is dangerous?",
+        "options": ["Output short circuit", "Output open circuit", "Both equally dangerous", "Neither is dangerous"],
+        "answer": 1
+      },
+      {
+        "question": "Dead time in a VSI causes:",
+        "options": ["Reduced switching losses", "Output voltage distortion", "Increased efficiency", "Better current sharing"],
+        "answer": 1
+      },
+      {
+        "question": "For a three-level NPC inverter, the number of line-to-line voltage levels is:",
+        "options": ["3", "5", "7", "9"],
+        "answer": 1
+      },
+      {
+        "question": "In 120-degree conduction mode, how many switches are ON at any time?",
+        "options": ["1", "2", "3", "4"],
+        "answer": 1
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Systems, Codes &amp; Error Detection | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Number Systems, Codes &amp; Error Detection</h1>
+  <p class="article-section-tag">Digital Electronics &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Digital systems represent information using discrete values. Understanding number systems, binary codes, and error detection/correction schemes is fundamental for designing reliable digital communication and storage systems.</p>
+
+  <h2>1. Number System Fundamentals</h2>
+  <p>Any number N in base-r (radix r) is expressed as: <code>N = a<sub>n</sub>r<sup>n</sup> + a<sub>n-1</sub>r<sup>n-1</sup> + ... + a<sub>1</sub>r<sup>1</sup> + a<sub>0</sub>r<sup>0</sup> + a<sub>-1</sub>r<sup>-1</sup> + ...</code></p>
+
+  <table>
+    <tr><th>System</th><th>Base</th><th>Digits</th><th>Prefix/Suffix</th></tr>
+    <tr><td>Binary</td><td>2</td><td>0, 1</td><td>(...)&lt;sub&gt;2&lt;/sub&gt; or 0b</td></tr>
+    <tr><td>Octal</td><td>8</td><td>0-7</td><td>(...)&lt;sub&gt;8&lt;/sub&gt; or 0o</td></tr>
+    <tr><td>Decimal</td><td>10</td><td>0-9</td><td>(...)&lt;sub&gt;10&lt;/sub&gt;</td></tr>
+    <tr><td>Hexadecimal</td><td>16</td><td>0-9, A-F</td><td>(...)&lt;sub&gt;16&lt;/sub&gt; or 0x</td></tr>
+  </table>
+
+  <h3>Conversion Reference Table</h3>
+  <table>
+    <tr><th>Decimal</th><th>Binary</th><th>Octal</th><th>Hex</th><th>BCD</th><th>Gray</th><th>Excess-3</th></tr>
+    <tr><td>0</td><td>0000</td><td>0</td><td>0</td><td>0000</td><td>0000</td><td>0011</td></tr>
+    <tr><td>1</td><td>0001</td><td>1</td><td>1</td><td>0001</td><td>0001</td><td>0100</td></tr>
+    <tr><td>2</td><td>0010</td><td>2</td><td>2</td><td>0010</td><td>0011</td><td>0101</td></tr>
+    <tr><td>3</td><td>0011</td><td>3</td><td>3</td><td>0011</td><td>0010</td><td>0110</td></tr>
+    <tr><td>4</td><td>0100</td><td>4</td><td>4</td><td>0100</td><td>0110</td><td>0111</td></tr>
+    <tr><td>5</td><td>0101</td><td>5</td><td>5</td><td>0101</td><td>0111</td><td>1000</td></tr>
+    <tr><td>6</td><td>0110</td><td>6</td><td>6</td><td>0110</td><td>0101</td><td>1001</td></tr>
+    <tr><td>7</td><td>0111</td><td>7</td><td>7</td><td>0111</td><td>0100</td><td>1010</td></tr>
+    <tr><td>8</td><td>1000</td><td>10</td><td>8</td><td>1000</td><td>1100</td><td>1011</td></tr>
+    <tr><td>9</td><td>1001</td><td>11</td><td>9</td><td>1001</td><td>1101</td><td>1100</td></tr>
+    <tr><td>10</td><td>1010</td><td>12</td><td>A</td><td>0001 0000</td><td>1111</td><td>&mdash;</td></tr>
+    <tr><td>11</td><td>1011</td><td>13</td><td>B</td><td>0001 0001</td><td>1110</td><td>&mdash;</td></tr>
+    <tr><td>12</td><td>1100</td><td>14</td><td>C</td><td>0001 0010</td><td>1010</td><td>&mdash;</td></tr>
+    <tr><td>13</td><td>1101</td><td>15</td><td>D</td><td>0001 0011</td><td>1011</td><td>&mdash;</td></tr>
+    <tr><td>14</td><td>1110</td><td>16</td><td>E</td><td>0001 0100</td><td>1001</td><td>&mdash;</td></tr>
+    <tr><td>15</td><td>1111</td><td>17</td><td>F</td><td>0001 0101</td><td>1000</td><td>&mdash;</td></tr>
+  </table>
+
+  <h2>2. Binary-Octal-Hex Conversions</h2>
+  <p><strong>Binary to Octal:</strong> Group binary digits in sets of 3 (from right). Each group maps to one octal digit.</p>
+  <p><strong>Binary to Hex:</strong> Group binary digits in sets of 4 (from right). Each group maps to one hex digit.</p>
+
+  <div class="example">
+    <strong>Example:</strong> Convert (10110101.101)<sub>2</sub> to octal and hex:<br>
+    Octal: 010 110 101 . 101 = (265.5)<sub>8</sub><br>
+    Hex: 1011 0101 . 1010 = (B5.A)<sub>16</sub>
+  </div>
+
+  <h2>3. Signed Number Representations</h2>
+
+  <h3>Sign-Magnitude</h3>
+  <p>MSB is the sign bit (0 = positive, 1 = negative). Remaining bits represent magnitude. Range: -(2<sup>n-1</sup>-1) to +(2<sup>n-1</sup>-1). Has two representations of zero (+0 and -0).</p>
+
+  <h3>1's Complement</h3>
+  <p>Negative number is the bitwise complement of the positive number. Range: -(2<sup>n-1</sup>-1) to +(2<sup>n-1</sup>-1). Also has two zeros. Subtraction requires end-around carry.</p>
+
+  <h3>2's Complement</h3>
+  <p>Negative number = 1's complement + 1. Range: -2<sup>n-1</sup> to +(2<sup>n-1</sup>-1). Only one zero. Most widely used representation in modern computers.</p>
+
+  <div class="example">
+    <strong>Example (8-bit):</strong> Represent -25 in all three formats:<br>
+    +25 = 00011001<br>
+    Sign-Magnitude: 10011001<br>
+    1's Complement: 11100110<br>
+    2's Complement: 11100111
+  </div>
+
+  <h2>4. BCD (Binary Coded Decimal)</h2>
+  <p>Each decimal digit is represented by its 4-bit binary equivalent. BCD is used in applications requiring exact decimal representation (financial calculations, digital displays).</p>
+
+  <div class="important">
+    <strong>BCD Addition Rule:</strong> After adding two BCD digits, if the result exceeds 9 (1001) or produces a carry, add 6 (0110) to correct the result.
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> BCD addition: 27 + 35<br>
+    0010 0111 + 0011 0101<br>
+    Low digit: 0111 + 0101 = 1100 (12 > 9, add 6: 1100 + 0110 = 0010 with carry 1)<br>
+    High digit: 0010 + 0011 + 0001(carry) = 0110<br>
+    Result: 0110 0010 = 62 (correct!)
+  </div>
+
+  <h2>5. Gray Code</h2>
+  <p>Gray code (reflected binary code) is a binary code where successive values differ by exactly one bit. This property eliminates ambiguity during transitions (important in rotary encoders, A/D converters).</p>
+
+  <h3>Binary to Gray Code Conversion</h3>
+  <p><code>G<sub>n</sub> = B<sub>n</sub></code> (MSB stays the same)</p>
+  <p><code>G<sub>i</sub> = B<sub>i+1</sub> &oplus; B<sub>i</sub></code> (XOR adjacent bits)</p>
+
+  <h3>Gray to Binary Conversion</h3>
+  <p><code>B<sub>n</sub> = G<sub>n</sub></code></p>
+  <p><code>B<sub>i</sub> = B<sub>i+1</sub> &oplus; G<sub>i</sub></code></p>
+
+  <div class="example">
+    <strong>Example:</strong> Convert binary 1101 to Gray code:<br>
+    G3 = B3 = 1<br>
+    G2 = B3 &oplus; B2 = 1 &oplus; 1 = 0<br>
+    G1 = B2 &oplus; B1 = 1 &oplus; 0 = 1<br>
+    G0 = B1 &oplus; B0 = 0 &oplus; 1 = 1<br>
+    Gray code: 1011
+  </div>
+
+  <h2>6. Excess-3 Code</h2>
+  <p>Excess-3 is a self-complementing BCD code where each decimal digit is represented by its binary value plus 3. The 9's complement of a decimal digit equals the 1's complement of its Excess-3 code, simplifying subtraction.</p>
+
+  <h2>7. Error Detection: Parity Bits</h2>
+  <p>A parity bit is added to a data word to make the total number of 1s either even (even parity) or odd (odd parity).</p>
+  <ul>
+    <li><strong>Even parity:</strong> P = D<sub>n-1</sub> &oplus; D<sub>n-2</sub> &oplus; ... &oplus; D<sub>0</sub></li>
+    <li><strong>Odd parity:</strong> P = (D<sub>n-1</sub> &oplus; D<sub>n-2</sub> &oplus; ... &oplus; D<sub>0</sub>)'</li>
+  </ul>
+
+  <div class="note">
+    <strong>Limitation:</strong> Single parity can detect an odd number of bit errors but cannot detect an even number of errors. It also cannot correct any errors.
+  </div>
+
+  <h2>8. Hamming Code</h2>
+  <p>Hamming code is a single-error-correcting (SEC) code. Parity bits are placed at positions that are powers of 2 (positions 1, 2, 4, 8, ...). Each parity bit covers specific data bit positions.</p>
+
+  <h3>Number of Parity Bits</h3>
+  <p>For m data bits and r parity bits: <code>2<sup>r</sup> &ge; m + r + 1</code></p>
+  <table>
+    <tr><th>Data bits (m)</th><th>Parity bits (r)</th><th>Total bits (n = m + r)</th></tr>
+    <tr><td>4</td><td>3</td><td>7 (Hamming(7,4))</td></tr>
+    <tr><td>8</td><td>4</td><td>12</td></tr>
+    <tr><td>11</td><td>4</td><td>15 (Hamming(15,11))</td></tr>
+    <tr><td>16</td><td>5</td><td>21</td></tr>
+  </table>
+
+  <h3>Hamming(7,4) Construction</h3>
+  <table>
+    <tr><th>Position</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+    <tr><td><strong>Type</strong></td><td>P1</td><td>P2</td><td>D1</td><td>P4</td><td>D2</td><td>D3</td><td>D4</td></tr>
+    <tr><td><strong>Position binary</strong></td><td>001</td><td>010</td><td>011</td><td>100</td><td>101</td><td>110</td><td>111</td></tr>
+  </table>
+  <p>Parity check groups:</p>
+  <ul>
+    <li><strong>P1</strong> (bit 0 of position = 1): covers positions 1, 3, 5, 7</li>
+    <li><strong>P2</strong> (bit 1 of position = 1): covers positions 2, 3, 6, 7</li>
+    <li><strong>P4</strong> (bit 2 of position = 1): covers positions 4, 5, 6, 7</li>
+  </ul>
+
+  <div class="example">
+    <strong>Worked Example:</strong> Encode data bits D = 1011 using Hamming(7,4):<br>
+    Position layout: P1, P2, D1, P4, D2, D3, D4 = P1, P2, 1, P4, 0, 1, 1<br><br>
+    P1: covers positions 1,3,5,7 = P1, 1, 0, 1 &rarr; P1 = 1 &oplus; 0 &oplus; 1 = 0<br>
+    P2: covers positions 2,3,6,7 = P2, 1, 1, 1 &rarr; P2 = 1 &oplus; 1 &oplus; 1 = 1<br>
+    P4: covers positions 4,5,6,7 = P4, 0, 1, 1 &rarr; P4 = 0 &oplus; 1 &oplus; 1 = 0<br><br>
+    Encoded codeword: <strong>0 1 1 0 0 1 1</strong>
+  </div>
+
+  <div class="example">
+    <strong>Error Detection &amp; Correction:</strong> Received: 0 1 1 0 <strong>1</strong> 1 1 (bit 5 flipped)<br>
+    Check P1 (1,3,5,7): 0 &oplus; 1 &oplus; 1 &oplus; 1 = 1 (error!)<br>
+    Check P2 (2,3,6,7): 1 &oplus; 1 &oplus; 1 &oplus; 1 = 0 (OK)<br>
+    Check P4 (4,5,6,7): 0 &oplus; 1 &oplus; 1 &oplus; 1 = 1 (error!)<br>
+    Syndrome = P4 P2 P1 = 101 = position 5. Flip bit 5 to correct.
+  </div>
+
+  <h3>SEC-DED (Single Error Correction, Double Error Detection)</h3>
+  <p>Adding one more parity bit (overall parity of all bits) extends Hamming code to detect (but not correct) double-bit errors. The syndrome is non-zero for both single and double errors, but the overall parity check distinguishes them.</p>
+
+  <h2>9. Cyclic Redundancy Check (CRC)</h2>
+  <p>CRC is a powerful error-detection code used in network protocols and storage systems. It treats the data as a polynomial and divides it by a generator polynomial using modulo-2 arithmetic.</p>
+
+  <h3>CRC Procedure</h3>
+  <ol>
+    <li>Append r zeros to the n-bit message (where r is the degree of the generator polynomial).</li>
+    <li>Divide the augmented message by the generator polynomial using XOR-based division.</li>
+    <li>Replace the appended zeros with the remainder (CRC).</li>
+    <li>At the receiver, divide the received codeword by the generator. If remainder is 0, no error detected.</li>
+  </ol>
+
+  <h3>Common CRC Polynomials</h3>
+  <table>
+    <tr><th>Name</th><th>Polynomial</th><th>Detects</th></tr>
+    <tr><td>CRC-8</td><td>x<sup>8</sup> + x<sup>2</sup> + x + 1</td><td>Burst errors up to 8 bits</td></tr>
+    <tr><td>CRC-16</td><td>x<sup>16</sup> + x<sup>15</sup> + x<sup>2</sup> + 1</td><td>Burst errors up to 16 bits</td></tr>
+    <tr><td>CRC-32</td><td>x<sup>32</sup> + x<sup>26</sup> + x<sup>23</sup> + ... + 1</td><td>Used in Ethernet, ZIP</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>CRC Example:</strong> Message: 1101011011, Generator: 10011 (CRC-4)<br>
+    Append 4 zeros: 11010110110000<br>
+    Perform modulo-2 division by 10011:<br>
+    <pre><code>11010110110000 &divide; 10011
+11010110110000
+10011
+---------
+ 10011
+ 10011
+ --------
+  00001011
+     10011
+     -----
+      00100000
+        10011
+        -----
+         01100
+          ...
+Remainder = 1110</code></pre>
+    Transmitted codeword: 11010110111110
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Number Systems, Codes & Error Detection",
+    "questions": [
+      {
+        "question": "What is (10110)_2 in decimal?",
+        "options": ["18", "22", "26", "30"],
+        "answer": 1,
+        "explanation": "(10110)_2 = 1x16 + 0x8 + 1x4 + 1x2 + 0x1 = 16 + 4 + 2 = 22."
+      },
+      {
+        "question": "The 2's complement of 8-bit number 00110100 is:",
+        "options": ["11001011", "11001100", "11001101", "00110101"],
+        "answer": 1,
+        "explanation": "1's complement: 11001011. Add 1: 11001011 + 1 = 11001100."
+      },
+      {
+        "question": "In BCD addition of 7 + 8, the intermediate sum is 15 (1111). The correction step is:",
+        "options": ["Subtract 6", "Add 6", "Add 10", "No correction needed"],
+        "answer": 1,
+        "explanation": "Since 15 > 9, add 6 (0110): 1111 + 0110 = 10101, which gives 0001 0101 in BCD (15)."
+      },
+      {
+        "question": "Gray code for binary 1010 is:",
+        "options": ["1100", "1111", "1110", "1011"],
+        "answer": 1,
+        "explanation": "G3=1, G2=1 XOR 0=1, G1=0 XOR 1=1, G0=1 XOR 0=1. Gray = 1111."
+      },
+      {
+        "question": "For Hamming(7,4) code, how many parity bits are used?",
+        "options": ["2", "3", "4", "5"],
+        "answer": 1,
+        "explanation": "Hamming(7,4) uses 7 total bits - 4 data bits = 3 parity bits."
+      },
+      {
+        "question": "In Hamming code, parity bits are placed at positions:",
+        "options": ["1, 3, 5, 7", "1, 2, 4, 8", "0, 1, 2, 3", "2, 4, 6, 8"],
+        "answer": 1,
+        "explanation": "Parity bits are placed at positions that are powers of 2: 1, 2, 4, 8, 16, etc."
+      },
+      {
+        "question": "CRC can:",
+        "options": [
+          "Detect and correct single-bit errors",
+          "Detect errors but not correct them",
+          "Correct burst errors",
+          "Detect and correct all errors"
+        ],
+        "answer": 1,
+        "explanation": "CRC is an error detection code. It can detect various error patterns (single, burst) but does not correct errors."
+      },
+      {
+        "question": "The advantage of Excess-3 code is that it is:",
+        "options": ["Weighted code", "Self-complementing", "Error-correcting", "Minimum distance code"],
+        "answer": 1,
+        "explanation": "Excess-3 is self-complementing: the 9's complement of a digit equals the 1's complement of its Excess-3 code."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nyquist Stability Criterion | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Nyquist Stability Criterion</h1>
+  <p class="article-section-tag">Control Systems &mdash; ESE Electronics &amp; Telecommunication</p>
+
+  <h2>1. Introduction</h2>
+  <p>The Nyquist stability criterion is a powerful frequency-domain technique for analyzing the stability of closed-loop systems based on the open-loop frequency response. Unlike the Routh-Hurwitz criterion, the Nyquist criterion can handle time delays and provides information about relative stability (gain and phase margins).</p>
+
+  <div class="note">
+    <strong>Key Advantage:</strong> The Nyquist criterion can determine closed-loop stability from the open-loop transfer function G(s)H(s), even when the open-loop system is unstable or has time delays. It is based on the <em>Cauchy's Argument Principle</em> (Principle of the Argument) from complex analysis.
+  </div>
+
+  <h2>2. Cauchy's Argument Principle</h2>
+  <p>If a contour C_s in the s-plane encloses Z zeros and P poles of a function F(s), then the corresponding contour C_F in the F(s)-plane encircles the origin:</p>
+  <div class="important">
+    <strong>N = Z - P</strong>
+    <br>where N = number of clockwise encirclements of the origin by C_F
+    <br>Z = number of zeros of F(s) enclosed by C_s
+    <br>P = number of poles of F(s) enclosed by C_s
+    <br><br>
+    Positive N means clockwise encirclements; negative N means counter-clockwise.
+  </div>
+
+  <h2>3. The Nyquist Contour</h2>
+  <p>The Nyquist contour (C_s) is a closed contour in the s-plane that encloses the entire right half plane (RHP):</p>
+
+  <pre><code>The Nyquist contour consists of:
+1. The imaginary axis from s = -j*infinity to s = +j*infinity
+   (this is the frequency response for w = -infinity to +infinity)
+2. A semicircular arc of infinite radius in the RHP
+   (s = R*e^(j*theta), R -> infinity, theta from +90 to -90 degrees)
+
+Special case: If G(s)H(s) has poles on the jw axis,
+the contour detours around them with small semicircles
+of radius epsilon -> 0 into the RHP.</code></pre>
+
+  <h2>4. The Nyquist Criterion</h2>
+  <p>We apply Cauchy's principle to <code>F(s) = 1 + G(s)H(s)</code>:</p>
+
+  <div class="important">
+    <strong>Nyquist Stability Criterion:</strong>
+    <br><br>
+    Mapping <code>G(s)H(s)</code> along the Nyquist contour gives the Nyquist plot. The number of clockwise encirclements of the <strong>critical point (-1, 0)</strong> by this plot determines stability:
+    <br><br>
+    <code>N = Z - P</code>
+    <br><br>
+    where:
+    <ul>
+      <li><code>N</code> = number of clockwise encirclements of (-1, 0)</li>
+      <li><code>P</code> = number of open-loop RHP poles (poles of G(s)H(s) in the RHP)</li>
+      <li><code>Z</code> = number of closed-loop RHP poles (zeros of 1+G(s)H(s) in the RHP)</li>
+    </ul>
+    <br>
+    <strong>For stability: Z = 0, therefore N = -P</strong>
+    <br>If the open-loop system is stable (P = 0): the Nyquist plot must NOT encircle (-1, 0) at all (N = 0).
+    <br>If the open-loop system has P RHP poles: the Nyquist plot must encircle (-1, 0) exactly P times counter-clockwise (N = -P).
+  </div>
+
+  <h2>5. Constructing the Nyquist Plot</h2>
+
+  <h3>5.1 Procedure</h3>
+  <ol>
+    <li><strong>Positive frequency part (w = 0+ to infinity):</strong> This is the polar plot of G(jw)H(jw), which can be obtained from the Bode plot data (magnitude and phase at each frequency)</li>
+    <li><strong>Negative frequency part (w = 0- to -infinity):</strong> This is the mirror image of the positive frequency plot about the real axis (since G(-jw)H(-jw) = conjugate of G(jw)H(jw))</li>
+    <li><strong>Semicircle at infinity:</strong> For most systems, as |s| -> infinity, G(s)H(s) -> 0 or maps to a point (determined by the excess of poles over zeros)</li>
+    <li><strong>Detours around jw-axis poles:</strong> For poles at the origin or on the imaginary axis, the small semicircular detour maps to a large arc at infinity in the GH plane</li>
+  </ol>
+
+  <h3>5.2 Mapping of the Infinite Semicircle</h3>
+  <p>For <code>G(s)H(s) = K * N(s)/D(s)</code> with n poles and m zeros (n >= m):</p>
+  <pre><code>As s = R*e^(j*theta), R -> infinity:
+G(s)H(s) -> K/R^(n-m) * e^(-j*(n-m)*theta)
+
+This maps to:
+- A point at the origin if n > m
+- A constant if n = m</code></pre>
+
+  <h3>5.3 Detour Around a Pole at the Origin</h3>
+  <p>If G(s)H(s) has a pole of order k at s = 0, the small semicircular detour <code>s = epsilon*e^(j*theta)</code>, theta from -90 to +90 degrees, maps to:</p>
+  <pre><code>A large arc of radius -> infinity, sweeping -k * 180 degrees
+(from angle +k*90 to -k*90 degrees)</code></pre>
+
+  <div class="example">
+    <strong>Example 1:</strong> G(s)H(s) = K / [s(s+a)]
+    <br><br>
+    <strong>Open-loop poles:</strong> s = 0, s = -a (P = 0, both in LHP or on boundary)
+    <br>Pole at origin: need a detour.
+    <br><br>
+    <strong>Positive frequency part:</strong>
+    <br>G(jw)H(jw) = K / [jw(jw + a)] = K / [jw(a + jw)]
+    <br>At w = 0+: magnitude -> infinity, phase = -90 degrees
+    <br>At w -> infinity: magnitude -> 0, phase -> -180 degrees
+    <br><br>
+    The plot starts at magnitude infinity along the -90 degree direction, curves through the third quadrant, and approaches the origin along the -180 degree direction.
+    <br><br>
+    <strong>Detour at origin:</strong> One pole at origin (k=1), so the detour maps to a semicircle of infinite radius sweeping from -90 to +90 degrees (clockwise in the GH plane, i.e., through +0 degrees).
+    <br><br>
+    <strong>Negative frequency part:</strong> Mirror image about the real axis.
+    <br><br>
+    <strong>Stability:</strong> For the system to be stable (Z = 0, P = 0), the plot should not encircle (-1, 0). The Nyquist plot is entirely in the right side for small K, so the system is stable for small K. The critical point is crossed when the plot passes through (-1, 0).
+  </div>
+
+  <h2>6. Gain and Phase Margin from Nyquist Plot</h2>
+
+  <h3>6.1 Gain Margin</h3>
+  <p>The Nyquist plot crosses the negative real axis at some point <code>(-a, 0)</code>. The gain margin is:</p>
+  <pre><code>GM = 1/a  (as a ratio)
+GM = -20*log10(a) dB</code></pre>
+  <p>This is the factor by which K can be multiplied before the plot passes through (-1, 0).</p>
+
+  <h3>6.2 Phase Margin</h3>
+  <p>The Nyquist plot crosses the unit circle at some angle theta from the negative real axis. The phase margin is:</p>
+  <pre><code>PM = angle between the crossing point and the (-1, 0) point
+PM = 180 + theta (where theta is the phase at |G(jw)| = 1)</code></pre>
+
+  <div class="note">
+    <strong>Visual interpretation:</strong>
+    <ul>
+      <li>Gain Margin: How much the Nyquist plot can be "scaled up" before it touches (-1, 0)</li>
+      <li>Phase Margin: How much the Nyquist plot can be "rotated clockwise" before it touches (-1, 0)</li>
+      <li>Both margins are positive for a stable system and indicate "distance" from instability</li>
+    </ul>
+  </div>
+
+  <h2>7. Relationship Between Nyquist and Bode Plots</h2>
+  <table>
+    <tr><th>Feature</th><th>Bode Plot</th><th>Nyquist Plot</th></tr>
+    <tr><td>Representation</td><td>Two separate plots (magnitude and phase) vs log(w)</td><td>Single polar plot (real vs imaginary)</td></tr>
+    <tr><td>Frequency range</td><td>Positive frequencies only</td><td>All frequencies (positive and negative)</td></tr>
+    <tr><td>Gain crossover</td><td>Where magnitude = 0 dB</td><td>Where plot crosses unit circle</td></tr>
+    <tr><td>Phase crossover</td><td>Where phase = -180 degrees</td><td>Where plot crosses negative real axis</td></tr>
+    <tr><td>Time delay</td><td>Difficult to handle directly</td><td>Naturally incorporated</td></tr>
+    <tr><td>Open-loop unstable systems</td><td>Cannot directly determine CL stability</td><td>Encirclement criterion handles this</td></tr>
+  </table>
+
+  <h2>8. Special Cases and Important Results</h2>
+
+  <h3>8.1 Conditionally Stable Systems</h3>
+  <p>Some systems are stable only for a certain range of gain. The Nyquist plot for such systems encircles (-1, 0) for both very low and very high gains, but not for intermediate gains.</p>
+
+  <h3>8.2 Systems with Time Delay</h3>
+  <pre><code>G(s) = G_0(s) * e^(-s*T_d)
+
+Nyquist plot: The magnitude is unchanged (|e^(-jw*T_d)| = 1)
+but the phase is shifted by -w*T_d radians at each frequency.
+
+This causes the Nyquist plot to spiral inward, potentially
+encircling (-1, 0) for large enough delay.</code></pre>
+
+  <h3>8.3 Type 0, 1, 2 Systems</h3>
+  <table>
+    <tr><th>System Type</th><th>Nyquist Plot Starting Point (w=0+)</th><th>Ending Point (w=infinity)</th></tr>
+    <tr><td>Type 0</td><td>Finite point on positive real axis</td><td>Origin</td></tr>
+    <tr><td>Type 1</td><td>Infinite magnitude at -90 degrees</td><td>Origin</td></tr>
+    <tr><td>Type 2</td><td>Infinite magnitude at -180 degrees</td><td>Origin</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example 2:</strong> Determine stability using Nyquist for:
+    <br><code>G(s)H(s) = K / [(s+1)(s+2)(s+3)]</code>
+    <br><br>
+    P = 0 (no open-loop RHP poles). For stability, need N = 0 (no encirclements of -1,0).
+    <br><br>
+    At w = 0: G(0)H(0) = K/6 (positive real axis)
+    <br>At w -> infinity: magnitude -> 0, phase -> -270 degrees
+    <br><br>
+    The plot crosses the negative real axis when the phase = -180 degrees.
+    <br>At this crossing: Find w where phase = -180 degrees.
+    <br><br>
+    Phase: -arctan(w) - arctan(w/2) - arctan(w/3) = -180
+    <br>Using tan addition: This gives w = sqrt(11) (can be verified)
+    <br>At w = sqrt(11): |G(jw)H(jw)| = K / sqrt(12 * 13 * 14) = K / sqrt(2184) = K/46.73
+    <br><br>
+    The plot crosses the negative real axis at -K/46.73.
+    <br>For no encirclement of (-1,0): K/46.73 < 1 => K < 46.73
+    <br><br>
+    <strong>System is stable for K < 46.73 (approximately K < 60 for the exact computation).</strong>
+  </div>
+
+  <h2>9. Closed-Loop Frequency Response from Nyquist Plot</h2>
+  <p>The closed-loop transfer function magnitude at any frequency can be found from the Nyquist plot:</p>
+  <pre><code>|T(jw)| = |G(jw)| / |1 + G(jw)H(jw)|
+
+On the Nyquist plot of G(jw)H(jw), |1 + G(jw)H(jw)| is the
+distance from the point (-1, 0) to the plot at frequency w.</code></pre>
+
+  <div class="note">
+    <strong>M-circles and N-circles:</strong> These are constant magnitude and constant phase contours of the closed-loop transfer function plotted on the G(jw)H(jw) plane. They help determine the closed-loop frequency response directly from the Nyquist plot.
+    <br><br>
+    The M = 1 circle passes through (-1, 0) and has its center at (-0.5, 0) with radius 0.5. Tangency with the Nyquist plot gives the resonant peak M_r.
+  </div>
+
+  <h2>10. Summary: Steps for Nyquist Analysis</h2>
+  <ol>
+    <li>Determine P (number of open-loop RHP poles)</li>
+    <li>Sketch the Nyquist plot (positive frequencies + mirror + semicircle at infinity + detours)</li>
+    <li>Count N (clockwise encirclements of -1, 0). Counter-clockwise counts as negative</li>
+    <li>Calculate Z = N + P</li>
+    <li>If Z = 0, system is stable. If Z > 0, system is unstable with Z closed-loop RHP poles</li>
+    <li>Read off GM and PM from the plot</li>
+  </ol>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Nyquist Stability Criterion",
+    "questions": [
+      {
+        "question": "The Nyquist criterion is based on which mathematical principle?",
+        "options": ["Taylor series", "Cauchy's argument principle", "Fourier transform", "Laplace inversion"],
+        "answer": 1,
+        "explanation": "The Nyquist criterion is based on Cauchy's argument principle (principle of the argument), which relates the encirclements of a point by a mapped contour to the zeros and poles enclosed by the original contour."
+      },
+      {
+        "question": "For a stable open-loop system (P=0), the closed-loop system is stable if the Nyquist plot:",
+        "options": ["Encircles (-1,0) once clockwise", "Does not encircle (-1,0)", "Encircles the origin", "Passes through (-1,0)"],
+        "answer": 1,
+        "explanation": "When P = 0, stability requires Z = 0, so N = Z - P = 0, meaning no encirclements of (-1,0)."
+      },
+      {
+        "question": "If the open-loop system has 2 RHP poles, for stability the Nyquist plot must encircle (-1,0):",
+        "options": ["2 times clockwise", "2 times counter-clockwise", "Not at all", "Once clockwise"],
+        "answer": 1,
+        "explanation": "With P = 2, stability requires Z = 0, so N = -P = -2, meaning 2 counter-clockwise encirclements of (-1,0)."
+      },
+      {
+        "question": "On the Nyquist plot, the gain margin is determined from the point where the plot crosses the:",
+        "options": ["Positive real axis", "Negative real axis", "Imaginary axis", "Unit circle"],
+        "answer": 1,
+        "explanation": "The gain margin is found where the Nyquist plot crosses the negative real axis. GM = 1/|crossing point distance from origin|."
+      },
+      {
+        "question": "A Type 1 system's Nyquist plot starts (at w = 0+) from:",
+        "options": ["The origin", "A finite point on the real axis", "Infinity at -90 degrees", "Infinity at -180 degrees"],
+        "answer": 2,
+        "explanation": "A Type 1 system has one pole at the origin. As w -> 0+, the magnitude goes to infinity and the phase is -90 degrees due to the 1/s term."
+      },
+      {
+        "question": "Transport delay in a system causes the Nyquist plot to:",
+        "options": ["Expand outward", "Contract inward", "Spiral due to increasing phase lag", "Remain unchanged"],
+        "answer": 2,
+        "explanation": "Time delay adds phase lag -wT that increases with frequency while magnitude remains unchanged. This causes the plot to spiral, potentially encircling (-1,0)."
+      },
+      {
+        "question": "The Nyquist plot for negative frequencies is obtained by:",
+        "options": ["Rotating the positive frequency plot by 180 degrees", "Reflecting the positive frequency plot about the real axis", "Reflecting about the imaginary axis", "Taking the inverse"],
+        "answer": 1,
+        "explanation": "Since G(-jw) = conjugate of G(jw), the negative frequency portion is the mirror image of the positive frequency portion about the real axis."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Information Theory: Entropy & Channel Capacity | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Information Theory: Entropy &amp; Channel Capacity</h1>
+  <p class="article-section-tag">Communication Systems &mdash; ESE Electronics &amp; Telecommunication</p>
+
+  <h2>1. Measure of Information</h2>
+  <p>Claude Shannon (1948) established the mathematical foundations of information theory. The amount of information in a message is related to its <strong>surprise value</strong>, which is inversely related to its probability.</p>
+
+  <div class="important">
+    <strong>Self-Information of an event with probability p:</strong>
+    <br><code>I(x_i) = log2(1/p_i) = -log2(p_i)  bits</code>
+    <br><br>
+    Properties:
+    <ul>
+      <li>If p = 1 (certain event): I = 0 bits (no surprise, no information)</li>
+      <li>If p = 0.5: I = 1 bit</li>
+      <li>If p -> 0 (very unlikely): I -> infinity (very surprising, high information)</li>
+      <li>I(x, y) = I(x) + I(y) for independent events (information is additive)</li>
+    </ul>
+  </div>
+
+  <h2>2. Entropy</h2>
+  <p>Entropy is the <strong>average information</strong> per symbol from a source. It measures the average uncertainty or randomness of the source.</p>
+
+  <div class="important">
+    <strong>Entropy of a discrete source with M symbols:</strong>
+    <br><code>H(X) = -SUM[i=1 to M] p_i * log2(p_i)  bits/symbol</code>
+    <br><br>
+    <code>H(X) = SUM[i=1 to M] p_i * log2(1/p_i)  bits/symbol</code>
+  </div>
+
+  <h3>2.1 Properties of Entropy</h3>
+  <ul>
+    <li><code>H(X) >= 0</code> (entropy is non-negative)</li>
+    <li><code>H(X) = 0</code> only when one symbol has probability 1 (deterministic source)</li>
+    <li><code>H(X) <= log2(M)</code> (maximum entropy for M-symbol source)</li>
+    <li>Maximum entropy occurs when all symbols are equally likely: <code>p_i = 1/M</code> for all i</li>
+    <li>For a binary source: <code>H(X) = -p*log2(p) - (1-p)*log2(1-p)</code> (this is the binary entropy function H_b(p))</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> A source emits 4 symbols with probabilities p_1 = 1/2, p_2 = 1/4, p_3 = 1/8, p_4 = 1/8.
+    <br><br>
+    H(X) = -(1/2)*log2(1/2) - (1/4)*log2(1/4) - (1/8)*log2(1/8) - (1/8)*log2(1/8)
+    <br>H(X) = (1/2)(1) + (1/4)(2) + (1/8)(3) + (1/8)(3)
+    <br>H(X) = 0.5 + 0.5 + 0.375 + 0.375 = <strong>1.75 bits/symbol</strong>
+    <br><br>
+    Maximum possible entropy: log2(4) = 2 bits/symbol.
+    <br>Efficiency = H/H_max = 1.75/2 = 87.5%
+  </div>
+
+  <h2>3. Source Coding</h2>
+  <p>The goal of source coding is to represent the source output with the minimum number of bits per symbol, approaching the entropy limit.</p>
+
+  <h3>3.1 Source Coding Theorem (Shannon's First Theorem)</h3>
+  <div class="note">
+    The average code word length L_avg for a uniquely decodable code must satisfy:
+    <br><code>L_avg >= H(X)</code>
+    <br><br>
+    It is possible to find a code with: <code>H(X) <= L_avg < H(X) + 1</code>
+    <br><br>
+    Coding efficiency: <code>eta = H(X) / L_avg</code>
+    <br>Redundancy: <code>gamma = 1 - eta</code>
+  </div>
+
+  <h3>3.2 Shannon-Fano Coding</h3>
+  <ol>
+    <li>Arrange symbols in order of decreasing probability</li>
+    <li>Divide the list into two groups with approximately equal total probabilities</li>
+    <li>Assign "0" to the first group and "1" to the second group</li>
+    <li>Repeat recursively for each subgroup until each group has one symbol</li>
+  </ol>
+
+  <h3>3.3 Huffman Coding</h3>
+  <div class="important">
+    <strong>Huffman coding produces the optimal prefix code</strong> (minimum average code word length) for a given set of symbol probabilities.
+    <br><br>
+    Procedure:
+    <ol>
+      <li>Arrange symbols in order of decreasing probability</li>
+      <li>Combine the two lowest probability symbols into a single composite symbol</li>
+      <li>Repeat until only two symbols remain</li>
+      <li>Assign codes by tracing back through the tree</li>
+    </ol>
+  </div>
+
+  <div class="example">
+    <strong>Huffman Coding Example:</strong> Symbols with probabilities: A(0.4), B(0.2), C(0.2), D(0.1), E(0.1)
+    <br><br>
+    Step 1: Combine D(0.1) + E(0.1) = DE(0.2)
+    <br>Step 2: Combine C(0.2) + DE(0.2) = CDE(0.4) [or B + DE]
+    <br>Step 3: Combine B(0.2) + CDE(0.4) = BCDE(0.6) [if we combined differently]
+    <br><br>
+    Actually, let us redo properly:
+    <br>Step 1: Sort: A(0.4), B(0.2), C(0.2), D(0.1), E(0.1). Combine D+E = DE(0.2)
+    <br>Step 2: Sort: A(0.4), B(0.2), C(0.2), DE(0.2). Combine C+DE = CDE(0.4) (taking two smallest)
+    <br>Actually combine B(0.2) and DE(0.2) since they are the two smallest: BDE(0.4)
+    <br>Step 3: Sort: A(0.4), BDE(0.4), C(0.2). Combine C + smallest... C(0.2) and A(0.4) -> no. Combine C(0.2) as smallest. But we need two smallest: C(0.2) and one of the 0.4 groups.
+    <br><br>
+    Let me redo cleanly:
+    <br>Step 1: Combine two smallest: D(0.1)+E(0.1) -> [DE]=0.2
+    <br>New set: A=0.4, B=0.2, C=0.2, [DE]=0.2
+    <br>Step 2: Combine two smallest: B(0.2)+[DE](0.2) -> [BDE]=0.4
+    <br>New set: A=0.4, [BDE]=0.4, C=0.2
+    <br>Step 3: Combine two smallest: C(0.2)+A(0.4) -> [CA]=0.6 or C(0.2)+[BDE](0.4) -> [CBDE]=0.6
+    <br>Let us combine C+[BDE] -> [CBDE]=0.6
+    <br>New set: [CBDE]=0.6, A=0.4
+    <br>Step 4: Combine: [CBDE]+A = root
+    <br><br>
+    Codes: A=0, C=10, B=110, D=1110, E=1111
+    <br>L_avg = 0.4(1) + 0.2(2) + 0.2(3) + 0.1(4) + 0.1(4) = 0.4+0.4+0.6+0.4+0.4 = 2.2 bits/symbol
+    <br>H = -(0.4*log2(0.4) + 0.2*log2(0.2) + 0.2*log2(0.2) + 0.1*log2(0.1) + 0.1*log2(0.1)) = 2.122 bits/symbol
+    <br>Efficiency = 2.122/2.2 = 96.5%
+  </div>
+
+  <h2>4. Joint and Conditional Entropy</h2>
+  <pre><code>Joint Entropy:
+H(X,Y) = -SUM_i SUM_j p(x_i, y_j) * log2(p(x_i, y_j))
+
+Conditional Entropy:
+H(X|Y) = -SUM_i SUM_j p(x_i, y_j) * log2(p(x_i | y_j))
+
+Chain Rule:
+H(X,Y) = H(X) + H(Y|X) = H(Y) + H(X|Y)
+
+H(X|Y) <= H(X)  (conditioning reduces entropy)
+Equality when X and Y are independent.</code></pre>
+
+  <h2>5. Mutual Information</h2>
+  <div class="important">
+    <strong>Mutual Information:</strong>
+    <br><code>I(X;Y) = H(X) - H(X|Y) = H(Y) - H(Y|X)</code>
+    <br><code>I(X;Y) = H(X) + H(Y) - H(X,Y)</code>
+    <br><br>
+    I(X;Y) represents the amount of information that Y provides about X (and vice versa).
+    <br>Properties:
+    <ul>
+      <li>I(X;Y) >= 0</li>
+      <li>I(X;Y) = I(Y;X) (symmetric)</li>
+      <li>I(X;Y) = 0 if X and Y are independent</li>
+      <li>I(X;X) = H(X) (self-information equals entropy)</li>
+    </ul>
+  </div>
+
+  <h2>6. Channel Models</h2>
+
+  <h3>6.1 Binary Symmetric Channel (BSC)</h3>
+  <pre><code>Input: {0, 1}    Output: {0, 1}
+Crossover probability: p (probability that a bit is flipped)
+
+P(Y=0|X=0) = 1-p    P(Y=1|X=0) = p
+P(Y=0|X=1) = p      P(Y=1|X=1) = 1-p
+
+Channel capacity: C = 1 - H_b(p) = 1 + p*log2(p) + (1-p)*log2(1-p)
+
+At p = 0: C = 1 bit/use
+At p = 0.5: C = 0 bits/use (completely random channel)
+At p = 1: C = 1 bit/use (deterministic inversion)</code></pre>
+
+  <h3>6.2 Binary Erasure Channel (BEC)</h3>
+  <pre><code>Input: {0, 1}    Output: {0, 1, e} (e = erasure)
+Erasure probability: alpha
+
+C = 1 - alpha  bits/channel use</code></pre>
+
+  <h3>6.3 AWGN Channel</h3>
+  <pre><code>Y = X + N, where N is Gaussian noise with power spectral density N_0/2
+
+Channel capacity (Shannon-Hartley theorem):
+C = W * log2(1 + S/(N_0*W)) = W * log2(1 + SNR)  bits/second
+
+where W = bandwidth (Hz), S = signal power, SNR = S/(N_0*W)</code></pre>
+
+  <h2>7. Channel Capacity</h2>
+
+  <div class="important">
+    <strong>Channel Capacity:</strong>
+    <br><code>C = max[over p(x)] I(X;Y)</code>
+    <br><br>
+    The channel capacity is the maximum mutual information over all possible input distributions.
+    <br><br>
+    <strong>Shannon's Channel Coding Theorem (Second Theorem):</strong>
+    <br>For a channel with capacity C, reliable communication (arbitrarily low error probability) is achievable at any rate R < C. Conversely, reliable communication is NOT possible at rates R > C.
+    <br><br>
+    The theorem guarantees existence but does not specify how to construct the code.
+  </div>
+
+  <h3>7.1 Shannon Limit</h3>
+  <pre><code>From C = W * log2(1 + E_b*R_b/(N_0*W)):
+
+As W -> infinity (bandwidth unlimited):
+C = (E_b/N_0) * R_b / ln(2)
+
+For reliable communication: R_b <= C
+This gives: E_b/N_0 >= ln(2) = 0.693 = -1.59 dB
+
+The Shannon limit: E_b/N_0 >= -1.59 dB
+No communication system can achieve reliable transmission
+below this fundamental limit, regardless of bandwidth or coding.</code></pre>
+
+  <h3>7.2 Bandwidth-SNR Tradeoff</h3>
+  <table>
+    <tr><th>Scenario</th><th>Capacity Formula</th><th>Implication</th></tr>
+    <tr><td>Bandwidth-limited</td><td>C ≈ W * log2(SNR)</td><td>Increase SNR to increase capacity</td></tr>
+    <tr><td>Power-limited</td><td>C ≈ 1.44 * S/N_0</td><td>Increase bandwidth to increase capacity</td></tr>
+    <tr><td>General</td><td>C = W * log2(1 + S/(N_0*W))</td><td>Tradeoff between BW and power</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> A channel with bandwidth W = 4 kHz and SNR = 31 (15 dB).
+    <br>C = 4000 * log2(1 + 31) = 4000 * log2(32) = 4000 * 5 = 20,000 bits/s = 20 kbps
+    <br><br>
+    This is the maximum achievable data rate with arbitrarily low error probability.
+  </div>
+
+  <h2>8. Rate-Distortion Theory</h2>
+  <p>For lossy source coding, the rate-distortion function R(D) gives the minimum bit rate needed to represent a source with distortion no greater than D. For a Gaussian source with variance sigma^2 and mean squared error distortion:</p>
+  <pre><code>R(D) = (1/2) * log2(sigma^2 / D)  for 0 <= D <= sigma^2
+R(D) = 0  for D > sigma^2</code></pre>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Information Theory",
+    "questions": [
+      {
+        "question": "The entropy of a binary source with P(0) = 0.25 and P(1) = 0.75 is:",
+        "options": ["1 bit/symbol", "0.811 bits/symbol", "0.5 bits/symbol", "0.75 bits/symbol"],
+        "answer": 1,
+        "explanation": "H = -0.25*log2(0.25) - 0.75*log2(0.75) = 0.25*2 + 0.75*0.415 = 0.5 + 0.311 = 0.811 bits/symbol."
+      },
+      {
+        "question": "The entropy of a source is maximum when:",
+        "options": ["One symbol has probability 1", "All symbols are equally likely", "The source has only 2 symbols", "The source has infinite symbols"],
+        "answer": 1,
+        "explanation": "Maximum entropy H_max = log2(M) occurs when all M symbols have equal probability 1/M."
+      },
+      {
+        "question": "The Shannon limit for E_b/N_0 is:",
+        "options": ["0 dB", "-1.59 dB", "3 dB", "10 dB"],
+        "answer": 1,
+        "explanation": "E_b/N_0 >= ln(2) = -1.59 dB is the fundamental minimum for reliable communication, regardless of bandwidth or coding scheme."
+      },
+      {
+        "question": "For a channel with W = 3 kHz and SNR = 63, the capacity is:",
+        "options": ["18 kbps", "6 kbps", "12 kbps", "3 kbps"],
+        "answer": 0,
+        "explanation": "C = 3000 * log2(1+63) = 3000 * log2(64) = 3000 * 6 = 18,000 bps = 18 kbps."
+      },
+      {
+        "question": "Huffman coding is optimal because it:",
+        "options": ["Always produces fixed-length codes", "Minimizes the average code word length among prefix codes", "Uses the fewest total codewords", "Always achieves entropy exactly"],
+        "answer": 1,
+        "explanation": "Huffman coding produces an optimal prefix (instantaneous) code that minimizes the average code word length. It approaches but may not exactly equal the entropy."
+      },
+      {
+        "question": "The capacity of a Binary Symmetric Channel with crossover probability p = 0.5 is:",
+        "options": ["1 bit", "0.5 bits", "0 bits", "0.25 bits"],
+        "answer": 2,
+        "explanation": "C = 1 - H_b(0.5) = 1 - 1 = 0 bits. At p = 0.5, the channel output is completely independent of the input, so no information can be transmitted."
+      },
+      {
+        "question": "Mutual information I(X;Y) equals zero when:",
+        "options": ["X and Y are identical", "X and Y are independent", "H(X) = H(Y)", "The channel is noiseless"],
+        "answer": 1,
+        "explanation": "I(X;Y) = H(X) - H(X|Y). When X and Y are independent, H(X|Y) = H(X), so I(X;Y) = 0. Knowledge of Y provides no information about X."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

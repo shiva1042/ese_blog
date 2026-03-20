@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frequency & Phase Modulation (FM/PM) | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Frequency &amp; Phase Modulation (FM/PM)</h1>
+  <p class="article-section-tag">Communication Systems &mdash; ESE Electronics &amp; Telecommunication</p>
+
+  <h2>1. Angle Modulation Fundamentals</h2>
+  <p>In angle modulation, the angle (phase) of the carrier is varied according to the message signal while the amplitude remains constant. This provides significant advantages over AM, particularly in noise immunity.</p>
+
+  <pre><code>General angle-modulated signal:
+s(t) = A_c * cos(theta_i(t))
+     = A_c * cos(2*pi*f_c*t + phi(t))
+
+where theta_i(t) = instantaneous angle
+      phi(t) = instantaneous phase deviation
+
+Instantaneous frequency:
+f_i(t) = (1/2*pi) * d(theta_i)/dt = f_c + (1/2*pi) * d(phi)/dt</code></pre>
+
+  <h2>2. Phase Modulation (PM)</h2>
+  <pre><code>In PM, the instantaneous phase deviation is proportional to m(t):
+
+phi(t) = k_p * m(t)
+
+s_PM(t) = A_c * cos(2*pi*f_c*t + k_p*m(t))
+
+where k_p = phase sensitivity (radians per volt)
+
+Instantaneous frequency:
+f_i(t) = f_c + (k_p / 2*pi) * dm(t)/dt</code></pre>
+
+  <h2>3. Frequency Modulation (FM)</h2>
+  <pre><code>In FM, the instantaneous frequency deviation is proportional to m(t):
+
+f_i(t) = f_c + k_f * m(t)
+
+phi(t) = 2*pi*k_f * integral(m(tau) d(tau), from 0 to t)
+
+s_FM(t) = A_c * cos(2*pi*f_c*t + 2*pi*k_f * integral(m(tau) d(tau)))
+
+where k_f = frequency sensitivity (Hz per volt)</code></pre>
+
+  <div class="important">
+    <strong>Relationship between FM and PM:</strong>
+    <br>FM of m(t) is equivalent to PM of the integral of m(t).
+    <br>PM of m(t) is equivalent to FM of the derivative of m(t).
+    <br><br>
+    This means an FM modulator can be built from a PM modulator by first integrating the message, and vice versa.
+  </div>
+
+  <h2>4. Single-Tone FM Analysis</h2>
+  <pre><code>Message: m(t) = A_m * cos(2*pi*f_m*t)
+
+Frequency deviation: Delta_f = k_f * A_m (maximum shift from f_c)
+
+Modulation index: beta = Delta_f / f_m = k_f * A_m / f_m
+
+FM signal:
+s(t) = A_c * cos(2*pi*f_c*t + beta * sin(2*pi*f_m*t))</code></pre>
+
+  <h3>4.1 FM vs PM Modulation Index</h3>
+  <table>
+    <tr><th>Parameter</th><th>FM</th><th>PM</th></tr>
+    <tr><td>Modulation index</td><td><code>beta = Delta_f / f_m = k_f*A_m/f_m</code></td><td><code>beta_p = k_p * A_m</code></td></tr>
+    <tr><td>Depends on f_m?</td><td>Yes (inversely)</td><td>No</td></tr>
+    <tr><td>Depends on A_m?</td><td>Yes</td><td>Yes</td></tr>
+  </table>
+
+  <h3>4.2 Bessel Function Expansion</h3>
+  <pre><code>s(t) = A_c * SUM[n = -infinity to +infinity] J_n(beta) * cos(2*pi*(f_c + n*f_m)*t)
+
+where J_n(beta) = Bessel function of the first kind, order n
+
+Spectral components at frequencies: f_c + n*f_m for n = 0, +/-1, +/-2, ...</code></pre>
+
+  <div class="note">
+    <strong>Properties of Bessel Functions:</strong>
+    <ul>
+      <li><code>J_(-n)(beta) = (-1)^n * J_n(beta)</code></li>
+      <li><code>SUM[n] J_n^2(beta) = 1</code> (total power is constant = A_c^2/2)</li>
+      <li>For large n, J_n(beta) becomes negligible: significant components exist for |n| <= beta + 1 approximately</li>
+      <li>J_0(beta) = 0 at beta = 2.4, 5.52, 8.65, ... (carrier null points)</li>
+    </ul>
+  </div>
+
+  <h2>5. Bandwidth of FM</h2>
+
+  <h3>5.1 Carson's Rule (Approximate)</h3>
+  <div class="important">
+    <strong>Carson's Rule:</strong>
+    <br><code>BW = 2 * (Delta_f + f_m) = 2 * f_m * (beta + 1)</code>
+    <br><br>
+    This captures approximately 98% of the total signal power.
+  </div>
+
+  <h3>5.2 Narrowband FM (NBFM)</h3>
+  <pre><code>When beta << 1 (typically beta < 0.3):
+
+BW ≈ 2*f_m  (same as AM!)
+
+s(t) ≈ A_c*cos(2*pi*f_c*t) - A_c*beta*sin(2*pi*f_c*t)*sin(2*pi*f_m*t)
+
+Only carrier and first pair of sidebands are significant.
+NBFM spectrum is similar to AM, but the sideband phases are different.</code></pre>
+
+  <h3>5.3 Wideband FM (WBFM)</h3>
+  <pre><code>When beta >> 1:
+
+BW ≈ 2*Delta_f  (bandwidth determined mainly by frequency deviation)
+
+Number of significant sidebands ≈ 2*(beta + 1)
+Many sideband pairs, richer spectrum</code></pre>
+
+  <h3>5.4 Bandwidth Comparison</h3>
+  <table>
+    <tr><th>Condition</th><th>beta Value</th><th>Bandwidth</th></tr>
+    <tr><td>NBFM</td><td>beta << 1</td><td>≈ 2*f_m</td></tr>
+    <tr><td>General FM</td><td>Any beta</td><td>2*(Delta_f + f_m)</td></tr>
+    <tr><td>WBFM</td><td>beta >> 1</td><td>≈ 2*Delta_f</td></tr>
+    <tr><td>Commercial FM broadcast</td><td>beta ≈ 5</td><td>2*(75+15) = 180 kHz</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> A commercial FM station has Delta_f = 75 kHz and maximum audio frequency f_m = 15 kHz.
+    <br><br>
+    Modulation index: beta = 75/15 = 5
+    <br>Carson's rule bandwidth: BW = 2(75 + 15) = 180 kHz
+    <br>Channel spacing: 200 kHz (with 10 kHz guard bands on each side)
+    <br>Number of significant sidebands: approximately 2*(5+1) = 12 pairs
+  </div>
+
+  <h2>6. Power in FM</h2>
+  <div class="note">
+    <strong>Key result:</strong> The total power of an FM signal is constant regardless of the modulation index:
+    <br><code>P_total = A_c^2 / 2</code>
+    <br><br>
+    Modulation redistributes power among the carrier and sidebands but does not change the total. This is because the envelope is constant (A_c).
+  </div>
+
+  <h2>7. Generation of FM</h2>
+
+  <h3>7.1 Direct FM (VCO method)</h3>
+  <p>A Voltage-Controlled Oscillator (VCO) whose frequency varies linearly with the input voltage. The message signal directly controls the oscillator frequency.</p>
+  <ul>
+    <li>Simple implementation</li>
+    <li>Large frequency deviations possible</li>
+    <li>Poor frequency stability (carrier drift)</li>
+    <li>Used with AFC (Automatic Frequency Control) to stabilize</li>
+  </ul>
+
+  <h3>7.2 Indirect FM (Armstrong Method)</h3>
+  <pre><code>1. Generate NBFM using a crystal oscillator (stable carrier)
+2. Use frequency multipliers to increase the modulation index
+   (multiplier by n multiplies both f_c and Delta_f by n)
+3. Use mixer to shift to desired carrier frequency
+4. Additional frequency multiplication as needed
+
+Advantage: Excellent frequency stability from crystal oscillator
+Disadvantage: Complex circuitry with multipliers and mixers</code></pre>
+
+  <div class="example">
+    <strong>Armstrong Transmitter Design Example:</strong>
+    <br>Desired: f_c = 96 MHz, Delta_f = 75 kHz
+    <br>Starting: Crystal oscillator at 200 kHz, initial Delta_f = 25 Hz
+    <br><br>
+    Required multiplication for Delta_f: 75000/25 = 3000
+    <br>If we use multiplier x64 then mixer then x48:
+    <br>After x64: f_c = 12.8 MHz, Delta_f = 1600 Hz
+    <br>After mixer (with f_LO = 10.8 MHz): f_c = 2 MHz, Delta_f = 1600 Hz
+    <br>After x48: f_c = 96 MHz, Delta_f = 76.8 kHz (close to 75 kHz)
+  </div>
+
+  <h2>8. Demodulation of FM</h2>
+
+  <h3>8.1 Frequency Discriminator</h3>
+  <p>Converts frequency variations to amplitude variations, then uses an envelope detector:</p>
+  <ul>
+    <li><strong>Slope detector:</strong> Single tuned circuit offset from f_c on the linear slope of its frequency response</li>
+    <li><strong>Balanced (Foster-Seeley) discriminator:</strong> Uses two tuned circuits for better linearity; output is the difference of two envelope detectors</li>
+    <li><strong>Ratio detector:</strong> Modified Foster-Seeley with inherent AM rejection</li>
+  </ul>
+
+  <h3>8.2 PLL (Phase-Locked Loop) Demodulator</h3>
+  <pre><code>Block diagram:
+FM input --> Phase Detector --> Loop Filter --> VCO --+
+                ^                                     |
+                +-------------------------------------+
+
+The VCO tracks the instantaneous frequency of the input.
+The control voltage to the VCO is proportional to the
+frequency deviation, which is the demodulated output.
+
+Advantages: Excellent linearity, good noise performance,
+easy to integrate in IC form.</code></pre>
+
+  <h2>9. Pre-emphasis and De-emphasis</h2>
+  <div class="note">
+    <strong>Problem:</strong> In FM, noise power spectral density increases with frequency (parabolic noise spectrum). Higher message frequencies experience worse SNR.
+    <br><br>
+    <strong>Solution:</strong>
+    <br><strong>Pre-emphasis (at transmitter):</strong> Boost high-frequency components of the message before modulation.
+    <br>Transfer function: <code>H_pe(f) = 1 + j*f/f_1</code> (first-order high-pass characteristic)
+    <br>Time constant: tau = 1/(2*pi*f_1) = 75 microseconds (US standard) or 50 microseconds (European)
+    <br>f_1 = 2122 Hz (for 75 us) or 3183 Hz (for 50 us)
+    <br><br>
+    <strong>De-emphasis (at receiver):</strong> Complementary low-pass filter to restore flat message spectrum.
+    <br>Transfer function: <code>H_de(f) = 1 / (1 + j*f/f_1)</code>
+    <br><br>
+    Pre-emphasis/de-emphasis provides approximately <strong>13 dB improvement</strong> in output SNR.
+  </div>
+
+  <h2>10. FM vs AM: Performance Comparison</h2>
+  <table>
+    <tr><th>Parameter</th><th>AM</th><th>FM</th></tr>
+    <tr><td>Bandwidth</td><td>2W (narrow)</td><td>2(Delta_f + W) (wide)</td></tr>
+    <tr><td>Noise immunity</td><td>Poor</td><td>Excellent (above threshold)</td></tr>
+    <tr><td>SNR improvement</td><td>Baseline</td><td>SNR_FM / SNR_AM = 3*beta^2*(beta+1)</td></tr>
+    <tr><td>Threshold effect</td><td>No sharp threshold</td><td>FM threshold at CNR ≈ 10 dB</td></tr>
+    <tr><td>Capture effect</td><td>No</td><td>Yes (stronger signal captures receiver)</td></tr>
+    <tr><td>Power efficiency</td><td>Low (33% max for AM)</td><td>High (constant envelope)</td></tr>
+    <tr><td>Bandwidth-SNR tradeoff</td><td>Not possible</td><td>Yes (can trade BW for SNR)</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>FM SNR advantage:</strong> For WBFM with pre-emphasis/de-emphasis:
+    <br><code>(SNR)_output = 3 * beta^2 * (beta + 1) * (SNR)_baseband * (improvement from de-emphasis)</code>
+    <br>FM provides a noise-bandwidth tradeoff: increasing beta improves SNR but requires more bandwidth.
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: FM & PM",
+    "questions": [
+      {
+        "question": "The modulation index of FM with Delta_f = 75 kHz and f_m = 15 kHz is:",
+        "options": ["0.2", "5", "75", "15"],
+        "answer": 1,
+        "explanation": "beta = Delta_f / f_m = 75/15 = 5."
+      },
+      {
+        "question": "Carson's rule bandwidth for FM with Delta_f = 10 kHz and f_m = 5 kHz is:",
+        "options": ["10 kHz", "20 kHz", "30 kHz", "15 kHz"],
+        "answer": 2,
+        "explanation": "BW = 2(Delta_f + f_m) = 2(10 + 5) = 30 kHz."
+      },
+      {
+        "question": "The total power of an FM signal compared to the unmodulated carrier is:",
+        "options": ["Greater", "Less", "The same", "Depends on beta"],
+        "answer": 2,
+        "explanation": "FM has constant envelope, so total power = A_c^2/2 regardless of modulation. Power is only redistributed among carrier and sidebands."
+      },
+      {
+        "question": "For narrowband FM (beta << 1), the bandwidth is approximately:",
+        "options": ["2*Delta_f", "2*f_m", "Delta_f", "f_m"],
+        "answer": 1,
+        "explanation": "When beta << 1, only the first pair of sidebands is significant, giving BW ≈ 2*f_m, the same as AM."
+      },
+      {
+        "question": "In the Armstrong indirect FM method, frequency multipliers are used to:",
+        "options": ["Reduce noise", "Increase the modulation index", "Reduce bandwidth", "Improve linearity"],
+        "answer": 1,
+        "explanation": "A frequency multiplier by n multiplies both f_c and Delta_f by n, thus increasing the modulation index (beta = Delta_f/f_m, and Delta_f increases while f_m stays the same)."
+      },
+      {
+        "question": "Pre-emphasis in FM broadcasting boosts:",
+        "options": ["Low-frequency message components", "High-frequency message components", "The carrier", "All frequencies equally"],
+        "answer": 1,
+        "explanation": "Pre-emphasis boosts high-frequency components of the message to compensate for the higher noise power at these frequencies in FM demodulation."
+      },
+      {
+        "question": "The FM modulation index beta depends on the modulating frequency f_m, but in PM, the modulation index:",
+        "options": ["Also depends on f_m", "Is independent of f_m", "Is always less than 1", "Equals Delta_f"],
+        "answer": 1,
+        "explanation": "In PM, modulation index beta_p = k_p * A_m, which depends only on the amplitude of the message, not on the modulating frequency."
+      },
+      {
+        "question": "The FM threshold effect refers to:",
+        "options": ["Maximum modulation index", "Rapid degradation of SNR when input CNR falls below about 10 dB", "Maximum carrier frequency", "Bandwidth limitation"],
+        "answer": 1,
+        "explanation": "Below the FM threshold (CNR ≈ 10 dB), noise spikes cause the demodulator to produce impulse-like noise bursts, and the output SNR degrades rapidly."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

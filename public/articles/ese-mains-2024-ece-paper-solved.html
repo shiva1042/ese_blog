@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Mains 2024 Electronics &amp; Telecommunication Paper II Solved | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .solution { background: #f3e5f5; border-left: 4px solid #7b1fa2; padding: 1rem; border-radius: 4px; margin: 0.5rem 0 1.5rem; }
+    .question-box { background: #fff; border: 2px solid #1565c0; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0 0.5rem; }
+    .question-box h3 { margin-top: 0; color: #0d47a1; }
+    .marks-tag { display: inline-block; background: #0d47a1; color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-left: 0.5rem; }
+  </style>
+</head>
+<body>
+<article>
+
+  <div class="article-section-tag">ESE Previous Years &mdash; Mains Paper II (Electronics &amp; Telecommunication)</div>
+
+  <h1>ESE Mains 2024 &mdash; Electronics &amp; Telecommunication Engineering Paper II: Solved Question Bank</h1>
+
+  <h2>Paper Overview</h2>
+  <table>
+    <tr><th>Parameter</th><th>Details</th></tr>
+    <tr><td>Total Marks</td><td>300</td></tr>
+    <tr><td>Duration</td><td>3 Hours</td></tr>
+    <tr><td>Number of Sections</td><td>2 (Section A &amp; Section B)</td></tr>
+    <tr><td>Section A</td><td>Answer any 4 out of 6 questions &times; 37.5 marks = 150 marks</td></tr>
+    <tr><td>Section B</td><td>Answer any 4 out of 6 questions &times; 37.5 marks = 150 marks</td></tr>
+    <tr><td>Nature</td><td>Conventional (descriptive, analytical)</td></tr>
+  </table>
+
+  <div class="important"><strong>Exam Strategy:</strong> Each question may have 2&ndash;3 sub-parts. Show all derivations, draw neat diagrams, and clearly state assumptions. Partial marking is awarded.</div>
+
+  <!-- ===================== SECTION A ===================== -->
+  <h2>Section A</h2>
+
+  <!-- Q1 -->
+  <div class="question-box">
+    <h3>Q1. MOSFET Small-Signal Analysis <span class="marks-tag">20 Marks</span></h3>
+    <p>An n-channel enhancement MOSFET has the following parameters: <code>&mu;<sub>n</sub>C<sub>ox</sub> = 200 &mu;A/V<sup>2</sup></code>, <code>W/L = 50</code>, <code>V<sub>TH</sub> = 0.8 V</code>, <code>&lambda; = 0.02 V<sup>&minus;1</sup></code>, and is biased at <code>V<sub>GS</sub> = 1.8 V</code>.</p>
+    <p>(a) Calculate the DC drain current I<sub>D</sub> and the small-signal parameters g<sub>m</sub> and r<sub>o</sub>.</p>
+    <p>(b) If this MOSFET is used in a common-source configuration with a drain resistance R<sub>D</sub> = 5 k&Omega;, determine the voltage gain A<sub>v</sub>, input impedance Z<sub>in</sub>, and output impedance Z<sub>out</sub>.</p>
+    <p>(c) Discuss the effect of channel-length modulation on the gain and output impedance.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): DC Drain Current and Small-Signal Parameters</strong></p>
+    <p>The MOSFET is in saturation since we assume V<sub>DS</sub> &ge; V<sub>GS</sub> &minus; V<sub>TH</sub> = 1.0 V.</p>
+    <p>Drain current:</p>
+    <p><code>I<sub>D</sub> = (&mu;<sub>n</sub>C<sub>ox</sub>/2) &times; (W/L) &times; (V<sub>GS</sub> &minus; V<sub>TH</sub>)<sup>2</sup> &times; (1 + &lambda;V<sub>DS</sub>)</code></p>
+    <p>Neglecting &lambda;V<sub>DS</sub> for DC calculation:</p>
+    <p><code>I<sub>D</sub> = (200 &times; 10<sup>&minus;6</sup> / 2) &times; 50 &times; (1.8 &minus; 0.8)<sup>2</sup></code></p>
+    <p><code>I<sub>D</sub> = 100 &times; 10<sup>&minus;6</sup> &times; 50 &times; 1.0 = 5 mA</code></p>
+
+    <p>Transconductance:</p>
+    <p><code>g<sub>m</sub> = 2I<sub>D</sub> / (V<sub>GS</sub> &minus; V<sub>TH</sub>) = 2 &times; 5 &times; 10<sup>&minus;3</sup> / 1.0 = 10 mA/V</code></p>
+
+    <p>Output resistance:</p>
+    <p><code>r<sub>o</sub> = 1 / (&lambda; &times; I<sub>D</sub>) = 1 / (0.02 &times; 5 &times; 10<sup>&minus;3</sup>) = 10 k&Omega;</code></p>
+
+    <p><strong>Part (b): Common-Source Amplifier Parameters</strong></p>
+    <p>Voltage gain:</p>
+    <p><code>A<sub>v</sub> = &minus;g<sub>m</sub> &times; (R<sub>D</sub> || r<sub>o</sub>)</code></p>
+    <p><code>R<sub>D</sub> || r<sub>o</sub> = (5 &times; 10) / (5 + 10) = 50/15 = 3.33 k&Omega;</code></p>
+    <p><code>A<sub>v</sub> = &minus;10 &times; 10<sup>&minus;3</sup> &times; 3.33 &times; 10<sup>3</sup> = &minus;33.3</code></p>
+    <p><code>|A<sub>v</sub>| = 33.3 &asymp; 30.5 dB</code></p>
+
+    <p>Input impedance: <code>Z<sub>in</sub> = &infin;</code> (gate draws no DC current in an ideal MOSFET).</p>
+
+    <p>Output impedance: <code>Z<sub>out</sub> = R<sub>D</sub> || r<sub>o</sub> = 3.33 k&Omega;</code></p>
+
+    <p><strong>Part (c): Effect of Channel-Length Modulation</strong></p>
+    <p>Without channel-length modulation (&lambda; = 0): r<sub>o</sub> &rarr; &infin;, so A<sub>v</sub> = &minus;g<sub>m</sub>R<sub>D</sub> = &minus;50, and Z<sub>out</sub> = R<sub>D</sub> = 5 k&Omega;.</p>
+    <p>With &lambda; = 0.02 V<sup>&minus;1</sup>: r<sub>o</sub> = 10 k&Omega; appears in parallel, reducing the gain from 50 to 33.3 (a drop of about 33%). The output impedance also decreases from 5 k&Omega; to 3.33 k&Omega;. Channel-length modulation thus degrades gain and lowers output impedance. Using cascode configurations or longer channel lengths can mitigate this effect.</p>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-box">
+    <h3>Q2. Bode Plot Compensator Design <span class="marks-tag">20 Marks</span></h3>
+    <p>A unity-feedback control system has the open-loop transfer function:</p>
+    <p><code>G(s) = 1000 / [s(1 + s/10)(1 + s/100)]</code></p>
+    <p>(a) Sketch the Bode magnitude and phase plots for the uncompensated system.</p>
+    <p>(b) Determine the gain margin and phase margin of the uncompensated system.</p>
+    <p>(c) Design a lead compensator <code>G<sub>c</sub>(s) = K<sub>c</sub>(1 + s/z) / (1 + s/p)</code> to achieve a phase margin of at least 45&deg;. Specify the values of K<sub>c</sub>, z, and p.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Bode Plot Construction</strong></p>
+    <p>The transfer function in standard form: <code>G(j&omega;) = 1000 / [j&omega;(1 + j&omega;/10)(1 + j&omega;/100)]</code></p>
+    <p>Corner frequencies: &omega;<sub>1</sub> = 10 rad/s, &omega;<sub>2</sub> = 100 rad/s.</p>
+    <p>DC gain factor at &omega; = 1 rad/s: |G(j&omega;)| = 1000/&omega; &rArr; at &omega; = 1: 1000 &rArr; 60 dB.</p>
+    <table>
+      <tr><th>Frequency Range</th><th>Slope (dB/decade)</th></tr>
+      <tr><td>&omega; &lt; 10</td><td>&minus;20 dB/dec (single integrator)</td></tr>
+      <tr><td>10 &lt; &omega; &lt; 100</td><td>&minus;40 dB/dec</td></tr>
+      <tr><td>&omega; &gt; 100</td><td>&minus;60 dB/dec</td></tr>
+    </table>
+
+    <p><strong>Part (b): Gain and Phase Margins</strong></p>
+    <p>Gain crossover (|G(j&omega;)| = 1 or 0 dB): From the magnitude plot, the gain crosses 0 dB near &omega;<sub>gc</sub> &asymp; 31 rad/s.</p>
+    <p>At &omega;<sub>gc</sub> = 31 rad/s, we verify:</p>
+    <p><code>|G(j31)| = 1000 / [31 &times; &radic;(1 + 9.61) &times; &radic;(1 + 0.0961)]</code></p>
+    <p><code>= 1000 / [31 &times; 3.26 &times; 1.047] = 1000 / 105.8 &asymp; 9.45 &rArr;</code> still above 0 dB.</p>
+    <p>Iterating, at &omega;<sub>gc</sub> &asymp; 27 rad/s:</p>
+    <p><code>|G(j27)| = 1000 / [27 &times; &radic;(1 + 7.29) &times; &radic;(1 + 0.0729)] = 1000 / [27 &times; 2.88 &times; 1.036] = 1000 / 80.5 &asymp; 12.4</code></p>
+    <p>Solving numerically, &omega;<sub>gc</sub> &asymp; 100 &times; &radic;(0.1) &asymp; 31.6 rad/s gives |G| &asymp; 1. At this frequency:</p>
+    <p><code>&angle;G(j31.6) = &minus;90&deg; &minus; tan<sup>&minus;1</sup>(31.6/10) &minus; tan<sup>&minus;1</sup>(31.6/100)</code></p>
+    <p><code>= &minus;90&deg; &minus; 72.5&deg; &minus; 17.5&deg; = &minus;180&deg;</code></p>
+    <p>Phase margin = 180&deg; + (&minus;180&deg;) = <strong>0&deg;</strong> &mdash; system is marginally stable.</p>
+    <p>Phase crossover (&angle;G = &minus;180&deg;) occurs at &omega;<sub>pc</sub> &asymp; 31.6 rad/s, where |G| &asymp; 0 dB, so gain margin &asymp; <strong>0 dB</strong>.</p>
+
+    <p><strong>Part (c): Lead Compensator Design</strong></p>
+    <p>Target PM = 45&deg;. Additional phase needed = 45&deg; &minus; 0&deg; + 10&deg; (safety) = 55&deg;.</p>
+    <p>For a lead compensator, maximum phase lead:</p>
+    <p><code>sin(&phi;<sub>max</sub>) = (&alpha; &minus; 1) / (&alpha; + 1)</code></p>
+    <p>where &alpha; = p/z. For &phi;<sub>max</sub> = 55&deg;:</p>
+    <p><code>sin(55&deg;) = 0.819 = (&alpha; &minus; 1)/(&alpha; + 1)</code></p>
+    <p><code>&alpha; = (1 + 0.819)/(1 &minus; 0.819) = 1.819/0.181 &asymp; 10.05</code></p>
+    <p>New gain crossover &omega;<sub>m</sub> = &omega;<sub>gc,new</sub>. At &omega;<sub>m</sub>, the compensator contributes &minus;10 log(&alpha;) = &minus;10 dB of gain. So new &omega;<sub>gc</sub> is where uncompensated |G| = +10 dB.</p>
+    <p>From the Bode plot, |G| = 10 dB at approximately &omega; &asymp; 18 rad/s. Set &omega;<sub>m</sub> = 18 rad/s.</p>
+    <p><code>z = &omega;<sub>m</sub> / &radic;&alpha; = 18 / &radic;10 = 5.69 rad/s</code></p>
+    <p><code>p = &omega;<sub>m</sub> &times; &radic;&alpha; = 18 &times; &radic;10 = 56.9 rad/s</code></p>
+    <p><code>K<sub>c</sub> = &radic;&alpha; = &radic;10 &asymp; 3.16</code> (to maintain gain at the new crossover).</p>
+    <p>Lead compensator: <code>G<sub>c</sub>(s) = 3.16 &times; (1 + s/5.69) / (1 + s/56.9)</code></p>
+
+    <div class="note"><strong>Verification:</strong> At &omega;<sub>m</sub> = 18 rad/s, the compensated phase is approximately &minus;90&deg; &minus; tan<sup>&minus;1</sup>(1.8) &minus; tan<sup>&minus;1</sup>(0.18) + 55&deg; &asymp; &minus;90&deg; &minus; 61&deg; &minus; 10.2&deg; + 55&deg; = &minus;106.2&deg;. Phase margin = 180&deg; &minus; 106.2&deg; = 73.8&deg; &gt; 45&deg;. Design satisfies the specification.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-box">
+    <h3>Q3. 16-QAM Bit Error Rate Analysis <span class="marks-tag">20 Marks</span></h3>
+    <p>A 16-QAM digital communication system transmits at a symbol rate of 1 Msymbols/s over an AWGN channel.</p>
+    <p>(a) Determine the bit rate and spectral efficiency of the system.</p>
+    <p>(b) If the received E<sub>b</sub>/N<sub>0</sub> = 12 dB, estimate the bit error rate (BER) using the approximation <code>P<sub>b</sub> &asymp; (3/k) &times; erfc(&radic;(3kE<sub>b</sub> / (N<sub>0</sub>(M&minus;1))))</code> where M = 16 and k = log<sub>2</sub>(M).</p>
+    <p>(c) Compare the bandwidth efficiency and error performance with QPSK. Discuss trade-offs.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Bit Rate and Spectral Efficiency</strong></p>
+    <p>For 16-QAM: M = 16, so bits per symbol k = log<sub>2</sub>(16) = 4.</p>
+    <p><code>R<sub>b</sub> = R<sub>s</sub> &times; k = 1 &times; 10<sup>6</sup> &times; 4 = 4 Mbps</code></p>
+    <p>Minimum (Nyquist) bandwidth: <code>BW = R<sub>s</sub> = 1 MHz</code></p>
+    <p>Spectral efficiency: <code>&eta; = R<sub>b</sub>/BW = 4 bps/Hz</code></p>
+
+    <p><strong>Part (b): BER Estimation</strong></p>
+    <p>Given: E<sub>b</sub>/N<sub>0</sub> = 12 dB = 10<sup>1.2</sup> &asymp; 15.85 (linear).</p>
+    <p>Using the formula:</p>
+    <p><code>P<sub>b</sub> &asymp; (3/4) &times; erfc(&radic;(3 &times; 4 &times; 15.85 / (16 &minus; 1)))</code></p>
+    <p><code>= 0.75 &times; erfc(&radic;(190.2 / 15))</code></p>
+    <p><code>= 0.75 &times; erfc(&radic;12.68)</code></p>
+    <p><code>= 0.75 &times; erfc(3.56)</code></p>
+    <p>From erfc tables: erfc(3.56) &asymp; 2.4 &times; 10<sup>&minus;7</sup></p>
+    <p><code>P<sub>b</sub> &asymp; 0.75 &times; 2.4 &times; 10<sup>&minus;7</sup> = 1.8 &times; 10<sup>&minus;7</sup></code></p>
+    <p>The BER is approximately <strong>1.8 &times; 10<sup>&minus;7</sup></strong>.</p>
+
+    <p><strong>Part (c): Comparison with QPSK</strong></p>
+    <table>
+      <tr><th>Parameter</th><th>QPSK</th><th>16-QAM</th></tr>
+      <tr><td>Bits per symbol</td><td>2</td><td>4</td></tr>
+      <tr><td>Spectral efficiency</td><td>2 bps/Hz</td><td>4 bps/Hz</td></tr>
+      <tr><td>E<sub>b</sub>/N<sub>0</sub> for BER = 10<sup>&minus;6</sup></td><td>&asymp; 10.5 dB</td><td>&asymp; 14.5 dB</td></tr>
+      <tr><td>Envelope</td><td>Constant</td><td>Non-constant</td></tr>
+    </table>
+    <p>16-QAM offers double the spectral efficiency but requires about 4 dB higher E<sub>b</sub>/N<sub>0</sub> for the same BER. It is also more sensitive to non-linear amplifier distortion due to its non-constant envelope. QPSK is preferred where power efficiency matters; 16-QAM is preferred where bandwidth is scarce.</p>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-box">
+    <h3>Q4. Maxwell's Equations &mdash; Boundary Conditions <span class="marks-tag">20 Marks</span></h3>
+    <p>A plane electromagnetic wave travelling in free space (medium 1: &epsilon;<sub>r1</sub> = 1, &mu;<sub>r1</sub> = 1) is incident normally on a dielectric slab (medium 2: &epsilon;<sub>r2</sub> = 4, &mu;<sub>r2</sub> = 1). The incident electric field is <code><strong>E</strong><sub>i</sub> = 100 cos(&omega;t &minus; &beta;<sub>1</sub>z) <strong>a&#x0302;</strong><sub>x</sub> V/m</code>.</p>
+    <p>(a) State the boundary conditions for the tangential and normal components of <strong>E</strong> and <strong>H</strong> at the interface.</p>
+    <p>(b) Calculate the reflection coefficient &Gamma; and transmission coefficient &tau;.</p>
+    <p>(c) Determine the standing wave ratio (SWR) in medium 1 and the fraction of incident power reflected and transmitted.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Boundary Conditions</strong></p>
+    <p>At the interface (z = 0) between two media with no surface charges or currents:</p>
+    <ul>
+      <li>Tangential <strong>E</strong>: <code>E<sub>t1</sub> = E<sub>t2</sub></code> (continuous across boundary)</li>
+      <li>Tangential <strong>H</strong>: <code>H<sub>t1</sub> = H<sub>t2</sub></code> (continuous, no surface current)</li>
+      <li>Normal <strong>D</strong>: <code>D<sub>n1</sub> = D<sub>n2</sub></code> (no surface charge: &epsilon;<sub>1</sub>E<sub>n1</sub> = &epsilon;<sub>2</sub>E<sub>n2</sub>)</li>
+      <li>Normal <strong>B</strong>: <code>B<sub>n1</sub> = B<sub>n2</sub></code> (always continuous)</li>
+    </ul>
+    <p>For normal incidence, the electric field is entirely tangential, so only the tangential conditions are relevant.</p>
+
+    <p><strong>Part (b): Reflection and Transmission Coefficients</strong></p>
+    <p>Intrinsic impedance of medium 1:</p>
+    <p><code>&eta;<sub>1</sub> = &eta;<sub>0</sub> = &radic;(&mu;<sub>0</sub>/&epsilon;<sub>0</sub>) = 377 &Omega;</code></p>
+    <p>Intrinsic impedance of medium 2:</p>
+    <p><code>&eta;<sub>2</sub> = &eta;<sub>0</sub> / &radic;&epsilon;<sub>r2</sub> = 377 / &radic;4 = 377 / 2 = 188.5 &Omega;</code></p>
+    <p>Reflection coefficient:</p>
+    <p><code>&Gamma; = (&eta;<sub>2</sub> &minus; &eta;<sub>1</sub>) / (&eta;<sub>2</sub> + &eta;<sub>1</sub>) = (188.5 &minus; 377) / (188.5 + 377) = &minus;188.5 / 565.5 = &minus;1/3</code></p>
+    <p>Transmission coefficient:</p>
+    <p><code>&tau; = 2&eta;<sub>2</sub> / (&eta;<sub>2</sub> + &eta;<sub>1</sub>) = 2 &times; 188.5 / 565.5 = 377 / 565.5 = 2/3</code></p>
+
+    <p><strong>Part (c): SWR and Power Fractions</strong></p>
+    <p><code>|&Gamma;| = 1/3</code></p>
+    <p>Standing Wave Ratio:</p>
+    <p><code>SWR = (1 + |&Gamma;|) / (1 &minus; |&Gamma;|) = (1 + 1/3) / (1 &minus; 1/3) = (4/3) / (2/3) = 2</code></p>
+    <p>Fraction of power reflected:</p>
+    <p><code>P<sub>r</sub>/P<sub>i</sub> = |&Gamma;|<sup>2</sup> = (1/3)<sup>2</sup> = 1/9 &asymp; 11.1%</code></p>
+    <p>Fraction of power transmitted:</p>
+    <p><code>P<sub>t</sub>/P<sub>i</sub> = 1 &minus; |&Gamma;|<sup>2</sup> = 8/9 &asymp; 88.9%</code></p>
+    <div class="note"><strong>Verification:</strong> P<sub>t</sub>/P<sub>i</sub> = (&eta;<sub>1</sub>/&eta;<sub>2</sub>) &times; |&tau;|<sup>2</sup> = (377/188.5) &times; (2/3)<sup>2</sup> = 2 &times; 4/9 = 8/9. Confirmed.</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-box">
+    <h3>Q5. Optical Fiber Dispersion <span class="marks-tag">20 Marks</span></h3>
+    <p>A step-index multimode optical fiber has core refractive index n<sub>1</sub> = 1.48, cladding refractive index n<sub>2</sub> = 1.46, and core diameter 2a = 50 &mu;m. The operating wavelength is &lambda; = 850 nm.</p>
+    <p>(a) Calculate the numerical aperture (NA), acceptance angle &theta;<sub>a</sub>, and the V-number. How many modes does the fiber support?</p>
+    <p>(b) Calculate the intermodal (multipath) dispersion per kilometer of fiber.</p>
+    <p>(c) If the material dispersion coefficient is D<sub>mat</sub> = 90 ps/(nm&middot;km) and the source spectral width is &Delta;&lambda; = 35 nm, determine the total pulse broadening per km and the maximum bit rate for a 5 km link.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Fiber Parameters</strong></p>
+    <p>Numerical Aperture:</p>
+    <p><code>NA = &radic;(n<sub>1</sub><sup>2</sup> &minus; n<sub>2</sub><sup>2</sup>) = &radic;(1.48<sup>2</sup> &minus; 1.46<sup>2</sup>) = &radic;(2.1904 &minus; 2.1316) = &radic;0.0588 = 0.2425</code></p>
+    <p>Acceptance angle:</p>
+    <p><code>&theta;<sub>a</sub> = sin<sup>&minus;1</sup>(NA) = sin<sup>&minus;1</sup>(0.2425) = 14.03&deg;</code></p>
+    <p>V-number:</p>
+    <p><code>V = (&pi; &times; d &times; NA) / &lambda; = (&pi; &times; 50 &times; 10<sup>&minus;6</sup> &times; 0.2425) / (850 &times; 10<sup>&minus;9</sup>)</code></p>
+    <p><code>V = (3.8074 &times; 10<sup>&minus;5</sup>) / (8.5 &times; 10<sup>&minus;7</sup>) = 44.8</code></p>
+    <p>Number of modes (step-index):</p>
+    <p><code>N &asymp; V<sup>2</sup>/2 = 44.8<sup>2</sup>/2 = 2007.04/2 &asymp; 1003 modes</code></p>
+
+    <p><strong>Part (b): Intermodal Dispersion</strong></p>
+    <p>Relative refractive index difference:</p>
+    <p><code>&Delta; = (n<sub>1</sub> &minus; n<sub>2</sub>) / n<sub>1</sub> = (1.48 &minus; 1.46) / 1.48 = 0.01351</code></p>
+    <p>Intermodal dispersion per km:</p>
+    <p><code>&Delta;T<sub>modal</sub>/L = (n<sub>1</sub> &times; &Delta;) / c = (1.48 &times; 0.01351) / (3 &times; 10<sup>8</sup>)</code></p>
+    <p><code>= 0.02 / (3 &times; 10<sup>8</sup>) = 66.7 &times; 10<sup>&minus;12</sup> s/m = 66.7 ns/km</code></p>
+
+    <p><strong>Part (c): Total Dispersion and Maximum Bit Rate</strong></p>
+    <p>Material dispersion per km:</p>
+    <p><code>&Delta;T<sub>mat</sub> = D<sub>mat</sub> &times; &Delta;&lambda; &times; L = 90 &times; 35 &times; 1 = 3150 ps/km = 3.15 ns/km</code></p>
+    <p>Total pulse broadening per km (RMS combination):</p>
+    <p><code>&Delta;T<sub>total</sub> = &radic;(&Delta;T<sub>modal</sub><sup>2</sup> + &Delta;T<sub>mat</sub><sup>2</sup>) = &radic;(66.7<sup>2</sup> + 3.15<sup>2</sup>) = &radic;(4448.9 + 9.92) &asymp; 66.8 ns/km</code></p>
+    <p>For a 5 km link: <code>&Delta;T = 66.8 &times; 5 = 334 ns</code></p>
+    <p>Maximum bit rate (NRZ): <code>B<sub>max</sub> = 1 / (2 &times; &Delta;T) = 1 / (2 &times; 334 &times; 10<sup>&minus;9</sup>) &asymp; 1.50 Mbps</code></p>
+
+    <div class="important"><strong>Key Insight:</strong> Intermodal dispersion dominates in step-index multimode fibers. Graded-index fibers reduce &Delta;T<sub>modal</sub> by a factor of &Delta;/2, enabling much higher bit rates.</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-box">
+    <h3>Q6. State-Space Controllability &amp; Observability <span class="marks-tag">20 Marks</span></h3>
+    <p>A continuous-time LTI system is described by the state-space model:</p>
+    <p><code><strong>x&#775;</strong> = A<strong>x</strong> + B<strong>u</strong></code>, &nbsp; <code><strong>y</strong> = C<strong>x</strong></code></p>
+    <p>where:</p>
+    <p><code>A = [0, 1; &minus;6, &minus;5]</code>, &nbsp; <code>B = [0; 1]</code>, &nbsp; <code>C = [1, 0]</code></p>
+    <p>(a) Determine the eigenvalues of A and check the system stability.</p>
+    <p>(b) Check controllability and observability using Kalman's rank tests.</p>
+    <p>(c) Obtain the transfer function Y(s)/U(s) and verify it against the state-space model.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Eigenvalues and Stability</strong></p>
+    <p>Characteristic equation: <code>det(sI &minus; A) = 0</code></p>
+    <p><code>det([s, &minus;1; 6, s+5]) = s(s+5) + 6 = s<sup>2</sup> + 5s + 6 = 0</code></p>
+    <p><code>(s + 2)(s + 3) = 0 &rArr; s<sub>1</sub> = &minus;2, s<sub>2</sub> = &minus;3</code></p>
+    <p>Both eigenvalues have negative real parts &rArr; <strong>system is stable</strong>.</p>
+
+    <p><strong>Part (b): Controllability and Observability</strong></p>
+    <p>Controllability matrix:</p>
+    <p><code>M<sub>c</sub> = [B | AB] = [0, 1; 1, &minus;5]</code></p>
+    <p>where <code>AB = [0&times;0 + 1&times;1; &minus;6&times;0 + (&minus;5)&times;1] = [1; &minus;5]</code></p>
+    <p><code>det(M<sub>c</sub>) = 0 &times; (&minus;5) &minus; 1 &times; 1 = &minus;1 &ne; 0</code></p>
+    <p>Rank = 2 = n &rArr; <strong>system is controllable</strong>.</p>
+
+    <p>Observability matrix:</p>
+    <p><code>M<sub>o</sub> = [C; CA] = [1, 0; 0, 1]</code></p>
+    <p>where <code>CA = [1&times;0 + 0&times;(&minus;6), 1&times;1 + 0&times;(&minus;5)] = [0, 1]</code></p>
+    <p><code>det(M<sub>o</sub>) = 1 &times; 1 &minus; 0 &times; 0 = 1 &ne; 0</code></p>
+    <p>Rank = 2 = n &rArr; <strong>system is observable</strong>.</p>
+
+    <p><strong>Part (c): Transfer Function</strong></p>
+    <p><code>G(s) = C(sI &minus; A)<sup>&minus;1</sup>B</code></p>
+    <p><code>(sI &minus; A) = [s, &minus;1; 6, s+5]</code></p>
+    <p><code>(sI &minus; A)<sup>&minus;1</sup> = (1/(s<sup>2</sup> + 5s + 6)) &times; [s+5, 1; &minus;6, s]</code></p>
+    <p><code>G(s) = [1, 0] &times; (1/(s<sup>2</sup> + 5s + 6)) &times; [s+5, 1; &minus;6, s] &times; [0; 1]</code></p>
+    <p><code>= [1, 0] &times; (1/(s<sup>2</sup> + 5s + 6)) &times; [1; s]</code></p>
+    <p><code>= 1 / (s<sup>2</sup> + 5s + 6) = 1 / ((s+2)(s+3))</code></p>
+    <p>The poles match the eigenvalues &minus;2 and &minus;3, confirming the state-space model. The system is a second-order type-0 system with DC gain = 1/6.</p>
+  </div>
+
+  <!-- ===================== SECTION B ===================== -->
+  <h2>Section B</h2>
+
+  <!-- Q7 -->
+  <div class="question-box">
+    <h3>Q7. Microstrip Patch Antenna Design <span class="marks-tag">20 Marks</span></h3>
+    <p>Design a rectangular microstrip patch antenna to operate at f<sub>r</sub> = 2.4 GHz on a substrate with &epsilon;<sub>r</sub> = 4.4, thickness h = 1.6 mm, and loss tangent tan&delta; = 0.02.</p>
+    <p>(a) Calculate the patch width W and effective dielectric constant &epsilon;<sub>eff</sub>.</p>
+    <p>(b) Determine the effective length L<sub>eff</sub>, the length extension &Delta;L, and the actual patch length L.</p>
+    <p>(c) Estimate the input impedance, bandwidth, and directivity of the antenna.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Patch Width and Effective Dielectric Constant</strong></p>
+    <p>Patch width:</p>
+    <p><code>W = c / (2f<sub>r</sub>) &times; &radic;(2/(&epsilon;<sub>r</sub> + 1))</code></p>
+    <p><code>= (3 &times; 10<sup>8</sup>) / (2 &times; 2.4 &times; 10<sup>9</sup>) &times; &radic;(2/5.4)</code></p>
+    <p><code>= 0.0625 &times; &radic;0.3704 = 0.0625 &times; 0.6086 = 0.03804 m = 38.04 mm</code></p>
+
+    <p>Effective dielectric constant:</p>
+    <p><code>&epsilon;<sub>eff</sub> = (&epsilon;<sub>r</sub> + 1)/2 + [(&epsilon;<sub>r</sub> &minus; 1)/2] &times; (1 + 12h/W)<sup>&minus;1/2</sup></code></p>
+    <p><code>= (4.4 + 1)/2 + [(4.4 &minus; 1)/2] &times; (1 + 12 &times; 1.6/38.04)<sup>&minus;1/2</sup></code></p>
+    <p><code>= 2.7 + 1.7 &times; (1 + 0.505)<sup>&minus;1/2</sup> = 2.7 + 1.7 &times; (1.505)<sup>&minus;0.5</sup></code></p>
+    <p><code>= 2.7 + 1.7 &times; 0.815 = 2.7 + 1.386 = 4.086</code></p>
+
+    <p><strong>Part (b): Lengths</strong></p>
+    <p>Effective length:</p>
+    <p><code>L<sub>eff</sub> = c / (2f<sub>r</sub>&radic;&epsilon;<sub>eff</sub>) = (3 &times; 10<sup>8</sup>) / (2 &times; 2.4 &times; 10<sup>9</sup> &times; &radic;4.086)</code></p>
+    <p><code>= 0.0625 / 2.021 = 0.03093 m = 30.93 mm</code></p>
+
+    <p>Length extension (Hammerstad formula):</p>
+    <p><code>&Delta;L = 0.412h &times; [(&epsilon;<sub>eff</sub> + 0.3)(W/h + 0.264)] / [(&epsilon;<sub>eff</sub> &minus; 0.258)(W/h + 0.8)]</code></p>
+    <p><code>= 0.412 &times; 1.6 &times; [(4.086 + 0.3)(23.775 + 0.264)] / [(4.086 &minus; 0.258)(23.775 + 0.8)]</code></p>
+    <p><code>= 0.6592 &times; [4.386 &times; 24.039] / [3.828 &times; 24.575]</code></p>
+    <p><code>= 0.6592 &times; 105.4 / 94.1 = 0.6592 &times; 1.120 = 0.738 mm</code></p>
+
+    <p>Actual patch length:</p>
+    <p><code>L = L<sub>eff</sub> &minus; 2&Delta;L = 30.93 &minus; 2 &times; 0.738 = 29.45 mm</code></p>
+
+    <p><strong>Part (c): Input Impedance, Bandwidth, Directivity</strong></p>
+    <p>Radiation conductance of a single slot:</p>
+    <p><code>G<sub>1</sub> = W<sup>2</sup> / (90&lambda;<sub>0</sub><sup>2</sup>) = (0.03804)<sup>2</sup> / (90 &times; 0.125<sup>2</sup>) = 1.447 &times; 10<sup>&minus;3</sup> / 1.406 = 1.029 mS</code></p>
+    <p>Input resistance at the edge:</p>
+    <p><code>R<sub>in</sub> = 1 / (2G<sub>1</sub>) = 1 / (2 &times; 1.029 &times; 10<sup>&minus;3</sup>) &asymp; 486 &Omega;</code></p>
+    <p>For a 50 &Omega; match, the feed point should be inset by:</p>
+    <p><code>y<sub>0</sub> = (L/&pi;) &times; cos<sup>&minus;1</sup>(&radic;(50/486)) = (29.45/&pi;) &times; cos<sup>&minus;1</sup>(0.321) = 9.37 &times; 1.244 = 11.65 mm</code></p>
+
+    <p>Bandwidth (approximate):</p>
+    <p><code>BW &asymp; (3.77 &times; (&epsilon;<sub>r</sub> &minus; 1) &times; h &times; W) / (&epsilon;<sub>r</sub><sup>2</sup> &times; &lambda;<sub>0</sub> &times; L) &times; 100%</code></p>
+    <p>For FR4 with h = 1.6 mm: BW &asymp; 2&ndash;3% or about 48&ndash;72 MHz at 2.4 GHz.</p>
+
+    <p>Directivity:</p>
+    <p><code>D &asymp; (4&pi;W<sup>2</sup>) / (&lambda;<sub>0</sub><sup>2</sup>) &times; (2/3) &asymp; 6.1 &asymp; 7.9 dBi</code></p>
+
+    <div class="note"><strong>Design Summary:</strong> W = 38.04 mm, L = 29.45 mm, &epsilon;<sub>eff</sub> = 4.086, feed inset &asymp; 11.65 mm for 50 &Omega; match. Bandwidth is limited (&asymp;2.5%) due to thin substrate and high &epsilon;<sub>r</sub>.</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-box">
+    <h3>Q8. PCM Quantization Noise <span class="marks-tag">20 Marks</span></h3>
+    <p>A voice signal with bandwidth 4 kHz and peak amplitude V<sub>p</sub> = 1 V is sampled and quantized using a uniform PCM system with 8 bits per sample.</p>
+    <p>(a) Determine the sampling frequency (Nyquist rate), quantization step size &Delta;, and the bit rate of the PCM signal.</p>
+    <p>(b) Calculate the signal-to-quantization-noise ratio (SQNR) in dB for both sinusoidal and uniformly distributed input signals.</p>
+    <p>(c) If companding (&mu;-law with &mu; = 255) is applied, calculate the improvement in SQNR for low-amplitude signals. Explain why companding is used in telephony.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Basic PCM Parameters</strong></p>
+    <p>Nyquist sampling rate: <code>f<sub>s</sub> = 2 &times; 4000 = 8000 Hz = 8 kHz</code></p>
+    <p>(In practice, telephony uses f<sub>s</sub> = 8 kHz.)</p>
+    <p>Number of quantization levels: <code>L = 2<sup>n</sup> = 2<sup>8</sup> = 256</code></p>
+    <p>Quantization step size: <code>&Delta; = 2V<sub>p</sub>/L = 2 &times; 1/256 = 7.8125 mV</code></p>
+    <p>Bit rate: <code>R<sub>b</sub> = n &times; f<sub>s</sub> = 8 &times; 8000 = 64 kbps</code></p>
+
+    <p><strong>Part (b): SQNR Calculations</strong></p>
+    <p>Quantization noise power: <code>N<sub>q</sub> = &Delta;<sup>2</sup>/12 = (7.8125 &times; 10<sup>&minus;3</sup>)<sup>2</sup>/12 = 5.086 &times; 10<sup>&minus;6</sup> W</code> (into 1 &Omega;)</p>
+
+    <p><em>For a full-scale sinusoidal input:</em></p>
+    <p>Signal power: <code>S = V<sub>p</sub><sup>2</sup>/2 = 0.5 W</code></p>
+    <p><code>SQNR = S/N<sub>q</sub> = 0.5 / 5.086 &times; 10<sup>&minus;6</sup> = 98,310</code></p>
+    <p><code>SQNR (dB) = 10 log<sub>10</sub>(98310) = 49.93 dB</code></p>
+    <p>Using the standard formula: <code>SQNR = 1.76 + 6.02n = 1.76 + 48.16 = 49.92 dB</code> &mdash; matches.</p>
+
+    <p><em>For a uniformly distributed input (full range):</em></p>
+    <p>Signal power: <code>S = V<sub>p</sub><sup>2</sup>/3 = 1/3 W</code></p>
+    <p><code>SQNR = (1/3) / 5.086 &times; 10<sup>&minus;6</sup> = 65,536 = L<sup>2</sup></code></p>
+    <p><code>SQNR (dB) = 10 log<sub>10</sub>(65536) = 48.16 dB = 6.02n dB</code></p>
+
+    <p><strong>Part (c): Companding (&mu;-Law)</strong></p>
+    <p>The &mu;-law compression characteristic:</p>
+    <p><code>F(x) = V<sub>p</sub> &times; ln(1 + &mu;|x|/V<sub>p</sub>) / ln(1 + &mu;) &times; sgn(x)</code></p>
+    <p>With &mu; = 255, for a small signal with amplitude A &Lt; V<sub>p</sub>:</p>
+    <p>Without companding, SQNR for a sinusoid at amplitude A:</p>
+    <p><code>SQNR<sub>uniform</sub> = 3 &times; 2<sup>2n</sup> &times; (A/V<sub>p</sub>)<sup>2</sup></code></p>
+    <p>For A = 0.01 V<sub>p</sub> (1% of full scale):</p>
+    <p><code>SQNR<sub>uniform</sub> = 3 &times; 65536 &times; 10<sup>&minus;4</sup> = 19.66 &rArr; 12.94 dB</code></p>
+
+    <p>With &mu;-law companding:</p>
+    <p><code>SQNR<sub>&mu;</sub> &asymp; 3 &times; 2<sup>2n</sup> / [ln(1 + &mu;)]<sup>2</sup> = 3 &times; 65536 / [ln(256)]<sup>2</sup> = 196608 / 30.7 = 6404</code></p>
+    <p><code>SQNR<sub>&mu;</sub> (dB) = 38.06 dB</code></p>
+    <p>Improvement = 38.06 &minus; 12.94 = <strong>25.12 dB</strong> for this low-level signal.</p>
+
+    <div class="note"><strong>Why Companding in Telephony:</strong> Voice signals have a large dynamic range (quiet to loud speakers). Without companding, quiet passages suffer poor SQNR. &mu;-law companding makes SQNR nearly constant across all signal levels, providing uniform quality regardless of talker volume. It effectively allocates finer quantization steps to small amplitudes.</div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-box">
+    <h3>Q9. Satellite Link Budget <span class="marks-tag">20 Marks</span></h3>
+    <p>A geostationary satellite at an altitude of 35,786 km operates at a downlink frequency of 12 GHz. The satellite transmitter has a power of P<sub>t</sub> = 20 W and transmit antenna gain G<sub>t</sub> = 30 dBi. The ground station has a receive antenna gain G<sub>r</sub> = 40 dBi and a system noise temperature T<sub>sys</sub> = 150 K.</p>
+    <p>(a) Calculate the free-space path loss (FSPL) for the downlink.</p>
+    <p>(b) Determine the received signal power and the carrier-to-noise ratio (C/N) for a bandwidth of 36 MHz.</p>
+    <p>(c) If the required C/N for acceptable QPSK reception is 10 dB, determine the link margin. Discuss methods to improve it.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Free-Space Path Loss</strong></p>
+    <p>FSPL formula:</p>
+    <p><code>FSPL (dB) = 20 log<sub>10</sub>(4&pi;d/&lambda;)</code></p>
+    <p>Wavelength: <code>&lambda; = c/f = 3 &times; 10<sup>8</sup> / 12 &times; 10<sup>9</sup> = 0.025 m</code></p>
+    <p>Slant range: <code>d = 35,786 km = 3.5786 &times; 10<sup>7</sup> m</code> (assuming zenith)</p>
+    <p><code>FSPL = 20 log<sub>10</sub>(4&pi; &times; 3.5786 &times; 10<sup>7</sup> / 0.025)</code></p>
+    <p><code>= 20 log<sub>10</sub>(1.798 &times; 10<sup>10</sup>)</code></p>
+    <p><code>= 20 &times; 10.255 = 205.1 dB</code></p>
+
+    <p><strong>Part (b): Received Power and C/N</strong></p>
+    <p>EIRP: <code>EIRP = P<sub>t</sub>(dBW) + G<sub>t</sub> = 10 log<sub>10</sub>(20) + 30 = 13.01 + 30 = 43.01 dBW</code></p>
+    <p>Received power:</p>
+    <p><code>P<sub>r</sub> = EIRP &minus; FSPL + G<sub>r</sub> = 43.01 &minus; 205.1 + 40 = &minus;122.09 dBW</code></p>
+    <p>Converting: <code>P<sub>r</sub> = 10<sup>&minus;12.209</sup> = 6.18 &times; 10<sup>&minus;13</sup> W</code></p>
+
+    <p>Noise power:</p>
+    <p><code>N = kT<sub>sys</sub>B = 1.38 &times; 10<sup>&minus;23</sup> &times; 150 &times; 36 &times; 10<sup>6</sup></code></p>
+    <p><code>= 7.452 &times; 10<sup>&minus;14</sup> W = &minus;131.28 dBW</code></p>
+
+    <p>Carrier-to-noise ratio:</p>
+    <p><code>C/N = P<sub>r</sub> &minus; N = &minus;122.09 &minus; (&minus;131.28) = 9.19 dB</code></p>
+
+    <p><strong>Part (c): Link Margin</strong></p>
+    <p><code>Link Margin = C/N &minus; (C/N)<sub>required</sub> = 9.19 &minus; 10 = &minus;0.81 dB</code></p>
+    <p>The link margin is <strong>negative</strong> (&minus;0.81 dB), meaning the link does not meet the requirement under these ideal conditions (before accounting for rain fade, atmospheric losses, etc.).</p>
+
+    <p><strong>Methods to Improve Link Margin:</strong></p>
+    <ul>
+      <li>Increase satellite transmit power (e.g., from 20 W to 25 W adds 1 dB)</li>
+      <li>Use a larger ground station antenna (increasing G<sub>r</sub>)</li>
+      <li>Use a low-noise amplifier (LNA) to reduce T<sub>sys</sub></li>
+      <li>Use forward error correction (FEC) coding to reduce the required C/N threshold</li>
+      <li>Reduce transponder bandwidth (narrower BW means lower noise)</li>
+      <li>Use a higher satellite antenna gain (spot beam)</li>
+    </ul>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-box">
+    <h3>Q10. FFT-Based Spectral Analysis <span class="marks-tag">20 Marks</span></h3>
+    <p>A continuous-time signal x(t) = 3 cos(2&pi; &times; 200t) + 2 cos(2&pi; &times; 500t) is sampled at f<sub>s</sub> = 2000 Hz and N = 1024 samples are collected.</p>
+    <p>(a) Determine the frequency resolution &Delta;f and the total observation time T of the data record.</p>
+    <p>(b) At which DFT bin indices will the two spectral peaks appear? What are their magnitudes in the DFT output X[k]?</p>
+    <p>(c) Discuss the effects of spectral leakage when the signal frequencies are not integer multiples of &Delta;f. How does windowing help?</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Resolution and Observation Time</strong></p>
+    <p>Total observation time: <code>T = N/f<sub>s</sub> = 1024/2000 = 0.512 s</code></p>
+    <p>Frequency resolution: <code>&Delta;f = f<sub>s</sub>/N = 2000/1024 = 1.953125 Hz</code></p>
+
+    <p><strong>Part (b): Bin Indices and Magnitudes</strong></p>
+    <p>DFT bin index for frequency f: <code>k = f/&Delta;f = f &times; N/f<sub>s</sub></code></p>
+    <p>For f<sub>1</sub> = 200 Hz: <code>k<sub>1</sub> = 200 &times; 1024/2000 = 102.4</code></p>
+    <p>For f<sub>2</sub> = 500 Hz: <code>k<sub>2</sub> = 500 &times; 1024/2000 = 256.0</code></p>
+
+    <p>The 500 Hz component falls exactly on bin k = 256. Its DFT magnitude:</p>
+    <p><code>|X[256]| = (A<sub>2</sub>/2) &times; N = (2/2) &times; 1024 = 1024</code></p>
+    <p>(For a real cosine of amplitude A, the DFT gives peaks of magnitude AN/2 at the positive and negative frequency bins.)</p>
+
+    <p>The 200 Hz component falls at bin 102.4 (not an integer). The energy will be spread across adjacent bins (spectral leakage). The peak will appear near bins 102 and 103, with reduced magnitude compared to the ideal AN/2 = 1536.</p>
+
+    <p><strong>Part (c): Spectral Leakage and Windowing</strong></p>
+    <p>Spectral leakage occurs because the DFT assumes the signal is periodic with period T. When a frequency does not align with a bin center (i.e., f/&Delta;f is not an integer), the finite-length truncation creates discontinuities, spreading energy across all bins.</p>
+
+    <p>The rectangular window (default) has a sinc-shaped spectral response with high sidelobes (&minus;13 dB).</p>
+
+    <p><strong>Windowing solutions:</strong></p>
+    <table>
+      <tr><th>Window</th><th>Main Lobe Width</th><th>Sidelobe Level</th></tr>
+      <tr><td>Rectangular</td><td>2&Delta;f</td><td>&minus;13 dB</td></tr>
+      <tr><td>Hanning</td><td>4&Delta;f</td><td>&minus;31 dB</td></tr>
+      <tr><td>Hamming</td><td>4&Delta;f</td><td>&minus;43 dB</td></tr>
+      <tr><td>Blackman</td><td>6&Delta;f</td><td>&minus;58 dB</td></tr>
+    </table>
+    <p>Windows trade frequency resolution (wider main lobe) for reduced leakage (lower sidelobes). For this problem, a Hanning or Hamming window would reduce the leakage from the 200 Hz component while only slightly broadening the peaks.</p>
+
+    <div class="note"><strong>Practical Tip:</strong> To eliminate leakage for f<sub>1</sub> = 200 Hz, choose N so that f<sub>1</sub>/&Delta;f is an integer. With f<sub>s</sub> = 2000, N = 1000 gives &Delta;f = 2 Hz, and k<sub>1</sub> = 100 exactly.</div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question-box">
+    <h3>Q11. PID Controller Tuning <span class="marks-tag">20 Marks</span></h3>
+    <p>A process plant has a transfer function <code>G<sub>p</sub>(s) = 5 / (s + 1)(s + 5)</code>. A PID controller <code>G<sub>c</sub>(s) = K<sub>p</sub>(1 + 1/(T<sub>i</sub>s) + T<sub>d</sub>s)</code> is used in a unity-feedback configuration.</p>
+    <p>(a) Using the Ziegler-Nichols ultimate gain method, determine the ultimate gain K<sub>u</sub> and ultimate period T<sub>u</sub>.</p>
+    <p>(b) Calculate the PID parameters K<sub>p</sub>, T<sub>i</sub>, and T<sub>d</sub> using the Ziegler-Nichols tuning table.</p>
+    <p>(c) Evaluate the closed-loop response characteristics (overshoot, settling time) and discuss one modification to reduce overshoot.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Ultimate Gain and Period</strong></p>
+    <p>The Ziegler-Nichols ultimate gain method requires finding the proportional gain K<sub>u</sub> that brings the system to the margin of instability (sustained oscillations) with only proportional control.</p>
+    <p>Characteristic equation with proportional control: <code>1 + K<sub>p</sub>G<sub>p</sub>(s) = 0</code></p>
+    <p><code>(s + 1)(s + 5) + 5K<sub>p</sub> = 0</code></p>
+    <p><code>s<sup>2</sup> + 6s + 5 + 5K<sub>p</sub> = 0</code></p>
+
+    <p>Using Routh's criterion:</p>
+    <table>
+      <tr><th>s<sup>2</sup></th><td>1</td><td>5 + 5K<sub>p</sub></td></tr>
+      <tr><th>s<sup>1</sup></th><td>6</td><td>0</td></tr>
+      <tr><th>s<sup>0</sup></th><td>5 + 5K<sub>p</sub></td><td></td></tr>
+    </table>
+    <p>For marginal stability, the s<sup>0</sup> row must be zero (but this gives K<sub>p</sub> = &minus;1 which is not physically meaningful for a second-order system). A second-order system with no time delay cannot exhibit sustained oscillations with only proportional gain.</p>
+
+    <div class="important"><strong>Important observation:</strong> The Ziegler-Nichols ultimate gain method requires the system to have at least third order (or time delay) to produce sustained oscillations. For this second-order plant, we use the <strong>reaction curve method</strong> instead.</div>
+
+    <p>Approximating the open-loop step response of G<sub>p</sub>(s) = 5/[(s+1)(s+5)] = 1/[(s+1)(0.2s+1)]:</p>
+    <p>The step response has DC gain K = 5/5 = 1, dominant time constant &tau; = 1 s, smaller time constant = 0.2 s.</p>
+    <p>Approximating the smaller time constant as a time delay: L &asymp; 0.2 s, &tau; &asymp; 1 s, K = 1.</p>
+
+    <p><strong>Part (b): PID Parameters (Z-N Reaction Curve)</strong></p>
+    <table>
+      <tr><th>Parameter</th><th>Z-N Formula</th><th>Value</th></tr>
+      <tr><td>K<sub>p</sub></td><td>1.2&tau;/(KL)</td><td>1.2 &times; 1/(1 &times; 0.2) = 6.0</td></tr>
+      <tr><td>T<sub>i</sub></td><td>2L</td><td>0.4 s</td></tr>
+      <tr><td>T<sub>d</sub></td><td>0.5L</td><td>0.1 s</td></tr>
+    </table>
+    <p>PID controller: <code>G<sub>c</sub>(s) = 6.0(1 + 1/(0.4s) + 0.1s) = 6.0 + 15/s + 0.6s</code></p>
+
+    <p><strong>Part (c): Response Characteristics</strong></p>
+    <p>The open-loop transfer function with PID:</p>
+    <p><code>G<sub>c</sub>(s)G<sub>p</sub>(s) = [6.0(0.1s<sup>2</sup> + s + 2.5)] / [s(s+1)(s+5)]</code></p>
+    <p>Ziegler-Nichols tuning typically yields approximately 25% overshoot with quarter-decay ratio response. The settling time is approximately 4&tau; = 4 s.</p>
+
+    <p><strong>Modification to reduce overshoot:</strong> Use <em>derivative on PV (process variable)</em> rather than derivative on error. This avoids the derivative kick from step reference changes. Alternatively, reduce K<sub>p</sub> by 30&ndash;50% to trade speed for lower overshoot, or use the <em>Tyreus-Luyben</em> tuning rules which provide more conservative settings: K<sub>p</sub> = K<sub>u</sub>/3.2, T<sub>i</sub> = 2.2T<sub>u</sub>.</p>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question-box">
+    <h3>Q12. Waveguide Mode Analysis <span class="marks-tag">20 Marks</span></h3>
+    <p>A rectangular waveguide has internal dimensions a = 22.86 mm and b = 10.16 mm (WR-90, X-band).</p>
+    <p>(a) Calculate the cutoff frequencies for the TE<sub>10</sub>, TE<sub>20</sub>, TE<sub>01</sub>, and TE<sub>11</sub> modes. What is the dominant mode and its useful operating bandwidth?</p>
+    <p>(b) For the TE<sub>10</sub> mode at an operating frequency of 10 GHz, calculate the guide wavelength &lambda;<sub>g</sub>, phase velocity v<sub>p</sub>, and group velocity v<sub>g</sub>.</p>
+    <p>(c) Determine the wave impedance Z<sub>TE</sub> for TE<sub>10</sub> at 10 GHz and explain why it differs from the free-space impedance.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Cutoff Frequencies</strong></p>
+    <p>Cutoff frequency formula:</p>
+    <p><code>f<sub>c,mn</sub> = (c/2) &times; &radic;[(m/a)<sup>2</sup> + (n/b)<sup>2</sup>]</code></p>
+
+    <p>TE<sub>10</sub>: <code>f<sub>c,10</sub> = c/(2a) = (3 &times; 10<sup>8</sup>)/(2 &times; 22.86 &times; 10<sup>&minus;3</sup>) = 6.557 GHz</code></p>
+    <p>TE<sub>20</sub>: <code>f<sub>c,20</sub> = c/a = 3 &times; 10<sup>8</sup>/22.86 &times; 10<sup>&minus;3</sup> = 13.12 GHz</code></p>
+    <p>TE<sub>01</sub>: <code>f<sub>c,01</sub> = c/(2b) = 3 &times; 10<sup>8</sup>/(2 &times; 10.16 &times; 10<sup>&minus;3</sup>) = 14.76 GHz</code></p>
+    <p>TE<sub>11</sub>: <code>f<sub>c,11</sub> = (c/2)&radic;[(1/a)<sup>2</sup> + (1/b)<sup>2</sup>]</code></p>
+    <p><code>= (1.5 &times; 10<sup>8</sup>) &times; &radic;[(43.74)<sup>2</sup> + (98.43)<sup>2</sup>]</code></p>
+    <p><code>= 1.5 &times; 10<sup>8</sup> &times; &radic;[1913 + 9688] = 1.5 &times; 10<sup>8</sup> &times; 107.7 = 16.15 GHz</code></p>
+
+    <p>Dominant mode: <strong>TE<sub>10</sub></strong> (lowest cutoff frequency).</p>
+    <p>Single-mode operating bandwidth: 6.557 GHz to 13.12 GHz (from f<sub>c,10</sub> to f<sub>c,20</sub>).</p>
+    <p>Recommended usable range: approximately 8.2&ndash;12.4 GHz (X-band).</p>
+
+    <p><strong>Part (b): Guide Wavelength, Phase and Group Velocities at 10 GHz</strong></p>
+    <p>Free-space wavelength: <code>&lambda;<sub>0</sub> = c/f = 3 &times; 10<sup>8</sup>/10 &times; 10<sup>9</sup> = 30 mm</code></p>
+    <p>Cutoff wavelength for TE<sub>10</sub>: <code>&lambda;<sub>c</sub> = 2a = 45.72 mm</code></p>
+    <p>Guide wavelength:</p>
+    <p><code>&lambda;<sub>g</sub> = &lambda;<sub>0</sub> / &radic;[1 &minus; (&lambda;<sub>0</sub>/&lambda;<sub>c</sub>)<sup>2</sup>] = 30 / &radic;[1 &minus; (30/45.72)<sup>2</sup>]</code></p>
+    <p><code>= 30 / &radic;[1 &minus; 0.4306] = 30 / &radic;0.5694 = 30 / 0.7546 = 39.76 mm</code></p>
+
+    <p>Phase velocity:</p>
+    <p><code>v<sub>p</sub> = f &times; &lambda;<sub>g</sub> = 10 &times; 10<sup>9</sup> &times; 39.76 &times; 10<sup>&minus;3</sup> = 3.976 &times; 10<sup>8</sup> m/s</code></p>
+    <p>(Note: v<sub>p</sub> &gt; c, as expected for waveguides.)</p>
+
+    <p>Group velocity:</p>
+    <p><code>v<sub>g</sub> = c<sup>2</sup>/v<sub>p</sub> = (3 &times; 10<sup>8</sup>)<sup>2</sup> / (3.976 &times; 10<sup>8</sup>) = 2.264 &times; 10<sup>8</sup> m/s</code></p>
+    <p>Verification: <code>v<sub>p</sub> &times; v<sub>g</sub> = 3.976 &times; 2.264 &times; 10<sup>16</sup> = 9.0 &times; 10<sup>16</sup> = c<sup>2</sup></code> &#10003;</p>
+
+    <p><strong>Part (c): Wave Impedance</strong></p>
+    <p><code>Z<sub>TE</sub> = &eta;<sub>0</sub> / &radic;[1 &minus; (f<sub>c</sub>/f)<sup>2</sup>] = 377 / &radic;0.5694 = 377 / 0.7546 = 499.6 &Omega;</code></p>
+    <p>The TE wave impedance (499.6 &Omega;) is higher than the free-space impedance (377 &Omega;) because in a waveguide, the wave propagates at an angle to the guide axis. The effective component of <strong>E</strong> transverse to the propagation direction is enhanced relative to <strong>H</strong>. As frequency approaches cutoff, Z<sub>TE</sub> &rarr; &infin;, and as frequency increases far above cutoff, Z<sub>TE</sub> &rarr; &eta;<sub>0</sub>.</p>
+  </div>
+
+  <!-- ===================== QUIZ SECTION ===================== -->
+  <h2>Practice Quiz: ESE Mains 2024 E&amp;T Topics</h2>
+
+  <div class="note">Test your understanding of the topics covered in this paper with these 8 multiple-choice questions.</div>
+
+  <div class="question-box">
+    <h3>Quiz Q1</h3>
+    <p>For an n-channel MOSFET with g<sub>m</sub> = 10 mA/V and r<sub>o</sub> = 20 k&Omega;, the intrinsic gain (g<sub>m</sub> &times; r<sub>o</sub>) is:</p>
+    <p>(a) 100 &nbsp; (b) 200 &nbsp; (c) 50 &nbsp; (d) 2000</p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q2</h3>
+    <p>A lead compensator adds maximum phase lead when the geometric mean of its zero and pole equals the:</p>
+    <p>(a) DC gain frequency &nbsp; (b) Gain crossover frequency &nbsp; (c) Phase crossover frequency &nbsp; (d) Resonant frequency</p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q3</h3>
+    <p>The spectral efficiency of 64-QAM is:</p>
+    <p>(a) 4 bps/Hz &nbsp; (b) 6 bps/Hz &nbsp; (c) 8 bps/Hz &nbsp; (d) 2 bps/Hz</p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q4</h3>
+    <p>At a dielectric-dielectric boundary with no surface charges, which component of the electric field is always continuous?</p>
+    <p>(a) Normal component &nbsp; (b) Tangential component &nbsp; (c) Both components &nbsp; (d) Neither component</p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q5</h3>
+    <p>In a step-index multimode fiber, the dominant form of dispersion is:</p>
+    <p>(a) Material dispersion &nbsp; (b) Waveguide dispersion &nbsp; (c) Intermodal dispersion &nbsp; (d) Polarization mode dispersion</p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q6</h3>
+    <p>For an 8-bit uniform PCM system, the SQNR for a full-scale sinusoidal input is approximately:</p>
+    <p>(a) 38 dB &nbsp; (b) 44 dB &nbsp; (c) 50 dB &nbsp; (d) 56 dB</p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q7</h3>
+    <p>The guide wavelength &lambda;<sub>g</sub> in a rectangular waveguide operating above cutoff is:</p>
+    <p>(a) Less than &lambda;<sub>0</sub> &nbsp; (b) Equal to &lambda;<sub>0</sub> &nbsp; (c) Greater than &lambda;<sub>0</sub> &nbsp; (d) Equal to &lambda;<sub>c</sub></p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q8</h3>
+    <p>A system described by state-space matrices is controllable if and only if the controllability matrix [B, AB, A<sup>2</sup>B, ...] has:</p>
+    <p>(a) All positive elements &nbsp; (b) Determinant = 1 &nbsp; (c) Full rank &nbsp; (d) All eigenvalues in the left half-plane</p>
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: ESE Mains 2024 E&T",
+    "questions": [
+      {
+        "question": "For an n-channel MOSFET with g_m = 10 mA/V and r_o = 20 kΩ, the intrinsic gain is:",
+        "options": ["100", "200", "50", "2000"],
+        "answer": 1
+      },
+      {
+        "question": "A lead compensator adds maximum phase lead when the geometric mean of its zero and pole equals the:",
+        "options": ["DC gain frequency", "Gain crossover frequency", "Phase crossover frequency", "Resonant frequency"],
+        "answer": 1
+      },
+      {
+        "question": "The spectral efficiency of 64-QAM is:",
+        "options": ["4 bps/Hz", "6 bps/Hz", "8 bps/Hz", "2 bps/Hz"],
+        "answer": 1
+      },
+      {
+        "question": "At a dielectric-dielectric boundary with no surface charges, which component of the electric field is always continuous?",
+        "options": ["Normal component", "Tangential component", "Both components", "Neither component"],
+        "answer": 1
+      },
+      {
+        "question": "In a step-index multimode fiber, the dominant form of dispersion is:",
+        "options": ["Material dispersion", "Waveguide dispersion", "Intermodal dispersion", "Polarization mode dispersion"],
+        "answer": 2
+      },
+      {
+        "question": "For an 8-bit uniform PCM system, the SQNR for a full-scale sinusoidal input is approximately:",
+        "options": ["38 dB", "44 dB", "50 dB", "56 dB"],
+        "answer": 2
+      },
+      {
+        "question": "The guide wavelength in a rectangular waveguide operating above cutoff is:",
+        "options": ["Less than λ₀", "Equal to λ₀", "Greater than λ₀", "Equal to λ_c"],
+        "answer": 2
+      },
+      {
+        "question": "A system is controllable if the controllability matrix has:",
+        "options": ["All positive elements", "Determinant = 1", "Full rank", "All eigenvalues in the left half-plane"],
+        "answer": 2
+      }
+    ]
+  }
+  </script>
+
+</article>
+</body>
+</html>

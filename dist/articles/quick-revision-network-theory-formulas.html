@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Revision: Network Theory Formulas | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Quick Revision: Network Theory Formulas</h1>
+  <p class="article-section-tag">Quick Revision | Network Theory</p>
+
+  <h2>1. Ohm's Law &amp; Basic Relations</h2>
+  <table>
+    <tr><th>Formula</th><th>Description</th></tr>
+    <tr><td><code>V = IR</code></td><td>Ohm's Law</td></tr>
+    <tr><td><code>P = VI = I<sup>2</sup>R = V<sup>2</sup>/R</code></td><td>Power dissipated</td></tr>
+    <tr><td><code>V = L * di/dt</code></td><td>Inductor voltage</td></tr>
+    <tr><td><code>I = C * dv/dt</code></td><td>Capacitor current</td></tr>
+    <tr><td><code>E = 0.5 * L * I<sup>2</sup></code></td><td>Energy in inductor</td></tr>
+    <tr><td><code>E = 0.5 * C * V<sup>2</sup></code></td><td>Energy in capacitor</td></tr>
+  </table>
+
+  <h2>2. KVL &amp; KCL</h2>
+  <div class="note">
+    <strong>KVL:</strong> Sum of voltages around any closed loop = 0<br>
+    <strong>KCL:</strong> Sum of currents entering a node = Sum of currents leaving the node
+  </div>
+
+  <h2>3. Series &amp; Parallel Combinations</h2>
+  <table>
+    <tr><th>Element</th><th>Series</th><th>Parallel</th></tr>
+    <tr><td>Resistors</td><td>R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub> + ...</td><td>1/R<sub>eq</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + ...</td></tr>
+    <tr><td>Inductors</td><td>L<sub>eq</sub> = L<sub>1</sub> + L<sub>2</sub> + ...</td><td>1/L<sub>eq</sub> = 1/L<sub>1</sub> + 1/L<sub>2</sub> + ...</td></tr>
+    <tr><td>Capacitors</td><td>1/C<sub>eq</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub> + ...</td><td>C<sub>eq</sub> = C<sub>1</sub> + C<sub>2</sub> + ...</td></tr>
+  </table>
+  <p>Two resistors in parallel: <code>R<sub>eq</sub> = R<sub>1</sub>*R<sub>2</sub>/(R<sub>1</sub>+R<sub>2</sub>)</code></p>
+
+  <h2>4. Network Theorems</h2>
+  <table>
+    <tr><th>Theorem</th><th>Key Formula / Statement</th></tr>
+    <tr><td>Thevenin's</td><td>V<sub>th</sub> = open circuit voltage; R<sub>th</sub> = resistance seen from terminals (sources killed)</td></tr>
+    <tr><td>Norton's</td><td>I<sub>N</sub> = short circuit current; R<sub>N</sub> = R<sub>th</sub></td></tr>
+    <tr><td>Superposition</td><td>Response = sum of individual responses from each independent source</td></tr>
+    <tr><td>Max Power Transfer</td><td>R<sub>L</sub> = R<sub>th</sub> for max power; P<sub>max</sub> = V<sub>th</sub><sup>2</sup>/(4*R<sub>th</sub>)</td></tr>
+    <tr><td>Reciprocity</td><td>Ratio of response to excitation is constant when positions are interchanged</td></tr>
+    <tr><td>Millman's</td><td>V = (V<sub>1</sub>/R<sub>1</sub> + V<sub>2</sub>/R<sub>2</sub> + ...)/(1/R<sub>1</sub> + 1/R<sub>2</sub> + ...)</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>For AC Max Power Transfer:</strong> Z<sub>L</sub> = Z<sub>th</sub>* (conjugate). P<sub>max</sub> = |V<sub>th</sub>|<sup>2</sup>/(8*R<sub>th</sub>)
+  </div>
+
+  <h2>5. Star-Delta Transformation</h2>
+  <table>
+    <tr><th>Delta to Star</th><th>Star to Delta</th></tr>
+    <tr><td>R<sub>1</sub> = R<sub>ab</sub>*R<sub>ca</sub>/(R<sub>ab</sub>+R<sub>bc</sub>+R<sub>ca</sub>)</td><td>R<sub>ab</sub> = R<sub>1</sub>*R<sub>2</sub> + R<sub>2</sub>*R<sub>3</sub> + R<sub>3</sub>*R<sub>1</sub>)/R<sub>3</sub></td></tr>
+    <tr><td colspan="2">For equal resistors: R<sub>Y</sub> = R<sub>delta</sub>/3 and R<sub>delta</sub> = 3*R<sub>Y</sub></td></tr>
+  </table>
+
+  <h2>6. Transient Analysis</h2>
+  <h3>First Order Circuits</h3>
+  <table>
+    <tr><th>Circuit</th><th>Time Constant</th><th>Response</th></tr>
+    <tr><td>RC</td><td>tau = RC</td><td>v(t) = V<sub>f</sub> + (V<sub>i</sub> - V<sub>f</sub>)*e<sup>-t/tau</sup></td></tr>
+    <tr><td>RL</td><td>tau = L/R</td><td>i(t) = I<sub>f</sub> + (I<sub>i</sub> - I<sub>f</sub>)*e<sup>-t/tau</sup></td></tr>
+  </table>
+  <div class="note">
+    At t = tau: response reaches 63.2% of final value. At t = 5*tau: ~99.3% (considered steady state).
+  </div>
+
+  <h3>Second Order (RLC) Circuit</h3>
+  <table>
+    <tr><th>Parameter</th><th>Series RLC</th><th>Parallel RLC</th></tr>
+    <tr><td>Resonant freq (omega<sub>0</sub>)</td><td>1/sqrt(LC)</td><td>1/sqrt(LC)</td></tr>
+    <tr><td>Damping factor (alpha)</td><td>R/(2L)</td><td>1/(2RC)</td></tr>
+    <tr><td>Quality factor Q</td><td>omega<sub>0</sub>L/R = 1/(omega<sub>0</sub>RC)</td><td>omega<sub>0</sub>RC = R/(omega<sub>0</sub>L)</td></tr>
+  </table>
+
+  <table>
+    <tr><th>Condition</th><th>Nature</th></tr>
+    <tr><td>alpha &gt; omega<sub>0</sub></td><td>Overdamped (two real roots)</td></tr>
+    <tr><td>alpha = omega<sub>0</sub></td><td>Critically damped (repeated roots)</td></tr>
+    <tr><td>alpha &lt; omega<sub>0</sub></td><td>Underdamped (complex roots, oscillatory)</td></tr>
+  </table>
+
+  <h2>7. AC Circuit Formulas</h2>
+  <table>
+    <tr><th>Parameter</th><th>Formula</th></tr>
+    <tr><td>Impedance of R</td><td>Z<sub>R</sub> = R</td></tr>
+    <tr><td>Impedance of L</td><td>Z<sub>L</sub> = j*omega*L</td></tr>
+    <tr><td>Impedance of C</td><td>Z<sub>C</sub> = 1/(j*omega*C) = -j/(omega*C)</td></tr>
+    <tr><td>RMS value (sinusoid)</td><td>V<sub>rms</sub> = V<sub>peak</sub>/sqrt(2)</td></tr>
+    <tr><td>Average power</td><td>P = V<sub>rms</sub>*I<sub>rms</sub>*cos(phi)</td></tr>
+    <tr><td>Reactive power</td><td>Q = V<sub>rms</sub>*I<sub>rms</sub>*sin(phi)</td></tr>
+    <tr><td>Apparent power</td><td>S = V<sub>rms</sub>*I<sub>rms</sub> = sqrt(P<sup>2</sup>+Q<sup>2</sup>)</td></tr>
+    <tr><td>Power factor</td><td>pf = cos(phi) = P/S</td></tr>
+    <tr><td>Complex power</td><td>S = P + jQ = V*I*</td></tr>
+  </table>
+
+  <h2>8. Resonance</h2>
+  <table>
+    <tr><th>Parameter</th><th>Series Resonance</th><th>Parallel Resonance</th></tr>
+    <tr><td>At resonance</td><td>Z = R (minimum)</td><td>Z = R (maximum)</td></tr>
+    <tr><td>Bandwidth</td><td>BW = omega<sub>0</sub>/Q = R/L</td><td>BW = omega<sub>0</sub>/Q = 1/(RC)</td></tr>
+    <tr><td>Half-power frequencies</td><td colspan="2">omega<sub>1,2</sub> = omega<sub>0</sub> * [sqrt(1 + (1/2Q)<sup>2</sup>) -/+ 1/(2Q)]</td></tr>
+    <tr><td>Voltage magnification</td><td>V<sub>L</sub> = V<sub>C</sub> = Q * V<sub>source</sub></td><td>--</td></tr>
+    <tr><td>Current magnification</td><td>--</td><td>I<sub>L</sub> = I<sub>C</sub> = Q * I<sub>source</sub></td></tr>
+  </table>
+
+  <h2>9. Two-Port Network Parameters</h2>
+  <table>
+    <tr><th>Parameter</th><th>Equations</th><th>Conditions</th></tr>
+    <tr><td>Z-parameters</td><td>V<sub>1</sub> = z<sub>11</sub>I<sub>1</sub> + z<sub>12</sub>I<sub>2</sub><br>V<sub>2</sub> = z<sub>21</sub>I<sub>1</sub> + z<sub>22</sub>I<sub>2</sub></td><td>z<sub>11</sub> = V<sub>1</sub>/I<sub>1</sub> when I<sub>2</sub>=0 (open)</td></tr>
+    <tr><td>Y-parameters</td><td>I<sub>1</sub> = y<sub>11</sub>V<sub>1</sub> + y<sub>12</sub>V<sub>2</sub><br>I<sub>2</sub> = y<sub>21</sub>V<sub>1</sub> + y<sub>22</sub>V<sub>2</sub></td><td>y<sub>11</sub> = I<sub>1</sub>/V<sub>1</sub> when V<sub>2</sub>=0 (short)</td></tr>
+    <tr><td>ABCD parameters</td><td>V<sub>1</sub> = AV<sub>2</sub> - BI<sub>2</sub><br>I<sub>1</sub> = CV<sub>2</sub> - DI<sub>2</sub></td><td>AD - BC = 1 (reciprocal network)</td></tr>
+    <tr><td>h-parameters</td><td>V<sub>1</sub> = h<sub>11</sub>I<sub>1</sub> + h<sub>12</sub>V<sub>2</sub><br>I<sub>2</sub> = h<sub>21</sub>I<sub>1</sub> + h<sub>22</sub>V<sub>2</sub></td><td>Used in transistor modeling</td></tr>
+  </table>
+
+  <h3>Two-Port Interconnections</h3>
+  <table>
+    <tr><th>Connection</th><th>Parameters Add</th></tr>
+    <tr><td>Series-Series</td><td>Z-parameters</td></tr>
+    <tr><td>Parallel-Parallel</td><td>Y-parameters</td></tr>
+    <tr><td>Cascade</td><td>ABCD (multiply matrices)</td></tr>
+    <tr><td>Series-Parallel</td><td>h-parameters</td></tr>
+    <tr><td>Parallel-Series</td><td>g-parameters</td></tr>
+  </table>
+
+  <h2>10. Graph Theory</h2>
+  <ul>
+    <li>Number of tree branches: b = n - 1 (n = nodes)</li>
+    <li>Number of links (chords): l = B - n + 1 (B = total branches)</li>
+    <li>Number of independent KVL equations = l</li>
+    <li>Number of independent KCL equations = n - 1</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Network Theory Quick Revision",
+    "questions": [
+      {
+        "question": "For maximum power transfer in DC circuits, the load resistance should equal:",
+        "options": ["Zero", "Infinity", "Source resistance (Thevenin resistance)", "Twice the source resistance"],
+        "answer": 2,
+        "explanation": "Maximum power is transferred when R_L = R_th. P_max = V_th^2 / (4*R_th)."
+      },
+      {
+        "question": "The time constant of an RC circuit with R = 10 kohm and C = 100 uF is:",
+        "options": ["0.1 s", "1 s", "10 s", "0.01 s"],
+        "answer": 1,
+        "explanation": "tau = RC = 10*10^3 * 100*10^-6 = 1 second."
+      },
+      {
+        "question": "At series resonance, the impedance equals:",
+        "options": ["Zero", "R (resistance only)", "Infinity", "j*omega*L"],
+        "answer": 1,
+        "explanation": "At series resonance, X_L = X_C, they cancel, leaving Z = R (minimum impedance)."
+      },
+      {
+        "question": "For cascaded two-port networks, which parameters are multiplied?",
+        "options": ["Z-parameters", "Y-parameters", "ABCD parameters", "h-parameters"],
+        "answer": 2,
+        "explanation": "For cascade connection, the overall ABCD matrix is the product of individual ABCD matrices."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

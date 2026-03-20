@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridge Circuits: Wheatstone, Maxwell, Wien & More | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Bridge Circuits: Wheatstone, Maxwell, Wien &amp; More</h1>
+  <p class="article-section-tag">Measurements &amp; Instrumentation &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Bridge circuits are precision measurement instruments used to determine unknown resistance, inductance, capacitance, and frequency. They operate on the null-balance principle, where the detector reads zero when the bridge is balanced, providing high accuracy measurements independent of detector sensitivity.</p>
+
+  <h2>1. General Bridge Principle</h2>
+
+  <p>A bridge circuit consists of four impedance arms (Z_1, Z_2, Z_3, Z_4) arranged in a diamond (Wheatstone) configuration, with a source on one diagonal and a detector on the other.</p>
+
+  <h3>Balance Condition</h3>
+  <pre><code>Z_1 &times; Z_4 = Z_2 &times; Z_3
+
+or equivalently: Z_1/Z_2 = Z_3/Z_4</code></pre>
+
+  <p>For AC bridges, this condition must be satisfied for both <strong>magnitude</strong> and <strong>phase angle</strong>:</p>
+  <pre><code>|Z_1| &times; |Z_4| = |Z_2| &times; |Z_3|  (magnitude condition)
+&angle;Z_1 + &angle;Z_4 = &angle;Z_2 + &angle;Z_3    (angle condition)</code></pre>
+
+  <div class="note">
+    <strong>Key Insight:</strong> At balance, no current flows through the detector. This means two independent equations must be satisfied (magnitude and phase), which is why AC bridges need two variable elements for balancing.
+  </div>
+
+  <h2>2. Wheatstone Bridge (DC)</h2>
+
+  <p>The most fundamental bridge, used for precise measurement of resistance.</p>
+
+  <pre><code>Configuration:
+        R1        R2
+    A ---[  ]--- B ---[  ]--- C
+    |                          |
+    +--- Source (V_s) ---------+
+    |                          |
+    D ---[R3]--- E ---[Rx]--- F
+                 |
+              Detector (G)
+              between B and E
+
+Balance Condition: R1 &times; Rx = R2 &times; R3
+Unknown: Rx = R2 &times; R3 / R1</code></pre>
+
+  <h3>Sensitivity</h3>
+  <pre><code>S = &Delta;I_g / (&Delta;R/R)</code></pre>
+  <p>Maximum sensitivity occurs when all four arms are equal (R1 = R2 = R3 = R4). Sensitivity increases with source voltage and galvanometer sensitivity.</p>
+
+  <h3>Measurement Range</h3>
+  <ul>
+    <li>Accurate for: 1 &Omega; to 10 M&Omega;</li>
+    <li>Below 1 &Omega;: lead and contact resistance cause errors &rarr; use Kelvin bridge</li>
+    <li>Above 10 M&Omega;: leakage currents cause errors &rarr; use guarded bridges</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> A Wheatstone bridge has R1 = 100 &Omega;, R2 = 1000 &Omega;, R3 = 200 &Omega;. Find Rx.<br>
+    Rx = R2 &times; R3 / R1 = 1000 &times; 200 / 100 = 2000 &Omega; = 2 k&Omega;
+  </div>
+
+  <h2>3. Kelvin Double Bridge</h2>
+
+  <p>Used for precise measurement of <strong>low resistances</strong> (below 1 &Omega;), where lead and contact resistance become significant.</p>
+
+  <pre><code>Balance Condition: Rx = (R3/R1) &times; Rs + (r/(R1+R2+r)) &times; [(R3/R1) &times; R2' - R3']
+
+When R1/R2 = R1'/R2' (ratio arms matched):
+Rx = Rs &times; R3/R1  (independent of lead resistance r)</code></pre>
+
+  <p>Key features:</p>
+  <ul>
+    <li>Four-terminal measurement eliminates lead resistance errors</li>
+    <li>Uses a standard resistance Rs of known value</li>
+    <li>Two sets of ratio arms (R1:R2 and R1':R2') for complete compensation</li>
+    <li>Accuracy: better than 0.1% for resistances from 0.001 &Omega; to 1 &Omega;</li>
+  </ul>
+
+  <h2>4. Maxwell's Bridge (Inductance Measurement)</h2>
+
+  <h3>Maxwell's Inductance Bridge</h3>
+  <p>Measures unknown inductance in terms of a standard inductance:</p>
+  <pre><code>Z1 = R1, Z2 = R2, Z3 = R3 + j&omega;L3, Z4 = Rx + j&omega;Lx
+
+Balance: Lx = L3 &times; R1/R2, Rx = R3 &times; R1/R2</code></pre>
+
+  <h3>Maxwell's Inductance-Capacitance Bridge (Maxwell-Wien Bridge)</h3>
+  <p>Measures unknown inductance using a standard capacitor (more practical since standard capacitors are easier to obtain than standard inductors):</p>
+
+  <pre><code>Arms:
+Z1 = R1 in parallel with C1
+Z2 = R2
+Z3 = R3
+Z4 = Rx + j&omega;Lx (unknown inductor with series resistance)
+
+Balance Conditions:
+Lx = R2 &times; R3 &times; C1
+Rx = R2 &times; R3 / R1
+Q = &omega;Lx/Rx = &omega;C1R1</code></pre>
+
+  <div class="note">
+    <strong>Advantages:</strong> Balance equations are independent of frequency. Two conditions give Lx and Rx independently (no convergence issues). Works well for Q values from 1 to 10.<br><br>
+    <strong>Limitation:</strong> Not suitable for high-Q coils (Q > 10) because R1 becomes very large, and for very low-Q coils because capacitor C1 must be very large.
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> In a Maxwell bridge, R1 = 1 k&Omega;, R2 = 1 k&Omega;, R3 = 100 &Omega;, C1 = 0.1 &mu;F. Find Lx and Rx.<br>
+    Lx = R2 &times; R3 &times; C1 = 1000 &times; 100 &times; 0.1&times;10&supmin;&sup6; = 0.01 H = 10 mH<br>
+    Rx = R2 &times; R3/R1 = 1000 &times; 100/1000 = 100 &Omega;<br>
+    Q at 1 kHz = 2&pi; &times; 1000 &times; 0.01/100 = 0.628
+  </div>
+
+  <h2>5. Hay's Bridge</h2>
+
+  <p>Used for measuring <strong>high-Q inductors</strong> (Q > 10), where Maxwell's bridge is less suitable.</p>
+
+  <pre><code>Arms:
+Z1 = R1 in series with C1
+Z2 = R2
+Z3 = R3
+Z4 = Rx + j&omega;Lx
+
+Balance Conditions:
+Lx = R2 R3 C1 / (1 + &omega;&sup2;C1&sup2;R1&sup2;)
+Rx = &omega;&sup2; C1&sup2; R1 R2 R3 / (1 + &omega;&sup2;C1&sup2;R1&sup2;)
+Q = 1/(&omega;C1R1)</code></pre>
+
+  <div class="important">
+    <strong>Maxwell vs. Hay:</strong> In Maxwell's bridge, R1 is in parallel with C1 (suitable for low Q). In Hay's bridge, R1 is in series with C1 (suitable for high Q). The balance equations of Hay's bridge are frequency-dependent.
+  </div>
+
+  <h2>6. Wien Bridge</h2>
+
+  <p>Primarily used for <strong>frequency measurement</strong> and as a frequency-selective network in oscillators.</p>
+
+  <pre><code>Arms:
+Z1 = R1 in series with C1
+Z2 = R2 in parallel with C2
+Z3 = R3
+Z4 = R4
+
+Balance Conditions:
+&omega; = 1/&radic;(R1 R2 C1 C2)  &rarr;  f = 1/(2&pi;&radic;(R1 R2 C1 C2))
+R4/R3 = R1/R2 + C2/C1
+
+If R1 = R2 = R and C1 = C2 = C:
+f = 1/(2&pi;RC)
+R4/R3 = 2  (i.e., R4 = 2R3)</code></pre>
+
+  <div class="note">
+    <strong>Wien Bridge Oscillator:</strong> The Wien bridge is commonly used in audio oscillators. The gain condition R4/R3 = 2 (gain of 3) ensures sustained oscillation. In practice, slight gain adjustment is needed for stable oscillation.
+  </div>
+
+  <h2>7. Schering Bridge</h2>
+
+  <p>The standard bridge for <strong>capacitance measurement</strong> and measuring dielectric properties (loss angle, dissipation factor).</p>
+
+  <pre><code>Arms:
+Z1 = R1 in parallel with C1
+Z2 = Standard capacitor Cs (assumed lossless or very low loss)
+Z3 = R3
+Z4 = Cx in series with Rx (unknown capacitor with loss)
+
+Balance Conditions:
+Cx = C1 &times; R3/R1
+Rx = R1 &times; Cs/C1
+Dissipation factor: D = tan &delta; = &omega;CxRx = &omega;C1R1</code></pre>
+
+  <h3>Applications</h3>
+  <ul>
+    <li>Measurement of capacitance and dissipation factor of capacitors</li>
+    <li>Measurement of dielectric constant and loss of insulating materials</li>
+    <li>High-voltage testing of cables and bushings (HV Schering bridge)</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> In a Schering bridge at 1 kHz, R1 = 500 &Omega;, C1 = 0.01 &mu;F, Cs = 100 pF, R3 = 1000 &Omega;. Find Cx and dissipation factor.<br>
+    Cx = C1 &times; R3/R1 = 0.01&times;10&supmin;&sup6; &times; 1000/500 = 20 nF<br>
+    D = &omega;C1R1 = 2&pi; &times; 1000 &times; 0.01&times;10&supmin;&sup6; &times; 500 = 0.0314
+  </div>
+
+  <h2>8. Comparison of AC Bridges</h2>
+
+  <table>
+    <tr>
+      <th>Bridge</th>
+      <th>Measures</th>
+      <th>Best For</th>
+      <th>Frequency Dependent?</th>
+    </tr>
+    <tr>
+      <td>Maxwell (L-C)</td>
+      <td>L, R of inductor</td>
+      <td>Low-Q coils (1-10)</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>Hay</td>
+      <td>L, R of inductor</td>
+      <td>High-Q coils (>10)</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>Anderson</td>
+      <td>L (self-inductance)</td>
+      <td>Wide range of Q</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>Schering</td>
+      <td>C, D (dissipation factor)</td>
+      <td>Capacitors, dielectrics</td>
+      <td>D is frequency dependent</td>
+    </tr>
+    <tr>
+      <td>Wien</td>
+      <td>Frequency</td>
+      <td>Audio frequency measurement</td>
+      <td>N/A (measures f)</td>
+    </tr>
+    <tr>
+      <td>De Sauty</td>
+      <td>Capacitance ratio</td>
+      <td>Comparing two capacitors</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>Owen</td>
+      <td>L in terms of C</td>
+      <td>Wide range inductance</td>
+      <td>Yes</td>
+    </tr>
+  </table>
+
+  <h2>9. Sources of Error in Bridge Measurements</h2>
+
+  <ul>
+    <li><strong>Residual impedances:</strong> Stray capacitance and lead inductance affect high-frequency measurements</li>
+    <li><strong>Thermoelectric EMFs:</strong> Temperature differences at junctions create DC offsets in AC bridges</li>
+    <li><strong>Ground loops:</strong> Multiple ground paths cause circulating currents and detector errors</li>
+    <li><strong>Frequency errors:</strong> In frequency-dependent bridges, source frequency must be accurately known</li>
+    <li><strong>Component imperfections:</strong> Standard components have tolerances and temperature coefficients</li>
+    <li><strong>Wagner ground:</strong> A technique to eliminate stray capacitance effects by adding a grounding circuit</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Bridge Circuits",
+    "questions": [
+      {
+        "question": "The Wheatstone bridge balance condition is:",
+        "options": ["R1 + R4 = R2 + R3", "R1 * R4 = R2 * R3", "R1/R4 = R2/R3", "R1 * R2 = R3 * R4"],
+        "answer": 1,
+        "explanation": "At balance: R1 * R4 = R2 * R3, or equivalently R1/R2 = R3/R4 (product of opposite arms are equal)."
+      },
+      {
+        "question": "The Kelvin double bridge is used to measure:",
+        "options": ["High resistance", "Low resistance (below 1 ohm)", "Capacitance", "Inductance"],
+        "answer": 1,
+        "explanation": "The Kelvin double bridge uses four-terminal measurement to eliminate lead and contact resistance errors, suitable for measuring low resistances."
+      },
+      {
+        "question": "Maxwell's inductance-capacitance bridge is best suited for coils with Q factor:",
+        "options": ["Q < 0.1", "1 < Q < 10", "Q > 100", "Any Q value"],
+        "answer": 1,
+        "explanation": "Maxwell's bridge works best for medium-Q coils (1 to 10). For high-Q coils, Hay's bridge is preferred."
+      },
+      {
+        "question": "In the Wien bridge (equal R and C), the frequency balance condition is:",
+        "options": ["f = RC", "f = 1/(2*pi*RC)", "f = 1/(RC)", "f = 2*pi*RC"],
+        "answer": 1,
+        "explanation": "For the Wien bridge with R1=R2=R, C1=C2=C: f = 1/(2*pi*RC)."
+      },
+      {
+        "question": "The Schering bridge measures:",
+        "options": ["Inductance and Q factor", "Capacitance and dissipation factor", "Resistance and temperature coefficient", "Frequency"],
+        "answer": 1,
+        "explanation": "The Schering bridge is the standard method for measuring capacitance and dielectric dissipation factor (tan delta)."
+      },
+      {
+        "question": "In an AC bridge, how many conditions must be satisfied for balance?",
+        "options": ["1 (magnitude only)", "2 (magnitude and phase)", "3", "4"],
+        "answer": 1,
+        "explanation": "AC bridge balance requires both magnitude and phase conditions: |Z1|*|Z4| = |Z2|*|Z3| and angle(Z1)+angle(Z4) = angle(Z2)+angle(Z3)."
+      },
+      {
+        "question": "Hay's bridge differs from Maxwell's bridge in that the R-C arm is connected in:",
+        "options": ["Parallel in both", "Series in Hay's, Parallel in Maxwell's", "Parallel in Hay's, Series in Maxwell's", "Series in both"],
+        "answer": 1,
+        "explanation": "In Maxwell's bridge, R1 is in parallel with C1. In Hay's bridge, R1 is in series with C1. This makes Hay's bridge suitable for high-Q inductors."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

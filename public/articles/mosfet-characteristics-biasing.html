@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOSFET Characteristics &amp; Biasing | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>MOSFET: Characteristics, Small-Signal Model &amp; Biasing Techniques</h1>
+  <div class="article-section-tag">Electronic Devices &amp; Circuits &mdash; ESE Electronics &amp; Telecom</div>
+
+  <h2>1. MOSFET Structure &amp; Types</h2>
+  <p>The Metal-Oxide-Semiconductor Field-Effect Transistor (MOSFET) is a voltage-controlled device with four terminals: Gate (G), Drain (D), Source (S), and Body/Substrate (B). The gate is insulated from the channel by a thin silicon dioxide (SiO2) layer, giving it an extremely high input impedance (10^12 to 10^15 ohms).</p>
+
+  <h3>1.1 Classification of MOSFETs</h3>
+  <table>
+    <tr><th>Type</th><th>Channel</th><th>Mode of Operation</th><th>V_GS for Conduction</th></tr>
+    <tr><td>n-channel Enhancement</td><td>Induced (no channel at V_GS = 0)</td><td>Enhancement only</td><td>V_GS &gt; V_th (positive)</td></tr>
+    <tr><td>p-channel Enhancement</td><td>Induced (no channel at V_GS = 0)</td><td>Enhancement only</td><td>V_GS &lt; V_th (negative)</td></tr>
+    <tr><td>n-channel Depletion</td><td>Pre-existing (channel at V_GS = 0)</td><td>Depletion &amp; Enhancement</td><td>Conducts at V_GS = 0</td></tr>
+    <tr><td>p-channel Depletion</td><td>Pre-existing (channel at V_GS = 0)</td><td>Depletion &amp; Enhancement</td><td>Conducts at V_GS = 0</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Key Difference:</strong> Enhancement MOSFETs are <em>normally OFF</em> devices (need V_GS to create a channel). Depletion MOSFETs are <em>normally ON</em> devices (channel exists at V_GS = 0). Enhancement NMOS is the most widely used type in digital circuits.
+  </div>
+
+  <h2>2. Threshold Voltage (V_th)</h2>
+  <p>The threshold voltage is the minimum gate-to-source voltage required to create a conducting channel (inversion layer) between source and drain.</p>
+  <pre><code>V_th = V_FB + 2*phi_F + Q_dep / C_ox</code></pre>
+  <p>where:</p>
+  <ul>
+    <li><code>V_FB</code> = flat-band voltage (accounts for work function difference and oxide charges)</li>
+    <li><code>phi_F</code> = Fermi potential = V_T * ln(N_A / n_i)</li>
+    <li><code>Q_dep</code> = depletion charge per unit area = sqrt(4 * epsilon_s * q * N_A * phi_F)</li>
+    <li><code>C_ox</code> = oxide capacitance per unit area = epsilon_ox / t_ox</li>
+  </ul>
+
+  <h3>2.1 Body Effect</h3>
+  <p>When the source-body voltage V_SB is not zero, the threshold voltage changes:</p>
+  <pre><code>V_th = V_th0 + gamma * (sqrt(2*phi_F + V_SB) - sqrt(2*phi_F))</code></pre>
+  <p>where <code>gamma</code> is the body-effect coefficient:</p>
+  <pre><code>gamma = sqrt(2 * q * epsilon_s * N_A) / C_ox</code></pre>
+
+  <h2>3. I-V Characteristics (NMOS Enhancement)</h2>
+
+  <h3>3.1 Operating Regions</h3>
+  <table>
+    <tr><th>Region</th><th>Condition</th><th>Drain Current I_D</th></tr>
+    <tr><td><strong>Cutoff</strong></td><td>V_GS &lt; V_th</td><td>I_D = 0</td></tr>
+    <tr><td><strong>Triode (Linear)</strong></td><td>V_GS &gt; V_th AND V_DS &lt; V_GS - V_th</td><td>I_D = k_n * [(V_GS - V_th)*V_DS - V_DS^2/2]</td></tr>
+    <tr><td><strong>Saturation</strong></td><td>V_GS &gt; V_th AND V_DS &ge; V_GS - V_th</td><td>I_D = (k_n/2) * (V_GS - V_th)^2</td></tr>
+  </table>
+
+  <p>where <code>k_n = mu_n * C_ox * (W/L)</code> is the transconductance parameter.</p>
+  <ul>
+    <li><code>mu_n</code> = electron mobility in the channel</li>
+    <li><code>C_ox</code> = gate oxide capacitance per unit area</li>
+    <li><code>W</code> = channel width, <code>L</code> = channel length</li>
+    <li><code>V_ov = V_GS - V_th</code> is called the overdrive voltage</li>
+  </ul>
+
+  <h3>3.2 Channel Length Modulation</h3>
+  <p>In saturation, the drain current is ideally independent of V_DS. However, increasing V_DS shortens the effective channel length, causing I_D to increase slightly:</p>
+  <pre><code>I_D = (k_n/2) * (V_GS - V_th)^2 * (1 + lambda * V_DS)</code></pre>
+  <p>where <code>lambda</code> is the channel-length modulation parameter (analogous to Early effect in BJT). The output resistance is:</p>
+  <pre><code>r_o = 1 / (lambda * I_D)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> An NMOS transistor has k_n = 2 mA/V^2, V_th = 1 V, lambda = 0.02 V^-1. Find I_D when V_GS = 3 V, V_DS = 5 V.<br><br>
+    Check region: V_ov = V_GS - V_th = 3 - 1 = 2 V. V_DS = 5 V &gt; V_ov = 2 V, so saturation.<br>
+    I_D = (2/2) * (3 - 1)^2 * (1 + 0.02 * 5) = 1 * 4 * 1.1 = <strong>4.4 mA</strong><br>
+    r_o = 1 / (0.02 * 4.4 x 10^-3) = <strong>11.36 kohms</strong>
+  </div>
+
+  <h2>4. Small-Signal Model</h2>
+  <p>The MOSFET small-signal model (pi-model) has the following key parameters:</p>
+
+  <h3>4.1 Transconductance (g_m)</h3>
+  <pre><code>g_m = dI_D / dV_GS = k_n * (V_GS - V_th) = 2*I_D / (V_GS - V_th) = sqrt(2 * k_n * I_D)</code></pre>
+  <p>Three equivalent expressions &mdash; use whichever is most convenient for the given problem.</p>
+
+  <h3>4.2 Output Resistance (r_o)</h3>
+  <pre><code>r_o = 1 / (lambda * I_D) = (V_A + V_DS) / I_D</code></pre>
+  <p>where V_A = 1/lambda is the Early voltage equivalent.</p>
+
+  <h3>4.3 Body Transconductance (g_mb)</h3>
+  <pre><code>g_mb = g_m * eta     where eta = gamma / (2 * sqrt(2*phi_F + V_SB))</code></pre>
+  <p>Typically g_mb = 0.1 * g_m to 0.3 * g_m.</p>
+
+  <h3>4.4 Small-Signal Parameters Summary</h3>
+  <table>
+    <tr><th>Parameter</th><th>Formula</th><th>Typical Value</th></tr>
+    <tr><td>g_m</td><td>k_n * V_ov = 2*I_D/V_ov</td><td>1-20 mA/V</td></tr>
+    <tr><td>r_o</td><td>1 / (lambda * I_D)</td><td>10-100 kohms</td></tr>
+    <tr><td>g_mb</td><td>eta * g_m</td><td>0.1*g_m to 0.3*g_m</td></tr>
+    <tr><td>C_gs</td><td>(2/3) * W * L * C_ox (saturation)</td><td>fF to pF</td></tr>
+    <tr><td>C_gd</td><td>W * C_ov (overlap capacitance)</td><td>fF range</td></tr>
+  </table>
+
+  <h2>5. Biasing Techniques for MOSFETs</h2>
+
+  <h3>5.1 Fixed Gate Bias</h3>
+  <pre><code>V_GS is set by a voltage divider at the gate.
+Since I_G = 0, no current flows through R_G.
+I_D = (k_n/2) * (V_GS - V_th)^2
+V_DS = V_DD - I_D * R_D</code></pre>
+  <p>Advantage: Simple. Disadvantage: Q-point is sensitive to V_th variations.</p>
+
+  <h3>5.2 Self-Bias (Source Resistor Feedback)</h3>
+  <pre><code>Gate is connected to ground through R_G.
+V_GS = -I_D * R_S     (for depletion MOSFET)
+For enhancement: V_GS = V_G - I_D * R_S</code></pre>
+
+  <h3>5.3 Voltage Divider with Source Resistor</h3>
+  <pre><code>V_G = V_DD * R_2 / (R_1 + R_2)
+V_GS = V_G - I_D * R_S
+I_D = (k_n/2) * (V_G - I_D*R_S - V_th)^2</code></pre>
+  <p>This provides the best Q-point stability by introducing negative feedback through R_S.</p>
+
+  <h3>5.4 Drain Feedback Bias</h3>
+  <pre><code>R_G connects drain to gate.
+V_GS = V_DS = V_DD - I_D * R_D
+I_D = (k_n/2) * (V_DD - I_D*R_D - V_th)^2</code></pre>
+
+  <div class="important">
+    <strong>ESE Important:</strong> Unlike BJTs, MOSFETs have zero gate current (I_G = 0) due to the insulating oxide layer. This greatly simplifies bias calculations. However, the Q-point is very sensitive to V_th, which varies significantly with process, so feedback biasing is essential in practical circuits.
+  </div>
+
+  <h2>6. CMOS Logic</h2>
+  <p>Complementary MOS (CMOS) uses both NMOS and PMOS transistors together to achieve:</p>
+  <ul>
+    <li><strong>Near-zero static power dissipation</strong> &mdash; in steady state, one transistor is always OFF, so no current path exists from V_DD to ground.</li>
+    <li><strong>Full rail-to-rail output swing</strong> &mdash; output reaches both V_DD and ground.</li>
+    <li><strong>High noise margins.</strong></li>
+  </ul>
+
+  <h3>6.1 CMOS Inverter</h3>
+  <pre><code>Input LOW (V_in = 0):
+  PMOS: ON (|V_GS| = V_DD > |V_tp|), NMOS: OFF (V_GS = 0 < V_tn)
+  Output = V_DD (HIGH)
+
+Input HIGH (V_in = V_DD):
+  PMOS: OFF (V_GS = 0), NMOS: ON (V_GS = V_DD > V_tn)
+  Output = 0 (LOW)</code></pre>
+
+  <h3>6.2 CMOS Power Dissipation</h3>
+  <pre><code>P_dynamic = alpha * C_L * V_DD^2 * f
+P_short_circuit = I_SC * V_DD * f * t_sc
+P_static = I_leak * V_DD (negligible in older CMOS, significant in nanoscale)</code></pre>
+  <p>where alpha is the activity factor, C_L is load capacitance, f is clock frequency, and t_sc is short-circuit time per transition.</p>
+
+  <h3>6.3 CMOS Switching Threshold</h3>
+  <pre><code>V_M = (V_tn + (k_p/k_n)^(1/2) * (V_DD - |V_tp|)) / (1 + (k_p/k_n)^(1/2))</code></pre>
+  <p>For a symmetric inverter (k_n = k_p, V_tn = |V_tp|), V_M = V_DD / 2.</p>
+
+  <div class="example">
+    <strong>Example:</strong> A CMOS inverter has V_DD = 3.3 V, V_tn = 0.5 V, V_tp = -0.5 V, k_n = k_p = 200 uA/V^2. Find the switching threshold.<br>
+    V_M = (0.5 + 1 * (3.3 - 0.5)) / (1 + 1) = (0.5 + 2.8) / 2 = <strong>1.65 V</strong> = V_DD / 2 (symmetric design).
+  </div>
+
+  <h2>7. MOSFET vs BJT Comparison</h2>
+  <table>
+    <tr><th>Feature</th><th>MOSFET</th><th>BJT</th></tr>
+    <tr><td>Control mechanism</td><td>Voltage-controlled (V_GS)</td><td>Current-controlled (I_B)</td></tr>
+    <tr><td>Input impedance</td><td>Extremely high (~10^14 ohms)</td><td>Moderate (~kohms)</td></tr>
+    <tr><td>Carrier type</td><td>Unipolar (one type only)</td><td>Bipolar (both electrons and holes)</td></tr>
+    <tr><td>Transconductance</td><td>Lower (typically)</td><td>Higher (g_m = I_C/V_T)</td></tr>
+    <tr><td>Thermal stability</td><td>Better (negative temp coefficient of I_D)</td><td>Worse (thermal runaway possible)</td></tr>
+    <tr><td>Scaling</td><td>Excellent (CMOS scaling)</td><td>Limited</td></tr>
+    <tr><td>Integration density</td><td>Very high (billions on a chip)</td><td>Lower</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: MOSFET Characteristics & Biasing",
+    "questions": [
+      {
+        "question": "An n-channel enhancement MOSFET operates in saturation when:",
+        "options": ["V_GS < V_th", "V_GS > V_th and V_DS < V_GS - V_th", "V_GS > V_th and V_DS >= V_GS - V_th", "V_GS = 0"],
+        "answer": 2,
+        "explanation": "Saturation requires the channel to be formed (V_GS > V_th) and pinched off at the drain end (V_DS >= V_GS - V_th, i.e., V_DS >= V_ov)."
+      },
+      {
+        "question": "The transconductance g_m of a MOSFET in saturation is proportional to:",
+        "options": ["I_D", "sqrt(I_D)", "I_D^2", "1/I_D"],
+        "answer": 1,
+        "explanation": "g_m = sqrt(2 * k_n * I_D), so g_m is proportional to sqrt(I_D). This is different from a BJT where g_m = I_C/V_T, proportional to I_C."
+      },
+      {
+        "question": "The body effect in a MOSFET causes the threshold voltage to:",
+        "options": ["Decrease always", "Increase when V_SB > 0 (for NMOS)", "Remain unchanged", "Become negative"],
+        "answer": 1,
+        "explanation": "For an NMOS transistor, positive V_SB increases V_th due to the body effect: V_th = V_th0 + gamma*(sqrt(2*phi_F + V_SB) - sqrt(2*phi_F))."
+      },
+      {
+        "question": "In CMOS logic, static power dissipation is near zero because:",
+        "options": ["Both transistors are always ON", "Both transistors are always OFF", "In steady state, one transistor is always OFF, blocking the current path", "The supply voltage is zero"],
+        "answer": 2,
+        "explanation": "In CMOS, the NMOS and PMOS transistors are complementary. For any logic level, one is ON and one is OFF, so no DC path exists from V_DD to ground."
+      },
+      {
+        "question": "Channel length modulation in a MOSFET is analogous to which effect in a BJT?",
+        "options": ["Miller effect", "Early effect", "Zener effect", "Skin effect"],
+        "answer": 1,
+        "explanation": "Channel length modulation causes I_D to depend on V_DS in saturation, just as the Early effect causes I_C to depend on V_CE in a BJT. Both are modeled with a factor (1 + lambda*V or 1 + V/V_A)."
+      },
+      {
+        "question": "The gate current in an ideal MOSFET is:",
+        "options": ["Equal to drain current", "Equal to source current", "Zero", "Depends on V_GS"],
+        "answer": 2,
+        "explanation": "The gate is insulated from the channel by SiO2, so no DC gate current flows. This gives the MOSFET an extremely high input impedance."
+      },
+      {
+        "question": "For a MOSFET with k_n = 4 mA/V^2 and V_th = 1 V, if V_GS = 3 V and V_DS = 1 V, the MOSFET is in the:",
+        "options": ["Cutoff region", "Triode region", "Saturation region", "Breakdown region"],
+        "answer": 1,
+        "explanation": "V_ov = V_GS - V_th = 3 - 1 = 2 V. V_DS = 1 V < V_ov = 2 V, so the MOSFET is in the triode (linear) region."
+      },
+      {
+        "question": "Dynamic power dissipation in CMOS is proportional to:",
+        "options": ["V_DD", "V_DD^2", "V_DD^3", "1/V_DD"],
+        "answer": 1,
+        "explanation": "P_dynamic = alpha * C_L * V_DD^2 * f. Power increases with the square of the supply voltage, which is why reducing V_DD is critical for low-power design."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

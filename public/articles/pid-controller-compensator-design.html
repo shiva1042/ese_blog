@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PID Controller & Compensator Design | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>PID Controller &amp; Compensator Design</h1>
+  <p class="article-section-tag">Control Systems &mdash; ESE Electronics &amp; Telecommunication</p>
+
+  <h2>1. Introduction to PID Control</h2>
+  <p>The PID (Proportional-Integral-Derivative) controller is the most widely used controller in industrial control systems. It combines three control actions to achieve desired performance in terms of both transient response and steady-state accuracy.</p>
+
+  <h3>1.1 PID Controller Transfer Function</h3>
+  <div class="important">
+    <strong>Time Domain:</strong>
+    <br><code>u(t) = K_p * e(t) + K_i * integral(e(t)dt) + K_d * de(t)/dt</code>
+    <br><br>
+    <strong>Laplace Domain:</strong>
+    <br><code>G_c(s) = K_p + K_i/s + K_d*s = (K_d*s^2 + K_p*s + K_i) / s</code>
+    <br><br>
+    <strong>Standard Form:</strong>
+    <br><code>G_c(s) = K_p * (1 + 1/(T_i*s) + T_d*s)</code>
+    <br>where T_i = K_p/K_i (integral time) and T_d = K_d/K_p (derivative time)
+  </div>
+
+  <h2>2. Individual Control Actions</h2>
+
+  <h3>2.1 Proportional Control (P)</h3>
+  <pre><code>G_c(s) = K_p
+
+Effect:
+- Reduces steady-state error (but cannot eliminate it for Type 0 systems)
+- Increases bandwidth (faster response)
+- Increasing K_p reduces damping ratio (more oscillatory)
+- Can destabilize the system if K_p is too large</code></pre>
+
+  <h3>2.2 Integral Control (I)</h3>
+  <pre><code>G_c(s) = K_i / s
+
+Effect:
+- Eliminates steady-state error completely (adds a pole at origin, increases system type)
+- Slows down the transient response
+- Can cause instability (phase lag of -90 degrees)
+- Introduces integral windup issues in practical implementation</code></pre>
+
+  <h3>2.3 Derivative Control (D)</h3>
+  <pre><code>G_c(s) = K_d * s
+
+Effect:
+- Improves transient response (anticipatory action)
+- Adds phase lead (improves stability margins)
+- Increases damping
+- Amplifies high-frequency noise (never used alone)
+- Practically implemented as K_d*s / (1 + s*T_d/N) where N = 5 to 20</code></pre>
+
+  <h3>2.4 Summary of Control Actions</h3>
+  <table>
+    <tr><th>Parameter</th><th>Rise Time</th><th>Overshoot</th><th>Settling Time</th><th>SS Error</th><th>Stability</th></tr>
+    <tr><td>Increase K_p</td><td>Decrease</td><td>Increase</td><td>Small change</td><td>Decrease</td><td>Degrade</td></tr>
+    <tr><td>Increase K_i</td><td>Decrease</td><td>Increase</td><td>Increase</td><td>Eliminate</td><td>Degrade</td></tr>
+    <tr><td>Increase K_d</td><td>Minor change</td><td>Decrease</td><td>Decrease</td><td>No effect</td><td>Improve</td></tr>
+  </table>
+
+  <h2>3. Common PID Controller Configurations</h2>
+
+  <h3>3.1 PI Controller</h3>
+  <pre><code>G_c(s) = K_p + K_i/s = K_p(s + K_i/K_p) / s = K_p(s + z_i) / s
+
+- Adds one pole at origin and one zero at s = -z_i = -K_i/K_p
+- Eliminates SS error while providing proportional action
+- The zero should be placed to minimize impact on transient response
+  (far from the dominant poles)</code></pre>
+
+  <h3>3.2 PD Controller</h3>
+  <pre><code>G_c(s) = K_p + K_d*s = K_d(s + K_p/K_d) = K_d(s + z_d)
+
+- Adds one zero at s = -z_d = -K_p/K_d
+- Improves transient response and stability
+- Does not affect system type (no change in SS error class)
+- Sensitive to noise</code></pre>
+
+  <h2>4. Ziegler-Nichols Tuning Methods</h2>
+
+  <h3>4.1 Method 1: Step Response Method (Process Reaction Curve)</h3>
+  <p>Applicable when the plant step response has an S-shaped curve (no integrator or dominant complex poles). Characterize the response by:</p>
+  <ul>
+    <li><code>L</code> = apparent time delay (x-intercept of tangent line at inflection point)</li>
+    <li><code>T</code> = apparent time constant (time from L to where tangent reaches the final value)</li>
+    <li><code>R = K_plant/T</code> = slope of the tangent line at the inflection point (where K_plant is the DC gain)</li>
+  </ul>
+
+  <table>
+    <tr><th>Controller</th><th>K_p</th><th>T_i</th><th>T_d</th></tr>
+    <tr><td>P</td><td><code>T / L</code></td><td>infinity</td><td>0</td></tr>
+    <tr><td>PI</td><td><code>0.9 * T/L</code></td><td><code>L / 0.3 = 3.33*L</code></td><td>0</td></tr>
+    <tr><td>PID</td><td><code>1.2 * T/L</code></td><td><code>2*L</code></td><td><code>0.5*L</code></td></tr>
+  </table>
+
+  <h3>4.2 Method 2: Ultimate Gain Method (Continuous Cycling)</h3>
+  <p>Use only proportional control and increase K_p until the system exhibits sustained oscillations:</p>
+  <ul>
+    <li><code>K_u</code> = ultimate gain (gain at which sustained oscillations occur)</li>
+    <li><code>P_u</code> = ultimate period (period of sustained oscillations)</li>
+  </ul>
+
+  <table>
+    <tr><th>Controller</th><th>K_p</th><th>T_i</th><th>T_d</th></tr>
+    <tr><td>P</td><td><code>0.5 * K_u</code></td><td>infinity</td><td>0</td></tr>
+    <tr><td>PI</td><td><code>0.45 * K_u</code></td><td><code>P_u / 1.2</code></td><td>0</td></tr>
+    <tr><td>PID</td><td><code>0.6 * K_u</code></td><td><code>P_u / 2</code></td><td><code>P_u / 8</code></td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Important:</strong> Ziegler-Nichols tuning provides a starting point that typically results in approximately 25% overshoot. Further fine-tuning is usually needed for specific applications. The method provides a quarter-decay ratio response (each successive oscillation peak is 1/4 of the previous).
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> A plant has sustained oscillations at K_u = 30 with period P_u = 2 seconds. Design a PID controller using Ziegler-Nichols ultimate gain method.
+    <br><br>
+    K_p = 0.6 * 30 = 18
+    <br>T_i = 2/2 = 1 second, so K_i = K_p/T_i = 18/1 = 18
+    <br>T_d = 2/8 = 0.25 seconds, so K_d = K_p * T_d = 18 * 0.25 = 4.5
+    <br><br>
+    <code>G_c(s) = 18 + 18/s + 4.5s = (4.5s^2 + 18s + 18)/s</code>
+  </div>
+
+  <h2>5. Lead Compensator</h2>
+  <h3>5.1 Transfer Function</h3>
+  <pre><code>G_c(s) = K_c * (s + z_c) / (s + p_c)    where |z_c| < |p_c|
+
+Or in time constant form:
+G_c(s) = K_c * alpha * (1 + sT) / (1 + s*alpha*T)    where 0 < alpha < 1
+
+Zero: s = -1/T = -z_c
+Pole: s = -1/(alpha*T) = -p_c</code></pre>
+
+  <h3>5.2 Properties</h3>
+  <table>
+    <tr><th>Property</th><th>Effect</th></tr>
+    <tr><td>Phase</td><td>Adds positive phase (lead) between the zero and pole frequencies</td></tr>
+    <tr><td>Maximum phase lead</td><td><code>phi_max = arcsin((1-alpha)/(1+alpha))</code></td></tr>
+    <tr><td>Frequency of max lead</td><td><code>w_m = 1/(T*sqrt(alpha))</code></td></tr>
+    <tr><td>Bandwidth</td><td>Increases (faster response)</td></tr>
+    <tr><td>Steady-state error</td><td>Unchanged (unless K_c is adjusted)</td></tr>
+    <tr><td>On root locus</td><td>Pulls locus toward the left (stabilizing)</td></tr>
+  </table>
+
+  <h3>5.3 Design Procedure (Frequency Domain)</h3>
+  <ol>
+    <li>Determine the gain K to satisfy the steady-state error specification</li>
+    <li>Draw the Bode plot with this gain; find the current phase margin</li>
+    <li>Calculate the additional phase lead needed: <code>phi_max = PM_desired - PM_current + safety (5-12 deg)</code></li>
+    <li>Calculate alpha: <code>alpha = (1 - sin(phi_max)) / (1 + sin(phi_max))</code></li>
+    <li>Find the new gain crossover frequency where the uncompensated magnitude equals <code>-10*log10(1/alpha)</code> dB (this ensures the compensated system crosses 0 dB at w_m)</li>
+    <li>Determine T from <code>w_m = 1/(T*sqrt(alpha))</code></li>
+    <li>Set K_c = 1/alpha if additional gain compensation is needed</li>
+  </ol>
+
+  <h2>6. Lag Compensator</h2>
+  <h3>6.1 Transfer Function</h3>
+  <pre><code>G_c(s) = K_c * (s + z_c) / (s + p_c)    where |z_c| > |p_c| (zero farther from origin)
+
+Wait - correction: for a lag compensator, the pole is closer to the origin:
+|p_c| < |z_c|
+
+Or: G_c(s) = (1 + sT) / (1 + s*beta*T)    where beta > 1
+
+Zero: s = -1/T
+Pole: s = -1/(beta*T)   (closer to origin since beta > 1)</code></pre>
+
+  <h3>6.2 Properties</h3>
+  <table>
+    <tr><th>Property</th><th>Effect</th></tr>
+    <tr><td>Phase</td><td>Adds negative phase (lag) between pole and zero frequencies</td></tr>
+    <tr><td>Attenuation</td><td>Reduces gain at high frequencies by factor of beta</td></tr>
+    <tr><td>Bandwidth</td><td>Decreases (slower response)</td></tr>
+    <tr><td>Steady-state error</td><td>Reduced by factor of beta (improved accuracy)</td></tr>
+    <tr><td>Gain margin</td><td>Increases due to gain reduction at phase crossover</td></tr>
+    <tr><td>On root locus</td><td>Minimal effect on dominant poles (pole-zero pair near origin)</td></tr>
+  </table>
+
+  <h3>6.3 Design Procedure (Frequency Domain)</h3>
+  <ol>
+    <li>Set the gain K to meet the steady-state error requirement</li>
+    <li>With this gain, find the frequency where the phase is <code>(-180 + PM_desired + 5 to 12 degrees)</code></li>
+    <li>This frequency becomes the new gain crossover frequency w_gc_new</li>
+    <li>Determine the gain attenuation needed at w_gc_new: this gives beta (in dB: 20*log10(beta))</li>
+    <li>Place the zero of the lag compensator at <code>w_gc_new/10</code> (one decade below)</li>
+    <li>Place the pole at <code>w_gc_new/(10*beta)</code></li>
+  </ol>
+
+  <h2>7. Lead-Lag Compensator</h2>
+  <pre><code>G_c(s) = K_c * [(s + z_lead)/(s + p_lead)] * [(s + z_lag)/(s + p_lag)]</code></pre>
+  <p>Combines benefits of both:</p>
+  <ul>
+    <li>Lead part improves transient response (PM, bandwidth)</li>
+    <li>Lag part improves steady-state accuracy</li>
+    <li>Design the lag part first (for SS accuracy), then the lead part (for PM)</li>
+  </ul>
+
+  <h2>8. Effect on Steady-State Error</h2>
+  <table>
+    <tr><th>Controller/Compensator</th><th>Effect on System Type</th><th>Effect on Error Constant</th></tr>
+    <tr><td>P controller</td><td>No change</td><td>Increases by factor K_p</td></tr>
+    <tr><td>PI controller</td><td>Increases by 1</td><td>Eliminates error for one higher input</td></tr>
+    <tr><td>PD controller</td><td>No change</td><td>No change in type</td></tr>
+    <tr><td>PID controller</td><td>Increases by 1</td><td>Eliminates error + improves transient</td></tr>
+    <tr><td>Lead compensator</td><td>No change</td><td>May change with K_c adjustment</td></tr>
+    <tr><td>Lag compensator</td><td>No change</td><td>Increases by factor beta</td></tr>
+  </table>
+
+  <h2>9. Comparison: Lead vs Lag vs PID</h2>
+  <table>
+    <tr><th>Feature</th><th>Lead</th><th>Lag</th><th>PID</th></tr>
+    <tr><td>Transient response</td><td>Improved</td><td>Slightly degraded</td><td>Improved</td></tr>
+    <tr><td>Steady-state error</td><td>Unchanged</td><td>Reduced</td><td>Eliminated (for one input type)</td></tr>
+    <tr><td>Bandwidth</td><td>Increased</td><td>Decreased</td><td>Depends on tuning</td></tr>
+    <tr><td>Noise sensitivity</td><td>Increased</td><td>Unchanged</td><td>Increased (D action)</td></tr>
+    <tr><td>Complexity</td><td>Simple</td><td>Simple</td><td>Three parameters to tune</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: PID Controller & Compensator Design",
+    "questions": [
+      {
+        "question": "The integral action in a PI controller helps to:",
+        "options": ["Increase bandwidth", "Eliminate steady-state error", "Reduce overshoot", "Improve noise rejection"],
+        "answer": 1,
+        "explanation": "The integral action adds a pole at the origin, increasing the system type by 1, which eliminates steady-state error for one higher class of input."
+      },
+      {
+        "question": "In the Ziegler-Nichols ultimate gain method, if K_u = 20 and P_u = 4s, the PID K_p is:",
+        "options": ["10", "12", "8", "20"],
+        "answer": 1,
+        "explanation": "K_p = 0.6 * K_u = 0.6 * 20 = 12."
+      },
+      {
+        "question": "A lead compensator has the zero located:",
+        "options": ["Farther from the origin than the pole", "Closer to the origin than the pole", "At the origin", "On the imaginary axis"],
+        "answer": 1,
+        "explanation": "In a lead compensator, |z_c| < |p_c|, meaning the zero is closer to the origin (or the imaginary axis) than the pole."
+      },
+      {
+        "question": "A lag compensator primarily improves:",
+        "options": ["Transient response", "Bandwidth", "Steady-state accuracy", "Noise rejection"],
+        "answer": 2,
+        "explanation": "A lag compensator provides high gain at low frequencies (improving SS accuracy) while attenuating gain at high frequencies, effectively improving the steady-state error by a factor of beta."
+      },
+      {
+        "question": "The maximum phase lead of a lead compensator with alpha = 0.1 is approximately:",
+        "options": ["30 degrees", "45 degrees", "55 degrees", "90 degrees"],
+        "answer": 2,
+        "explanation": "phi_max = arcsin((1-0.1)/(1+0.1)) = arcsin(0.9/1.1) = arcsin(0.818) ≈ 54.9 degrees ≈ 55 degrees."
+      },
+      {
+        "question": "Which control action is most sensitive to measurement noise?",
+        "options": ["Proportional", "Integral", "Derivative", "All equally sensitive"],
+        "answer": 2,
+        "explanation": "Derivative action amplifies high-frequency content, making it very sensitive to measurement noise. That is why it is never used alone and is often filtered."
+      },
+      {
+        "question": "In the Ziegler-Nichols step response method, the parameters L and T represent:",
+        "options": ["Loop gain and time constant", "Delay time and apparent time constant from the S-curve", "Rise time and settling time", "Overshoot and undershoot"],
+        "answer": 1,
+        "explanation": "L is the apparent delay time and T is the apparent time constant, both obtained from the tangent line at the inflection point of the S-shaped step response curve."
+      },
+      {
+        "question": "Adding a PD controller to a system is analogous to adding:",
+        "options": ["A pole to the open-loop TF", "A zero to the open-loop TF", "A pole and a zero", "Two poles"],
+        "answer": 1,
+        "explanation": "PD controller: G_c(s) = K_p + K_d*s = K_d(s + K_p/K_d). This adds a single finite zero at s = -K_p/K_d to the open-loop transfer function."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

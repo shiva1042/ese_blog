@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Modulation: ASK, FSK, PSK & QAM | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Digital Modulation: ASK, FSK, PSK &amp; QAM</h1>
+  <p class="article-section-tag">Communication Systems &mdash; ESE Electronics &amp; Telecommunication</p>
+
+  <h2>1. Introduction to Digital Modulation</h2>
+  <p>Digital modulation maps digital data (bits) onto analog carrier waveforms for transmission. The three fundamental parameters of a sinusoidal carrier that can be varied are amplitude, frequency, and phase, leading to ASK, FSK, and PSK respectively.</p>
+
+  <div class="note">
+    <strong>Key Performance Metrics:</strong>
+    <ul>
+      <li><strong>Bit Error Rate (BER):</strong> Probability of error per bit</li>
+      <li><strong>Bandwidth Efficiency:</strong> bits/s/Hz = R_b / BW</li>
+      <li><strong>Power Efficiency:</strong> E_b/N_0 required for a given BER</li>
+      <li><strong>Symbol rate:</strong> R_s = R_b / log2(M) for M-ary modulation</li>
+    </ul>
+  </div>
+
+  <h2>2. ASK (Amplitude Shift Keying)</h2>
+
+  <h3>2.1 Binary ASK (OOK - On-Off Keying)</h3>
+  <pre><code>s(t) = A_c * b(t) * cos(2*pi*f_c*t)
+
+where b(t) = 1 for bit "1", b(t) = 0 for bit "0" (OOK)
+
+Bandwidth: BW = 2 * R_b (for rectangular pulses)
+           BW = R_b (for raised cosine pulses, Nyquist minimum)</code></pre>
+
+  <h3>2.2 BER Performance</h3>
+  <pre><code>Coherent ASK (OOK):
+P_e = Q(sqrt(E_b / N_0))
+
+Non-coherent ASK (OOK):
+P_e = (1/2) * exp(-E_b / (4*N_0))
+
+where Q(x) = (1/sqrt(2*pi)) * integral from x to infinity of exp(-t^2/2) dt</code></pre>
+
+  <h2>3. FSK (Frequency Shift Keying)</h2>
+
+  <h3>3.1 Binary FSK</h3>
+  <pre><code>s(t) = A_c * cos(2*pi*f_1*t)  for bit "1"
+s(t) = A_c * cos(2*pi*f_2*t)  for bit "0"
+
+where f_1 = f_c + Delta_f, f_2 = f_c - Delta_f
+
+Frequency separation: 2*Delta_f
+Minimum frequency separation for orthogonality: Delta_f = 1/(2T_b) (MSK condition)</code></pre>
+
+  <h3>3.2 Bandwidth</h3>
+  <pre><code>BW = 2*Delta_f + 2*R_b = 2*(Delta_f + R_b)
+
+For minimum shift: BW ≈ 3*R_b (for MSK with minimum separation)</code></pre>
+
+  <h3>3.3 BER Performance</h3>
+  <pre><code>Coherent FSK:
+P_e = Q(sqrt(E_b / N_0))
+
+Non-coherent FSK:
+P_e = (1/2) * exp(-E_b / (2*N_0))</code></pre>
+
+  <h3>3.4 MSK (Minimum Shift Keying)</h3>
+  <div class="note">
+    MSK is a special case of continuous-phase FSK (CPFSK) with modulation index h = 0.5 (minimum for orthogonality).
+    <br><br>
+    <code>Delta_f = R_b / 4</code> (frequency deviation = 1/4 of bit rate)
+    <br>Phase changes by exactly +/- 90 degrees per bit period
+    <br>BW ≈ 1.5*R_b (99% power bandwidth)
+    <br>Constant envelope (suitable for nonlinear amplifiers)
+    <br>GMSK (Gaussian MSK) uses a Gaussian filter before the modulator, further reducing bandwidth. Used in GSM.
+  </div>
+
+  <h2>4. PSK (Phase Shift Keying)</h2>
+
+  <h3>4.1 Binary PSK (BPSK)</h3>
+  <pre><code>s(t) = A_c * cos(2*pi*f_c*t)       for bit "1"  (phase = 0)
+s(t) = A_c * cos(2*pi*f_c*t + pi)  for bit "0"  (phase = 180)
+     = -A_c * cos(2*pi*f_c*t)
+
+Equivalently: s(t) = A_c * d(t) * cos(2*pi*f_c*t)
+where d(t) = +1 or -1</code></pre>
+
+  <h3>4.2 BPSK Performance</h3>
+  <div class="important">
+    <strong>BPSK BER (coherent detection):</strong>
+    <br><code>P_e = Q(sqrt(2*E_b/N_0))</code>
+    <br><br>
+    <strong>Bandwidth:</strong> BW = 2*R_b (null-to-null) or BW = R_b (Nyquist minimum)
+    <br><strong>Bandwidth efficiency:</strong> 1 bit/s/Hz
+    <br><br>
+    BPSK has the <strong>best power efficiency</strong> among binary modulation schemes (requires the least E_b/N_0 for a given BER).
+  </div>
+
+  <h3>4.3 DPSK (Differential PSK)</h3>
+  <pre><code>Encodes data in phase changes rather than absolute phase.
+No need for carrier phase reference.
+
+BER: P_e = (1/2) * exp(-E_b/N_0)
+
+Performance is about 1 dB worse than coherent BPSK at low BER.</code></pre>
+
+  <h2>5. QPSK (Quadrature PSK)</h2>
+
+  <h3>5.1 Signal Description</h3>
+  <pre><code>QPSK uses 4 phases: 45, 135, 225, 315 degrees (or 0, 90, 180, 270)
+Each symbol carries 2 bits (dibit).
+
+s(t) = A_c * cos(2*pi*f_c*t + theta_k)
+
+where theta_k = (2k-1)*pi/4 for k = 1, 2, 3, 4
+
+Equivalently:
+s(t) = A_c * [I(t)*cos(2*pi*f_c*t) - Q(t)*sin(2*pi*f_c*t)]
+
+where I(t) and Q(t) are +/- 1 (in-phase and quadrature components)</code></pre>
+
+  <h3>5.2 QPSK Performance</h3>
+  <div class="important">
+    <strong>QPSK Key Results:</strong>
+    <br>Symbol rate: R_s = R_b / 2
+    <br>Bandwidth: BW = R_b (same as BPSK!)
+    <br>BER: <code>P_e = Q(sqrt(2*E_b/N_0))</code> (same as BPSK in terms of E_b/N_0!)
+    <br>Bandwidth efficiency: 2 bits/s/Hz
+    <br><br>
+    <strong>QPSK provides DOUBLE the bandwidth efficiency of BPSK with NO penalty in power efficiency.</strong>
+  </div>
+
+  <h3>5.3 Offset QPSK (OQPSK)</h3>
+  <p>The Q channel is delayed by T_b (half a symbol period). This limits phase transitions to a maximum of 90 degrees (instead of 180 degrees in QPSK), reducing envelope fluctuations.</p>
+
+  <h3>5.4 pi/4-QPSK</h3>
+  <p>The constellation rotates by pi/4 each symbol. Maximum phase change is 135 degrees. Used in IS-136 (North American TDMA) cellular systems. Can be detected differentially.</p>
+
+  <h2>6. M-ary PSK</h2>
+  <pre><code>M = 2^k phases, k bits per symbol
+
+Symbol rate: R_s = R_b / k = R_b / log2(M)
+Bandwidth: BW = R_b / log2(M)  (decreases with M)
+Bandwidth efficiency: log2(M) bits/s/Hz
+
+Phase separation: 2*pi/M
+
+BER (approximate for large M):
+P_e ≈ (2/log2(M)) * Q(sqrt(2*log2(M)*E_b/N_0) * sin(pi/M))</code></pre>
+
+  <table>
+    <tr><th>M</th><th>Bits/Symbol</th><th>BW Efficiency</th><th>E_b/N_0 for BER=10^-5</th></tr>
+    <tr><td>2 (BPSK)</td><td>1</td><td>1 bit/s/Hz</td><td>9.6 dB</td></tr>
+    <tr><td>4 (QPSK)</td><td>2</td><td>2 bit/s/Hz</td><td>9.6 dB</td></tr>
+    <tr><td>8 (8-PSK)</td><td>3</td><td>3 bit/s/Hz</td><td>13.0 dB</td></tr>
+    <tr><td>16 (16-PSK)</td><td>4</td><td>4 bit/s/Hz</td><td>17.5 dB</td></tr>
+  </table>
+
+  <h2>7. QAM (Quadrature Amplitude Modulation)</h2>
+
+  <h3>7.1 Signal Description</h3>
+  <pre><code>s(t) = A_I(t)*cos(2*pi*f_c*t) - A_Q(t)*sin(2*pi*f_c*t)
+
+Both amplitude and phase vary.
+M-QAM uses M signal points arranged in a rectangular grid.</code></pre>
+
+  <h3>7.2 Common QAM Constellations</h3>
+  <table>
+    <tr><th>Modulation</th><th>Signal Points</th><th>Bits/Symbol</th><th>BW Efficiency</th><th>Relative E_b/N_0 (BER=10^-6)</th></tr>
+    <tr><td>4-QAM (= QPSK)</td><td>4</td><td>2</td><td>2 bit/s/Hz</td><td>10.5 dB</td></tr>
+    <tr><td>16-QAM</td><td>16</td><td>4</td><td>4 bit/s/Hz</td><td>14.5 dB</td></tr>
+    <tr><td>64-QAM</td><td>64</td><td>6</td><td>6 bit/s/Hz</td><td>18.5 dB</td></tr>
+    <tr><td>256-QAM</td><td>256</td><td>8</td><td>8 bit/s/Hz</td><td>22.5 dB</td></tr>
+  </table>
+
+  <h3>7.3 16-QAM BER</h3>
+  <pre><code>P_e ≈ (3/2) * Q(sqrt((4/5) * E_b/N_0 * log2(16)))
+    = (3/2) * Q(sqrt(16*E_b / (5*N_0) * ... ))
+
+Approximate: P_e ≈ (3/4) * erfc(sqrt(2*E_b/(5*N_0)))</code></pre>
+
+  <div class="note">
+    <strong>QAM vs PSK at same M:</strong> For M >= 8, QAM is more power-efficient than M-PSK because the rectangular constellation provides greater minimum distance between signal points at the same average power.
+  </div>
+
+  <h2>8. Constellation Diagrams</h2>
+  <p>A constellation diagram plots the signal points in the I-Q plane (in-phase vs quadrature components).</p>
+
+  <pre><code>BPSK:    Two points on the I-axis: (-1, 0) and (1, 0)
+
+QPSK:    Four points at (+/-1, +/-1) / sqrt(2)
+         Forming a square rotated 45 degrees
+
+8-PSK:   Eight equally spaced points on a circle
+
+16-QAM:  16 points in a 4x4 rectangular grid:
+         (+/-1, +/-1), (+/-1, +/-3), (+/-3, +/-1), (+/-3, +/-3)</code></pre>
+
+  <div class="important">
+    <strong>Key constellation properties:</strong>
+    <ul>
+      <li><strong>Minimum distance (d_min):</strong> Determines the error performance. Larger d_min means better BER for the same average power</li>
+      <li><strong>Average power:</strong> The mean of the squared distances of all constellation points from the origin</li>
+      <li><strong>Gray coding:</strong> Adjacent constellation points differ by only one bit, minimizing the number of bit errors per symbol error</li>
+    </ul>
+  </div>
+
+  <h2>9. Comparison of Digital Modulation Schemes</h2>
+  <table>
+    <tr><th>Scheme</th><th>BW Efficiency</th><th>Power Efficiency</th><th>Complexity</th><th>Envelope</th></tr>
+    <tr><td>BPSK</td><td>1 bit/s/Hz</td><td>Best (binary)</td><td>Low</td><td>Constant</td></tr>
+    <tr><td>QPSK</td><td>2 bit/s/Hz</td><td>Same as BPSK</td><td>Moderate</td><td>Near constant</td></tr>
+    <tr><td>8-PSK</td><td>3 bit/s/Hz</td><td>3.5 dB worse than QPSK</td><td>Moderate</td><td>Constant</td></tr>
+    <tr><td>16-QAM</td><td>4 bit/s/Hz</td><td>Better than 16-PSK</td><td>Higher</td><td>Variable</td></tr>
+    <tr><td>BFSK</td><td>~0.5 bit/s/Hz</td><td>3 dB worse than BPSK</td><td>Low</td><td>Constant</td></tr>
+    <tr><td>MSK</td><td>~1.33 bit/s/Hz</td><td>Same as BPSK</td><td>Moderate</td><td>Constant</td></tr>
+  </table>
+
+  <h2>10. Bandwidth-Power Tradeoff</h2>
+  <p>There is a fundamental tradeoff between bandwidth efficiency and power efficiency:</p>
+  <ul>
+    <li>Increasing M (more bits per symbol) improves bandwidth efficiency but requires more E_b/N_0 (worse power efficiency)</li>
+    <li>Shannon's limit: maximum bandwidth efficiency at a given E_b/N_0 is <code>C/W = log2(1 + SNR)</code></li>
+    <li>No modulation scheme can exceed the Shannon limit</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Digital Modulation",
+    "questions": [
+      {
+        "question": "QPSK has the same BER performance as BPSK in terms of E_b/N_0 because:",
+        "options": ["It uses the same bandwidth", "Each QPSK symbol carries 2 bits, compensating for reduced symbol spacing", "They are the same modulation", "QPSK uses more power"],
+        "answer": 1,
+        "explanation": "QPSK can be decomposed into two independent BPSK signals on I and Q channels. Though symbol distance decreases, the symbol energy is double (2 bits), so per-bit performance is identical."
+      },
+      {
+        "question": "The bandwidth efficiency of 16-QAM is:",
+        "options": ["2 bits/s/Hz", "4 bits/s/Hz", "8 bits/s/Hz", "1 bit/s/Hz"],
+        "answer": 1,
+        "explanation": "16-QAM uses 16 signal points, so each symbol carries log2(16) = 4 bits. Bandwidth efficiency = 4 bits/s/Hz."
+      },
+      {
+        "question": "The BER of coherent BPSK is:",
+        "options": ["Q(sqrt(E_b/N_0))", "Q(sqrt(2*E_b/N_0))", "(1/2)*exp(-E_b/N_0)", "erfc(sqrt(E_b/N_0))"],
+        "answer": 1,
+        "explanation": "Coherent BPSK: P_e = Q(sqrt(2*E_b/N_0)) = (1/2)*erfc(sqrt(E_b/N_0))."
+      },
+      {
+        "question": "MSK is a special case of CPFSK with modulation index:",
+        "options": ["0.25", "0.5", "1.0", "2.0"],
+        "answer": 1,
+        "explanation": "MSK has the minimum frequency separation for orthogonal signals, corresponding to a modulation index h = 0.5."
+      },
+      {
+        "question": "For M-ary PSK, as M increases:",
+        "options": ["Both BW and power efficiency improve", "BW efficiency improves but power efficiency degrades", "Power efficiency improves but BW efficiency degrades", "Both degrade"],
+        "answer": 1,
+        "explanation": "Increasing M packs more bits per symbol (better BW efficiency) but the phase separation decreases, requiring more E_b/N_0 for the same BER (worse power efficiency)."
+      },
+      {
+        "question": "Gray coding in a constellation diagram ensures that:",
+        "options": ["Maximum number of bits differ between adjacent symbols", "Adjacent symbols differ by exactly one bit", "All symbols have equal power", "The constellation is circular"],
+        "answer": 1,
+        "explanation": "Gray coding assigns bit patterns such that adjacent constellation points differ by only one bit, minimizing the average number of bit errors when a symbol error occurs."
+      },
+      {
+        "question": "Non-coherent FSK has worse BER than coherent FSK because:",
+        "options": ["It uses more bandwidth", "It cannot exploit the phase information", "It uses less power", "It has more sidebands"],
+        "answer": 1,
+        "explanation": "Non-coherent detection does not use phase information, resulting in a loss of about 1 dB in E_b/N_0 compared to coherent detection for the same BER."
+      },
+      {
+        "question": "OQPSK differs from QPSK in that:",
+        "options": ["It uses 8 phases", "The Q channel is delayed by half a symbol period", "It has better BER", "It uses twice the bandwidth"],
+        "answer": 1,
+        "explanation": "In OQPSK, the Q channel is offset by T_b = T_s/2, which limits phase transitions to 90 degrees maximum (vs 180 in QPSK), reducing envelope variations."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

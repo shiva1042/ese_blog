@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Mains 2016 ECE Paper II Solved | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .solution { background: #f3e5f5; border-left: 4px solid #7b1fa2; padding: 1rem; border-radius: 4px; margin: 0.5rem 0 1.5rem; }
+    .question-box { background: #fff; border: 2px solid #1565c0; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0 0.5rem; }
+    .question-box h3 { margin-top: 0; color: #0d47a1; }
+    .marks-tag { display: inline-block; background: #0d47a1; color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-left: 0.5rem; }
+    .quiz-option { margin: 0.3rem 0; padding: 0.4rem 0.8rem; border-radius: 6px; border: 1px solid #bbdefb; cursor: pointer; transition: background 0.2s; }
+    .quiz-option:hover { background: #e3f2fd; }
+    .quiz-answer { color: #2e7d32; font-weight: 600; margin-top: 0.3rem; display: none; }
+    .quiz-btn { background: #1565c0; color: #fff; border: none; padding: 0.4rem 1.2rem; border-radius: 6px; cursor: pointer; margin-top: 0.5rem; font-size: 0.95rem; }
+    .quiz-btn:hover { background: #0d47a1; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ESE Mains 2016 &mdash; Electronics &amp; Telecommunication Paper II (Solved)</h1>
+  <p class="article-section-tag">Previous Year Solved Question Bank &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>This comprehensive question bank covers the ESE (Engineering Services Examination) Mains 2016 Electronics &amp; Telecommunication Engineering Paper II. Each question is solved with detailed step-by-step working, covering network analysis, analog &amp; digital electronics, communication systems, electromagnetics, signals &amp; systems, control systems, power electronics, antennas, instrumentation, and optical fiber topics.</p>
+
+  <div class="important">
+    <strong>Exam Strategy:</strong> ESE Mains Paper II typically carries 300 marks. Questions range from 15 to 30 marks. Attempt questions where you can show complete working &mdash; partial marks are awarded generously for correct methodology even if the final answer has minor errors.
+  </div>
+
+  <!-- ============ QUESTION 1 ============ -->
+  <div class="question-box">
+    <h3>Q1. Mesh Analysis with Current Sources <span class="marks-tag">20 Marks</span></h3>
+    <p>In the circuit shown, a 5 A current source is connected between nodes A and B, with R<sub>1</sub> = 2 &Omega;, R<sub>2</sub> = 4 &Omega;, R<sub>3</sub> = 6 &Omega;, R<sub>4</sub> = 3 &Omega;, and a 20 V voltage source in series with R<sub>4</sub>. Using mesh analysis, find all mesh currents and the power delivered by the current source. The circuit has three meshes: Mesh 1 contains R<sub>1</sub> and R<sub>2</sub>, Mesh 2 contains R<sub>2</sub> and R<sub>3</sub> with the 5 A current source on the shared branch between Mesh 1 and Mesh 2, and Mesh 3 contains R<sub>3</sub>, R<sub>4</sub>, and the 20 V source.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Identify meshes and assign mesh currents</strong></p>
+    <p>Let I<sub>1</sub>, I<sub>2</sub>, and I<sub>3</sub> be the mesh currents (all clockwise).</p>
+    <ul>
+      <li>Mesh 1: Contains R<sub>1</sub> = 2 &Omega; and R<sub>2</sub> = 4 &Omega;</li>
+      <li>Mesh 2: Contains R<sub>2</sub> = 4 &Omega; and R<sub>3</sub> = 6 &Omega;</li>
+      <li>Mesh 3: Contains R<sub>3</sub> = 6 &Omega;, R<sub>4</sub> = 3 &Omega;, and V<sub>s</sub> = 20 V</li>
+    </ul>
+
+    <p><strong>Step 2: Handle the current source constraint</strong></p>
+    <p>The 5 A current source on the branch shared by Mesh 1 and Mesh 2 gives us:</p>
+    <p><code>I<sub>1</sub> &minus; I<sub>2</sub> = 5 A</code> &hellip; (Constraint equation)</p>
+    <p>Since a current source does not have a known voltage, we form a <strong>supermesh</strong> by combining Mesh 1 and Mesh 2 (removing the branch with the current source).</p>
+
+    <p><strong>Step 3: Write the supermesh equation (Mesh 1 + Mesh 2)</strong></p>
+    <p>Traversing the outer loop of the combined Mesh 1 and Mesh 2:</p>
+    <p><code>R<sub>1</sub> &times; I<sub>1</sub> + R<sub>3</sub> &times; (I<sub>2</sub> &minus; I<sub>3</sub>) = 0</code></p>
+    <p><code>2I<sub>1</sub> + 6(I<sub>2</sub> &minus; I<sub>3</sub>) = 0</code></p>
+    <p><code>2I<sub>1</sub> + 6I<sub>2</sub> &minus; 6I<sub>3</sub> = 0</code> &hellip; (i)</p>
+
+    <p><strong>Step 4: Write Mesh 3 equation</strong></p>
+    <p>For Mesh 3 (clockwise), the 20 V source opposes the assumed current direction:</p>
+    <p><code>R<sub>3</sub>(I<sub>3</sub> &minus; I<sub>2</sub>) + R<sub>4</sub> &times; I<sub>3</sub> &minus; 20 = 0</code></p>
+    <p><code>6(I<sub>3</sub> &minus; I<sub>2</sub>) + 3I<sub>3</sub> &minus; 20 = 0</code></p>
+    <p><code>&minus;6I<sub>2</sub> + 9I<sub>3</sub> = 20</code> &hellip; (ii)</p>
+
+    <p><strong>Step 5: Solve the system of equations</strong></p>
+    <p>From the constraint: <code>I<sub>1</sub> = I<sub>2</sub> + 5</code></p>
+    <p>Substituting into equation (i):</p>
+    <p><code>2(I<sub>2</sub> + 5) + 6I<sub>2</sub> &minus; 6I<sub>3</sub> = 0</code></p>
+    <p><code>2I<sub>2</sub> + 10 + 6I<sub>2</sub> &minus; 6I<sub>3</sub> = 0</code></p>
+    <p><code>8I<sub>2</sub> &minus; 6I<sub>3</sub> = &minus;10</code> &hellip; (iii)</p>
+
+    <p>From equation (ii): <code>&minus;6I<sub>2</sub> + 9I<sub>3</sub> = 20</code></p>
+    <p>Multiply (iii) by 3 and (ii) by 2:</p>
+    <p><code>24I<sub>2</sub> &minus; 18I<sub>3</sub> = &minus;30</code></p>
+    <p><code>&minus;12I<sub>2</sub> + 18I<sub>3</sub> = 40</code></p>
+    <p>Adding: <code>12I<sub>2</sub> = 10</code>, so <code>I<sub>2</sub> = 10/12 = 0.833 A</code></p>
+
+    <p>From constraint: <code>I<sub>1</sub> = 0.833 + 5 = 5.833 A</code></p>
+    <p>From (ii): <code>9I<sub>3</sub> = 20 + 6(0.833) = 25</code>, so <code>I<sub>3</sub> = 25/9 = 2.778 A</code></p>
+
+    <p><strong>Step 6: Calculate power delivered by current source</strong></p>
+    <p>The voltage across the current source equals the voltage drop along the path through R<sub>2</sub> from Mesh 1 side minus Mesh 2 side:</p>
+    <p>Using KVL around Mesh 1: <code>V<sub>cs</sub> = R<sub>1</sub> &times; I<sub>1</sub> = 2 &times; 5.833 = 11.667 V</code></p>
+    <p>Alternatively, around Mesh 2: <code>V<sub>cs</sub> = R<sub>3</sub>(I<sub>2</sub> &minus; I<sub>3</sub>) = 6(0.833 &minus; 2.778) = &minus;11.67 V</code></p>
+    <p>The voltage across the current source (considering polarity): V<sub>cs</sub> = 11.667 V</p>
+    <p><code>P<sub>cs</sub> = V<sub>cs</sub> &times; I<sub>cs</sub> = 11.667 &times; 5 = <strong>58.33 W</strong></code> (delivered)</p>
+
+    <div class="note">
+      <strong>Key Concept:</strong> When a current source is shared between two meshes, we cannot write a standard KVL for those individual meshes because the voltage across the current source is unknown. The supermesh technique combines the two meshes into one, and the current source provides a separate constraint equation.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 2 ============ -->
+  <div class="question-box">
+    <h3>Q2. Wien Bridge Oscillator &mdash; Frequency and Gain Condition <span class="marks-tag">20 Marks</span></h3>
+    <p>Derive the frequency of oscillation and the minimum gain condition for a Wien bridge oscillator. Given R = 10 k&Omega; and C = 10 nF, calculate the oscillation frequency. Also, if the feedback resistors are R<sub>f</sub> and R<sub>1</sub>, determine the ratio R<sub>f</sub>/R<sub>1</sub> required to sustain oscillations.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Circuit description</strong></p>
+    <p>A Wien bridge oscillator uses a non-inverting amplifier with a frequency-selective RC feedback network. The positive feedback path consists of a series RC and a parallel RC combination forming a voltage divider.</p>
+
+    <p><strong>Step 2: Derive the feedback factor &beta;</strong></p>
+    <p>The series impedance: <code>Z<sub>1</sub> = R + 1/(j&omega;C) = R &minus; j/(ωC)</code></p>
+    <p>The parallel impedance: <code>Z<sub>2</sub> = R &parallel; (1/j&omega;C) = R / (1 + j&omega;RC)</code></p>
+
+    <p>The feedback factor is:</p>
+    <p><code>&beta; = Z<sub>2</sub> / (Z<sub>1</sub> + Z<sub>2</sub>)</code></p>
+
+    <p>Substituting:</p>
+    <p><code>Z<sub>1</sub> + Z<sub>2</sub> = R + 1/(j&omega;C) + R/(1 + j&omega;RC)</code></p>
+
+    <p>Let us simplify by substituting <code>s = j&omega;</code>:</p>
+    <p><code>&beta; = (R/(1 + sRC)) / (R + 1/(sC) + R/(1 + sRC))</code></p>
+
+    <p>Multiply numerator and denominator by <code>sC(1 + sRC)</code>:</p>
+    <p><code>&beta; = sRC / (sRC(1 + sRC) + (1 + sRC) + sRC)</code></p>
+    <p><code>&beta; = sRC / (s<sup>2</sup>R<sup>2</sup>C<sup>2</sup> + sRC + 1 + sRC + sRC)</code></p>
+    <p><code>&beta; = sRC / (s<sup>2</sup>R<sup>2</sup>C<sup>2</sup> + 3sRC + 1)</code></p>
+
+    <p><strong>Step 3: Apply Barkhausen criterion</strong></p>
+    <p>For oscillation, the loop gain must satisfy: <code>A&beta; = 1</code> and phase = 0&deg;</p>
+
+    <p>Substituting <code>s = j&omega;</code>:</p>
+    <p><code>&beta; = j&omega;RC / (1 &minus; &omega;<sup>2</sup>R<sup>2</sup>C<sup>2</sup> + 3j&omega;RC)</code></p>
+
+    <p><strong>Step 4: Find oscillation frequency (phase = 0 condition)</strong></p>
+    <p>For &beta; to be purely real (zero phase), the imaginary parts of numerator and denominator must maintain the same ratio. Setting the imaginary part of the denominator to produce a purely real &beta;:</p>
+    <p>Multiply top and bottom by conjugate:</p>
+    <p><code>&beta; = j&omega;RC &times; [(1 &minus; &omega;<sup>2</sup>R<sup>2</sup>C<sup>2</sup>) &minus; 3j&omega;RC] / [(1 &minus; &omega;<sup>2</sup>R<sup>2</sup>C<sup>2</sup>)<sup>2</sup> + 9&omega;<sup>2</sup>R<sup>2</sup>C<sup>2</sup>]</code></p>
+
+    <p>Imaginary part of numerator of the product must be zero for real &beta;:</p>
+    <p><code>Im = &omega;RC(1 &minus; &omega;<sup>2</sup>R<sup>2</sup>C<sup>2</sup>) = 0</code></p>
+    <p>Since &omega;RC &ne; 0: <code>1 &minus; &omega;<sup>2</sup>R<sup>2</sup>C<sup>2</sup> = 0</code></p>
+    <p><code>&omega;<sub>0</sub> = 1/(RC)</code></p>
+    <p><code><strong>f<sub>0</sub> = 1/(2&pi;RC)</strong></code></p>
+
+    <p><strong>Step 5: Find the gain condition</strong></p>
+    <p>At &omega; = &omega;<sub>0</sub>, substituting back:</p>
+    <p><code>&beta; = j&omega;<sub>0</sub>RC / (0 + 3j&omega;<sub>0</sub>RC) = 1/3</code></p>
+    <p>Therefore, for <code>A&beta; = 1</code>: <code>A = 3</code> (minimum gain)</p>
+
+    <p><strong>Step 6: Feedback resistor ratio</strong></p>
+    <p>For a non-inverting amplifier: <code>A = 1 + R<sub>f</sub>/R<sub>1</sub> = 3</code></p>
+    <p><code><strong>R<sub>f</sub>/R<sub>1</sub> = 2</strong></code></p>
+
+    <p><strong>Step 7: Numerical calculation</strong></p>
+    <p>Given R = 10 k&Omega; = 10 &times; 10<sup>3</sup> &Omega;, C = 10 nF = 10 &times; 10<sup>&minus;9</sup> F:</p>
+    <p><code>f<sub>0</sub> = 1 / (2&pi; &times; 10 &times; 10<sup>3</sup> &times; 10 &times; 10<sup>&minus;9</sup>)</code></p>
+    <p><code>f<sub>0</sub> = 1 / (2&pi; &times; 10<sup>&minus;4</sup>)</code></p>
+    <p><code>f<sub>0</sub> = 10<sup>4</sup> / (2&pi;)</code></p>
+    <p><code><strong>f<sub>0</sub> &asymp; 1591.5 Hz &asymp; 1.59 kHz</strong></code></p>
+
+    <div class="important">
+      <strong>Practical Note:</strong> In practice, the gain is kept slightly greater than 3 (e.g., 3.05) to ensure reliable startup of oscillations. An amplitude-limiting mechanism (such as a thermistor or diode clamp) is used to prevent distortion once oscillations build up.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 3 ============ -->
+  <div class="question-box">
+    <h3>Q3. ASK/OOK &mdash; Bandwidth and Detection <span class="marks-tag">20 Marks</span></h3>
+    <p>A binary data stream at 10 kbps is transmitted using Amplitude Shift Keying (ASK) also known as On-Off Keying (OOK) with a carrier frequency f<sub>c</sub> = 100 kHz. (a) Derive the expression for the ASK signal and sketch its spectrum. (b) Calculate the transmission bandwidth. (c) Describe coherent and non-coherent (envelope) detection methods for ASK. (d) Compare the bit error probability performance of both detectors.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): ASK signal expression and spectrum</strong></p>
+
+    <p><strong>Step 1:</strong> The ASK/OOK modulated signal is:</p>
+    <p><code>s(t) = m(t) &times; A<sub>c</sub> cos(2&pi;f<sub>c</sub>t)</code></p>
+    <p>where m(t) is the binary data signal taking values 0 or 1.</p>
+
+    <p><strong>Step 2:</strong> The unipolar NRZ data signal m(t) can be expressed as:</p>
+    <p><code>m(t) = &sum; a<sub>n</sub> p(t &minus; nT<sub>b</sub>)</code></p>
+    <p>where a<sub>n</sub> &isin; {0, 1}, p(t) is a rectangular pulse of duration T<sub>b</sub>, and T<sub>b</sub> = 1/R<sub>b</sub> = 1/10000 = 0.1 ms.</p>
+
+    <p><strong>Step 3:</strong> The power spectral density of m(t) has components:</p>
+    <ul>
+      <li>A continuous component: <code>(A<sup>2</sup>T<sub>b</sub>/4) sinc<sup>2</sup>(fT<sub>b</sub>)</code></li>
+      <li>A DC component: <code>(A<sup>2</sup>/4) &delta;(f)</code></li>
+    </ul>
+
+    <p><strong>Step 4:</strong> After modulation, the spectrum of s(t) is centred at &plusmn;f<sub>c</sub>:</p>
+    <ul>
+      <li>Main lobe of sinc<sup>2</sup> extends from (f<sub>c</sub> &minus; R<sub>b</sub>) to (f<sub>c</sub> + R<sub>b</sub>)</li>
+      <li>Carrier component at f<sub>c</sub> (due to DC term in m(t))</li>
+    </ul>
+
+    <p><strong>Part (b): Transmission bandwidth</strong></p>
+
+    <p><strong>Step 5:</strong> The null-to-null (first-null) bandwidth of ASK is:</p>
+    <p><code>BW = 2R<sub>b</sub> = 2 &times; 10 kbps = <strong>20 kHz</strong></code></p>
+    <p>The spectrum occupies: 100 &minus; 10 = 90 kHz to 100 + 10 = 110 kHz.</p>
+    <p>Minimum (Nyquist) bandwidth: <code>BW<sub>min</sub> = R<sub>b</sub> = 10 kHz</code> (with raised-cosine filtering, roll-off = 0).</p>
+
+    <p><strong>Part (c): Detection methods</strong></p>
+
+    <p><strong>Step 6: Coherent detection</strong></p>
+    <ol>
+      <li>The received signal is multiplied by a locally generated carrier: <code>cos(2&pi;f<sub>c</sub>t)</code></li>
+      <li>Product: <code>s(t) &times; cos(2&pi;f<sub>c</sub>t) = m(t)A<sub>c</sub>cos<sup>2</sup>(2&pi;f<sub>c</sub>t) = (m(t)A<sub>c</sub>/2)[1 + cos(4&pi;f<sub>c</sub>t)]</code></li>
+      <li>A low-pass filter removes the 2f<sub>c</sub> component</li>
+      <li>Output: <code>(A<sub>c</sub>/2) &times; m(t)</code>, sampled at t = nT<sub>b</sub></li>
+      <li>A threshold comparator decides bit 1 or 0</li>
+    </ol>
+
+    <p><strong>Step 7: Non-coherent (envelope) detection</strong></p>
+    <ol>
+      <li>The received ASK signal passes through a bandpass filter centred at f<sub>c</sub></li>
+      <li>An envelope detector extracts the amplitude envelope</li>
+      <li>The envelope output is: A<sub>c</sub> when bit = 1, and &asymp; 0 when bit = 0</li>
+      <li>A threshold comparator at A<sub>c</sub>/2 makes the bit decision</li>
+      <li>No carrier synchronization is needed (simpler implementation)</li>
+    </ol>
+
+    <p><strong>Part (d): BER comparison</strong></p>
+
+    <p><strong>Step 8:</strong> Bit error probabilities:</p>
+    <table>
+      <tr><th>Detector Type</th><th>BER Expression</th></tr>
+      <tr><td>Coherent ASK</td><td><code>P<sub>e</sub> = Q(&radic;(E<sub>b</sub>/N<sub>0</sub>))</code></td></tr>
+      <tr><td>Non-coherent ASK</td><td><code>P<sub>e</sub> = (1/2) exp(&minus;E<sub>b</sub>/(4N<sub>0</sub>))</code></td></tr>
+    </table>
+    <p>Coherent detection provides approximately 1 dB better performance than non-coherent detection at BER = 10<sup>&minus;5</sup>, at the cost of requiring carrier synchronization.</p>
+
+    <div class="note">
+      <strong>ESE Tip:</strong> ASK is the simplest digital modulation but has poor noise immunity compared to FSK and PSK. Its main advantage is simplicity of the non-coherent receiver. In optical communication, OOK is widely used due to the inherent envelope detection by photodiodes.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 4 ============ -->
+  <div class="question-box">
+    <h3>Q4. Boundary Conditions for Normal E and H Fields <span class="marks-tag">20 Marks</span></h3>
+    <p>Derive the boundary conditions for the normal components of the electric field <strong>E</strong> and magnetic field <strong>H</strong> at the interface between two different media. Consider the cases: (a) general dielectric-dielectric interface, (b) dielectric-conductor interface. A region 1 has &epsilon;<sub>r1</sub> = 4 and region 2 has &epsilon;<sub>r2</sub> = 9. If the normal component of <strong>E</strong> in region 1 is E<sub>n1</sub> = 36 V/m, find E<sub>n2</sub> and the surface charge density if any.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Boundary condition for normal <strong>D</strong> (and hence <strong>E</strong>)</strong></p>
+    <p>Apply Gauss's law to a thin pillbox-shaped surface straddling the boundary:</p>
+    <p><code>&oint; <strong>D</strong> &middot; d<strong>S</strong> = Q<sub>enclosed</sub></code></p>
+    <p>As the pillbox height &rarr; 0, flux through the sides vanishes. The top face (area &Delta;S) is in medium 2, bottom face in medium 1:</p>
+    <p><code>D<sub>n2</sub> &Delta;S &minus; D<sub>n1</sub> &Delta;S = &rho;<sub>s</sub> &Delta;S</code></p>
+    <p><code><strong>D<sub>n2</sub> &minus; D<sub>n1</sub> = &rho;<sub>s</sub></strong></code></p>
+    <p>where &rho;<sub>s</sub> is the surface charge density at the interface, and the normal is directed from medium 1 to medium 2.</p>
+
+    <p><strong>Step 2: Express in terms of E</strong></p>
+    <p>Since <code><strong>D</strong> = &epsilon;<strong>E</strong></code>:</p>
+    <p><code>&epsilon;<sub>2</sub>E<sub>n2</sub> &minus; &epsilon;<sub>1</sub>E<sub>n1</sub> = &rho;<sub>s</sub></code></p>
+    <p>For charge-free interface (&rho;<sub>s</sub> = 0):</p>
+    <p><code><strong>&epsilon;<sub>1</sub>E<sub>n1</sub> = &epsilon;<sub>2</sub>E<sub>n2</sub></strong></code></p>
+
+    <p><strong>Step 3: Boundary condition for normal <strong>B</strong> (and hence <strong>H</strong>)</strong></p>
+    <p>Apply Gauss's law for magnetism to a similar pillbox:</p>
+    <p><code>&oint; <strong>B</strong> &middot; d<strong>S</strong> = 0</code> (no magnetic monopoles)</p>
+    <p><code>B<sub>n2</sub> &minus; B<sub>n1</sub> = 0</code></p>
+    <p><code><strong>B<sub>n1</sub> = B<sub>n2</sub></strong></code></p>
+    <p>In terms of <strong>H</strong>: <code>&mu;<sub>1</sub>H<sub>n1</sub> = &mu;<sub>2</sub>H<sub>n2</sub></code></p>
+
+    <p><strong>Step 4: Case (a) &mdash; Dielectric-dielectric interface</strong></p>
+    <ul>
+      <li>Normal <strong>D</strong> is continuous (if no free surface charge): <code>D<sub>n1</sub> = D<sub>n2</sub></code></li>
+      <li>Normal <strong>E</strong> is discontinuous: <code>&epsilon;<sub>1</sub>E<sub>n1</sub> = &epsilon;<sub>2</sub>E<sub>n2</sub></code></li>
+      <li>Normal <strong>B</strong> is continuous: <code>B<sub>n1</sub> = B<sub>n2</sub></code></li>
+      <li>Normal <strong>H</strong> is discontinuous: <code>&mu;<sub>1</sub>H<sub>n1</sub> = &mu;<sub>2</sub>H<sub>n2</sub></code></li>
+    </ul>
+
+    <p><strong>Step 5: Case (b) &mdash; Dielectric-conductor interface</strong></p>
+    <p>Inside a perfect conductor, <strong>E</strong> = 0 and <strong>D</strong> = 0. Therefore:</p>
+    <ul>
+      <li><code>D<sub>n</sub>|<sub>surface</sub> = &rho;<sub>s</sub></code> (normal D on dielectric side equals surface charge)</li>
+      <li><code>E<sub>n</sub>|<sub>surface</sub> = &rho;<sub>s</sub> / &epsilon;</code></li>
+      <li>B<sub>n</sub> = 0 at the conductor surface</li>
+    </ul>
+
+    <p><strong>Step 6: Numerical calculation</strong></p>
+    <p>Given: &epsilon;<sub>r1</sub> = 4, &epsilon;<sub>r2</sub> = 9, E<sub>n1</sub> = 36 V/m, and assuming no free surface charge (&rho;<sub>s</sub> = 0):</p>
+    <p><code>&epsilon;<sub>0</sub>&epsilon;<sub>r1</sub> E<sub>n1</sub> = &epsilon;<sub>0</sub>&epsilon;<sub>r2</sub> E<sub>n2</sub></code></p>
+    <p><code>&epsilon;<sub>r1</sub> E<sub>n1</sub> = &epsilon;<sub>r2</sub> E<sub>n2</sub></code></p>
+    <p><code>E<sub>n2</sub> = (&epsilon;<sub>r1</sub>/&epsilon;<sub>r2</sub>) &times; E<sub>n1</sub> = (4/9) &times; 36 = <strong>16 V/m</strong></code></p>
+
+    <p>Since there is no free charge at the dielectric-dielectric interface:</p>
+    <p><code><strong>&rho;<sub>s</sub> = 0</strong></code></p>
+
+    <p>Verification: <code>D<sub>n1</sub> = &epsilon;<sub>0</sub> &times; 4 &times; 36 = 144&epsilon;<sub>0</sub></code> and <code>D<sub>n2</sub> = &epsilon;<sub>0</sub> &times; 9 &times; 16 = 144&epsilon;<sub>0</sub></code> &check;</p>
+  </div>
+
+  <!-- ============ QUESTION 5 ============ -->
+  <div class="question-box">
+    <h3>Q5. Z-Transform &mdash; ROC and Causality <span class="marks-tag">20 Marks</span></h3>
+    <p>Find the Z-transform and the region of convergence (ROC) of the signal x[n] = (1/2)<sup>n</sup> u[n] + (&minus;1/3)<sup>n</sup> u[n]. Determine whether the system with transfer function H(z) = X(z) is causal and stable. Also find the inverse Z-transform if the ROC is |z| &lt; 1/3.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Z-transform of individual components</strong></p>
+    <p>For x<sub>1</sub>[n] = (1/2)<sup>n</sup> u[n]:</p>
+    <p><code>X<sub>1</sub>(z) = &sum;<sub>n=0</sub><sup>&infin;</sup> (1/2)<sup>n</sup> z<sup>&minus;n</sup> = &sum;<sub>n=0</sub><sup>&infin;</sup> (z<sup>&minus;1</sup>/2)<sup>n</sup> = 1/(1 &minus; z<sup>&minus;1</sup>/2) = z/(z &minus; 1/2)</code></p>
+    <p>ROC: |z<sup>&minus;1</sup>/2| &lt; 1, i.e., <code>|z| &gt; 1/2</code></p>
+
+    <p>For x<sub>2</sub>[n] = (&minus;1/3)<sup>n</sup> u[n]:</p>
+    <p><code>X<sub>2</sub>(z) = &sum;<sub>n=0</sub><sup>&infin;</sup> (&minus;1/3)<sup>n</sup> z<sup>&minus;n</sup> = 1/(1 + z<sup>&minus;1</sup>/3) = z/(z + 1/3)</code></p>
+    <p>ROC: |z| &gt; 1/3</p>
+
+    <p><strong>Step 2: Combined Z-transform</strong></p>
+    <p><code>X(z) = z/(z &minus; 1/2) + z/(z + 1/3)</code></p>
+    <p><code>X(z) = [z(z + 1/3) + z(z &minus; 1/2)] / [(z &minus; 1/2)(z + 1/3)]</code></p>
+    <p><code>X(z) = [z<sup>2</sup> + z/3 + z<sup>2</sup> &minus; z/2] / [(z &minus; 1/2)(z + 1/3)]</code></p>
+    <p><code>X(z) = [2z<sup>2</sup> &minus; z/6] / [(z &minus; 1/2)(z + 1/3)]</code></p>
+    <p><code>X(z) = z(2z &minus; 1/6) / [(z &minus; 1/2)(z + 1/3)]</code></p>
+
+    <p>ROC: Intersection of |z| &gt; 1/2 and |z| &gt; 1/3 = <code><strong>|z| &gt; 1/2</strong></code></p>
+
+    <p><strong>Step 3: Causality and stability analysis</strong></p>
+    <p>Poles are at z = 1/2 and z = &minus;1/3.</p>
+
+    <table>
+      <tr><th>Property</th><th>Condition</th><th>Status</th></tr>
+      <tr><td>Causal</td><td>ROC is exterior of a circle (|z| &gt; r)</td><td>Yes &check; (ROC: |z| &gt; 1/2 is right-sided)</td></tr>
+      <tr><td>Stable</td><td>ROC includes the unit circle |z| = 1</td><td>Yes &check; (1 &gt; 1/2, so unit circle is in ROC)</td></tr>
+    </table>
+    <p>Both poles (|1/2| &lt; 1 and |&minus;1/3| &lt; 1) lie inside the unit circle, confirming both causality and BIBO stability.</p>
+
+    <p><strong>Step 4: Inverse Z-transform for ROC: |z| &lt; 1/3</strong></p>
+    <p>This ROC is the interior of the smallest pole magnitude, meaning <em>both</em> sequences are anti-causal (left-sided).</p>
+
+    <p>Partial fractions of X(z)/z:</p>
+    <p><code>X(z)/z = A/(z &minus; 1/2) + B/(z + 1/3)</code></p>
+    <p>A = [z &times; X(z)/z]<sub>z=1/2</sub> evaluated from the combined form:</p>
+    <p>From X(z) = z/(z &minus; 1/2) + z/(z + 1/3):</p>
+
+    <p>For ROC |z| &lt; 1/3, both components use the left-sided form:</p>
+    <p>Z<sup>&minus;1</sup>{z/(z &minus; a)} with ROC |z| &lt; |a| gives <code>&minus;a<sup>n</sup> u[&minus;n&minus;1]</code></p>
+
+    <p>Therefore:</p>
+    <p><code>x[n] = &minus;(1/2)<sup>n</sup> u[&minus;n&minus;1] &minus; (&minus;1/3)<sup>n</sup> u[&minus;n&minus;1]</code></p>
+    <p><code><strong>x[n] = &minus;[(1/2)<sup>n</sup> + (&minus;1/3)<sup>n</sup>] u[&minus;n&minus;1]</strong></code></p>
+
+    <p>This signal is <strong>anti-causal</strong> (exists only for n &le; &minus;1) and <strong>unstable</strong> (unit circle is not in ROC).</p>
+
+    <div class="note">
+      <strong>Key Insight:</strong> The same X(z) can yield different time-domain signals depending on the ROC. There are three possible ROCs for this two-pole system: |z| &gt; 1/2 (causal, stable), 1/3 &lt; |z| &lt; 1/2 (two-sided, unstable), and |z| &lt; 1/3 (anti-causal, unstable).
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 6 ============ -->
+  <div class="question-box">
+    <h3>Q6. Priority Encoder &mdash; 8-to-3 Design <span class="marks-tag">20 Marks</span></h3>
+    <p>Design an 8-to-3 priority encoder with active-high inputs D<sub>7</sub>&ndash;D<sub>0</sub> where D<sub>7</sub> has the highest priority. Derive the Boolean expressions for outputs Y<sub>2</sub>, Y<sub>1</sub>, Y<sub>0</sub>, and a valid output indicator V. Implement using basic logic gates.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Priority encoder truth table</strong></p>
+    <p>In a priority encoder, the output encodes the position of the highest-priority active input. With D<sub>7</sub> as the highest priority:</p>
+
+    <table>
+      <tr><th>D<sub>7</sub></th><th>D<sub>6</sub></th><th>D<sub>5</sub></th><th>D<sub>4</sub></th><th>D<sub>3</sub></th><th>D<sub>2</sub></th><th>D<sub>1</sub></th><th>D<sub>0</sub></th><th>Y<sub>2</sub></th><th>Y<sub>1</sub></th><th>Y<sub>0</sub></th><th>V</th></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>X</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>X</td><td>X</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>X</td><td>X</td><td>X</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>0</td><td>0</td><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+      <tr><td>0</td><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+      <tr><td>1</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+    </table>
+
+    <p><strong>Step 2: Derive Boolean expressions</strong></p>
+
+    <p>The valid output indicator:</p>
+    <p><code><strong>V = D<sub>0</sub> + D<sub>1</sub> + D<sub>2</sub> + D<sub>3</sub> + D<sub>4</sub> + D<sub>5</sub> + D<sub>6</sub> + D<sub>7</sub></strong></code></p>
+
+    <p>For the outputs, Y<sub>2</sub> is 1 when the highest active input is D<sub>4</sub>, D<sub>5</sub>, D<sub>6</sub>, or D<sub>7</sub>:</p>
+    <p><code><strong>Y<sub>2</sub> = D<sub>7</sub> + D<sub>6</sub> + D<sub>5</sub> + D<sub>4</sub></strong></code></p>
+
+    <p>Y<sub>1</sub> is 1 when highest active input is D<sub>2</sub>, D<sub>3</sub>, D<sub>6</sub>, or D<sub>7</sub>:</p>
+    <p><code><strong>Y<sub>1</sub> = D<sub>7</sub> + D<sub>6</sub> + D<sub>3</sub>&middot;D<sub>5</sub>&prime;&middot;D<sub>4</sub>&prime; + D<sub>2</sub>&middot;D<sub>5</sub>&prime;&middot;D<sub>4</sub>&prime;&middot;D<sub>3</sub>&prime;</strong></code></p>
+    <p>Simplified: <code><strong>Y<sub>1</sub> = D<sub>7</sub> + D<sub>6</sub> + D<sub>5</sub>&prime;D<sub>4</sub>&prime;D<sub>3</sub> + D<sub>5</sub>&prime;D<sub>4</sub>&prime;D<sub>3</sub>&prime;D<sub>2</sub></strong></code></p>
+
+    <p>Y<sub>0</sub> is 1 when highest active input is D<sub>1</sub>, D<sub>3</sub>, D<sub>5</sub>, or D<sub>7</sub>:</p>
+    <p><code><strong>Y<sub>0</sub> = D<sub>7</sub> + D<sub>6</sub>&prime;D<sub>5</sub> + D<sub>6</sub>&prime;D<sub>4</sub>&prime;D<sub>3</sub> + D<sub>6</sub>&prime;D<sub>4</sub>&prime;D<sub>2</sub>&prime;D<sub>1</sub></strong></code></p>
+
+    <p><strong>Step 3: Gate-level implementation</strong></p>
+    <p>The circuit requires:</p>
+    <ul>
+      <li>NOT gates for generating complements: D<sub>2</sub>&prime;, D<sub>3</sub>&prime;, D<sub>4</sub>&prime;, D<sub>5</sub>&prime;, D<sub>6</sub>&prime;</li>
+      <li>AND gates for the product terms (e.g., D<sub>5</sub>&prime;D<sub>4</sub>&prime;D<sub>3</sub>)</li>
+      <li>OR gates to combine the product terms for each output</li>
+      <li>One 8-input OR gate for V</li>
+    </ul>
+
+    <p><strong>Step 4: Gate count summary</strong></p>
+    <table>
+      <tr><th>Gate Type</th><th>Count</th></tr>
+      <tr><td>NOT gates</td><td>5 (for D<sub>2</sub>&prime; through D<sub>6</sub>&prime;)</td></tr>
+      <tr><td>AND gates</td><td>6 (various fan-in: 2, 3, and 4 inputs)</td></tr>
+      <tr><td>OR gates</td><td>4 (for Y<sub>2</sub>, Y<sub>1</sub>, Y<sub>0</sub>, and V)</td></tr>
+    </table>
+
+    <div class="example">
+      <strong>Verification:</strong> If D<sub>5</sub> = 1 and D<sub>3</sub> = 1 (with D<sub>7</sub> = D<sub>6</sub> = 0), the highest priority active input is D<sub>5</sub>, so output = 101 (Y<sub>2</sub>Y<sub>1</sub>Y<sub>0</sub> = 5 in decimal). Checking: Y<sub>2</sub> = 1 (D<sub>5</sub> contributes), Y<sub>1</sub> = 0 (D<sub>5</sub> blocks lower terms), Y<sub>0</sub> = 1 (D<sub>6</sub>&prime;D<sub>5</sub> = 1&middot;1 = 1). Correct!
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 7 ============ -->
+  <div class="question-box">
+    <h3>Q7. Root Locus &mdash; Breakaway Point Calculation <span class="marks-tag">20 Marks</span></h3>
+    <p>For a unity feedback system with open-loop transfer function G(s) = K / [s(s + 2)(s + 4)], sketch the root locus and find the breakaway point(s). Determine the value of K at the breakaway point and the range of K for stability.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Identify poles and zeros</strong></p>
+    <p>Open-loop poles: s = 0, s = &minus;2, s = &minus;4</p>
+    <p>Open-loop zeros: None (n = 3, m = 0)</p>
+    <p>Number of branches = 3, number of asymptotes = n &minus; m = 3</p>
+
+    <p><strong>Step 2: Asymptote angles and centroid</strong></p>
+    <p>Asymptote angles: <code>&theta;<sub>k</sub> = (2k + 1) &times; 180&deg; / (n &minus; m)</code> for k = 0, 1, 2</p>
+    <ul>
+      <li>k = 0: &theta; = 60&deg;</li>
+      <li>k = 1: &theta; = 180&deg;</li>
+      <li>k = 2: &theta; = 300&deg;</li>
+    </ul>
+    <p>Centroid: <code>&sigma;<sub>a</sub> = (&sum;poles &minus; &sum;zeros) / (n &minus; m) = (0 &minus; 2 &minus; 4) / 3 = &minus;2</code></p>
+
+    <p><strong>Step 3: Real-axis segments</strong></p>
+    <p>Root locus exists on the real axis to the left of an odd number of poles + zeros:</p>
+    <ul>
+      <li>Between 0 and &minus;2: one pole at 0 to the right &rarr; root locus exists</li>
+      <li>Between &minus;2 and &minus;4: two poles (0 and &minus;2) to the right &rarr; no root locus</li>
+      <li>Left of &minus;4: three poles to the right &rarr; root locus exists</li>
+    </ul>
+
+    <p><strong>Step 4: Find breakaway point</strong></p>
+    <p>The characteristic equation: <code>1 + G(s) = 0</code></p>
+    <p><code>K = &minus;s(s + 2)(s + 4) = &minus;(s<sup>3</sup> + 6s<sup>2</sup> + 8s)</code></p>
+
+    <p>For breakaway points, set dK/ds = 0:</p>
+    <p><code>dK/ds = &minus;(3s<sup>2</sup> + 12s + 8) = 0</code></p>
+    <p><code>3s<sup>2</sup> + 12s + 8 = 0</code></p>
+
+    <p>Using the quadratic formula:</p>
+    <p><code>s = (&minus;12 &plusmn; &radic;(144 &minus; 96)) / 6 = (&minus;12 &plusmn; &radic;48) / 6</code></p>
+    <p><code>s = (&minus;12 &plusmn; 6.928) / 6</code></p>
+    <p><code>s<sub>1</sub> = (&minus;12 + 6.928)/6 = <strong>&minus;0.845</strong></code></p>
+    <p><code>s<sub>2</sub> = (&minus;12 &minus; 6.928)/6 = <strong>&minus;3.155</strong></code></p>
+
+    <p><strong>Step 5: Validate breakaway points</strong></p>
+    <p>s = &minus;0.845 lies in [0, &minus;2] where root locus exists on real axis &rarr; <strong>Valid breakaway point</strong></p>
+    <p>s = &minus;3.155 lies in [&minus;2, &minus;4] where no root locus exists on real axis &rarr; This is a <strong>break-in point</strong> (for the complementary root locus, K &lt; 0), <strong>not valid</strong> for K &gt; 0.</p>
+
+    <p><strong>Step 6: K at breakaway point</strong></p>
+    <p>At s = &minus;0.845:</p>
+    <p><code>K = &minus;(&minus;0.845)(&minus;0.845 + 2)(&minus;0.845 + 4)</code></p>
+    <p><code>K = &minus;(&minus;0.845)(1.155)(3.155)</code></p>
+    <p><code>K = &minus;(&minus;0.845 &times; 3.644)</code></p>
+    <p><code>K = &minus;(&minus;3.080) = <strong>3.08</strong></code></p>
+
+    <p><strong>Step 7: Range of K for stability (Routh-Hurwitz)</strong></p>
+    <p>Characteristic equation: <code>s<sup>3</sup> + 6s<sup>2</sup> + 8s + K = 0</code></p>
+    <p>Routh array:</p>
+    <table>
+      <tr><th>s<sup>3</sup></th><td>1</td><td>8</td></tr>
+      <tr><th>s<sup>2</sup></th><td>6</td><td>K</td></tr>
+      <tr><th>s<sup>1</sup></th><td>(48 &minus; K)/6</td><td>0</td></tr>
+      <tr><th>s<sup>0</sup></th><td>K</td><td>&nbsp;</td></tr>
+    </table>
+
+    <p>For stability, all first-column elements must be positive:</p>
+    <ul>
+      <li>(48 &minus; K)/6 &gt; 0 &rArr; K &lt; 48</li>
+      <li>K &gt; 0</li>
+    </ul>
+    <p><code><strong>0 &lt; K &lt; 48</strong></code></p>
+
+    <p>At K = 48, the system is marginally stable with sustained oscillations at the j&omega;-axis crossing.</p>
+    <p>From the s<sup>2</sup> row auxiliary equation: <code>6s<sup>2</sup> + 48 = 0 &rArr; s = &plusmn;j2&radic;2 &asymp; &plusmn;j2.83 rad/s</code></p>
+
+    <div class="note">
+      <strong>Root Locus Summary:</strong> Three branches start at poles (0, &minus;2, &minus;4), one branch goes to &minus;&infin; along the negative real axis, and two branches depart into the upper and lower half-planes along 60&deg; and 300&deg; asymptotes from centroid &minus;2. The breakaway occurs at s = &minus;0.845 with K = 3.08. The system crosses the j&omega;-axis at K = 48.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 8 ============ -->
+  <div class="question-box">
+    <h3>Q8. Single-Phase Full Bridge Inverter Waveform <span class="marks-tag">20 Marks</span></h3>
+    <p>A single-phase full-bridge (H-bridge) inverter is fed from a 200 V DC source and supplies an R-L load with R = 10 &Omega; and L = 50 mH at a switching frequency of 50 Hz. (a) Draw the circuit and explain operation. (b) Sketch the output voltage waveform. (c) Find the RMS value of the fundamental component and the THD. (d) Calculate the output power.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): Circuit description and operation</strong></p>
+    <p>The H-bridge consists of four switches (S<sub>1</sub>&ndash;S<sub>4</sub>, typically IGBTs with anti-parallel diodes D<sub>1</sub>&ndash;D<sub>4</sub>) arranged in two legs. The load is connected between the midpoints of the two legs.</p>
+
+    <p><strong>Mode 1 (0 &lt; t &lt; T/2):</strong> S<sub>1</sub> and S<sub>2</sub> conduct, V<sub>out</sub> = +V<sub>dc</sub> = +200 V</p>
+    <p><strong>Mode 2 (T/2 &lt; t &lt; T):</strong> S<sub>3</sub> and S<sub>4</sub> conduct, V<sub>out</sub> = &minus;V<sub>dc</sub> = &minus;200 V</p>
+    <p>The anti-parallel diodes provide current paths during the transition when the inductive load forces current against the applied voltage.</p>
+
+    <p><strong>Part (b): Output voltage waveform</strong></p>
+    <p>The output is a <strong>square wave</strong> alternating between +V<sub>dc</sub> and &minus;V<sub>dc</sub> with period T = 1/f = 1/50 = 20 ms.</p>
+
+    <p><strong>Part (c): RMS value and THD</strong></p>
+
+    <p><strong>Step 1:</strong> RMS of the square wave:</p>
+    <p><code>V<sub>rms</sub> = V<sub>dc</sub> = 200 V</code></p>
+
+    <p><strong>Step 2:</strong> Fourier series of the square wave (odd harmonics only):</p>
+    <p><code>v(t) = &sum;<sub>n=1,3,5...</sub> (4V<sub>dc</sub>)/(n&pi;) sin(n&omega;t)</code></p>
+
+    <p><strong>Step 3:</strong> Fundamental component (n = 1):</p>
+    <p><code>V<sub>1,peak</sub> = 4V<sub>dc</sub>/&pi; = 4 &times; 200 / &pi; = 254.65 V</code></p>
+    <p><code>V<sub>1,rms</sub> = 254.65 / &radic;2 = <strong>180.03 V</strong></code></p>
+
+    <p><strong>Step 4:</strong> THD calculation:</p>
+    <p><code>THD = &radic;(V<sub>rms</sub><sup>2</sup> &minus; V<sub>1,rms</sub><sup>2</sup>) / V<sub>1,rms</sub></code></p>
+    <p><code>THD = &radic;(200<sup>2</sup> &minus; 180.03<sup>2</sup>) / 180.03</code></p>
+    <p><code>THD = &radic;(40000 &minus; 32411) / 180.03 = &radic;7589 / 180.03</code></p>
+    <p><code>THD = 87.12 / 180.03 = <strong>0.4834 = 48.34%</strong></code></p>
+
+    <p><strong>Part (d): Output power</strong></p>
+
+    <p><strong>Step 5:</strong> For the square wave across an R-L load, the total RMS voltage is V<sub>dc</sub> = 200 V.</p>
+    <p>However, for practical power calculations, we consider each harmonic separately:</p>
+    <p>The impedance at the n<sup>th</sup> harmonic:</p>
+    <p><code>Z<sub>n</sub> = &radic;(R<sup>2</sup> + (n&omega;L)<sup>2</sup>)</code></p>
+    <p>where &omega; = 2&pi;f = 2&pi; &times; 50 = 314.16 rad/s</p>
+
+    <p><strong>Step 6:</strong> Fundamental power:</p>
+    <p><code>Z<sub>1</sub> = &radic;(10<sup>2</sup> + (314.16 &times; 0.05)<sup>2</sup>) = &radic;(100 + 246.74) = &radic;346.74 = 18.62 &Omega;</code></p>
+    <p><code>I<sub>1,rms</sub> = V<sub>1,rms</sub>/Z<sub>1</sub> = 180.03/18.62 = 9.67 A</code></p>
+    <p><code>P<sub>1</sub> = I<sub>1,rms</sub><sup>2</sup> &times; R = 9.67<sup>2</sup> &times; 10 = 935.1 W</code></p>
+
+    <p><strong>Step 7:</strong> Including 3<sup>rd</sup> and 5<sup>th</sup> harmonics for better accuracy:</p>
+    <p>3<sup>rd</sup> harmonic: V<sub>3,rms</sub> = 180.03/3 = 60.01 V, Z<sub>3</sub> = &radic;(100 + 2220.7) = 48.16 &Omega;</p>
+    <p><code>P<sub>3</sub> = (60.01/48.16)<sup>2</sup> &times; 10 = 15.52 W</code></p>
+
+    <p>5<sup>th</sup> harmonic: V<sub>5,rms</sub> = 180.03/5 = 36.01 V, Z<sub>5</sub> = &radic;(100 + 6168.5) = 79.21 &Omega;</p>
+    <p><code>P<sub>5</sub> = (36.01/79.21)<sup>2</sup> &times; 10 = 2.07 W</code></p>
+
+    <p>Total power (first three harmonics): <code>P<sub>total</sub> &asymp; 935.1 + 15.52 + 2.07 &asymp; <strong>952.7 W</strong></code></p>
+
+    <div class="important">
+      <strong>Note:</strong> Higher harmonics contribute very little power due to increasing impedance of the R-L load. The fundamental dominates. For accurate total power, one could also use <code>P = V<sub>rms</sub><sup>2</sup>/R = 200<sup>2</sup>/10 = 4000 W</code> only if the load were purely resistive. For R-L load, harmonic decomposition is necessary.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 9 ============ -->
+  <div class="question-box">
+    <h3>Q9. Friis Transmission Equation &mdash; Link Budget <span class="marks-tag">20 Marks</span></h3>
+    <p>Two antennas are separated by 50 km in a line-of-sight link operating at 6 GHz. The transmitting antenna has a gain G<sub>t</sub> = 35 dBi and the receiving antenna has a gain G<sub>r</sub> = 30 dBi. The transmitter power is 10 W. (a) State and derive the Friis transmission equation. (b) Calculate the received power. (c) If the receiver sensitivity is &minus;90 dBm, what is the link margin? (d) Calculate the free-space path loss in dB.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): Derivation of Friis equation</strong></p>
+
+    <p><strong>Step 1:</strong> The power density at distance d from an isotropic radiator with power P<sub>t</sub>:</p>
+    <p><code>S = P<sub>t</sub> / (4&pi;d<sup>2</sup>)</code></p>
+
+    <p><strong>Step 2:</strong> With a transmitting antenna of gain G<sub>t</sub>:</p>
+    <p><code>S = P<sub>t</sub>G<sub>t</sub> / (4&pi;d<sup>2</sup>)</code> &mdash; this is the EIRP divided by the sphere area.</p>
+
+    <p><strong>Step 3:</strong> The receiving antenna captures power proportional to its effective aperture A<sub>e</sub>:</p>
+    <p><code>P<sub>r</sub> = S &times; A<sub>e</sub> = P<sub>t</sub>G<sub>t</sub>A<sub>e</sub> / (4&pi;d<sup>2</sup>)</code></p>
+
+    <p><strong>Step 4:</strong> The effective aperture relates to gain: <code>A<sub>e</sub> = G<sub>r</sub>&lambda;<sup>2</sup> / (4&pi;)</code></p>
+
+    <p><strong>Step 5:</strong> Substituting:</p>
+    <p><code><strong>P<sub>r</sub> = P<sub>t</sub>G<sub>t</sub>G<sub>r</sub>&lambda;<sup>2</sup> / (4&pi;d)<sup>2</sup> = P<sub>t</sub>G<sub>t</sub>G<sub>r</sub>(&lambda;/(4&pi;d))<sup>2</sup></strong></code></p>
+    <p>This is the <strong>Friis transmission equation</strong>.</p>
+
+    <p><strong>Part (b): Received power calculation</strong></p>
+
+    <p><strong>Step 6:</strong> Convert to dB form:</p>
+    <p><code>P<sub>r</sub>(dBW) = P<sub>t</sub>(dBW) + G<sub>t</sub>(dBi) + G<sub>r</sub>(dBi) &minus; FSPL(dB)</code></p>
+
+    <p><strong>Step 7:</strong> Calculate wavelength:</p>
+    <p><code>&lambda; = c/f = 3 &times; 10<sup>8</sup> / (6 &times; 10<sup>9</sup>) = 0.05 m</code></p>
+
+    <p><strong>Step 8:</strong> Free-space path loss (FSPL):</p>
+    <p><code>FSPL = (4&pi;d/&lambda;)<sup>2</sup></code></p>
+    <p><code>FSPL(dB) = 20 log<sub>10</sub>(4&pi;d/&lambda;)</code></p>
+    <p><code>FSPL(dB) = 20 log<sub>10</sub>(4&pi; &times; 50 &times; 10<sup>3</sup> / 0.05)</code></p>
+    <p><code>FSPL(dB) = 20 log<sub>10</sub>(4&pi; &times; 10<sup>6</sup>)</code></p>
+    <p><code>FSPL(dB) = 20 log<sub>10</sub>(1.2566 &times; 10<sup>7</sup>)</code></p>
+    <p><code>FSPL(dB) = 20 &times; 7.0993 = <strong>141.99 dB &asymp; 142 dB</strong></code></p>
+
+    <p><strong>Step 9:</strong> Received power:</p>
+    <p><code>P<sub>t</sub>(dBW) = 10 log<sub>10</sub>(10) = 10 dBW = 40 dBm</code></p>
+    <p><code>P<sub>r</sub>(dBW) = 10 + 35 + 30 &minus; 142 = &minus;67 dBW</code></p>
+    <p><code>P<sub>r</sub>(dBm) = &minus;67 + 30 = <strong>&minus;37 dBm</strong></code></p>
+
+    <p>In watts: <code>P<sub>r</sub> = 10<sup>&minus;67/10</sup> = 10<sup>&minus;6.7</sup> = 2.0 &times; 10<sup>&minus;7</sup> W = <strong>0.2 &mu;W</strong></code></p>
+
+    <p><strong>Part (c): Link margin</strong></p>
+    <p><code>Link margin = P<sub>r</sub> &minus; Receiver sensitivity = &minus;37 &minus; (&minus;90) = <strong>53 dB</strong></code></p>
+    <p>This is an excellent margin, providing robustness against rain fade and multipath effects.</p>
+
+    <p><strong>Part (d):</strong> The free-space path loss has been calculated in Step 8:</p>
+    <p><code><strong>FSPL = 142 dB</strong></code></p>
+
+    <div class="note">
+      <strong>Link Budget Summary Table:</strong><br>
+      Transmit power: +40 dBm | Tx gain: +35 dBi | Rx gain: +30 dBi | FSPL: &minus;142 dB | Received power: &minus;37 dBm | Margin: 53 dB
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 10 ============ -->
+  <div class="question-box">
+    <h3>Q10. CRO Lissajous Pattern &mdash; Frequency Ratio <span class="marks-tag">15 Marks</span></h3>
+    <p>A CRO displays a Lissajous pattern when two sinusoidal signals are applied to the X and Y inputs. The pattern shows 3 tangencies with a horizontal line and 2 tangencies with a vertical line. (a) Determine the frequency ratio f<sub>y</sub>/f<sub>x</sub>. (b) If the X-input frequency is 500 Hz, find f<sub>y</sub>. (c) Explain how the phase difference affects the Lissajous pattern and sketch patterns for &phi; = 0&deg;, 45&deg;, and 90&deg; when f<sub>x</sub> = f<sub>y</sub>.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): Frequency ratio from tangencies</strong></p>
+
+    <p><strong>Step 1:</strong> The relationship between tangencies and frequency ratio:</p>
+    <p><code>f<sub>y</sub>/f<sub>x</sub> = (Number of tangencies with horizontal line) / (Number of tangencies with vertical line)</code></p>
+
+    <p><strong>Step 2:</strong> Substituting:</p>
+    <p><code>f<sub>y</sub>/f<sub>x</sub> = 3/2</code></p>
+    <p><code><strong>f<sub>y</sub>/f<sub>x</sub> = 3:2</strong></code></p>
+
+    <p><strong>Part (b): Finding f<sub>y</sub></strong></p>
+    <p><code>f<sub>y</sub> = (3/2) &times; f<sub>x</sub> = (3/2) &times; 500 = <strong>750 Hz</strong></code></p>
+
+    <p><strong>Part (c): Phase difference effects (f<sub>x</sub> = f<sub>y</sub>)</strong></p>
+
+    <p>When f<sub>x</sub> = f<sub>y</sub> (1:1 ratio), the Lissajous pattern depends on phase difference &phi;:</p>
+
+    <table>
+      <tr><th>Phase &phi;</th><th>Pattern</th><th>Description</th></tr>
+      <tr><td>0&deg;</td><td>Straight line (slope +1)</td><td>Line from bottom-left to top-right at 45&deg;</td></tr>
+      <tr><td>45&deg;</td><td>Tilted ellipse</td><td>Ellipse with major axis tilted at ~45&deg; to horizontal</td></tr>
+      <tr><td>90&deg;</td><td>Circle (if equal amplitudes)</td><td>Perfect circle when A<sub>x</sub> = A<sub>y</sub>; axis-aligned ellipse otherwise</td></tr>
+      <tr><td>135&deg;</td><td>Tilted ellipse (opposite tilt)</td><td>Major axis in second/fourth quadrant</td></tr>
+      <tr><td>180&deg;</td><td>Straight line (slope &minus;1)</td><td>Line from top-left to bottom-right</td></tr>
+    </table>
+
+    <p><strong>Step 3:</strong> Mathematical description: with x = A<sub>x</sub> sin(&omega;t) and y = A<sub>y</sub> sin(&omega;t + &phi;), the display equation is:</p>
+    <p><code>(x/A<sub>x</sub>)<sup>2</sup> + (y/A<sub>y</sub>)<sup>2</sup> &minus; 2(x/A<sub>x</sub>)(y/A<sub>y</sub>)cos&phi; = sin<sup>2</sup>&phi;</code></p>
+
+    <p>This is the general equation of an ellipse. For &phi; = 0&deg; or 180&deg;, sin&phi; = 0 and the equation degenerates to a straight line. For &phi; = 90&deg;, the cross-term vanishes, yielding an axis-aligned ellipse (or circle if A<sub>x</sub> = A<sub>y</sub>).</p>
+
+    <p><strong>Step 4: Phase measurement technique</strong></p>
+    <p>For f<sub>x</sub> = f<sub>y</sub>, the phase can be measured from the ellipse intercept:</p>
+    <p><code>sin &phi; = Y<sub>intercept</sub> / Y<sub>max</sub></code></p>
+    <p>where Y<sub>intercept</sub> is where the ellipse crosses the Y-axis, and Y<sub>max</sub> is the maximum Y excursion.</p>
+
+    <div class="example">
+      <strong>Practical Tip:</strong> When using a CRO for frequency comparison, ensure the reference signal on one channel is from a stable, calibrated source. Unstable frequencies cause the Lissajous pattern to slowly rotate, making measurement difficult.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 11 ============ -->
+  <div class="question-box">
+    <h3>Q11. Graded-Index Fiber &mdash; Mode Volume <span class="marks-tag">20 Marks</span></h3>
+    <p>A graded-index multimode fiber has the following parameters: core radius a = 30 &mu;m, core refractive index n<sub>1</sub> = 1.48, cladding refractive index n<sub>2</sub> = 1.46, and profile parameter &alpha; = 2 (parabolic). The operating wavelength is &lambda; = 1.3 &mu;m. (a) Calculate the numerical aperture. (b) Find the V-number. (c) Calculate the number of modes for the graded-index fiber and compare with step-index fiber. (d) Explain the advantage of the parabolic profile in reducing modal dispersion.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): Numerical aperture</strong></p>
+    <p><strong>Step 1:</strong> The relative refractive index difference:</p>
+    <p><code>&Delta; = (n<sub>1</sub><sup>2</sup> &minus; n<sub>2</sub><sup>2</sup>) / (2n<sub>1</sub><sup>2</sup>) = (1.48<sup>2</sup> &minus; 1.46<sup>2</sup>) / (2 &times; 1.48<sup>2</sup>)</code></p>
+    <p><code>&Delta; = (2.1904 &minus; 2.1316) / (2 &times; 2.1904) = 0.0588 / 4.3808 = 0.01342</code></p>
+
+    <p><strong>Step 2:</strong> Numerical aperture:</p>
+    <p><code>NA = &radic;(n<sub>1</sub><sup>2</sup> &minus; n<sub>2</sub><sup>2</sup>) = &radic;(2.1904 &minus; 2.1316) = &radic;0.0588 = <strong>0.2425</strong></code></p>
+    <p>Also: <code>NA = n<sub>1</sub>&radic;(2&Delta;) = 1.48 &times; &radic;(0.02684) = 1.48 &times; 0.1638 = 0.2425</code> &check;</p>
+
+    <p><strong>Part (b): V-number</strong></p>
+    <p><strong>Step 3:</strong></p>
+    <p><code>V = (2&pi;a &times; NA) / &lambda; = (2&pi; &times; 30 &times; 10<sup>&minus;6</sup> &times; 0.2425) / (1.3 &times; 10<sup>&minus;6</sup>)</code></p>
+    <p><code>V = (2&pi; &times; 30 &times; 0.2425) / 1.3</code></p>
+    <p><code>V = (45.71) / 1.3 = <strong>35.16</strong></code></p>
+
+    <p><strong>Part (c): Number of modes</strong></p>
+
+    <p><strong>Step 4:</strong> For a graded-index fiber with profile parameter &alpha;:</p>
+    <p><code>M<sub>GI</sub> = (&alpha; / (&alpha; + 2)) &times; (V<sup>2</sup> / 2)</code></p>
+    <p>For parabolic profile (&alpha; = 2):</p>
+    <p><code>M<sub>GI</sub> = (2 / 4) &times; (35.16<sup>2</sup> / 2) = 0.5 &times; (1236.2 / 2) = 0.5 &times; 618.1 = <strong>309 modes</strong></code></p>
+
+    <p><strong>Step 5:</strong> For step-index fiber (equivalent to &alpha; &rarr; &infin;):</p>
+    <p><code>M<sub>SI</sub> = V<sup>2</sup> / 2 = 1236.2 / 2 = <strong>618 modes</strong></code></p>
+
+    <p><strong>Step 6:</strong> Comparison:</p>
+    <p><code>M<sub>GI</sub> / M<sub>SI</sub> = 309 / 618 = 0.5</code></p>
+    <p>The parabolic graded-index fiber supports exactly <strong>half</strong> the number of modes compared to a step-index fiber with the same V-number.</p>
+
+    <p><strong>Part (d): Modal dispersion advantage</strong></p>
+
+    <p><strong>Step 7:</strong> In a step-index fiber, all modes travel in a uniform refractive index n<sub>1</sub> but follow different path lengths. The modal dispersion is:</p>
+    <p><code>&Delta;t<sub>SI</sub> = (n<sub>1</sub>&Delta;L) / c &times; &Delta; &asymp; (n<sub>1</sub>) / c &times; &Delta; per unit length</code></p>
+
+    <p>In a graded-index fiber with parabolic profile (&alpha; = 2), the refractive index decreases from the centre to the cladding:</p>
+    <p><code>n(r) = n<sub>1</sub>[1 &minus; 2&Delta;(r/a)<sup>&alpha;</sup>]<sup>1/2</sup></code></p>
+
+    <p>Higher-order modes that travel longer geometric paths spend more time in lower-index regions where they travel faster (v = c/n). This <strong>self-equalization</strong> of transit times dramatically reduces modal dispersion:</p>
+
+    <p><code>&Delta;t<sub>GI</sub> &asymp; (n<sub>1</sub>L&Delta;<sup>2</sup>) / (8c)</code></p>
+
+    <p>The improvement factor is:</p>
+    <p><code>&Delta;t<sub>SI</sub> / &Delta;t<sub>GI</sub> &asymp; 8 / &Delta; &asymp; 8 / 0.01342 &asymp; 596</code></p>
+
+    <p>This means the graded-index fiber can support approximately <strong>600 times</strong> the bandwidth-distance product of a step-index fiber.</p>
+
+    <div class="note">
+      <strong>ESE Fact:</strong> The optimum profile parameter for minimizing modal dispersion is &alpha;<sub>opt</sub> = 2 &minus; 2&Delta; &asymp; 2 (for small &Delta;). This is why parabolic graded-index fibers are preferred for multimode telecommunications.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 12 ============ -->
+  <div class="question-box">
+    <h3>Q12. Magnetron &mdash; Pi-Mode and Strapping <span class="marks-tag">20 Marks</span></h3>
+    <p>Explain the operation of a cavity magnetron. (a) Describe the mechanism of electron bunching and energy transfer. (b) What is the &pi;-mode and why is it preferred? (c) Explain the purpose and technique of strapping in magnetrons. (d) A magnetron operates at 10 GHz with 8 cavities. Calculate the phase shift between adjacent cavities in &pi;-mode and the magnetic flux density required if the anode voltage is 25 kV and anode radius r<sub>a</sub> = 4 cm.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): Electron bunching and energy transfer</strong></p>
+
+    <p><strong>Step 1:</strong> A cavity magnetron consists of a cylindrical cathode surrounded by an anode block containing resonant cavities. A DC voltage is applied between cathode and anode, and an axial magnetic field <strong>B</strong> is applied.</p>
+
+    <p><strong>Step 2:</strong> Under the combined action of electric field <strong>E</strong> (radial) and magnetic field <strong>B</strong> (axial), electrons follow cycloidal paths from cathode to anode.</p>
+
+    <p><strong>Step 3: Bunching mechanism</strong></p>
+    <ul>
+      <li>RF fields exist at the cavity gaps due to oscillations in the resonant cavities</li>
+      <li>Electrons that arrive at a cavity gap in the <em>retarding</em> RF field lose energy to the RF field, slow down, and spend more time in the interaction space</li>
+      <li>Electrons arriving at an <em>accelerating</em> RF field gain energy, speed up, and are quickly swept back to the cathode</li>
+      <li>This differential velocity creates <strong>electron spokes</strong> (bunches) that rotate synchronously with the RF wave</li>
+      <li>The spokes continuously give up energy to the RF field, sustaining oscillation</li>
+    </ul>
+
+    <p><strong>Part (b): &pi;-mode</strong></p>
+
+    <p><strong>Step 4:</strong> The &pi;-mode is the oscillation mode where adjacent cavities oscillate with a phase difference of exactly <strong>&pi; radians (180&deg;)</strong>.</p>
+
+    <p><strong>Step 5:</strong> Why &pi;-mode is preferred:</p>
+    <ul>
+      <li>Provides the <strong>largest frequency separation</strong> from other modes, reducing mode competition</li>
+      <li>Produces the strongest RF electric fields at the cavity gaps for efficient interaction</li>
+      <li>The electron spokes align optimally with the RF field pattern</li>
+      <li>Maximum power output and efficiency are achieved</li>
+    </ul>
+
+    <p><strong>Part (c): Strapping</strong></p>
+
+    <p><strong>Step 6:</strong> Strapping involves connecting alternate cavity segments (those that should oscillate in phase) with conducting rings (straps).</p>
+
+    <p><strong>Step 7:</strong> Purpose:</p>
+    <ul>
+      <li>Forces alternate cavities to be at the same potential, enforcing the &pi;-mode</li>
+      <li>Increases the frequency separation between the &pi;-mode and other modes</li>
+      <li>Suppresses unwanted modes that would cause mode jumping and instability</li>
+      <li>The straps add capacitance to the &pi;-mode, lowering its frequency, while adding inductance to other modes, raising their frequencies</li>
+    </ul>
+
+    <p><strong>Part (d): Numerical calculations</strong></p>
+
+    <p><strong>Step 8:</strong> Phase shift between adjacent cavities in &pi;-mode:</p>
+    <p>With N = 8 cavities and &pi;-mode:</p>
+    <p><code>Phase shift per cavity = &pi; radians = <strong>180&deg;</strong></code></p>
+    <p>The total phase around the anode = N &times; &phi; = 8 &times; &pi; = 8&pi; (which equals 4 complete cycles around the structure, consistent with mode number n = N/2 = 4).</p>
+
+    <p><strong>Step 9:</strong> Magnetic flux density (Hull cutoff condition):</p>
+    <p>The cutoff condition for magnetron oscillation is:</p>
+    <p><code>B<sub>c</sub> = (1/r<sub>a</sub>) &times; &radic;(8mV<sub>a</sub>/e) &times; 1/(1 &minus; (r<sub>c</sub>/r<sub>a</sub>)<sup>2</sup>)</code></p>
+
+    <p>For an approximate calculation using the simplified Hull cutoff:</p>
+    <p><code>B<sub>c</sub> = &radic;(8mV<sub>a</sub>/e) / r<sub>a</sub></code> (assuming r<sub>c</sub>/r<sub>a</sub> &laquo; 1)</p>
+
+    <p>Where: m = 9.109 &times; 10<sup>&minus;31</sup> kg, e = 1.602 &times; 10<sup>&minus;19</sup> C, V<sub>a</sub> = 25 kV = 25000 V, r<sub>a</sub> = 0.04 m</p>
+
+    <p><code>B<sub>c</sub> = &radic;(8 &times; 9.109 &times; 10<sup>&minus;31</sup> &times; 25000 / (1.602 &times; 10<sup>&minus;19</sup>)) / 0.04</code></p>
+    <p><code>= &radic;(8 &times; 1.422 &times; 10<sup>&minus;7</sup>) / 0.04</code></p>
+    <p><code>= &radic;(1.1376 &times; 10<sup>&minus;6</sup>) / 0.04</code></p>
+    <p><code>= 1.0666 &times; 10<sup>&minus;3</sup> / 0.04</code></p>
+    <p><code>B<sub>c</sub> = <strong>0.0267 T &asymp; 26.7 mT</strong></code></p>
+
+    <p>The applied magnetic field must exceed this cutoff value for the magnetron to oscillate. Typical operating B is 1.5&ndash;2 times B<sub>c</sub>.</p>
+
+    <div class="important">
+      <strong>Magnetron Applications:</strong> Cavity magnetrons are used in radar systems (1&ndash;40 GHz), microwave ovens (2.45 GHz), and industrial heating. They can produce peak powers of several megawatts in pulsed radar applications.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 13 ============ -->
+  <div class="question-box">
+    <h3>Q13. Network Theorem Application &mdash; Thevenin Equivalent <span class="marks-tag">15 Marks</span></h3>
+    <p>For a circuit with a 12 V source in series with R<sub>1</sub> = 6 &Omega;, connected to a parallel combination of R<sub>2</sub> = 4 &Omega; and R<sub>3</sub> = 12 &Omega;, find the Thevenin equivalent across R<sub>3</sub>. Determine the current through R<sub>3</sub> and verify using the original circuit.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Find V<sub>th</sub> (open-circuit voltage across R<sub>3</sub>)</strong></p>
+    <p>Remove R<sub>3</sub>. With R<sub>3</sub> open, no current flows through R<sub>2</sub> (since R<sub>2</sub> and R<sub>3</sub> are in parallel, and with R<sub>3</sub> removed, R<sub>2</sub> is in series with R<sub>1</sub>).</p>
+
+    <p>Wait &mdash; let me reconsider the topology. R<sub>2</sub> and R<sub>3</sub> are in parallel, and this parallel combination is in series with R<sub>1</sub> and the 12 V source.</p>
+
+    <p>When R<sub>3</sub> is removed (open-circuited), current flows only through R<sub>1</sub> and R<sub>2</sub>:</p>
+    <p><code>I = 12 / (R<sub>1</sub> + R<sub>2</sub>) = 12 / (6 + 4) = 1.2 A</code></p>
+    <p><code>V<sub>th</sub> = I &times; R<sub>2</sub> = 1.2 &times; 4 = <strong>4.8 V</strong></code></p>
+
+    <p><strong>Step 2: Find R<sub>th</sub> (Thevenin resistance)</strong></p>
+    <p>Deactivate the 12 V source (replace with short circuit). Looking into the terminals of R<sub>3</sub>:</p>
+    <p><code>R<sub>th</sub> = R<sub>2</sub> &parallel; R<sub>1</sub> = (R<sub>1</sub> &times; R<sub>2</sub>) / (R<sub>1</sub> + R<sub>2</sub>) = (6 &times; 4) / (6 + 4) = 24/10 = <strong>2.4 &Omega;</strong></code></p>
+
+    <p><strong>Step 3: Current through R<sub>3</sub> using Thevenin circuit</strong></p>
+    <p><code>I<sub>R3</sub> = V<sub>th</sub> / (R<sub>th</sub> + R<sub>3</sub>) = 4.8 / (2.4 + 12) = 4.8 / 14.4 = <strong>1/3 A &asymp; 0.333 A</strong></code></p>
+
+    <p><strong>Step 4: Verification using original circuit</strong></p>
+    <p>R<sub>2</sub> &parallel; R<sub>3</sub> = (4 &times; 12)/(4 + 12) = 48/16 = 3 &Omega;</p>
+    <p>Total resistance: R<sub>T</sub> = R<sub>1</sub> + (R<sub>2</sub> &parallel; R<sub>3</sub>) = 6 + 3 = 9 &Omega;</p>
+    <p>Total current: I<sub>T</sub> = 12/9 = 4/3 A</p>
+    <p>Voltage across parallel combination: V<sub>AB</sub> = I<sub>T</sub> &times; 3 = 4 V</p>
+    <p>Current through R<sub>3</sub>: I<sub>R3</sub> = 4/12 = <strong>1/3 A = 0.333 A</strong> &check;</p>
+
+    <div class="note">
+      <strong>Verification successful!</strong> Both methods give I<sub>R3</sub> = 1/3 A, confirming the Thevenin equivalent circuit.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 14 ============ -->
+  <div class="question-box">
+    <h3>Q14. Microwave Waveguide &mdash; TE<sub>10</sub> Mode Parameters <span class="marks-tag">15 Marks</span></h3>
+    <p>A rectangular waveguide with internal dimensions a = 2.286 cm and b = 1.016 cm operates at 10 GHz. (a) Determine the cutoff frequency for the TE<sub>10</sub> mode. (b) Calculate the guide wavelength, phase velocity, and group velocity. (c) Find the wave impedance for the TE<sub>10</sub> mode.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Part (a): Cutoff frequency</strong></p>
+    <p><strong>Step 1:</strong> For TE<sub>mn</sub> mode:</p>
+    <p><code>f<sub>c</sub> = (c/2) &times; &radic;((m/a)<sup>2</sup> + (n/b)<sup>2</sup>)</code></p>
+    <p>For TE<sub>10</sub> (m = 1, n = 0):</p>
+    <p><code>f<sub>c10</sub> = c/(2a) = (3 &times; 10<sup>8</sup>) / (2 &times; 0.02286) = 3 &times; 10<sup>8</sup> / 0.04572</code></p>
+    <p><code>f<sub>c10</sub> = <strong>6.562 GHz</strong></code></p>
+
+    <p><strong>Part (b): Guide wavelength, phase and group velocities</strong></p>
+
+    <p><strong>Step 2:</strong> Free-space wavelength:</p>
+    <p><code>&lambda;<sub>0</sub> = c/f = 3 &times; 10<sup>8</sup> / (10 &times; 10<sup>9</sup>) = 0.03 m = 3 cm</code></p>
+
+    <p><strong>Step 3:</strong> Guide wavelength:</p>
+    <p><code>&lambda;<sub>g</sub> = &lambda;<sub>0</sub> / &radic;(1 &minus; (f<sub>c</sub>/f)<sup>2</sup>)</code></p>
+    <p><code>f<sub>c</sub>/f = 6.562/10 = 0.6562</code></p>
+    <p><code>(f<sub>c</sub>/f)<sup>2</sup> = 0.4306</code></p>
+    <p><code>&radic;(1 &minus; 0.4306) = &radic;0.5694 = 0.7546</code></p>
+    <p><code>&lambda;<sub>g</sub> = 3 / 0.7546 = <strong>3.976 cm</strong></code></p>
+
+    <p><strong>Step 4:</strong> Phase velocity:</p>
+    <p><code>v<sub>p</sub> = c / &radic;(1 &minus; (f<sub>c</sub>/f)<sup>2</sup>) = 3 &times; 10<sup>8</sup> / 0.7546 = <strong>3.975 &times; 10<sup>8</sup> m/s</strong></code></p>
+
+    <p><strong>Step 5:</strong> Group velocity:</p>
+    <p><code>v<sub>g</sub> = c &times; &radic;(1 &minus; (f<sub>c</sub>/f)<sup>2</sup>) = 3 &times; 10<sup>8</sup> &times; 0.7546 = <strong>2.264 &times; 10<sup>8</sup> m/s</strong></code></p>
+
+    <p>Verification: <code>v<sub>p</sub> &times; v<sub>g</sub> = 3.975 &times; 2.264 &times; 10<sup>16</sup> = 9.0 &times; 10<sup>16</sup> = c<sup>2</sup></code> &check;</p>
+
+    <p><strong>Part (c): Wave impedance</strong></p>
+    <p><strong>Step 6:</strong> For TE modes:</p>
+    <p><code>Z<sub>TE</sub> = &eta;<sub>0</sub> / &radic;(1 &minus; (f<sub>c</sub>/f)<sup>2</sup>) = 377 / 0.7546 = <strong>499.6 &Omega;</strong></code></p>
+
+    <div class="note">
+      <strong>Key observations:</strong> (1) v<sub>p</sub> &gt; c but this does not violate relativity as it is not the velocity of energy/information transfer. (2) v<sub>g</sub> &lt; c carries the signal energy. (3) Z<sub>TE</sub> &gt; &eta;<sub>0</sub> = 377 &Omega;, whereas Z<sub>TM</sub> &lt; &eta;<sub>0</sub>. (4) This waveguide (WR-90) is a standard X-band waveguide.
+    </div>
+  </div>
+
+  <!-- ============ QUESTION 15 ============ -->
+  <div class="question-box">
+    <h3>Q15. Digital Communication &mdash; Nyquist Criterion and ISI <span class="marks-tag">15 Marks</span></h3>
+    <p>Explain the Nyquist criterion for zero inter-symbol interference (ISI). A binary communication system operates at 8000 symbols/second. (a) What is the minimum bandwidth required (Nyquist bandwidth)? (b) If a raised-cosine filter with roll-off factor &alpha; = 0.5 is used, find the required bandwidth. (c) Sketch the raised-cosine filter frequency response and its impulse response.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+
+    <p><strong>Step 1: Nyquist criterion for zero ISI</strong></p>
+    <p>The Nyquist criterion states that to achieve zero ISI at the sampling instants, the overall pulse shape p(t) must satisfy:</p>
+    <p><code>p(nT<sub>s</sub>) = 1 for n = 0, and p(nT<sub>s</sub>) = 0 for n &ne; 0</code></p>
+    <p>In the frequency domain, this is equivalent to:</p>
+    <p><code>&sum;<sub>k</sub> P(f &minus; k/T<sub>s</sub>) = T<sub>s</sub></code> for all f (Nyquist folding condition)</p>
+
+    <p>The ideal Nyquist pulse is a sinc function: <code>p(t) = sinc(t/T<sub>s</sub>)</code>, which has a rectangular spectrum of bandwidth 1/(2T<sub>s</sub>).</p>
+
+    <p><strong>Part (a): Minimum bandwidth</strong></p>
+    <p><strong>Step 2:</strong> Symbol rate R<sub>s</sub> = 8000 symbols/s, so T<sub>s</sub> = 1/8000 = 125 &mu;s.</p>
+    <p><code>BW<sub>Nyquist</sub> = R<sub>s</sub>/2 = 8000/2 = <strong>4000 Hz = 4 kHz</strong></code></p>
+
+    <p><strong>Part (b): Raised-cosine bandwidth</strong></p>
+    <p><strong>Step 3:</strong> The raised-cosine filter bandwidth is:</p>
+    <p><code>BW = (R<sub>s</sub>/2)(1 + &alpha;) = 4000 &times; (1 + 0.5) = 4000 &times; 1.5 = <strong>6000 Hz = 6 kHz</strong></code></p>
+
+    <p><strong>Part (c): Raised-cosine characteristics</strong></p>
+    <p><strong>Step 4:</strong> Frequency response of raised-cosine filter H<sub>RC</sub>(f):</p>
+    <ul>
+      <li>For |f| &le; (1 &minus; &alpha;)/(2T<sub>s</sub>) = 2000 Hz: <code>H(f) = T<sub>s</sub></code> (flat passband)</li>
+      <li>For (1 &minus; &alpha;)/(2T<sub>s</sub>) &lt; |f| &le; (1 + &alpha;)/(2T<sub>s</sub>): <code>H(f) = (T<sub>s</sub>/2)[1 + cos(&pi;T<sub>s</sub>/&alpha;(|f| &minus; (1&minus;&alpha;)/(2T<sub>s</sub>)))]</code> (cosine roll-off region)</li>
+      <li>For |f| &gt; (1 + &alpha;)/(2T<sub>s</sub>) = 6000 Hz: <code>H(f) = 0</code></li>
+    </ul>
+
+    <p><strong>Step 5:</strong> Impulse response:</p>
+    <p><code>h(t) = sinc(t/T<sub>s</sub>) &times; cos(&pi;&alpha;t/T<sub>s</sub>) / (1 &minus; (2&alpha;t/T<sub>s</sub>)<sup>2</sup>)</code></p>
+
+    <p>Key properties of the impulse response:</p>
+    <ul>
+      <li>Zero crossings at t = nT<sub>s</sub> (satisfying Nyquist criterion)</li>
+      <li>Additional zero crossings at t = T<sub>s</sub>/(2&alpha;) from the cosine term</li>
+      <li>Tails decay as |t|<sup>&minus;3</sup> (much faster than sinc which decays as |t|<sup>&minus;1</sup>)</li>
+      <li>This faster decay makes the system more robust to timing jitter</li>
+    </ul>
+
+    <table>
+      <tr><th>Roll-off &alpha;</th><th>Bandwidth</th><th>Excess BW</th><th>Tail Decay</th><th>Timing Sensitivity</th></tr>
+      <tr><td>0 (ideal sinc)</td><td>4 kHz</td><td>0%</td><td>|t|<sup>&minus;1</sup></td><td>Very sensitive</td></tr>
+      <tr><td>0.5</td><td>6 kHz</td><td>50%</td><td>|t|<sup>&minus;3</sup></td><td>Moderate</td></tr>
+      <tr><td>1.0 (full cosine)</td><td>8 kHz</td><td>100%</td><td>|t|<sup>&minus;3</sup></td><td>Least sensitive</td></tr>
+    </table>
+
+    <div class="note">
+      <strong>Trade-off:</strong> Increasing &alpha; improves timing robustness but requires more bandwidth. In practice, &alpha; = 0.2 to 0.5 is commonly used (e.g., DVB-S2 uses &alpha; = 0.2 or 0.25).
+    </div>
+  </div>
+
+  <!-- ============ MCQ QUIZ ============ -->
+  <h2>MCQ Quiz &mdash; Self-Assessment</h2>
+  <p>Test your understanding of the topics covered in this question bank.</p>
+
+  <div class="question-box">
+    <h3>MCQ 1</h3>
+    <p>In mesh analysis, when a current source is shared between two meshes, the technique used is:</p>
+    <div class="quiz-option">(A) Source transformation</div>
+    <div class="quiz-option">(B) Supermesh</div>
+    <div class="quiz-option">(C) Norton's theorem</div>
+    <div class="quiz-option">(D) Superposition</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (B) Supermesh. When a current source is shared between two meshes, we cannot write KVL for each mesh separately since the voltage across the current source is unknown. A supermesh is formed by combining the two meshes.</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 2</h3>
+    <p>In a Wien bridge oscillator, the minimum gain required from the amplifier to sustain oscillations is:</p>
+    <div class="quiz-option">(A) 1</div>
+    <div class="quiz-option">(B) 2</div>
+    <div class="quiz-option">(C) 3</div>
+    <div class="quiz-option">(D) &radic;2</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (C) 3. The feedback factor &beta; = 1/3 at the oscillation frequency, so A &times; &beta; = 1 requires A = 3. This means R<sub>f</sub>/R<sub>1</sub> = 2 for the non-inverting amplifier.</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 3</h3>
+    <p>The null-to-null bandwidth of ASK for a bit rate R<sub>b</sub> is:</p>
+    <div class="quiz-option">(A) R<sub>b</sub>/2</div>
+    <div class="quiz-option">(B) R<sub>b</sub></div>
+    <div class="quiz-option">(C) 2R<sub>b</sub></div>
+    <div class="quiz-option">(D) 3R<sub>b</sub></div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (C) 2R<sub>b</sub>. The ASK spectrum is a shifted version of the baseband NRZ spectrum, which has a main lobe width of 2R<sub>b</sub> centred at the carrier frequency.</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 4</h3>
+    <p>At a charge-free dielectric-dielectric interface, which quantity is continuous across the boundary?</p>
+    <div class="quiz-option">(A) Normal component of <strong>E</strong></div>
+    <div class="quiz-option">(B) Normal component of <strong>D</strong></div>
+    <div class="quiz-option">(C) Tangential component of <strong>D</strong></div>
+    <div class="quiz-option">(D) Both tangential <strong>E</strong> and normal <strong>D</strong></div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (D) Both tangential <strong>E</strong> and normal <strong>D</strong>. The tangential component of <strong>E</strong> is always continuous (from Faraday's law), and the normal component of <strong>D</strong> is continuous when there is no free surface charge (from Gauss's law).</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 5</h3>
+    <p>A causal LTI system has all poles inside the unit circle. The system is:</p>
+    <div class="quiz-option">(A) Causal but unstable</div>
+    <div class="quiz-option">(B) Stable but non-causal</div>
+    <div class="quiz-option">(C) Both causal and BIBO stable</div>
+    <div class="quiz-option">(D) Neither causal nor stable</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (C) Both causal and BIBO stable. For a causal system, the ROC is the exterior of the outermost pole. If all poles are inside the unit circle, this ROC includes the unit circle, guaranteeing BIBO stability.</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 6</h3>
+    <p>The number of asymptotes in the root locus of G(s) = K/[s(s+2)(s+4)] is:</p>
+    <div class="quiz-option">(A) 1</div>
+    <div class="quiz-option">(B) 2</div>
+    <div class="quiz-option">(C) 3</div>
+    <div class="quiz-option">(D) 4</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (C) 3. The number of asymptotes equals n &minus; m = 3 &minus; 0 = 3, where n is the number of poles and m is the number of finite zeros. The asymptote angles are 60&deg;, 180&deg;, and 300&deg;.</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 7</h3>
+    <p>In a cavity magnetron, strapping is done to:</p>
+    <div class="quiz-option">(A) Increase the output power</div>
+    <div class="quiz-option">(B) Reduce the size of the magnetron</div>
+    <div class="quiz-option">(C) Separate the &pi;-mode from adjacent modes</div>
+    <div class="quiz-option">(D) Reduce the magnetic field requirement</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (C) Separate the &pi;-mode from adjacent modes. Strapping connects alternate cavity segments with conducting rings, increasing the frequency gap between the desired &pi;-mode and other modes, thus ensuring stable single-mode operation.</div>
+  </div>
+
+  <div class="question-box">
+    <h3>MCQ 8</h3>
+    <p>A graded-index fiber with parabolic profile (&alpha; = 2) supports M modes. A step-index fiber with the same core size and NA supports:</p>
+    <div class="quiz-option">(A) M/2 modes</div>
+    <div class="quiz-option">(B) M modes</div>
+    <div class="quiz-option">(C) 2M modes</div>
+    <div class="quiz-option">(D) 4M modes</div>
+    <button class="quiz-btn" onclick="this.nextElementSibling.style.display='block'">Show Answer</button>
+    <div class="quiz-answer">Answer: (C) 2M modes. For parabolic GI fiber, M<sub>GI</sub> = V<sup>2</sup>/4, while for step-index, M<sub>SI</sub> = V<sup>2</sup>/2. Therefore M<sub>SI</sub> = 2M<sub>GI</sub>. The GI fiber supports half the modes of its SI counterpart.</div>
+  </div>
+
+</article>
+</body>
+</html>

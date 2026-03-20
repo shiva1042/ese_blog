@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DFT, FFT &amp; Spectral Analysis | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>DFT, FFT &amp; Spectral Analysis</h1>
+  <p class="article-section-tag">Signals &amp; Systems &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>The Discrete Fourier Transform (DFT) is the practical, computable version of Fourier analysis for finite-length discrete signals. The Fast Fourier Transform (FFT) is an efficient algorithm to compute the DFT, reducing computational complexity from O(N<sup>2</sup>) to O(N log N). Together, they form the backbone of modern digital spectral analysis, filtering, and communication systems.</p>
+
+  <h2>1. DFT Definition</h2>
+
+  <h3>Forward DFT (Analysis)</h3>
+  <p>For a finite-length sequence x[n] of N samples (n = 0, 1, ..., N-1):</p>
+  <p><code>X[k] = &Sigma;<sub>n=0</sub><sup>N-1</sup> x[n] W<sub>N</sub><sup>nk</sup></code>, for k = 0, 1, ..., N-1</p>
+  <p>where <code>W<sub>N</sub> = e<sup>-j2&pi;/N</sup></code> is the N-th root of unity (twiddle factor).</p>
+
+  <h3>Inverse DFT (Synthesis)</h3>
+  <p><code>x[n] = (1/N) &Sigma;<sub>k=0</sub><sup>N-1</sup> X[k] W<sub>N</sub><sup>-nk</sup></code>, for n = 0, 1, ..., N-1</p>
+
+  <h3>Physical Interpretation</h3>
+  <ul>
+    <li>X[k] represents the complex amplitude of frequency component at f<sub>k</sub> = k&middot;f<sub>s</sub>/N</li>
+    <li>Frequency resolution: &Delta;f = f<sub>s</sub>/N = 1/(NT<sub>s</sub>) = 1/T<sub>record</sub></li>
+    <li>X[0] = N &times; (DC component) = sum of all samples</li>
+    <li>|X[k]| is the magnitude spectrum; arg(X[k]) is the phase spectrum</li>
+  </ul>
+
+  <div class="example">
+    <strong>Worked Example &mdash; 4-Point DFT:</strong><br>
+    x[n] = {1, 2, 3, 4}, N = 4, W<sub>4</sub> = e<sup>-j&pi;/2</sup> = -j<br><br>
+    W<sub>4</sub><sup>0</sup> = 1, W<sub>4</sub><sup>1</sup> = -j, W<sub>4</sub><sup>2</sup> = -1, W<sub>4</sub><sup>3</sup> = j<br><br>
+    X[0] = 1 + 2 + 3 + 4 = <strong>10</strong><br>
+    X[1] = 1 + 2(-j) + 3(-1) + 4(j) = 1 - 2j - 3 + 4j = <strong>-2 + 2j</strong><br>
+    X[2] = 1 + 2(-1) + 3(1) + 4(-1) = 1 - 2 + 3 - 4 = <strong>-2</strong><br>
+    X[3] = 1 + 2(j) + 3(-1) + 4(-j) = 1 + 2j - 3 - 4j = <strong>-2 - 2j</strong><br><br>
+    Note: X[3] = X[1]* (conjugate symmetry for real input).
+  </div>
+
+  <h2>2. Properties of the DFT</h2>
+  <table>
+    <tr><th>Property</th><th>Time Domain</th><th>Frequency Domain</th></tr>
+    <tr><td>Linearity</td><td>ax[n] + by[n]</td><td>aX[k] + bY[k]</td></tr>
+    <tr><td>Circular Time Shift</td><td>x[(n-m) mod N]</td><td>W<sub>N</sub><sup>mk</sup> X[k]</td></tr>
+    <tr><td>Circular Freq Shift</td><td>W<sub>N</sub><sup>-ln</sup> x[n]</td><td>X[(k-l) mod N]</td></tr>
+    <tr><td>Circular Convolution</td><td>x[n] &#9413; h[n]</td><td>X[k] &middot; H[k]</td></tr>
+    <tr><td>Multiplication</td><td>x[n] &middot; y[n]</td><td>(1/N) X[k] &#9413; Y[k]</td></tr>
+    <tr><td>Parseval's Theorem</td><td>&Sigma;|x[n]|<sup>2</sup></td><td>(1/N)&Sigma;|X[k]|<sup>2</sup></td></tr>
+    <tr><td>Conjugate Symmetry (real x)</td><td>x[n] real</td><td>X[k] = X*[N-k]</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Circular vs. Linear Convolution:</strong> The DFT computes <em>circular</em> convolution, not linear convolution. To use the DFT for linear convolution (as needed in filtering), zero-pad both sequences to length N &ge; L + M - 1 (where L and M are the sequence lengths). Then circular convolution equals linear convolution.
+  </div>
+
+  <h2>3. DFT Matrix Formulation</h2>
+  <p>The DFT can be expressed as a matrix-vector product: <code>X = W &middot; x</code></p>
+  <p>For N = 4:</p>
+  <pre><code>[X[0]]   [1   1    1    1 ] [x[0]]
+[X[1]] = [1  -j   -1    j ] [x[1]]
+[X[2]]   [1  -1    1   -1 ] [x[2]]
+[X[3]]   [1   j   -1   -j ] [x[3]]</code></pre>
+  <p>The DFT matrix W is symmetric and unitary (W<sup>-1</sup> = W*/N).</p>
+
+  <h2>4. Spectral Leakage</h2>
+  <p>When the signal frequency does not coincide with a DFT bin frequency (i.e., the signal period is not an integer multiple of the record length), the energy of that frequency component "leaks" into adjacent bins.</p>
+
+  <h3>Cause</h3>
+  <p>The DFT implicitly assumes the N-point segment repeats periodically. If the signal does not complete an integer number of cycles in N samples, the periodic extension has discontinuities at the boundaries, creating artificial high-frequency content.</p>
+
+  <h3>Effect</h3>
+  <p>Instead of a single spectral line, the energy spreads across multiple bins, reducing frequency resolution and amplitude accuracy.</p>
+
+  <h2>5. Windowing</h2>
+  <p>Windowing reduces spectral leakage by tapering the signal to zero at the edges, smoothing the discontinuity at the periodic boundary.</p>
+
+  <h3>Common Window Functions</h3>
+  <table>
+    <tr><th>Window</th><th>Main Lobe Width</th><th>Side Lobe Level</th><th>Side Lobe Roll-off</th><th>Use Case</th></tr>
+    <tr><td>Rectangular</td><td>Narrowest (2&Delta;f)</td><td>-13 dB</td><td>-6 dB/octave</td><td>Transients, coherent sampling</td></tr>
+    <tr><td>Hanning</td><td>4&Delta;f</td><td>-31 dB</td><td>-18 dB/octave</td><td>General purpose</td></tr>
+    <tr><td>Hamming</td><td>4&Delta;f</td><td>-43 dB</td><td>-6 dB/octave</td><td>General purpose</td></tr>
+    <tr><td>Blackman</td><td>6&Delta;f</td><td>-58 dB</td><td>-18 dB/octave</td><td>High dynamic range</td></tr>
+    <tr><td>Kaiser</td><td>Variable (&beta;)</td><td>Variable</td><td>Variable</td><td>Adjustable tradeoff</td></tr>
+    <tr><td>Flat-top</td><td>Wide</td><td>Very low</td><td>Fast</td><td>Amplitude-accurate measurements</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Window Tradeoff:</strong> There is a fundamental tradeoff between main lobe width (frequency resolution) and side lobe level (spectral leakage). Narrower main lobe = higher sidelobes (more leakage). Wider main lobe = lower sidelobes (less leakage but poorer resolution).
+  </div>
+
+  <h3>Window Equations</h3>
+  <p><strong>Hanning:</strong> <code>w[n] = 0.5 - 0.5 cos(2&pi;n/(N-1))</code></p>
+  <p><strong>Hamming:</strong> <code>w[n] = 0.54 - 0.46 cos(2&pi;n/(N-1))</code></p>
+  <p><strong>Blackman:</strong> <code>w[n] = 0.42 - 0.5 cos(2&pi;n/(N-1)) + 0.08 cos(4&pi;n/(N-1))</code></p>
+
+  <h2>6. Fast Fourier Transform (FFT)</h2>
+  <p>The FFT is not a different transform but an efficient algorithm to compute the DFT. The most common algorithm is the Cooley-Tukey radix-2 decimation-in-time (DIT) FFT.</p>
+
+  <h3>Computational Complexity</h3>
+  <table>
+    <tr><th>Method</th><th>Complex Multiplications</th><th>Complex Additions</th></tr>
+    <tr><td>Direct DFT</td><td>N<sup>2</sup></td><td>N(N-1)</td></tr>
+    <tr><td>Radix-2 FFT</td><td>(N/2) log<sub>2</sub> N</td><td>N log<sub>2</sub> N</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Speedup Example:</strong> For N = 1024:<br>
+    Direct DFT: 1024<sup>2</sup> = 1,048,576 multiplications<br>
+    FFT: (1024/2) &times; log<sub>2</sub>(1024) = 512 &times; 10 = 5,120 multiplications<br>
+    <strong>Speedup: ~205x</strong><br><br>
+    For N = 1,000,000: Speedup is ~50,000x. The FFT makes real-time spectral analysis practical.
+  </div>
+
+  <h3>Cooley-Tukey Radix-2 DIT Algorithm</h3>
+  <p>The key insight: an N-point DFT can be decomposed into two N/2-point DFTs.</p>
+  <p>Split x[n] into even and odd indexed samples:</p>
+  <p><code>X[k] = &Sigma;<sub>r=0</sub><sup>N/2-1</sup> x[2r]W<sub>N/2</sub><sup>rk</sup> + W<sub>N</sub><sup>k</sup> &Sigma;<sub>r=0</sub><sup>N/2-1</sup> x[2r+1]W<sub>N/2</sub><sup>rk</sup></code></p>
+  <p><code>X[k] = G[k] + W<sub>N</sub><sup>k</sup> H[k]</code> (for k = 0, ..., N/2 - 1)</p>
+  <p><code>X[k + N/2] = G[k] - W<sub>N</sub><sup>k</sup> H[k]</code></p>
+  <p>where G[k] is the N/2-point DFT of even-indexed samples and H[k] is the N/2-point DFT of odd-indexed samples.</p>
+
+  <h3>Butterfly Operation</h3>
+  <p>The basic computation unit of the FFT is the butterfly:</p>
+  <pre><code>Butterfly (Radix-2 DIT):
+
+a ------>O--------> a + W*b
+          \  /
+           \/
+           /\
+          /  \
+b --[W]->O--------> a - W*b
+
+Input: a, b    Output: a + Wb, a - Wb
+Cost: 1 complex multiply, 2 complex adds</code></pre>
+
+  <h3>Bit-Reversal Ordering</h3>
+  <p>The DIT FFT requires the input to be in bit-reversed order. For N = 8:</p>
+  <table>
+    <tr><th>Natural Index</th><th>Binary</th><th>Bit-Reversed</th><th>Bit-Reversed Index</th></tr>
+    <tr><td>0</td><td>000</td><td>000</td><td>0</td></tr>
+    <tr><td>1</td><td>001</td><td>100</td><td>4</td></tr>
+    <tr><td>2</td><td>010</td><td>010</td><td>2</td></tr>
+    <tr><td>3</td><td>011</td><td>110</td><td>6</td></tr>
+    <tr><td>4</td><td>100</td><td>001</td><td>1</td></tr>
+    <tr><td>5</td><td>101</td><td>101</td><td>5</td></tr>
+    <tr><td>6</td><td>110</td><td>011</td><td>3</td></tr>
+    <tr><td>7</td><td>111</td><td>111</td><td>7</td></tr>
+  </table>
+
+  <h2>7. FFT Variants</h2>
+  <table>
+    <tr><th>Variant</th><th>N Requirement</th><th>Description</th></tr>
+    <tr><td>Radix-2 DIT</td><td>N = 2<sup>m</sup></td><td>Decimation in time, input bit-reversed</td></tr>
+    <tr><td>Radix-2 DIF</td><td>N = 2<sup>m</sup></td><td>Decimation in frequency, output bit-reversed</td></tr>
+    <tr><td>Radix-4</td><td>N = 4<sup>m</sup></td><td>~25% fewer multiplications than radix-2</td></tr>
+    <tr><td>Split-Radix</td><td>N = 2<sup>m</sup></td><td>Lowest known multiply count for power-of-2</td></tr>
+    <tr><td>Mixed-Radix</td><td>Any composite N</td><td>Handles non-power-of-2 lengths</td></tr>
+    <tr><td>Bluestein</td><td>Any N</td><td>Handles arbitrary N via chirp-z transform</td></tr>
+  </table>
+
+  <h2>8. Overlap-Add and Overlap-Save Methods</h2>
+  <p>For real-time filtering of long (or streaming) signals using the FFT:</p>
+
+  <h3>Overlap-Add</h3>
+  <ol>
+    <li>Segment the input into non-overlapping blocks of length L.</li>
+    <li>Zero-pad each block and the filter to length N = L + M - 1.</li>
+    <li>Compute circular convolution via FFT: Y = IFFT(FFT(x) &middot; FFT(h)).</li>
+    <li>Overlap-add the output segments (the last M-1 samples of each block overlap with the first M-1 of the next).</li>
+  </ol>
+
+  <h3>Overlap-Save</h3>
+  <ol>
+    <li>Segment the input into overlapping blocks (overlap of M-1 samples).</li>
+    <li>Compute circular convolution of each block with the filter via FFT.</li>
+    <li>Discard the first M-1 samples of each output block (corrupted by circular wrapping).</li>
+    <li>Concatenate the valid portions.</li>
+  </ol>
+
+  <h2>9. Applications of DFT/FFT</h2>
+  <table>
+    <tr><th>Application</th><th>Description</th></tr>
+    <tr><td>Spectrum Analysis</td><td>Identify frequency components in signals (vibration, audio, RF)</td></tr>
+    <tr><td>Fast Convolution</td><td>Efficient FIR filtering via multiply in frequency domain</td></tr>
+    <tr><td>OFDM</td><td>Multi-carrier modulation (WiFi, LTE, 5G) uses IFFT/FFT</td></tr>
+    <tr><td>Radar Processing</td><td>Range-Doppler processing via 2D FFT</td></tr>
+    <tr><td>Image Processing</td><td>2D FFT for spatial frequency analysis and filtering</td></tr>
+    <tr><td>Audio Compression</td><td>MP3, AAC use modified DCT (related to FFT)</td></tr>
+    <tr><td>Correlation</td><td>Cross-correlation computed efficiently via FFT</td></tr>
+    <tr><td>Power Spectral Density</td><td>Welch's method: averaged periodograms via FFT</td></tr>
+  </table>
+
+  <h2>10. Frequency Resolution and Record Length</h2>
+  <p>The DFT frequency resolution is determined by the total observation time, not by zero-padding:</p>
+  <p><code>&Delta;f = f<sub>s</sub>/N = 1/(N &middot; T<sub>s</sub>) = 1/T<sub>record</sub></code></p>
+
+  <div class="note">
+    <strong>Zero-Padding:</strong> Appending zeros to a signal before the DFT increases the number of frequency bins (interpolation in frequency), producing a smoother-looking spectrum. However, it does NOT improve the true frequency resolution &mdash; that is determined solely by the observation duration T<sub>record</sub>.
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Sampling at f<sub>s</sub> = 1000 Hz, N = 1000 samples.<br>
+    Record length: T = 1 second<br>
+    Frequency resolution: &Delta;f = 1000/1000 = 1 Hz<br>
+    To resolve two tones 0.5 Hz apart, need T &ge; 2 seconds (N &ge; 2000 samples).
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: DFT, FFT & Spectral Analysis",
+    "questions": [
+      {
+        "question": "The computational complexity of a radix-2 FFT for N points is:",
+        "options": ["O(N)", "O(N log N)", "O(N^2)", "O(N^3)"],
+        "answer": 1,
+        "explanation": "The radix-2 FFT reduces the DFT computation from O(N^2) to O(N log N) by recursively splitting into smaller DFTs."
+      },
+      {
+        "question": "The DFT of a real N-point sequence has conjugate symmetry: X[k] = ?",
+        "options": ["X[N+k]", "X*[N-k]", "X[-k]", "-X[k]"],
+        "answer": 1,
+        "explanation": "For real-valued x[n], the DFT satisfies X[k] = X*[N-k], meaning only half the spectrum needs to be computed."
+      },
+      {
+        "question": "Spectral leakage occurs when:",
+        "options": [
+          "The sampling rate is too low",
+          "The signal frequency does not align with a DFT bin",
+          "The signal is too short",
+          "The FFT size is a prime number"
+        ],
+        "answer": 1,
+        "explanation": "When the signal frequency falls between DFT bins, energy spreads to adjacent bins (spectral leakage) due to implicit windowing by the rectangular window."
+      },
+      {
+        "question": "To perform linear convolution using DFT, the minimum DFT size should be:",
+        "options": ["max(L, M)", "L + M", "L + M - 1", "L * M"],
+        "answer": 2,
+        "explanation": "Both sequences must be zero-padded to at least N = L + M - 1 so that circular convolution equals linear convolution."
+      },
+      {
+        "question": "The Hanning window has a main lobe width of:",
+        "options": ["2 frequency bins", "4 frequency bins", "6 frequency bins", "8 frequency bins"],
+        "answer": 1,
+        "explanation": "The Hanning (Hann) window has a main lobe width of 4*delta_f (4 bins), twice that of the rectangular window."
+      },
+      {
+        "question": "Zero-padding a signal before DFT computation:",
+        "options": [
+          "Improves frequency resolution",
+          "Reduces spectral leakage",
+          "Interpolates the spectrum without improving resolution",
+          "Increases the sampling rate"
+        ],
+        "answer": 2,
+        "explanation": "Zero-padding interpolates between existing frequency points, producing a smoother-looking spectrum, but does not improve the fundamental frequency resolution."
+      },
+      {
+        "question": "In the radix-2 DIT FFT, input data must be arranged in:",
+        "options": ["Natural order", "Bit-reversed order", "Gray code order", "Random order"],
+        "answer": 1,
+        "explanation": "The decimation-in-time FFT requires input in bit-reversed order (or produces output in bit-reversed order for DIF)."
+      },
+      {
+        "question": "FFT is extensively used in OFDM systems (WiFi, LTE) for:",
+        "options": [
+          "Error correction",
+          "Modulation/demodulation of subcarriers",
+          "Power amplification",
+          "Antenna beamforming"
+        ],
+        "answer": 1,
+        "explanation": "OFDM uses IFFT at the transmitter to modulate data onto orthogonal subcarriers and FFT at the receiver to demodulate them."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

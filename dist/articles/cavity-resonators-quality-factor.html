@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cavity Resonators &amp; Quality Factor | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Cavity Resonators &amp; Quality Factor</h1>
+  <p class="article-section-tag">Microwave Engineering &mdash; Resonant Structures</p>
+
+  <h2>1. Introduction</h2>
+  <p>At microwave frequencies, lumped LC circuits become impractical due to parasitic effects and radiation losses. Cavity resonators &mdash; enclosed metallic structures that store electromagnetic energy at specific resonant frequencies &mdash; serve as the microwave equivalent of tuned circuits. They offer very high quality factors (Q &gt; 10,000) and are used in oscillators, filters, frequency meters, and particle accelerators.</p>
+
+  <h2>2. Rectangular Cavity Resonator</h2>
+  <p>A rectangular cavity is formed by shorting both ends of a rectangular waveguide of dimensions a &times; b with conducting walls separated by length d.</p>
+
+  <h3>Resonant Frequency</h3>
+  <p>The resonant frequency for the TE_mnp or TM_mnp mode:</p>
+  <p><code>f_mnp = (c / 2) &radic;((m/a)&sup2; + (n/b)&sup2; + (p/d)&sup2;)</code></p>
+  <p>where m, n, p are mode indices (integers &ge; 0, but not all zero; for TM modes: m, n &ge; 1, p &ge; 0; for TE modes: m, n &ge; 0 with at most one zero, p &ge; 1).</p>
+
+  <h3>Dominant Mode</h3>
+  <p>For a &gt; b &lt; d, the dominant mode (lowest resonant frequency) is typically TE_101 (or TM_110 if d &lt; a).</p>
+  <p>TE_101 resonant frequency: <code>f_101 = (c/2) &radic;((1/a)&sup2; + (1/d)&sup2;)</code></p>
+
+  <div class="example">
+    <strong>Example:</strong> A rectangular cavity with a = 3 cm, b = 1.5 cm, d = 4 cm. Find f_101.<br>
+    f_101 = (3 &times; 10^10 / 2) &radic;((1/3)&sup2; + (1/4)&sup2;) = 1.5 &times; 10^10 &radic;(0.111 + 0.0625)<br>
+    = 1.5 &times; 10^10 &times; 0.4167 = 6.25 GHz
+  </div>
+
+  <h3>Field Distributions</h3>
+  <p>TE_101 mode: E_y varies as sin(&pi;x/a) sin(&pi;z/d), uniform in y-direction. Maximum E-field at the center of the cavity. This is the most commonly used mode for waveguide cavities.</p>
+
+  <h2>3. Cylindrical Cavity Resonator</h2>
+  <p>A cylindrical cavity is a section of circular waveguide (radius a, length d) with both ends shorted.</p>
+
+  <h3>Resonant Frequency</h3>
+  <p>For TM_mnp modes: <code>f_mnp = (c/2&pi;) &radic;((x_mn/a)&sup2; + (p&pi;/d)&sup2;)</code></p>
+  <p>where x_mn is the mth root of J_n(x) = 0.</p>
+
+  <p>For TE_mnp modes: <code>f_mnp = (c/2&pi;) &radic;((x'_mn/a)&sup2; + (p&pi;/d)&sup2;)</code></p>
+  <p>where x'_mn is the mth root of J_n'(x) = 0.</p>
+
+  <h3>Important Roots</h3>
+  <table>
+    <tr><th>Mode</th><th>Root</th><th>Value</th></tr>
+    <tr><td>TM_010 (x_01)</td><td>1st root of J_0</td><td>2.405</td></tr>
+    <tr><td>TM_110 (x_11)</td><td>1st root of J_1</td><td>3.832</td></tr>
+    <tr><td>TM_210 (x_21)</td><td>1st root of J_2</td><td>5.136</td></tr>
+    <tr><td>TE_111 (x'_11)</td><td>1st root of J_1'</td><td>1.841</td></tr>
+    <tr><td>TE_011 (x'_01)</td><td>1st root of J_0'</td><td>3.832</td></tr>
+  </table>
+
+  <h3>TM_010 Mode</h3>
+  <p>This is the dominant mode for a cylindrical cavity with d &lt; 2.03a. Its resonant frequency is independent of cavity length d:</p>
+  <p><code>f_010 = 2.405 c / (2&pi;a) = 0.383 c/a</code></p>
+  <p>The E-field is purely axial (E_z) and varies as J_0(2.405 r/a). Maximum at the center, zero at the walls.</p>
+
+  <div class="note">
+    <strong>Important:</strong> The TM_010 mode frequency depends only on the cavity radius, not its length. This makes it useful for frequency-independent coupling through the end walls.
+  </div>
+
+  <h2>4. Quality Factor</h2>
+  <p>The quality factor Q is the most important parameter of a resonator. It measures how well the resonator stores energy relative to its losses.</p>
+
+  <p><code>Q = &omega; &times; (time-average stored energy) / (power loss) = &omega; W / P_loss</code></p>
+  <p>Equivalently: <code>Q = f_0 / &Delta;f</code> where &Delta;f is the &minus;3 dB bandwidth.</p>
+
+  <h3>4.1 Unloaded Q (Q_0)</h3>
+  <p>The quality factor of the cavity alone, considering only internal losses (conductor walls, dielectric filling).</p>
+
+  <p><strong>Conductor Q:</strong></p>
+  <p><code>Q_c = &omega; W / P_conductor = (volume) / (&delta;_s &times; surface area / 2)</code></p>
+  <p>where &delta;_s is the skin depth. Higher conductivity and larger cavities give higher Q.</p>
+
+  <p><strong>For TE_101 rectangular cavity:</strong></p>
+  <p><code>Q_0 = (k a b d) / (4 R_s) &times; [(a&sup2; + d&sup2;)^(3/2)] / [a&sup3;d + d&sup3;a + 2b(a&sup3; + d&sup3;) + ...]</code></p>
+  <p>(Simplified expression; exact formula depends on mode)</p>
+
+  <p><strong>For TM_010 cylindrical cavity:</strong></p>
+  <p><code>Q_0 = (2.405 &eta;) / (2 R_s) &times; 1 / (1 + a/d)</code></p>
+  <p>where &eta; = 377 &Omega; and R_s = &radic;(&omega;&mu;/(2&sigma;)).</p>
+
+  <table>
+    <tr><th>Resonator Type</th><th>Typical Q_0</th></tr>
+    <tr><td>Lumped LC circuit</td><td>10&ndash;100</td></tr>
+    <tr><td>Microstrip resonator</td><td>100&ndash;500</td></tr>
+    <tr><td>Dielectric resonator</td><td>5,000&ndash;50,000</td></tr>
+    <tr><td>Rectangular/cylindrical cavity (copper)</td><td>5,000&ndash;50,000</td></tr>
+    <tr><td>Superconducting cavity</td><td>10^7&ndash;10^11</td></tr>
+  </table>
+
+  <h3>4.2 External Q (Q_ext)</h3>
+  <p>Represents the power lost through the coupling mechanism (coupling aperture, probe, or loop) to the external circuit.</p>
+  <p><code>Q_ext = &omega; W / P_external</code></p>
+
+  <h3>4.3 Loaded Q (Q_L)</h3>
+  <p>The total Q of the cavity including both internal losses and external coupling:</p>
+  <p><code>1/Q_L = 1/Q_0 + 1/Q_ext</code></p>
+  <p>The loaded Q determines the actual bandwidth of the resonator in a circuit:</p>
+  <p><code>BW = f_0 / Q_L</code></p>
+
+  <h3>Coupling Coefficient</h3>
+  <p>The coupling coefficient &beta; characterizes how strongly the cavity is coupled to the external circuit:</p>
+  <p><code>&beta; = Q_0 / Q_ext</code></p>
+  <ul>
+    <li>&beta; &lt; 1: Undercoupled &mdash; most energy stored, narrow bandwidth</li>
+    <li>&beta; = 1: Critically coupled &mdash; maximum power transfer, Q_L = Q_0/2</li>
+    <li>&beta; &gt; 1: Overcoupled &mdash; broader bandwidth, more power delivered</li>
+  </ul>
+
+  <div class="important">
+    <strong>ESE Exam Key:</strong> At critical coupling (&beta; = 1), the input impedance at resonance equals Z_0 (perfect match, &Gamma; = 0). The loaded Q is exactly half the unloaded Q: <code>Q_L = Q_0/2</code>.
+  </div>
+
+  <h2>5. Coupling Methods</h2>
+  <table>
+    <tr><th>Method</th><th>Mechanism</th><th>Couples to</th><th>Used for</th></tr>
+    <tr><td>Aperture (iris)</td><td>Small hole in cavity wall</td><td>Magnetic field</td><td>Waveguide-to-cavity</td></tr>
+    <tr><td>Probe (electric)</td><td>Small antenna extending into cavity</td><td>Electric field</td><td>Coax-to-cavity</td></tr>
+    <tr><td>Loop (magnetic)</td><td>Small loop oriented to intercept H-field</td><td>Magnetic field</td><td>Coax-to-cavity</td></tr>
+  </table>
+
+  <p>The coupling strength is adjusted by:</p>
+  <ul>
+    <li>Aperture: Size and position of the iris</li>
+    <li>Probe: Length and position of the probe</li>
+    <li>Loop: Area, orientation, and position of the loop</li>
+  </ul>
+
+  <h2>6. Dielectric Resonators</h2>
+  <p>High-permittivity, low-loss ceramic discs (e.g., Ba-Ti-O, &epsilon;_r = 30&ndash;100) that store energy through internal reflection. They operate in TE_01&delta; mode (similar to TE_011 in a cylindrical cavity but with field leakage).</p>
+  <p>Advantages: Small size (reduced by &radic;&epsilon;_r), high Q (5,000&ndash;50,000), temperature-stable, easy coupling to microstrip.</p>
+  <p>Applications: Dielectric resonator oscillators (DROs), bandpass filters, duplexers.</p>
+
+  <h2>7. Cavity Perturbation</h2>
+  <p>When a small material sample is inserted into a cavity, the resonant frequency and Q change. This is used for material characterization.</p>
+  <p><code>&Delta;f / f_0 = &minus;(&Delta;&epsilon; |E|&sup2; + &Delta;&mu; |H|&sup2;) V_sample / (4W)</code></p>
+  <p>For a dielectric sample at E-field maximum:</p>
+  <p><code>&epsilon;_r &minus; 1 &asymp; &minus;2 &Delta;f V_cavity / (f_0 V_sample)</code></p>
+  <p><code>tan &delta; &asymp; &Delta;(1/Q) V_cavity / (4 V_sample)</code></p>
+
+  <h2>8. Applications</h2>
+  <ul>
+    <li><strong>Wavemeter:</strong> Tunable cavity for frequency measurement. A plunger changes d, tuning the resonant frequency. Accuracy: 0.01%.</li>
+    <li><strong>Bandpass/bandstop filters:</strong> Multiple coupled cavities form high-Q filters for communication systems.</li>
+    <li><strong>Klystron/magnetron cavities:</strong> Define the oscillation frequency of microwave tubes.</li>
+    <li><strong>Particle accelerators:</strong> Superconducting RF cavities accelerate charged particles with minimal power loss.</li>
+    <li><strong>Material measurement:</strong> Cavity perturbation technique measures &epsilon;_r and tan &delta; of materials.</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Cavity Resonators",
+    "questions": [
+      {
+        "question": "The resonant frequency of the TM_010 mode in a cylindrical cavity depends on:",
+        "options": ["Cavity length only", "Cavity radius only", "Both radius and length", "Neither"],
+        "answer": 1
+      },
+      {
+        "question": "The relationship between loaded, unloaded, and external Q is:",
+        "options": ["Q_L = Q_0 + Q_ext", "1/Q_L = 1/Q_0 + 1/Q_ext", "Q_L = Q_0 * Q_ext", "Q_L = Q_0 - Q_ext"],
+        "answer": 1
+      },
+      {
+        "question": "At critical coupling (beta = 1), Q_L equals:",
+        "options": ["Q_0", "Q_0/2", "2*Q_0", "Q_ext"],
+        "answer": 1
+      },
+      {
+        "question": "The dominant mode of a rectangular cavity (a > d > b) is typically:",
+        "options": ["TM_110", "TE_101", "TE_011", "TM_010"],
+        "answer": 1
+      },
+      {
+        "question": "A cavity with beta < 1 is said to be:",
+        "options": ["Overcoupled", "Critically coupled", "Undercoupled", "Decoupled"],
+        "answer": 2
+      },
+      {
+        "question": "The quality factor of a superconducting cavity can reach:",
+        "options": ["100", "10,000", "10^7 to 10^11", "Infinity"],
+        "answer": 2
+      },
+      {
+        "question": "Cavity perturbation technique is used to measure:",
+        "options": ["Cavity dimensions", "Material properties (epsilon_r, tan delta)", "Magnetic field strength", "Cavity temperature"],
+        "answer": 1
+      },
+      {
+        "question": "The first root of J_0(x) used in TM_010 mode is:",
+        "options": ["1.841", "2.405", "3.832", "5.136"],
+        "answer": 1
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

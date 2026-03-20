@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8085 Architecture & Instruction Set | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>8085 Microprocessor: Architecture &amp; Instruction Set</h1>
+  <p class="article-section-tag">Microprocessors &amp; Microcontrollers &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>The Intel 8085 is an 8-bit microprocessor that forms the foundation for understanding microprocessor architecture. Though superseded by modern processors, it remains a critical topic for ESE due to its clear, well-documented architecture and instruction set.</p>
+
+  <h2>1. 8085 Key Specifications</h2>
+  <table>
+    <tr><th>Feature</th><th>Specification</th></tr>
+    <tr><td>Data bus width</td><td>8-bit</td></tr>
+    <tr><td>Address bus width</td><td>16-bit (64 KB addressable memory)</td></tr>
+    <tr><td>Clock frequency</td><td>3 MHz (8085), 5 MHz (8085A-2)</td></tr>
+    <tr><td>Number of pins</td><td>40 (DIP package)</td></tr>
+    <tr><td>Power supply</td><td>+5V single supply</td></tr>
+    <tr><td>Instruction count</td><td>246 instructions</td></tr>
+    <tr><td>Technology</td><td>NMOS</td></tr>
+  </table>
+
+  <h2>2. Pin Diagram Overview</h2>
+
+  <h3>Address/Data Bus</h3>
+  <ul>
+    <li><code>AD0-AD7</code>: Multiplexed lower address/data bus (bidirectional). Lower 8 address bits are time-multiplexed with data. ALE signal is used to demultiplex.</li>
+    <li><code>A8-A15</code>: Higher 8 address bits (unidirectional, output only)</li>
+  </ul>
+
+  <h3>Control and Status Signals</h3>
+  <table>
+    <tr><th>Pin</th><th>Function</th></tr>
+    <tr><td>ALE (Address Latch Enable)</td><td>High during T1 to latch lower address from AD0-AD7</td></tr>
+    <tr><td>RD' (Read)</td><td>Active low; indicates read operation</td></tr>
+    <tr><td>WR' (Write)</td><td>Active low; indicates write operation</td></tr>
+    <tr><td>IO/M'</td><td>High = I/O operation, Low = Memory operation</td></tr>
+    <tr><td>S0, S1</td><td>Status signals indicating machine cycle type</td></tr>
+    <tr><td>READY</td><td>Input from slow memory/IO; processor waits if low</td></tr>
+    <tr><td>HOLD</td><td>DMA request input</td></tr>
+    <tr><td>HLDA</td><td>DMA acknowledge output</td></tr>
+  </table>
+
+  <h3>Interrupt Pins</h3>
+  <table>
+    <tr><th>Interrupt</th><th>Priority</th><th>Vector Address</th><th>Type</th></tr>
+    <tr><td>TRAP</td><td>Highest (1)</td><td>0024H</td><td>Non-maskable, edge+level triggered</td></tr>
+    <tr><td>RST 7.5</td><td>2</td><td>003CH</td><td>Maskable, edge triggered</td></tr>
+    <tr><td>RST 6.5</td><td>3</td><td>0034H</td><td>Maskable, level triggered</td></tr>
+    <tr><td>RST 5.5</td><td>4</td><td>002CH</td><td>Maskable, level triggered</td></tr>
+    <tr><td>INTR</td><td>Lowest (5)</td><td>Depends on instruction</td><td>Maskable, level triggered</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>TRAP Interrupt:</strong> TRAP is the only non-maskable interrupt in 8085. It is both edge and level triggered (must go high and stay high). It is used for critical events like power failure.
+  </div>
+
+  <h2>3. Internal Architecture</h2>
+
+  <h3>Register Set</h3>
+  <table>
+    <tr><th>Register</th><th>Size</th><th>Purpose</th></tr>
+    <tr><td>A (Accumulator)</td><td>8-bit</td><td>Primary register for arithmetic/logic operations</td></tr>
+    <tr><td>B, C</td><td>8-bit each</td><td>General purpose; BC can be used as 16-bit pair</td></tr>
+    <tr><td>D, E</td><td>8-bit each</td><td>General purpose; DE can be used as 16-bit pair</td></tr>
+    <tr><td>H, L</td><td>8-bit each</td><td>General purpose; HL used as memory pointer (M)</td></tr>
+    <tr><td>SP (Stack Pointer)</td><td>16-bit</td><td>Points to top of stack</td></tr>
+    <tr><td>PC (Program Counter)</td><td>16-bit</td><td>Holds address of next instruction</td></tr>
+    <tr><td>Flags</td><td>8-bit (5 flags used)</td><td>S, Z, AC, P, CY</td></tr>
+  </table>
+
+  <h3>Flag Register (F)</h3>
+  <table>
+    <tr><th>Bit</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr>
+    <tr><td>Flag</td><td>S</td><td>Z</td><td>-</td><td>AC</td><td>-</td><td>P</td><td>-</td><td>CY</td></tr>
+  </table>
+  <ul>
+    <li><strong>S (Sign):</strong> Set if MSB of result is 1 (negative in signed arithmetic)</li>
+    <li><strong>Z (Zero):</strong> Set if result is zero</li>
+    <li><strong>AC (Auxiliary Carry):</strong> Set if carry from bit 3 to bit 4 (used in BCD)</li>
+    <li><strong>P (Parity):</strong> Set if result has even number of 1s (even parity)</li>
+    <li><strong>CY (Carry):</strong> Set if there is a carry out of MSB</li>
+  </ul>
+
+  <h3>Functional Blocks</h3>
+  <ul>
+    <li><strong>ALU:</strong> 8-bit arithmetic and logic unit, performs ADD, SUB, AND, OR, XOR, compare, rotate, complement operations</li>
+    <li><strong>Timing and Control Unit:</strong> Generates control signals based on the instruction decoded from the IR (Instruction Register)</li>
+    <li><strong>Instruction Register &amp; Decoder:</strong> Holds and decodes the current opcode</li>
+    <li><strong>Temporary Register (W, Z):</strong> Internal registers used for temporary storage during instruction execution; not programmer-accessible</li>
+    <li><strong>Address Buffer &amp; Data Buffer:</strong> Interface with external buses</li>
+    <li><strong>Serial I/O (SID, SOD):</strong> Single-bit serial input and output</li>
+  </ul>
+
+  <h2>4. Addressing Modes</h2>
+
+  <table>
+    <tr><th>Mode</th><th>Description</th><th>Example</th></tr>
+    <tr><td>Immediate</td><td>Data is part of the instruction</td><td><code>MVI A, 32H</code></td></tr>
+    <tr><td>Register</td><td>Data is in a register</td><td><code>MOV A, B</code></td></tr>
+    <tr><td>Direct</td><td>Address is specified in the instruction</td><td><code>LDA 2050H</code></td></tr>
+    <tr><td>Register Indirect</td><td>Register pair holds the address</td><td><code>MOV A, M</code> (HL points to memory)</td></tr>
+    <tr><td>Implicit/Implied</td><td>Operand is implicit in the opcode</td><td><code>CMA</code> (complement accumulator)</td></tr>
+  </table>
+
+  <h2>5. Instruction Set Classification</h2>
+
+  <h3>Data Transfer Instructions</h3>
+  <table>
+    <tr><th>Instruction</th><th>Operation</th><th>Bytes</th><th>Flags Affected</th></tr>
+    <tr><td><code>MOV r1, r2</code></td><td>r1 &larr; r2</td><td>1</td><td>None</td></tr>
+    <tr><td><code>MVI r, data</code></td><td>r &larr; 8-bit data</td><td>2</td><td>None</td></tr>
+    <tr><td><code>LXI rp, data16</code></td><td>rp &larr; 16-bit data</td><td>3</td><td>None</td></tr>
+    <tr><td><code>LDA addr</code></td><td>A &larr; [addr]</td><td>3</td><td>None</td></tr>
+    <tr><td><code>STA addr</code></td><td>[addr] &larr; A</td><td>3</td><td>None</td></tr>
+    <tr><td><code>LHLD addr</code></td><td>L &larr; [addr], H &larr; [addr+1]</td><td>3</td><td>None</td></tr>
+    <tr><td><code>SHLD addr</code></td><td>[addr] &larr; L, [addr+1] &larr; H</td><td>3</td><td>None</td></tr>
+    <tr><td><code>XCHG</code></td><td>HL &harr; DE</td><td>1</td><td>None</td></tr>
+    <tr><td><code>PUSH rp</code></td><td>Push register pair to stack</td><td>1</td><td>None</td></tr>
+    <tr><td><code>POP rp</code></td><td>Pop stack to register pair</td><td>1</td><td>None (except POP PSW)</td></tr>
+  </table>
+
+  <h3>Arithmetic Instructions</h3>
+  <table>
+    <tr><th>Instruction</th><th>Operation</th><th>Flags</th></tr>
+    <tr><td><code>ADD r/M</code></td><td>A &larr; A + r/M</td><td>All</td></tr>
+    <tr><td><code>ADI data</code></td><td>A &larr; A + data</td><td>All</td></tr>
+    <tr><td><code>ADC r/M</code></td><td>A &larr; A + r/M + CY</td><td>All</td></tr>
+    <tr><td><code>SUB r/M</code></td><td>A &larr; A - r/M</td><td>All</td></tr>
+    <tr><td><code>SUI data</code></td><td>A &larr; A - data</td><td>All</td></tr>
+    <tr><td><code>INR r/M</code></td><td>r/M &larr; r/M + 1</td><td>All except CY</td></tr>
+    <tr><td><code>DCR r/M</code></td><td>r/M &larr; r/M - 1</td><td>All except CY</td></tr>
+    <tr><td><code>INX rp</code></td><td>rp &larr; rp + 1</td><td>None</td></tr>
+    <tr><td><code>DCX rp</code></td><td>rp &larr; rp - 1</td><td>None</td></tr>
+    <tr><td><code>DAD rp</code></td><td>HL &larr; HL + rp</td><td>CY only</td></tr>
+    <tr><td><code>DAA</code></td><td>Decimal adjust A after BCD add</td><td>All</td></tr>
+  </table>
+
+  <h3>Logical Instructions</h3>
+  <table>
+    <tr><th>Instruction</th><th>Operation</th><th>Notes</th></tr>
+    <tr><td><code>ANA r/M</code></td><td>A &larr; A AND r/M</td><td>CY=0, AC=1</td></tr>
+    <tr><td><code>ORA r/M</code></td><td>A &larr; A OR r/M</td><td>CY=0, AC=0</td></tr>
+    <tr><td><code>XRA r/M</code></td><td>A &larr; A XOR r/M</td><td>CY=0, AC=0</td></tr>
+    <tr><td><code>CMA</code></td><td>A &larr; complement of A</td><td>No flags affected</td></tr>
+    <tr><td><code>CMP r/M</code></td><td>A - r/M (flags set, A unchanged)</td><td>All flags</td></tr>
+    <tr><td><code>RLC</code></td><td>Rotate A left through carry</td><td>CY only</td></tr>
+    <tr><td><code>RRC</code></td><td>Rotate A right through carry</td><td>CY only</td></tr>
+    <tr><td><code>RAL</code></td><td>Rotate A left through carry (9-bit)</td><td>CY only</td></tr>
+    <tr><td><code>RAR</code></td><td>Rotate A right through carry (9-bit)</td><td>CY only</td></tr>
+  </table>
+
+  <h3>Branching Instructions</h3>
+  <table>
+    <tr><th>Instruction</th><th>Condition</th><th>Type</th></tr>
+    <tr><td><code>JMP addr</code></td><td>Unconditional</td><td>Jump</td></tr>
+    <tr><td><code>JZ addr</code> / <code>JNZ addr</code></td><td>Z=1 / Z=0</td><td>Conditional Jump</td></tr>
+    <tr><td><code>JC addr</code> / <code>JNC addr</code></td><td>CY=1 / CY=0</td><td>Conditional Jump</td></tr>
+    <tr><td><code>JP addr</code> / <code>JM addr</code></td><td>S=0 / S=1</td><td>Conditional Jump</td></tr>
+    <tr><td><code>JPE addr</code> / <code>JPO addr</code></td><td>P=1 / P=0</td><td>Conditional Jump</td></tr>
+    <tr><td><code>CALL addr</code></td><td>Unconditional</td><td>Subroutine call</td></tr>
+    <tr><td><code>RET</code></td><td>Unconditional</td><td>Return from subroutine</td></tr>
+    <tr><td><code>RST n</code> (n=0-7)</td><td>Unconditional</td><td>Restart (vector = 8&times;n)</td></tr>
+  </table>
+
+  <h2>6. Timing Diagrams</h2>
+
+  <p>The 8085 execution is organized into:</p>
+  <ul>
+    <li><strong>T-state:</strong> One clock cycle (basic unit of timing)</li>
+    <li><strong>Machine cycle:</strong> Time to complete one memory or I/O access (3-6 T-states)</li>
+    <li><strong>Instruction cycle:</strong> Total time to fetch and execute an instruction (1-5 machine cycles)</li>
+  </ul>
+
+  <h3>Machine Cycle Types</h3>
+  <table>
+    <tr><th>Machine Cycle</th><th>IO/M'</th><th>S1</th><th>S0</th><th>Description</th></tr>
+    <tr><td>Opcode Fetch</td><td>0</td><td>1</td><td>1</td><td>Read opcode from memory (4-6 T-states)</td></tr>
+    <tr><td>Memory Read</td><td>0</td><td>1</td><td>0</td><td>Read data from memory (3 T-states)</td></tr>
+    <tr><td>Memory Write</td><td>0</td><td>0</td><td>1</td><td>Write data to memory (3 T-states)</td></tr>
+    <tr><td>I/O Read</td><td>1</td><td>1</td><td>0</td><td>Read from I/O port (3 T-states)</td></tr>
+    <tr><td>I/O Write</td><td>1</td><td>0</td><td>1</td><td>Write to I/O port (3 T-states)</td></tr>
+    <tr><td>Interrupt Acknowledge</td><td>1</td><td>1</td><td>1</td><td>Acknowledge INTR interrupt</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Opcode Fetch Cycle:</strong> Always the first machine cycle of any instruction. During T1, ALE goes high and the address is placed on AD0-AD7. During T2, the address is latched and data (opcode) appears on the bus. The opcode is read into the IR at the end of T3. T4 is used for internal decoding.
+  </div>
+
+  <h2>7. Interrupt System</h2>
+
+  <p>The 8085 has a vectored interrupt system. Key concepts:</p>
+  <ul>
+    <li><strong>EI (Enable Interrupt):</strong> Sets the interrupt enable flip-flop, enabling maskable interrupts</li>
+    <li><strong>DI (Disable Interrupt):</strong> Clears the interrupt enable flip-flop</li>
+    <li><strong>SIM (Set Interrupt Mask):</strong> Controls RST 5.5, 6.5, 7.5 masks and SOD</li>
+    <li><strong>RIM (Read Interrupt Mask):</strong> Reads interrupt mask status, pending interrupts, and SID</li>
+  </ul>
+
+  <h3>SIM Register Format</h3>
+  <table>
+    <tr><th>Bit</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr>
+    <tr><td>Field</td><td>SOD</td><td>SDE</td><td>xxx</td><td>R7.5</td><td>MSE</td><td>M7.5</td><td>M6.5</td><td>M5.5</td></tr>
+  </table>
+
+  <h3>RIM Register Format</h3>
+  <table>
+    <tr><th>Bit</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr>
+    <tr><td>Field</td><td>SID</td><td>I7.5</td><td>I6.5</td><td>I5.5</td><td>IE</td><td>M7.5</td><td>M6.5</td><td>M5.5</td></tr>
+  </table>
+
+  <h2>8. Sample Programs</h2>
+
+  <div class="example">
+    <strong>Example 1: Add two 8-bit numbers stored at 2050H and 2051H, store result at 2052H.</strong>
+    <pre><code>LDA 2050H    ; Load first number into A
+MOV B, A     ; Copy to B
+LDA 2051H    ; Load second number into A
+ADD B        ; A = A + B
+STA 2052H    ; Store result
+HLT          ; Halt</code></pre>
+  </div>
+
+  <div class="example">
+    <strong>Example 2: Find the largest number in an array of N bytes starting at 3000H. N is at 2FFFH.</strong>
+    <pre><code>LDA 2FFFH    ; Load count N
+DCR A        ; Decrement (N-1 comparisons)
+MOV C, A     ; C = counter
+LXI H, 3000H; HL points to array start
+MOV A, M     ; A = first element (current max)
+LOOP: INX H  ; Point to next element
+CMP M        ; Compare A with next element
+JNC SKIP     ; If A >= M, skip
+MOV A, M     ; A = new max
+SKIP: DCR C  ; Decrement counter
+JNZ LOOP     ; Repeat if not done
+STA 4000H    ; Store largest number
+HLT</code></pre>
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: 8085 Architecture & Instruction Set",
+    "questions": [
+      {
+        "question": "The 8085 has a multiplexed bus for:",
+        "options": ["A8-A15 with data", "AD0-AD7 (lower address and data)", "Address and control", "All 16 address lines with data"],
+        "answer": 1,
+        "explanation": "AD0-AD7 are multiplexed: they carry the lower 8 address bits during T1, then data during T2-T3. ALE demultiplexes them."
+      },
+      {
+        "question": "Which interrupt in 8085 is non-maskable?",
+        "options": ["RST 7.5", "RST 6.5", "INTR", "TRAP"],
+        "answer": 3,
+        "explanation": "TRAP is the only non-maskable interrupt in 8085. It has the highest priority and vectors to 0024H."
+      },
+      {
+        "question": "The instruction INX H affects which flags?",
+        "options": ["All flags", "Only CY flag", "All except CY", "No flags"],
+        "answer": 3,
+        "explanation": "INX and DCX (16-bit increment/decrement) do not affect any flags. This is a commonly tested fact."
+      },
+      {
+        "question": "How many T-states does an opcode fetch machine cycle take?",
+        "options": ["3", "4", "4 to 6", "2"],
+        "answer": 2,
+        "explanation": "An opcode fetch takes 4 T-states minimum (can be extended to 6 with READY signal). Regular memory read/write takes 3 T-states."
+      },
+      {
+        "question": "The SIM instruction in 8085 is used to:",
+        "options": ["Read interrupt masks", "Set interrupt masks and SOD", "Enable all interrupts", "Acknowledge INTR"],
+        "answer": 1,
+        "explanation": "SIM sets interrupt masks for RST 5.5, 6.5, 7.5 and controls the SOD (Serial Output Data) pin."
+      },
+      {
+        "question": "The DAD B instruction performs:",
+        "options": ["A = A + B", "HL = HL + BC", "DE = DE + BC", "SP = SP + BC"],
+        "answer": 1,
+        "explanation": "DAD rp adds the register pair to HL: HL = HL + BC. It only affects the CY flag."
+      },
+      {
+        "question": "What is the vector address of RST 6?",
+        "options": ["0030H", "0048H", "0006H", "0060H"],
+        "answer": 0,
+        "explanation": "RST n vectors to address 8*n. RST 6 vectors to 8*6 = 48 = 0030H."
+      },
+      {
+        "question": "The 8085 can address a maximum memory of:",
+        "options": ["32 KB", "64 KB", "128 KB", "1 MB"],
+        "answer": 1,
+        "explanation": "With a 16-bit address bus, the 8085 can address 2^16 = 65536 bytes = 64 KB."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

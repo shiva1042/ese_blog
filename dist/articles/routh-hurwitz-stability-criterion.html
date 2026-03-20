@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Routh-Hurwitz Stability Criterion | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Routh-Hurwitz Stability Criterion</h1>
+  <p class="article-section-tag">Control Systems &mdash; ESE Electronics &amp; Telecommunication</p>
+
+  <h2>1. Introduction to Stability</h2>
+  <p>A linear time-invariant (LTI) system is said to be <strong>BIBO (Bounded Input, Bounded Output) stable</strong> if every bounded input produces a bounded output. For this, all poles of the closed-loop transfer function must lie in the left half of the s-plane.</p>
+
+  <div class="note">
+    <strong>Necessary condition for stability:</strong> All coefficients of the characteristic polynomial must be positive and non-zero. If any coefficient is zero or negative, the system is definitely unstable (or at best marginally stable).
+    <br><br>
+    <strong>Sufficient condition:</strong> The Routh-Hurwitz criterion provides both necessary and sufficient conditions without computing the actual roots.
+  </div>
+
+  <h2>2. The Characteristic Equation</h2>
+  <p>For a closed-loop system with open-loop transfer function G(s)H(s), the characteristic equation is:</p>
+  <pre><code>1 + G(s)H(s) = 0
+
+Equivalently: a_n*s^n + a_(n-1)*s^(n-1) + ... + a_1*s + a_0 = 0</code></pre>
+
+  <h3>2.1 Preliminary Check (Necessary Conditions)</h3>
+  <ul>
+    <li>All coefficients must be present (no missing terms)</li>
+    <li>All coefficients must have the same sign (all positive or all negative)</li>
+    <li>If either condition fails, the system is unstable</li>
+  </ul>
+
+  <h2>3. Routh Array Construction</h2>
+  <p>For the characteristic polynomial: <code>a_n*s^n + a_(n-1)*s^(n-1) + ... + a_1*s + a_0 = 0</code></p>
+
+  <h3>3.1 Array Structure</h3>
+  <pre><code>Row s^n  :   a_n      a_(n-2)    a_(n-4)    ...
+Row s^(n-1): a_(n-1)  a_(n-3)    a_(n-5)    ...
+Row s^(n-2): b_1      b_2        b_3        ...
+Row s^(n-3): c_1      c_2        c_3        ...
+  ...
+Row s^1  :   *        *
+Row s^0  :   *</code></pre>
+
+  <h3>3.2 Computing Elements</h3>
+  <div class="important">
+    <strong>Formula for computing Routh array elements:</strong>
+    <br><br>
+    <code>b_1 = (a_(n-1) * a_(n-2) - a_n * a_(n-3)) / a_(n-1)</code>
+    <br><code>b_2 = (a_(n-1) * a_(n-4) - a_n * a_(n-5)) / a_(n-1)</code>
+    <br><br>
+    General formula: Each element is computed as a 2x2 determinant of elements from the two rows above, divided by the first element of the row immediately above.
+    <br><br>
+    <code>Element = -(1/first_element_above) * |row_2_above_col1  row_2_above_col_j|</code>
+    <br><code>                                     |row_1_above_col1  row_1_above_col_j|</code>
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Construct the Routh array for <code>s^4 + 2s^3 + 3s^2 + 4s + 5 = 0</code>
+    <br><br>
+    <table>
+      <tr><th>Row</th><th>Col 1</th><th>Col 2</th><th>Col 3</th></tr>
+      <tr><td>s^4</td><td>1</td><td>3</td><td>5</td></tr>
+      <tr><td>s^3</td><td>2</td><td>4</td><td>0</td></tr>
+      <tr><td>s^2</td><td>(2*3 - 1*4)/2 = 1</td><td>(2*5 - 1*0)/2 = 5</td><td>0</td></tr>
+      <tr><td>s^1</td><td>(1*4 - 2*5)/1 = -6</td><td>0</td><td>0</td></tr>
+      <tr><td>s^0</td><td>5</td><td>0</td><td>0</td></tr>
+    </table>
+    <br>
+    First column: 1, 2, 1, <strong>-6</strong>, 5
+    <br>Sign changes: 1->2 (no), 2->1 (no), 1->(-6) (YES), (-6)->5 (YES)
+    <br><strong>Two sign changes = 2 roots in the right half plane. System is UNSTABLE.</strong>
+  </div>
+
+  <h2>4. Routh-Hurwitz Criterion Statement</h2>
+  <div class="important">
+    <strong>The Routh-Hurwitz Criterion:</strong>
+    <br>The number of roots of the characteristic equation that lie in the right half of the s-plane (RHP) is equal to the number of sign changes in the first column of the Routh array.
+    <br><br>
+    <strong>System is stable</strong> if and only if all elements in the first column of the Routh array are positive (no sign changes).
+  </div>
+
+  <h2>5. Special Cases</h2>
+
+  <h3>5.1 Special Case 1: Zero in the First Column</h3>
+  <p>When a zero appears in the first column but the entire row is NOT zero:</p>
+
+  <div class="note">
+    <strong>Method 1 (Epsilon method):</strong> Replace the zero with a small positive number epsilon (epsilon > 0). Continue the array construction, then evaluate the signs as epsilon approaches zero from the positive side.
+    <br><br>
+    <strong>Method 2 (Reciprocal polynomial):</strong> Replace s by 1/s in the characteristic equation, multiply through to clear denominators, and construct a new Routh array.
+  </div>
+
+  <div class="example">
+    <strong>Example &mdash; Epsilon Method:</strong> <code>s^3 + 2s^2 + s + 2 = 0</code>
+    <br><br>
+    Wait: let us verify: this is actually <code>s^3 + 2s^2 + s + 2 = (s^2+1)(s+2) = 0</code>, which has roots at s = -2, s = +j, s = -j. This is marginally stable (poles on imaginary axis).
+    <br><br>
+    Actually, let us use: <code>s^5 + 2s^4 + 2s^3 + 4s^2 + 11s + 10 = 0</code>
+    <br><br>
+    <table>
+      <tr><th>Row</th><th>Col 1</th><th>Col 2</th><th>Col 3</th></tr>
+      <tr><td>s^5</td><td>1</td><td>2</td><td>11</td></tr>
+      <tr><td>s^4</td><td>2</td><td>4</td><td>10</td></tr>
+      <tr><td>s^3</td><td>(2*2-1*4)/2 = 0 -> epsilon</td><td>(2*11-1*10)/2 = 6</td><td>0</td></tr>
+      <tr><td>s^2</td><td>(eps*4 - 2*6)/eps = (4eps-12)/eps -> -12/eps</td><td>0</td><td></td></tr>
+      <tr><td>s^1</td><td>6</td><td></td><td></td></tr>
+      <tr><td>s^0</td><td>0 (from s^2 row calc)</td><td></td><td></td></tr>
+    </table>
+    <br>
+    As epsilon -> 0+, the s^2 row first element -> -infinity (negative).
+    <br>First column signs: +, +, +, -, +, ... giving 2 sign changes => 2 RHP roots.
+  </div>
+
+  <h3>5.2 Special Case 2: Entire Row of Zeros</h3>
+  <p>When an entire row becomes zero, this indicates:</p>
+  <ul>
+    <li>There are roots that are symmetrically placed about the origin (e.g., equal and opposite real roots, or purely imaginary roots, or a quadrantal of complex roots)</li>
+    <li>The system may be marginally stable</li>
+  </ul>
+
+  <div class="important">
+    <strong>Procedure for Row of Zeros:</strong>
+    <ol>
+      <li>Form the <strong>auxiliary polynomial A(s)</strong> using the coefficients from the row ABOVE the zero row</li>
+      <li>Differentiate the auxiliary polynomial: <code>dA(s)/ds</code></li>
+      <li>Use the coefficients of <code>dA(s)/ds</code> to replace the zero row</li>
+      <li>Continue constructing the Routh array</li>
+    </ol>
+    <br>
+    The roots of the auxiliary polynomial are the symmetrically placed roots of the characteristic equation.
+  </div>
+
+  <div class="example">
+    <strong>Example &mdash; Row of Zeros:</strong> <code>s^4 + s^3 + 3s^2 + 2s + 2 = 0</code>
+    <br><br>
+    <table>
+      <tr><th>Row</th><th>Col 1</th><th>Col 2</th><th>Col 3</th></tr>
+      <tr><td>s^4</td><td>1</td><td>3</td><td>2</td></tr>
+      <tr><td>s^3</td><td>1</td><td>2</td><td>0</td></tr>
+      <tr><td>s^2</td><td>(1*3-1*2)/1 = 1</td><td>(1*2-1*0)/1 = 2</td><td>0</td></tr>
+      <tr><td>s^1</td><td>(1*2-1*2)/1 = 0</td><td>0</td><td>0</td></tr>
+    </table>
+    <br>
+    Row of zeros at s^1! Form auxiliary polynomial from the s^2 row:
+    <br><code>A(s) = 1*s^2 + 2*s^0 = s^2 + 2</code>
+    <br><code>dA/ds = 2s</code>
+    <br><br>
+    Replace s^1 row with coefficients of 2s: [2, 0]
+    <br><br>
+    <table>
+      <tr><th>Row</th><th>Col 1</th><th>Col 2</th></tr>
+      <tr><td>s^2</td><td>1</td><td>2</td></tr>
+      <tr><td>s^1</td><td>2</td><td>0</td></tr>
+      <tr><td>s^0</td><td>2</td><td>0</td></tr>
+    </table>
+    <br>
+    First column (complete): 1, 1, 1, 2, 2. No sign changes => No RHP roots.
+    <br>But the auxiliary polynomial <code>s^2 + 2 = 0</code> gives <code>s = +/- j*sqrt(2)</code> (on imaginary axis).
+    <br><strong>System is marginally stable</strong> (poles on jw axis).
+  </div>
+
+  <h2>6. Determining Range of K for Stability</h2>
+  <p>A common ESE problem is finding the range of gain K for which a closed-loop system is stable.</p>
+
+  <div class="example">
+    <strong>Example:</strong> Find the range of K for stability of a system with characteristic equation:
+    <br><code>s^3 + 3s^2 + 2s + K = 0</code>
+    <br><br>
+    Routh array:
+    <table>
+      <tr><th>Row</th><th>Col 1</th><th>Col 2</th></tr>
+      <tr><td>s^3</td><td>1</td><td>2</td></tr>
+      <tr><td>s^2</td><td>3</td><td>K</td></tr>
+      <tr><td>s^1</td><td>(3*2 - 1*K)/3 = (6-K)/3</td><td>0</td></tr>
+      <tr><td>s^0</td><td>K</td><td></td></tr>
+    </table>
+    <br>
+    For stability, all first column elements must be positive:
+    <ul>
+      <li>s^3: 1 > 0 (always satisfied)</li>
+      <li>s^2: 3 > 0 (always satisfied)</li>
+      <li>s^1: (6-K)/3 > 0 => K < 6</li>
+      <li>s^0: K > 0</li>
+    </ul>
+    <strong>Range of K for stability: 0 &lt; K &lt; 6</strong>
+    <br><br>
+    At K = 6: s^1 row becomes zero (marginally stable, sustained oscillations). The auxiliary polynomial from s^2 row: <code>3s^2 + 6 = 0 => s = +/- j*sqrt(2)</code>. Frequency of oscillation = sqrt(2) rad/s.
+  </div>
+
+  <h2>7. Relative Stability</h2>
+  <p>The Routh criterion can be modified to determine how far the roots are from the imaginary axis, providing a measure of relative stability.</p>
+
+  <h3>7.1 Shifting the Axis</h3>
+  <p>To check if all roots have real parts more negative than <code>-sigma</code>:</p>
+  <ol>
+    <li>Substitute <code>s = z - sigma</code> in the characteristic equation</li>
+    <li>Apply the Routh criterion to the new polynomial in z</li>
+    <li>If all roots of the new polynomial are in the LHP (of z-plane), then all original roots have real parts less than <code>-sigma</code></li>
+  </ol>
+
+  <h2>8. Application to Design Problems</h2>
+
+  <h3>8.1 Finding Gain Margin</h3>
+  <p>The gain margin can be found from the Routh array by determining the value of K that makes the s^1 row zero. This K value is the maximum gain for stability, and:</p>
+  <pre><code>Gain Margin = K_max / K_actual</code></pre>
+
+  <h3>8.2 Finding Frequency of Oscillation</h3>
+  <p>When the system is marginally stable (at K = K_max), the frequency of sustained oscillations is found from the auxiliary polynomial formed from the row above the zero row.</p>
+
+  <h2>9. Summary of Important Rules</h2>
+  <table>
+    <tr><th>Situation</th><th>Interpretation</th></tr>
+    <tr><td>All first column elements positive</td><td>System is stable</td></tr>
+    <tr><td>Sign changes in first column</td><td>Number of sign changes = number of RHP poles</td></tr>
+    <tr><td>Zero in first column (row not all zero)</td><td>Use epsilon method or reciprocal polynomial</td></tr>
+    <tr><td>Entire row of zeros</td><td>Symmetric root pairs; use auxiliary polynomial</td></tr>
+    <tr><td>Missing coefficient in char. equation</td><td>System is definitely unstable</td></tr>
+    <tr><td>Coefficients with mixed signs</td><td>System is definitely unstable</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Routh-Hurwitz Stability Criterion",
+    "questions": [
+      {
+        "question": "For the polynomial s^3 + 4s^2 + 5s + 2 = 0, the number of RHP roots is:",
+        "options": ["0", "1", "2", "3"],
+        "answer": 0,
+        "explanation": "Routh array first column: 1, 4, (20-2)/4=4.5, 2. All positive, so no sign changes and 0 RHP roots."
+      },
+      {
+        "question": "The characteristic equation s^4 + s^3 + s^2 + s + K = 0 is stable for:",
+        "options": ["K > 0", "0 < K < 1", "K < 1", "No value of K"],
+        "answer": 3,
+        "explanation": "Building the Routh array and analyzing: the s^1 row element becomes (1-K-1)/(1) = -K, which requires K < 0, but s^0 row requires K > 0. These are contradictory, so no value of K makes the system stable."
+      },
+      {
+        "question": "A zero in the first column of the Routh array (with the rest of the row non-zero) indicates:",
+        "options": ["System is definitely stable", "System is definitely unstable", "Need epsilon method to determine stability", "System is marginally stable"],
+        "answer": 2,
+        "explanation": "A zero in the first column (but not an entire row of zeros) requires the epsilon method or reciprocal polynomial method to complete the analysis."
+      },
+      {
+        "question": "An entire row of zeros in the Routh array indicates:",
+        "options": ["Roots in the right half plane", "Roots symmetrically placed about the origin", "All roots at the origin", "System is definitely unstable"],
+        "answer": 1,
+        "explanation": "A row of zeros indicates roots that form symmetric patterns about the origin, such as purely imaginary pairs, equal and opposite real roots, or quadrantal complex root groups."
+      },
+      {
+        "question": "For s^3 + 2s^2 + Ks + 4 = 0, the range of K for stability is:",
+        "options": ["K > 0", "K > 2", "K > 4", "K > 1"],
+        "answer": 1,
+        "explanation": "Routh array: s^3:[1,K], s^2:[2,4], s^1:[(2K-4)/2, 0], s^0:[4]. Need (2K-4)/2 > 0 => K > 2. Also K > 0 (from s^1) and 4 > 0 (always). So K > 2."
+      },
+      {
+        "question": "The necessary condition for stability of a polynomial is that all coefficients must be:",
+        "options": ["Equal", "Present and of the same sign", "Greater than 1", "Integers"],
+        "answer": 1,
+        "explanation": "For stability, all coefficients must be present (no missing powers) and all must have the same sign. This is necessary but not sufficient for polynomials of degree 3 or higher."
+      },
+      {
+        "question": "When applying the Routh criterion, multiplying an entire row by a positive constant:",
+        "options": ["Changes the number of sign changes", "Does not affect the result", "Makes the system stable", "Introduces additional roots"],
+        "answer": 1,
+        "explanation": "Multiplying any row by a positive constant does not change the signs of the first column elements, hence does not affect the count of sign changes. This is a valid simplification technique."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

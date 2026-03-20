@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waveguide Modes & Cutoff Frequencies | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Waveguide Modes &amp; Cutoff Frequencies</h1>
+  <p class="article-section-tag">Electromagnetic Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Waveguides are hollow metallic structures that guide electromagnetic waves from one point to another. Unlike transmission lines, waveguides do not support TEM modes and have a minimum frequency (cutoff frequency) below which propagation does not occur.</p>
+
+  <h2>1. Types of Modes in Waveguides</h2>
+
+  <table>
+    <tr>
+      <th>Mode</th>
+      <th>Electric Field (E_z)</th>
+      <th>Magnetic Field (H_z)</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td>TEM</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Not supported in hollow waveguides; requires two conductors</td>
+    </tr>
+    <tr>
+      <td>TE (Transverse Electric)</td>
+      <td>0</td>
+      <td>&ne; 0</td>
+      <td>Also called H-modes; E_z = 0 everywhere</td>
+    </tr>
+    <tr>
+      <td>TM (Transverse Magnetic)</td>
+      <td>&ne; 0</td>
+      <td>0</td>
+      <td>Also called E-modes; H_z = 0 everywhere</td>
+    </tr>
+    <tr>
+      <td>Hybrid (HE/EH)</td>
+      <td>&ne; 0</td>
+      <td>&ne; 0</td>
+      <td>Occur in dielectric waveguides and optical fibers</td>
+    </tr>
+  </table>
+
+  <div class="important">
+    <strong>Why no TEM in hollow waveguides?</strong> TEM mode requires at least two separate conductors. A hollow waveguide has only one conductor, so it can only support TE and TM modes.
+  </div>
+
+  <h2>2. Rectangular Waveguide</h2>
+
+  <p>Consider a rectangular waveguide with inner dimensions <strong>a</strong> (width) and <strong>b</strong> (height), where a > b. The wave propagates in the z-direction.</p>
+
+  <h3>Cutoff Frequency</h3>
+  <p>For both TE_mn and TM_mn modes:</p>
+  <pre><code>f_c(mn) = (1/(2&radic;(&mu;&epsilon;))) &radic;((m/a)&sup2; + (n/b)&sup2;)
+
+or equivalently:
+
+f_c(mn) = (c/(2&radic;(&epsilon;_r))) &radic;((m/a)&sup2; + (n/b)&sup2;)</code></pre>
+
+  <p>where m and n are non-negative integers representing the number of half-wave variations in the x and y directions, respectively.</p>
+
+  <h3>Mode Constraints</h3>
+  <table>
+    <tr>
+      <th>Mode Type</th>
+      <th>Allowed m, n values</th>
+      <th>Lowest Order Mode</th>
+    </tr>
+    <tr>
+      <td>TE_mn</td>
+      <td>m, n = 0, 1, 2, ... (both not zero simultaneously)</td>
+      <td>TE_10 (since a > b)</td>
+    </tr>
+    <tr>
+      <td>TM_mn</td>
+      <td>m, n = 1, 2, 3, ... (neither can be zero)</td>
+      <td>TM_11</td>
+    </tr>
+  </table>
+
+  <h2>3. Dominant Mode: TE_10</h2>
+
+  <p>The dominant mode (lowest cutoff frequency) in a rectangular waveguide is <strong>TE_10</strong>:</p>
+  <pre><code>f_c(10) = c / (2a)    [for air-filled waveguide]
+&lambda;_c(10) = 2a</code></pre>
+
+  <div class="note">
+    <strong>Single-Mode Operation:</strong> To ensure only the dominant TE_10 mode propagates, the operating frequency must satisfy: f_c(10) &lt; f &lt; f_c(20) = f_c(01), i.e., c/(2a) &lt; f &lt; c/a (for a = 2b). This gives a useful bandwidth ratio of 2:1.
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> A standard WR-90 waveguide has dimensions a = 22.86 mm, b = 10.16 mm (air-filled).<br>
+    f_c(TE_10) = 3&times;10&sup8; / (2 &times; 0.02286) = 6.56 GHz<br>
+    f_c(TE_20) = 3&times;10&sup8; / (0.02286) = 13.12 GHz<br>
+    f_c(TE_01) = 3&times;10&sup8; / (2 &times; 0.01016) = 14.76 GHz<br>
+    f_c(TE_11) = f_c(TM_11) = (3&times;10&sup8;/2)&radic;((1/0.02286)&sup2; + (1/0.01016)&sup2;) = 16.15 GHz<br>
+    Single-mode band: 6.56 GHz to 13.12 GHz (X-band operation: 8.2-12.4 GHz)
+  </div>
+
+  <h2>4. Waveguide Parameters</h2>
+
+  <h3>Propagation Constant</h3>
+  <pre><code>&gamma; = &radic;(k_c&sup2; - k&sup2;)
+
+where k = &omega;&radic;(&mu;&epsilon;) = 2&pi;f/c  (wave number)
+      k_c = &pi;&radic;((m/a)&sup2; + (n/b)&sup2;)  (cutoff wave number)</code></pre>
+
+  <p>If f > f_c: &gamma; = j&beta;_g (propagation occurs)<br>
+  If f < f_c: &gamma; = &alpha; (evanescent mode, no propagation)</p>
+
+  <h3>Guide Wavelength</h3>
+  <pre><code>&lambda;_g = &lambda; / &radic;(1 - (f_c/f)&sup2;) = &lambda; / &radic;(1 - (&lambda;/&lambda;_c)&sup2;)</code></pre>
+
+  <p>The guide wavelength is always <strong>greater than</strong> the free-space wavelength. At cutoff, &lambda;_g &rarr; &infin;.</p>
+
+  <h3>Relationship Between Wavelengths</h3>
+  <pre><code>1/&lambda;&sup2; = 1/&lambda;_g&sup2; + 1/&lambda;_c&sup2;</code></pre>
+
+  <h3>Phase Velocity</h3>
+  <pre><code>v_p = &omega;/&beta;_g = c / &radic;(1 - (f_c/f)&sup2;)</code></pre>
+  <p>Phase velocity in a waveguide is always <strong>greater than c</strong>. This does not violate relativity because phase velocity does not carry information.</p>
+
+  <h3>Group Velocity</h3>
+  <pre><code>v_g = d&omega;/d&beta; = c &radic;(1 - (f_c/f)&sup2;)</code></pre>
+  <p>Group velocity is always <strong>less than c</strong>. It represents the velocity of energy propagation.</p>
+
+  <h3>Fundamental Relationship</h3>
+  <pre><code>v_p &times; v_g = c&sup2;</code></pre>
+
+  <h2>5. Waveguide Impedance</h2>
+
+  <h3>TE Mode Impedance</h3>
+  <pre><code>Z_TE = &eta; / &radic;(1 - (f_c/f)&sup2;) = &eta; &times; (&lambda;_g / &lambda;)</code></pre>
+  <p>Z_TE > &eta; (always greater than intrinsic impedance of the medium)</p>
+
+  <h3>TM Mode Impedance</h3>
+  <pre><code>Z_TM = &eta; &times; &radic;(1 - (f_c/f)&sup2;) = &eta; &times; (&lambda; / &lambda;_g)</code></pre>
+  <p>Z_TM < &eta; (always less than intrinsic impedance)</p>
+
+  <table>
+    <tr>
+      <th>Parameter</th>
+      <th>At cutoff (f = f_c)</th>
+      <th>Far above cutoff (f >> f_c)</th>
+    </tr>
+    <tr><td>&lambda;_g</td><td>&infin;</td><td>&asymp; &lambda;</td></tr>
+    <tr><td>v_p</td><td>&infin;</td><td>&asymp; c</td></tr>
+    <tr><td>v_g</td><td>0</td><td>&asymp; c</td></tr>
+    <tr><td>Z_TE</td><td>&infin;</td><td>&asymp; &eta;</td></tr>
+    <tr><td>Z_TM</td><td>0</td><td>&asymp; &eta;</td></tr>
+    <tr><td>&beta;_g</td><td>0</td><td>&asymp; &beta;</td></tr>
+  </table>
+
+  <h2>6. Field Distributions in Rectangular Waveguide</h2>
+
+  <h3>TE_10 Mode Field Components</h3>
+  <pre><code>E_y = E_0 sin(&pi;x/a) e^(-j&beta;_g z)
+H_x = -(E_0/Z_TE) sin(&pi;x/a) e^(-j&beta;_g z)
+H_z = j(E_0 &pi;)/(Z_TE k_c a) cos(&pi;x/a) e^(-j&beta;_g z)
+E_x = E_z = H_y = 0</code></pre>
+
+  <p>The electric field has only a y-component that varies sinusoidally across the width (a dimension) and is zero at the sidewalls (x = 0 and x = a), satisfying the boundary condition E_tangential = 0 on the conductor.</p>
+
+  <h2>7. Power Flow in Waveguides</h2>
+
+  <p>The time-averaged power transmitted through the waveguide is calculated using the Poynting vector:</p>
+  <pre><code>P_avg = &frac12; Re &int;&int; (E &times; H*) &middot; dS</code></pre>
+
+  <p>For the TE_10 mode:</p>
+  <pre><code>P_avg = (E_0&sup2; a b) / (4 Z_TE)</code></pre>
+
+  <h2>8. Waveguide Attenuation</h2>
+
+  <p>Even above cutoff, real waveguides have losses due to:</p>
+  <ul>
+    <li><strong>Conductor losses:</strong> Due to finite conductivity of the walls (dominant source)</li>
+    <li><strong>Dielectric losses:</strong> Due to loss tangent of the filling material</li>
+  </ul>
+
+  <p>Attenuation increases rapidly as frequency approaches cutoff from above. There is an optimal frequency (typically 1.5 to 2 times f_c) where attenuation is minimum for the TE_10 mode.</p>
+
+  <h2>9. Circular Waveguide</h2>
+
+  <p>A circular waveguide of radius <strong>a</strong> supports TE_nm and TM_nm modes.</p>
+
+  <h3>Cutoff Frequencies</h3>
+  <pre><code>TE_nm: f_c = p'_nm / (2&pi;a &radic;(&mu;&epsilon;))
+TM_nm: f_c = p_nm / (2&pi;a &radic;(&mu;&epsilon;))</code></pre>
+
+  <p>where p'_nm is the m-th zero of the derivative of the n-th order Bessel function J'_n, and p_nm is the m-th zero of J_n.</p>
+
+  <h3>Key Bessel Function Zeros</h3>
+  <table>
+    <tr>
+      <th>Mode</th>
+      <th>Root Value</th>
+      <th>Relative f_c</th>
+    </tr>
+    <tr><td>TE_11 (dominant)</td><td>p'_11 = 1.841</td><td>1.000</td></tr>
+    <tr><td>TM_01</td><td>p_01 = 2.405</td><td>1.306</td></tr>
+    <tr><td>TE_21</td><td>p'_21 = 3.054</td><td>1.659</td></tr>
+    <tr><td>TM_11</td><td>p_11 = 3.832</td><td>2.081</td></tr>
+    <tr><td>TE_01</td><td>p'_01 = 3.832</td><td>2.081</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>TE_01 Mode in Circular Waveguide:</strong> This mode has the unique property that its attenuation decreases monotonically with increasing frequency. It was once considered for long-distance communication but was superseded by optical fiber.
+  </div>
+
+  <h2>10. Comparison: Rectangular vs. Circular Waveguide</h2>
+
+  <table>
+    <tr>
+      <th>Feature</th>
+      <th>Rectangular</th>
+      <th>Circular</th>
+    </tr>
+    <tr><td>Dominant mode</td><td>TE_10</td><td>TE_11</td></tr>
+    <tr><td>Bandwidth (single-mode)</td><td>2:1 (for a = 2b)</td><td>1.31:1 (narrower)</td></tr>
+    <tr><td>Polarization stability</td><td>Good (asymmetric)</td><td>Poor (degenerate modes)</td></tr>
+    <tr><td>Manufacturing</td><td>Easy</td><td>Moderate</td></tr>
+    <tr><td>Rotation joints</td><td>Difficult</td><td>Easy (cylindrical symmetry)</td></tr>
+    <tr><td>Low-loss mode</td><td>Not available</td><td>TE_01 (attenuation decreases with f)</td></tr>
+  </table>
+
+  <h2>11. Cavity Resonators</h2>
+
+  <p>A waveguide section closed at both ends forms a cavity resonator. The resonant frequencies are:</p>
+  <pre><code>Rectangular cavity (a &times; b &times; d):
+f_r = (c/2) &radic;((m/a)&sup2; + (n/b)&sup2; + (p/d)&sup2;)
+
+Dominant mode: TE_101 (when a > d > b)</code></pre>
+
+  <p>The quality factor Q of a cavity resonator is typically very high (thousands to tens of thousands), making cavities useful as frequency-selective elements in microwave systems.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Waveguide Modes & Cutoff",
+    "questions": [
+      {
+        "question": "The dominant mode in a rectangular waveguide (a > b) is:",
+        "options": ["TM_11", "TE_01", "TE_10", "TM_10"],
+        "answer": 2,
+        "explanation": "TE_10 has the lowest cutoff frequency f_c = c/(2a) when a > b. TM modes require both m and n to be nonzero."
+      },
+      {
+        "question": "The guide wavelength lambda_g is related to free-space wavelength lambda and cutoff wavelength lambda_c by:",
+        "options": ["1/lambda_g^2 = 1/lambda^2 + 1/lambda_c^2", "1/lambda^2 = 1/lambda_g^2 + 1/lambda_c^2", "lambda_g = lambda * lambda_c", "lambda_g = lambda - lambda_c"],
+        "answer": 1,
+        "explanation": "The fundamental relationship is 1/lambda^2 = 1/lambda_g^2 + 1/lambda_c^2."
+      },
+      {
+        "question": "The phase velocity in a waveguide is:",
+        "options": ["Less than c", "Equal to c", "Greater than c", "Zero"],
+        "answer": 2,
+        "explanation": "Phase velocity v_p = c/sqrt(1-(f_c/f)^2) is always greater than c in a waveguide. This does not violate relativity."
+      },
+      {
+        "question": "The product of phase velocity and group velocity in a waveguide equals:",
+        "options": ["c", "c^2", "1", "lambda * lambda_g"],
+        "answer": 1,
+        "explanation": "v_p * v_g = c^2 is a fundamental relationship for waveguides."
+      },
+      {
+        "question": "Why can't TEM mode propagate in a hollow waveguide?",
+        "options": ["The waveguide is too narrow", "TEM requires at least two conductors", "TEM exists only at DC", "The cutoff frequency is infinite"],
+        "answer": 1,
+        "explanation": "TEM mode requires two separate conductors (like a coaxial cable). A hollow waveguide has only one conductor."
+      },
+      {
+        "question": "For a rectangular waveguide with a = 2 cm (air-filled), the cutoff frequency of TE_10 is:",
+        "options": ["7.5 GHz", "15 GHz", "3.75 GHz", "30 GHz"],
+        "answer": 0,
+        "explanation": "f_c = c/(2a) = 3e8/(2*0.02) = 7.5 GHz."
+      },
+      {
+        "question": "The dominant mode in a circular waveguide is:",
+        "options": ["TM_01", "TE_01", "TE_11", "TM_11"],
+        "answer": 2,
+        "explanation": "TE_11 has the lowest cutoff frequency in a circular waveguide, with p'_11 = 1.841."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

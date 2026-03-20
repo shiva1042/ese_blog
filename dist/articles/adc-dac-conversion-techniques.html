@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADC &amp; DAC Conversion Techniques | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ADC &amp; DAC: Digital-to-Analog and Analog-to-Digital Conversion Techniques</h1>
+  <div class="article-section-tag">Analog Circuits / Mixed-Signal &mdash; ESE Electronics &amp; Telecom</div>
+
+  <h2>1. Fundamental Concepts</h2>
+
+  <h3>1.1 Why Data Conversion?</h3>
+  <p>Real-world signals (temperature, pressure, sound) are analog. Digital systems (microprocessors, DSPs) process data in binary. Data converters bridge this gap:</p>
+  <ul>
+    <li><strong>ADC (Analog-to-Digital Converter):</strong> Converts analog voltage/current to a digital code.</li>
+    <li><strong>DAC (Digital-to-Analog Converter):</strong> Converts digital code to an analog voltage/current.</li>
+  </ul>
+
+  <h3>1.2 Key Parameters</h3>
+  <table>
+    <tr><th>Parameter</th><th>Definition</th><th>Formula</th></tr>
+    <tr><td>Resolution (n bits)</td><td>Number of discrete output levels = 2^n</td><td>2^n levels</td></tr>
+    <tr><td>LSB (Least Significant Bit)</td><td>Smallest voltage step</td><td>LSB = V_FS / (2^n - 1) or V_FS / 2^n</td></tr>
+    <tr><td>Full-scale voltage (V_FS)</td><td>Maximum output voltage (DAC) or input range (ADC)</td><td>V_ref (or V_ref - 1 LSB)</td></tr>
+    <tr><td>Quantization error</td><td>Maximum error due to finite resolution</td><td>+/- 0.5 LSB (for rounding)</td></tr>
+    <tr><td>Conversion time</td><td>Time to complete one conversion</td><td>Varies by architecture</td></tr>
+    <tr><td>Sampling rate</td><td>Number of conversions per second (ADC)</td><td>f_s &ge; 2 * f_max (Nyquist)</td></tr>
+  </table>
+
+  <h3>1.3 Resolution and Dynamic Range</h3>
+  <pre><code>Dynamic Range (dB) = 20 * log(2^n) = 6.02 * n dB
+
+Example:
+  8-bit:  6.02 * 8 = 48.16 dB,  256 levels,  LSB = V_FS/255
+  10-bit: 6.02 * 10 = 60.2 dB,   1024 levels, LSB = V_FS/1023
+  12-bit: 6.02 * 12 = 72.2 dB,   4096 levels, LSB = V_FS/4095
+  16-bit: 6.02 * 16 = 96.3 dB,   65536 levels
+  24-bit: 6.02 * 24 = 144.5 dB,  16.7M levels</code></pre>
+
+  <h2>2. Static Performance Parameters</h2>
+
+  <h3>2.1 Offset Error</h3>
+  <p>The deviation of the actual transfer curve from the ideal at the first code transition (zero input). Measured in LSBs.</p>
+
+  <h3>2.2 Gain Error</h3>
+  <p>The deviation of the slope of the actual transfer curve from the ideal (after offset correction). Measured as a percentage of full scale or in LSBs.</p>
+
+  <h3>2.3 DNL (Differential Non-Linearity)</h3>
+  <pre><code>DNL = (actual step size - ideal step size) / ideal step size
+
+DNL is measured for each code transition.
+|DNL| < 1 LSB guarantees monotonicity (no missing codes in DAC).
+DNL = 0 means all steps are exactly 1 LSB (ideal).</code></pre>
+
+  <h3>2.4 INL (Integral Non-Linearity)</h3>
+  <pre><code>INL = cumulative sum of DNL errors
+    = deviation of actual transfer curve from ideal straight line
+
+INL represents the worst-case deviation from the ideal transfer characteristic.
+Measured in LSBs. Lower is better.</code></pre>
+
+  <div class="note">
+    <strong>ESE Key Relation:</strong> INL is the cumulative effect of all DNL errors. A converter can have large individual DNL values but small INL if they cancel out, or vice versa. Both must be specified for a complete characterization.
+  </div>
+
+  <h2>3. DAC Architectures</h2>
+
+  <h3>3.1 Weighted Resistor (Binary-Weighted) DAC</h3>
+  <pre><code>Uses an op-amp summing amplifier with binary-weighted input resistors:
+R, 2R, 4R, 8R, ... 2^(n-1)*R
+
+Each bit switch connects either V_ref or ground through its weighted resistor.
+
+V_out = -V_ref * R_f * (b_(n-1)/R + b_(n-2)/(2R) + ... + b_0/(2^(n-1)*R))
+V_out = -(V_ref * R_f / R) * sum(b_i * 2^(i-(n-1)))  for i = 0 to n-1
+
+If R_f = R/2:
+V_out = -(V_ref / 2^n) * (b_(n-1)*2^(n-1) + b_(n-2)*2^(n-2) + ... + b_0*2^0)</code></pre>
+
+  <table>
+    <tr><th>Advantage</th><th>Disadvantage</th></tr>
+    <tr><td>Simple concept</td><td>Wide range of resistor values (R to 2^(n-1)*R)</td></tr>
+    <tr><td>Fast (single op-amp delay)</td><td>Resistor ratio accuracy hard to maintain for &gt; 8 bits</td></tr>
+    <tr><td>Few components</td><td>Different current loading on V_ref for each bit</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> A 4-bit weighted resistor DAC with V_ref = 10 V, R = 10 kohms, R_f = 5 kohms.<br>
+    For digital input 1010 (b_3=1, b_2=0, b_1=1, b_0=0):<br>
+    V_out = -(10 * 5k/10k) * (1*2^3 + 0*2^2 + 1*2^1 + 0*2^0) / 2^4<br>
+    V_out = -5 * (8+0+2+0)/16 = -5 * 10/16 = <strong>-3.125 V</strong>
+  </div>
+
+  <h3>3.2 R-2R Ladder DAC</h3>
+  <pre><code>Uses only TWO resistor values: R and 2R, arranged in a ladder network.
+Each node in the ladder sees the same Thevenin equivalent looking right.
+
+V_out = -(V_ref * R_f / (2*R)) * (b_(n-1)/2 + b_(n-2)/4 + ... + b_0/2^n)
+      = -(V_ref / 2^n) * sum(b_i * 2^i)  (with appropriate R_f)
+
+Current through each branch: I_i = V_ref / (2*R) * (1/2)^i
+Each bit contributes a binary-weighted current using only R and 2R.</code></pre>
+
+  <table>
+    <tr><th>Advantage</th><th>Disadvantage</th></tr>
+    <tr><td>Only 2 resistor values (easy to match in IC)</td><td>Slightly more complex network</td></tr>
+    <tr><td>Scales well to high resolution (16+ bits)</td><td>Switch resistance must be constant</td></tr>
+    <tr><td>Constant input impedance from V_ref</td><td>Speed limited by settling time</td></tr>
+    <tr><td>Easy to fabricate in integrated circuits</td><td>Requires precision resistor ratios</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>ESE Important:</strong> The R-2R ladder DAC is the most commonly used architecture in practice because it requires only two resistor values. The ratio R:2R is easy to maintain precisely in integrated circuit fabrication, making it suitable for 12-16 bit resolution.
+  </div>
+
+  <h3>3.3 DAC Specifications</h3>
+  <table>
+    <tr><th>Parameter</th><th>Description</th><th>Typical Values</th></tr>
+    <tr><td>Resolution</td><td>Number of bits</td><td>8 to 24 bits</td></tr>
+    <tr><td>Settling time</td><td>Time for output to settle within 0.5 LSB</td><td>ns to us</td></tr>
+    <tr><td>Glitch energy</td><td>Transient spike area during code transitions</td><td>pV-s to nV-s</td></tr>
+    <tr><td>Monotonicity</td><td>Output always increases for increasing input code</td><td>Guaranteed if |DNL| &lt; 1 LSB</td></tr>
+    <tr><td>Output range</td><td>Unipolar or bipolar</td><td>0 to V_ref or -V_ref to +V_ref</td></tr>
+  </table>
+
+  <h2>4. ADC Architectures</h2>
+
+  <h3>4.1 Flash (Parallel) ADC</h3>
+  <pre><code>Architecture:
+  - 2^n - 1 comparators, each with a different reference voltage
+  - Reference voltages from a resistor ladder (R, R, ..., R divider)
+  - All comparators operate simultaneously (parallel comparison)
+  - Priority encoder converts thermometer code to binary
+
+For n-bit resolution: requires 2^n - 1 comparators
+
+Example: 8-bit flash ADC needs 255 comparators</code></pre>
+
+  <table>
+    <tr><th>Advantage</th><th>Disadvantage</th></tr>
+    <tr><td>Fastest ADC (single clock cycle conversion)</td><td>Exponential hardware: 2^n - 1 comparators</td></tr>
+    <tr><td>No sample-and-hold needed (inherent)</td><td>Very high power consumption</td></tr>
+    <tr><td>Conversion time independent of input</td><td>Practical limit: ~8-10 bits</td></tr>
+    <tr><td>Simple architecture</td><td>Large input capacitance</td></tr>
+  </table>
+
+  <h3>4.2 Successive Approximation Register (SAR) ADC</h3>
+  <pre><code>Architecture:
+  - Uses a DAC, comparator, and SAR logic
+  - Binary search algorithm: tests one bit at a time from MSB to LSB
+  - Each bit decision: set bit, compare DAC output with input, keep or reset bit
+
+Algorithm (n-bit):
+  Step 1: Set MSB (b_(n-1) = 1), DAC output = V_ref/2. Compare with V_in.
+    If V_in >= V_ref/2: keep MSB = 1
+    If V_in < V_ref/2: reset MSB = 0
+  Step 2: Set next bit (b_(n-2) = 1), compare, decide.
+  ... repeat for all n bits.
+
+Conversion time = n clock cycles (for n-bit resolution)
+Requires: 1 DAC, 1 comparator, SAR logic, sample-and-hold</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> A 4-bit SAR ADC with V_ref = 8 V converts V_in = 5.3 V.<br>
+    Step 1: Try 1000 (4 V). 5.3 > 4 &rarr; Keep b_3 = 1. Partial result: 1___<br>
+    Step 2: Try 1100 (6 V). 5.3 &lt; 6 &rarr; Reset b_2 = 0. Partial result: 10__<br>
+    Step 3: Try 1010 (5 V). 5.3 > 5 &rarr; Keep b_1 = 1. Partial result: 101_<br>
+    Step 4: Try 1011 (5.5 V). 5.3 &lt; 5.5 &rarr; Reset b_0 = 0. Final result: <strong>1010</strong> (= 5 V)<br>
+    Quantization error = 5.3 - 5.0 = 0.3 V (less than 1 LSB = 0.5 V).
+  </div>
+
+  <table>
+    <tr><th>Advantage</th><th>Disadvantage</th></tr>
+    <tr><td>Good speed-resolution tradeoff</td><td>Requires a DAC (whose accuracy limits ADC accuracy)</td></tr>
+    <tr><td>Moderate power and area</td><td>Conversion time proportional to resolution (n clocks)</td></tr>
+    <tr><td>Scales well (8-18 bits common)</td><td>Needs sample-and-hold</td></tr>
+    <tr><td>Most popular general-purpose ADC</td><td>Not as fast as flash</td></tr>
+  </table>
+
+  <h3>4.3 Dual Slope (Integrating) ADC</h3>
+  <pre><code>Architecture:
+  - Integrator (op-amp + capacitor), comparator, counter, control logic
+  - Two-phase operation:
+
+Phase 1 (Integration):
+  - Integrate V_in for a fixed time T_1 = 2^n * T_clk
+  - Integrator output ramps to: V_1 = -(V_in * T_1) / (R*C)
+
+Phase 2 (De-integration):
+  - Switch input to -V_ref (opposite polarity)
+  - Integrator ramps back toward zero
+  - Count clock cycles T_2 until integrator output crosses zero
+  - V_ref * T_2 / (R*C) = V_in * T_1 / (R*C)
+  - T_2 = T_1 * V_in / V_ref
+
+Digital output: N = counter value = (V_in / V_ref) * 2^n
+
+Key advantage: R and C cancel out! Result depends only on V_in/V_ref ratio and time.
+Excellent noise rejection (integrates over full cycle).</code></pre>
+
+  <table>
+    <tr><th>Advantage</th><th>Disadvantage</th></tr>
+    <tr><td>High accuracy (R, C do not affect result)</td><td>Very slow (conversion takes 2^(n+1) clock cycles)</td></tr>
+    <tr><td>Excellent noise rejection (averaging)</td><td>Not suitable for high-speed applications</td></tr>
+    <tr><td>Low cost, simple components</td><td>Requires precise V_ref and clock</td></tr>
+    <tr><td>Inherent rejection of 50/60 Hz (if T_1 = multiple of mains period)</td><td>Limited to ~14-20 bits typically</td></tr>
+    <tr><td>Used in digital multimeters</td><td>--</td></tr>
+  </table>
+
+  <h2>5. ADC Comparison Table</h2>
+  <table>
+    <tr><th>Parameter</th><th>Flash</th><th>SAR</th><th>Dual Slope</th><th>Sigma-Delta</th></tr>
+    <tr><td>Speed</td><td>Fastest</td><td>Medium</td><td>Slow</td><td>Slow-Medium</td></tr>
+    <tr><td>Resolution</td><td>Low (6-10 bits)</td><td>Medium (8-18 bits)</td><td>High (12-20 bits)</td><td>Very high (16-24 bits)</td></tr>
+    <tr><td>Comparators</td><td>2^n - 1</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>Complexity</td><td>Very high</td><td>Medium</td><td>Low</td><td>Medium</td></tr>
+    <tr><td>Power</td><td>Very high</td><td>Low-Medium</td><td>Low</td><td>Low</td></tr>
+    <tr><td>Cost</td><td>High</td><td>Low</td><td>Low</td><td>Low-Medium</td></tr>
+    <tr><td>Application</td><td>Video, radar, oscilloscopes</td><td>General purpose, data acquisition</td><td>DMM, precision measurement</td><td>Audio, sensor, precision</td></tr>
+  </table>
+
+  <h2>6. Sample and Hold (S/H) Circuit</h2>
+  <p>The S/H circuit captures and holds the analog input voltage constant during the conversion process. It is essential for all ADC types except flash (where all comparisons are simultaneous).</p>
+
+  <pre><code>Basic circuit: Op-amp buffer -> Analog switch -> Hold capacitor C_H -> Op-amp buffer
+
+Sample mode: Switch closed, C_H charges to V_in (tracks input)
+Hold mode: Switch open, C_H retains the voltage (constant during conversion)
+
+Key specifications:
+  Acquisition time: Time to charge C_H to within 0.5 LSB of V_in
+  Aperture time: Delay from hold command to actual switch opening
+  Aperture jitter: Variation in aperture time (causes sampling error)
+  Droop rate: Rate of voltage decay on C_H during hold (due to leakage)
+  Feedthrough: Signal leakage from input to output during hold mode</code></pre>
+
+  <h3>6.1 Sampling Theorem (Nyquist)</h3>
+  <pre><code>f_s >= 2 * f_max    (Nyquist criterion)
+
+where:
+  f_s = sampling frequency
+  f_max = maximum frequency component in the analog signal
+
+If f_s < 2*f_max: aliasing occurs (high-frequency content folds back into the
+  baseband as false low-frequency signals).
+
+Anti-aliasing filter: Low-pass filter before the ADC with f_c <= f_s/2 to prevent aliasing.</code></pre>
+
+  <div class="important">
+    <strong>ESE Critical:</strong> The Nyquist criterion states that the sampling frequency must be <em>at least</em> twice the maximum signal frequency. In practice, f_s is chosen to be 5-10 times f_max for easier anti-aliasing filter design. Oversampling ADCs (sigma-delta) use f_s >> 2*f_max and trade speed for resolution.
+  </div>
+
+  <h2>7. Quantization Error and SNR</h2>
+  <pre><code>Quantization error range: -LSB/2 to +LSB/2  (for rounding quantizer)
+RMS quantization noise: q_rms = LSB / sqrt(12)
+
+Signal-to-Quantization-Noise Ratio (SQNR) for full-scale sine wave:
+  SQNR = 6.02*n + 1.76 dB
+
+Example:
+  12-bit ADC: SQNR = 6.02*12 + 1.76 = 74 dB
+  16-bit ADC: SQNR = 6.02*16 + 1.76 = 98.1 dB
+
+Effective Number of Bits (ENOB):
+  ENOB = (SINAD - 1.76) / 6.02
+  where SINAD = Signal-to-Noise-and-Distortion ratio (measured)</code></pre>
+
+  <h2>8. Important Formulas Summary</h2>
+  <table>
+    <tr><th>Formula</th><th>Description</th></tr>
+    <tr><td><code>LSB = V_FS / 2^n</code></td><td>Voltage resolution</td></tr>
+    <tr><td><code>SQNR = 6.02n + 1.76 dB</code></td><td>Quantization SNR for sine wave</td></tr>
+    <tr><td><code>f_s >= 2*f_max</code></td><td>Nyquist sampling criterion</td></tr>
+    <tr><td><code>ENOB = (SINAD - 1.76)/6.02</code></td><td>Effective number of bits</td></tr>
+    <tr><td><code>Conversion time (SAR) = n * T_clk</code></td><td>SAR ADC speed</td></tr>
+    <tr><td><code>Comparators (Flash) = 2^n - 1</code></td><td>Flash ADC hardware</td></tr>
+    <tr><td><code>DNR = 20*log(2^n) = 6.02*n dB</code></td><td>Dynamic range</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: ADC & DAC Conversion Techniques",
+    "questions": [
+      {
+        "question": "An 8-bit DAC with V_ref = 5.1 V has an LSB (resolution) of approximately:",
+        "options": ["5 mV", "10 mV", "20 mV", "50 mV"],
+        "answer": 2,
+        "explanation": "LSB = V_ref / (2^n - 1) = 5.1 / 255 = 0.02 V = 20 mV. (Or V_ref / 2^n = 5.1/256 ≈ 19.9 mV, depending on convention.)"
+      },
+      {
+        "question": "A flash ADC with 10-bit resolution requires how many comparators?",
+        "options": ["10", "100", "1023", "1024"],
+        "answer": 2,
+        "explanation": "A flash ADC requires 2^n - 1 comparators. For 10 bits: 2^10 - 1 = 1023 comparators."
+      },
+      {
+        "question": "The main advantage of the R-2R ladder DAC over the weighted resistor DAC is:",
+        "options": ["Higher speed", "Only two resistor values are needed", "Lower power consumption", "Higher resolution"],
+        "answer": 1,
+        "explanation": "The R-2R ladder uses only two resistor values (R and 2R), making it much easier to fabricate with good matching, especially in integrated circuits. The weighted resistor DAC requires resistors ranging from R to 2^(n-1)*R."
+      },
+      {
+        "question": "A SAR ADC with 12-bit resolution requires how many clock cycles per conversion?",
+        "options": ["1", "6", "12", "4096"],
+        "answer": 2,
+        "explanation": "The SAR ADC uses a binary search, testing one bit per clock cycle. For n bits, it requires exactly n clock cycles, so 12 bits needs 12 clock cycles."
+      },
+      {
+        "question": "The dual-slope ADC is most commonly used in:",
+        "options": ["Video signal processing", "Digital multimeters", "Radar systems", "Audio CD players"],
+        "answer": 1,
+        "explanation": "The dual-slope ADC is ideal for digital multimeters because of its high accuracy (R and C cancel out), excellent noise rejection (averaging), and inherent rejection of power-line frequency interference."
+      },
+      {
+        "question": "According to the Nyquist sampling theorem, to digitize a 20 kHz audio signal, the minimum sampling frequency is:",
+        "options": ["10 kHz", "20 kHz", "40 kHz", "80 kHz"],
+        "answer": 2,
+        "explanation": "The Nyquist criterion requires f_s >= 2 * f_max = 2 * 20 kHz = 40 kHz. This is why CD audio uses 44.1 kHz sampling rate (slightly above the minimum)."
+      },
+      {
+        "question": "The signal-to-quantization-noise ratio (SQNR) of an ideal 16-bit ADC is approximately:",
+        "options": ["72 dB", "84 dB", "96 dB", "98 dB"],
+        "answer": 3,
+        "explanation": "SQNR = 6.02*n + 1.76 = 6.02*16 + 1.76 = 96.32 + 1.76 = 98.08 dB, approximately 98 dB."
+      },
+      {
+        "question": "If |DNL| < 1 LSB for all codes in a DAC, this guarantees:",
+        "options": ["Zero offset error", "Zero gain error", "Monotonicity (no missing codes)", "Perfect linearity"],
+        "answer": 2,
+        "explanation": "If |DNL| < 1 LSB for every code transition, each step is positive (between 0 and 2 LSBs), ensuring the output always increases for increasing input code. This is the monotonicity guarantee."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

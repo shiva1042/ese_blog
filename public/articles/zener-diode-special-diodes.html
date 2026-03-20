@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zener Diode &amp; Special Purpose Diodes | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Zener Diode &amp; Special Purpose Diodes: LED, Photodiode, Schottky &amp; More</h1>
+  <div class="article-section-tag">Electronic Devices &amp; Circuits &mdash; ESE Electronics &amp; Telecom</div>
+
+  <h2>1. Zener Diode</h2>
+  <p>A Zener diode is a specially manufactured PN junction diode designed to operate reliably in the reverse breakdown region. Unlike ordinary diodes that are damaged by breakdown, Zener diodes maintain a nearly constant voltage across them once breakdown occurs.</p>
+
+  <h3>1.1 Operating Principle</h3>
+  <ul>
+    <li><strong>Zener breakdown (V_Z &lt; 5 V):</strong> Quantum mechanical tunneling through the narrow depletion region in heavily doped junctions. Negative temperature coefficient.</li>
+    <li><strong>Avalanche breakdown (V_Z &gt; 7 V):</strong> Impact ionization in lightly doped junctions with wide depletion regions. Positive temperature coefficient.</li>
+    <li><strong>Mixed region (5 V &lt; V_Z &lt; 7 V):</strong> Both mechanisms contribute. Near 5.6 V, the temperature coefficients cancel, giving near-zero TC (ideal for references).</li>
+  </ul>
+
+  <h3>1.2 Zener Diode Equivalent Circuit</h3>
+  <pre><code>In breakdown region:
+  V_Z = V_Z0 + I_Z * r_Z
+
+where:
+  V_Z0 = Zener voltage at zero current (knee voltage)
+  r_Z = dynamic resistance (typically 2-20 ohms)
+  I_Z = Zener current</code></pre>
+
+  <h3>1.3 Zener Diode as Voltage Regulator</h3>
+  <pre><code>Circuit: V_in ---[R_S]---+--- V_out = V_Z
+                          |
+                        [Zener]
+                          |
+                         GND
+
+Design equations:
+  I_S = (V_in - V_Z) / R_S          (total series current)
+  I_Z = I_S - I_L                    (Zener current)
+  V_out = V_Z                        (regulated output)
+
+Constraints:
+  I_Z(min) <= I_Z <= I_Z(max)        (Zener must stay in breakdown)
+  P_Z = V_Z * I_Z <= P_Z(max)       (power rating)</code></pre>
+
+  <h3>1.4 Line and Load Regulation</h3>
+  <pre><code>Line regulation = delta_V_out / delta_V_in = r_Z / (R_S + r_Z)
+
+Load regulation = delta_V_out / delta_I_L = -(R_S * r_Z) / (R_S + r_Z) = -R_S || r_Z</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> A Zener regulator has V_in = 15 V, V_Z = 9.1 V, R_S = 220 ohms, R_L = 1 kohm.<br>
+    I_S = (15 - 9.1) / 220 = 5.9/220 = 26.8 mA<br>
+    I_L = V_Z / R_L = 9.1 / 1000 = 9.1 mA<br>
+    I_Z = 26.8 - 9.1 = <strong>17.7 mA</strong><br>
+    If I_Z(min) = 5 mA, minimum load resistance: I_L(max) = I_S - I_Z(min) = 26.8 - 5 = 21.8 mA<br>
+    R_L(min) = V_Z / I_L(max) = 9.1 / 21.8 mA = <strong>417 ohms</strong>
+  </div>
+
+  <div class="important">
+    <strong>ESE Key Point:</strong> For regulation, the Zener diode must operate between I_Z(min) (to maintain breakdown) and I_Z(max) (to avoid exceeding power rating). R_S must be chosen to satisfy both extremes of V_in and I_L variation.
+  </div>
+
+  <h2>2. Light Emitting Diode (LED)</h2>
+  <p>An LED is a forward-biased PN junction made from a <strong>direct bandgap</strong> semiconductor that emits photons when electrons recombine with holes.</p>
+
+  <h3>2.1 Key Properties</h3>
+  <table>
+    <tr><th>Material</th><th>Color</th><th>Wavelength (nm)</th><th>Forward Voltage (V)</th></tr>
+    <tr><td>GaAs</td><td>Infrared</td><td>~900</td><td>1.2</td></tr>
+    <tr><td>GaAsP</td><td>Red</td><td>~650</td><td>1.8</td></tr>
+    <tr><td>GaAsP</td><td>Yellow</td><td>~590</td><td>2.0</td></tr>
+    <tr><td>GaP</td><td>Green</td><td>~560</td><td>2.2</td></tr>
+    <tr><td>InGaN</td><td>Blue</td><td>~470</td><td>3.0-3.5</td></tr>
+    <tr><td>InGaN/GaN</td><td>White (phosphor)</td><td>Broadband</td><td>3.0-3.5</td></tr>
+  </table>
+
+  <h3>2.2 Wavelength-Bandgap Relation</h3>
+  <pre><code>lambda (nm) = 1240 / E_g (eV)
+
+Example: GaAs with E_g = 1.42 eV -> lambda = 1240/1.42 = 873 nm (infrared)</code></pre>
+
+  <h3>2.3 LED Efficiency</h3>
+  <ul>
+    <li><strong>Internal quantum efficiency:</strong> Ratio of photons generated to electron-hole pairs recombining. High for direct bandgap.</li>
+    <li><strong>External quantum efficiency:</strong> Ratio of photons escaping the device to photons generated. Limited by total internal reflection and absorption.</li>
+    <li><strong>Luminous efficacy:</strong> Lumens per watt of electrical input.</li>
+  </ul>
+
+  <h2>3. Photodiode</h2>
+  <p>A photodiode is a PN junction operated in <strong>reverse bias</strong> that converts incident light into electrical current. Photons with energy greater than the bandgap generate electron-hole pairs in the depletion region.</p>
+
+  <h3>3.1 Operating Modes</h3>
+  <table>
+    <tr><th>Mode</th><th>Bias</th><th>Characteristics</th><th>Application</th></tr>
+    <tr><td>Photovoltaic</td><td>Zero bias (V = 0)</td><td>Generates voltage, slower response</td><td>Solar cells</td></tr>
+    <tr><td>Photoconductive</td><td>Reverse bias</td><td>Linear response, fast, wider depletion</td><td>Optical receivers, sensors</td></tr>
+  </table>
+
+  <h3>3.2 Photodiode Current</h3>
+  <pre><code>I = I_S * (exp(V/(n*V_T)) - 1) - I_ph
+
+where I_ph = q * eta * P_opt / (h*nu) = responsivity * P_opt
+
+Responsivity R = I_ph / P_opt = (q * eta * lambda) / (h * c)  [A/W]</code></pre>
+
+  <h3>3.3 Figures of Merit</h3>
+  <ul>
+    <li><strong>Responsivity (R):</strong> Output photocurrent per watt of incident optical power (A/W).</li>
+    <li><strong>Quantum efficiency (eta):</strong> Number of electron-hole pairs generated per incident photon.</li>
+    <li><strong>Dark current:</strong> Reverse leakage current flowing in the absence of light.</li>
+    <li><strong>Rise/fall time:</strong> Determines the bandwidth (f_3dB = 0.35 / t_r).</li>
+    <li><strong>NEP (Noise Equivalent Power):</strong> Minimum detectable optical power.</li>
+  </ul>
+
+  <h2>4. Schottky Diode (Metal-Semiconductor Junction)</h2>
+  <p>A Schottky diode is formed by the junction of a metal and an n-type semiconductor. It has no minority carrier injection and therefore no charge storage, resulting in very fast switching.</p>
+
+  <h3>4.1 Key Properties</h3>
+  <table>
+    <tr><th>Property</th><th>Schottky Diode</th><th>PN Junction Diode</th></tr>
+    <tr><td>Forward voltage</td><td>0.2 - 0.4 V</td><td>0.6 - 0.7 V</td></tr>
+    <tr><td>Reverse recovery time</td><td>Negligible (~ps)</td><td>~ns to us</td></tr>
+    <tr><td>Current mechanism</td><td>Majority carrier (thermionic emission)</td><td>Minority carrier injection/diffusion</td></tr>
+    <tr><td>Reverse leakage</td><td>Higher</td><td>Lower</td></tr>
+    <tr><td>Temperature sensitivity</td><td>Higher</td><td>Lower</td></tr>
+  </table>
+
+  <h3>4.2 Applications</h3>
+  <ul>
+    <li>High-speed switching circuits and RF mixers/detectors</li>
+    <li>Schottky-clamped BJTs in TTL (prevents deep saturation)</li>
+    <li>Low-loss rectifiers in power supplies (Schottky rectifiers)</li>
+    <li>Solar cell contacts</li>
+  </ul>
+
+  <h2>5. Tunnel Diode (Esaki Diode)</h2>
+  <p>A tunnel diode uses <strong>heavily doped</strong> (degenerate) p+ and n+ semiconductors, creating an extremely thin depletion region (~10 nm). Quantum mechanical tunneling dominates current flow.</p>
+
+  <h3>5.1 I-V Characteristics</h3>
+  <p>The tunnel diode exhibits a unique N-shaped (negative resistance) characteristic:</p>
+  <ul>
+    <li><strong>Region 1 (0 to V_P):</strong> Current increases due to tunneling. Peak current I_P at voltage V_P.</li>
+    <li><strong>Region 2 (V_P to V_V):</strong> <em>Negative resistance region</em>. Current decreases as tunneling probability drops. Valley current I_V at voltage V_V.</li>
+    <li><strong>Region 3 (V &gt; V_V):</strong> Normal diode diffusion current dominates, current increases again.</li>
+  </ul>
+
+  <h3>5.2 Figures of Merit</h3>
+  <pre><code>Peak-to-Valley ratio: I_P / I_V  (higher is better, typically 3-20 for GaAs)
+Negative resistance: R_n = (V_V - V_P) / (I_P - I_V)</code></pre>
+
+  <h3>5.3 Applications</h3>
+  <ul>
+    <li>High-frequency oscillators (up to ~100 GHz)</li>
+    <li>Ultra-fast switching circuits (~ps switching time)</li>
+    <li>Microwave amplifiers</li>
+    <li>Memory circuits (bistable operation)</li>
+  </ul>
+
+  <h2>6. Varactor Diode (Varicap)</h2>
+  <p>A varactor diode exploits the voltage-dependent junction capacitance of a reverse-biased PN junction.</p>
+  <pre><code>C_j = C_j0 / (1 + V_R / V_bi)^m
+
+where m = 1/2 (abrupt junction), m = 1/3 (linearly graded)
+
+Capacitance ratio: C_max / C_min = (1 + V_R(max)/V_bi)^m</code></pre>
+
+  <h3>6.1 Applications</h3>
+  <ul>
+    <li><strong>Voltage-controlled oscillators (VCOs)</strong> &mdash; frequency tuning in PLL circuits</li>
+    <li><strong>Parametric amplifiers</strong> &mdash; low-noise microwave amplification</li>
+    <li><strong>Frequency multipliers</strong></li>
+    <li><strong>AFC (Automatic Frequency Control)</strong> in FM receivers</li>
+  </ul>
+
+  <div class="note">
+    <strong>Design Tip:</strong> For wider capacitance tuning range, use an abrupt junction with lower V_bi and higher V_R range. Hyperabrupt varactors (m &gt; 1/2) provide linear frequency vs voltage tuning.
+  </div>
+
+  <h2>7. PIN Diode</h2>
+  <p>A PIN diode has an undoped (intrinsic) region sandwiched between heavily doped p+ and n+ regions. The intrinsic region provides a wide depletion layer even at zero or low reverse bias.</p>
+
+  <h3>7.1 Key Properties</h3>
+  <table>
+    <tr><th>Property</th><th>Value / Behavior</th></tr>
+    <tr><td>Reverse bias</td><td>Acts as nearly constant capacitance (C = epsilon*A/W_i)</td></tr>
+    <tr><td>Forward bias</td><td>Intrinsic region floods with carriers, acts as variable resistor</td></tr>
+    <tr><td>Resistance range</td><td>~1 ohm (forward) to ~10 kohm (reverse) at RF</td></tr>
+    <tr><td>Capacitance</td><td>Low and nearly voltage-independent</td></tr>
+    <tr><td>Switching speed</td><td>Moderate (limited by carrier lifetime in I-region)</td></tr>
+  </table>
+
+  <h3>7.2 Applications</h3>
+  <ul>
+    <li><strong>RF switches and attenuators:</strong> Current-controlled RF resistance</li>
+    <li><strong>Photodetectors:</strong> Wide depletion region gives high quantum efficiency</li>
+    <li><strong>High-voltage rectifiers:</strong> Wide I-region supports high reverse voltage</li>
+    <li><strong>T/R (Transmit/Receive) switches</strong> in radar systems</li>
+  </ul>
+
+  <h2>8. Comparison of Special Diodes</h2>
+  <table>
+    <tr><th>Diode Type</th><th>Key Feature</th><th>Primary Application</th></tr>
+    <tr><td>Zener</td><td>Stable reverse breakdown voltage</td><td>Voltage regulation / reference</td></tr>
+    <tr><td>LED</td><td>Light emission (direct bandgap)</td><td>Indicators, displays, lighting</td></tr>
+    <tr><td>Photodiode</td><td>Light-to-current conversion</td><td>Optical receivers, sensors</td></tr>
+    <tr><td>Schottky</td><td>Low V_F, fast switching</td><td>High-speed rectification, RF</td></tr>
+    <tr><td>Tunnel</td><td>Negative resistance</td><td>Microwave oscillators, fast switching</td></tr>
+    <tr><td>Varactor</td><td>Voltage-variable capacitance</td><td>Frequency tuning (VCO, PLL)</td></tr>
+    <tr><td>PIN</td><td>Current-controlled RF resistance</td><td>RF switches, attenuators</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Zener Diode & Special Diodes",
+    "questions": [
+      {
+        "question": "A Zener diode with breakdown voltage less than 5 V primarily operates by which mechanism?",
+        "options": ["Avalanche breakdown", "Zener (tunneling) breakdown", "Thermal breakdown", "Forward conduction"],
+        "answer": 1,
+        "explanation": "For V_Z < 5 V, the depletion region is narrow enough (due to heavy doping) for quantum mechanical tunneling to dominate, which is the Zener mechanism."
+      },
+      {
+        "question": "Which special diode exhibits a negative resistance region in its I-V characteristics?",
+        "options": ["Zener diode", "Schottky diode", "Tunnel diode", "PIN diode"],
+        "answer": 2,
+        "explanation": "The tunnel diode has a unique N-shaped I-V curve with a negative resistance region between the peak and valley points, useful for oscillators and fast switching."
+      },
+      {
+        "question": "The forward voltage drop of a Schottky diode is approximately:",
+        "options": ["0.7 V", "0.2-0.4 V", "1.5 V", "5 V"],
+        "answer": 1,
+        "explanation": "Schottky diodes have a lower forward voltage (0.2-0.4 V) compared to silicon PN junction diodes (0.7 V) because they use majority carrier (thermionic emission) conduction."
+      },
+      {
+        "question": "For LED operation, the semiconductor must have:",
+        "options": ["Indirect bandgap", "Direct bandgap", "Zero bandgap", "Very wide bandgap (> 5 eV)"],
+        "answer": 1,
+        "explanation": "LEDs require direct bandgap semiconductors for efficient radiative recombination. In indirect bandgap materials (like Si), non-radiative recombination dominates."
+      },
+      {
+        "question": "A varactor diode is primarily used for:",
+        "options": ["Voltage regulation", "Light emission", "Voltage-variable capacitance / frequency tuning", "High-speed rectification"],
+        "answer": 2,
+        "explanation": "Varactor diodes exploit the voltage-dependent junction capacitance of a reverse-biased PN junction for frequency tuning in VCOs and PLL circuits."
+      },
+      {
+        "question": "In a Zener voltage regulator, if the load is disconnected (open circuit), what happens?",
+        "options": ["The Zener diode stops conducting", "All series current flows through the Zener diode", "The output voltage becomes zero", "The circuit is destroyed"],
+        "answer": 1,
+        "explanation": "With no load, I_L = 0, so all series current I_S = (V_in - V_Z)/R_S flows through the Zener. The designer must ensure this does not exceed the Zener's power rating."
+      },
+      {
+        "question": "A PIN diode in forward bias at RF frequencies behaves as a:",
+        "options": ["Capacitor", "Current-controlled variable resistor", "Voltage source", "Open circuit"],
+        "answer": 1,
+        "explanation": "Under forward bias, the intrinsic region of a PIN diode floods with carriers, and its RF resistance is controlled by the DC bias current, making it a current-controlled RF resistor."
+      },
+      {
+        "question": "The wavelength of light emitted by an LED with bandgap E_g = 2 eV is:",
+        "options": ["620 nm", "520 nm", "420 nm", "1240 nm"],
+        "answer": 0,
+        "explanation": "lambda = 1240 / E_g = 1240 / 2 = 620 nm, which corresponds to red-orange light."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

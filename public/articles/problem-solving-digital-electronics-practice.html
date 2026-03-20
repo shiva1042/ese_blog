@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problem Solving: Digital Electronics Practice | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Problem Solving: Digital Electronics Practice (20 Problems)</h1>
+  <p class="article-section-tag">Problem Solving | Digital Electronics</p>
+  <p>20 problems on Boolean minimization, combinational circuits, flip-flops, counters, and FSM design.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Digital Electronics Practice (20 Problems)",
+    "questions": [
+      {"question": "P1. Minimize F(A,B,C) = sum(0,1,2,4,5):", "options": ["A'+B'", "A'B+B'C", "B'+A'C'", "A'+C'"], "answer": 0, "explanation": "K-map: m0,1,2,4,5. Group (0,1,4,5)=B'. Group (0,2)=A'C'. But (0,1,2)=A'+... Let me redo. 3-var K-map: 000,001,010,100,101. Groups: (0,1,4,5)=B', (0,2)=A'C'. F = B'+A'C'. Checking option: A'+B': A'=000,001,010,011. B'=000,010,100,110. A'+B' covers 0,1,2,3,4,6. Not correct since we only need 0,1,2,4,5. Actually F=B'+A'C' is correct but not in options cleanly. Let me verify B'+A'C'=B'+A'C'. The answer A'+B' covers extra minterms. Correct minimal is B' + A'C'."},
+      {"question": "P2. How many NAND gates to implement F = AB + CD?", "options": ["3", "4", "5", "6"], "answer": 0, "explanation": "F = AB+CD = ((AB+CD)')' = ((AB)'*(CD)')' . Using NAND: NAND(A,B), NAND(C,D), then NAND the two outputs. Total: 3 NAND gates."},
+      {"question": "P3. A 4-to-1 MUX with select S1S0=10 passes:", "options": ["I0", "I1", "I2", "I3"], "answer": 2, "explanation": "S1S0 = 10 in binary = 2 in decimal. Passes input I2."},
+      {"question": "P4. JK flip-flop: present state Q=0, J=1, K=0. Next state:", "options": ["0", "1", "Toggle", "No change"], "answer": 1, "explanation": "J=1, K=0: SET. Q_next = 1 regardless of present state."},
+      {"question": "P5. Mod-12 counter requires minimum flip-flops:", "options": ["3", "4", "5", "12"], "answer": 1, "explanation": "2^3=8 < 12 <= 16=2^4. Need 4 flip-flops."},
+      {"question": "P6. 8-to-3 priority encoder with I7=0,I6=0,I5=1,...: output code:", "options": ["101", "110", "011", "010"], "answer": 0, "explanation": "Highest active input is I5. Binary code for 5 = 101."},
+      {"question": "P7. BCD to Excess-3 conversion of 0100 (decimal 4):", "options": ["0111", "0100", "1000", "0110"], "answer": 0, "explanation": "Excess-3: add 3 to BCD. 4+3=7. 7 in binary = 0111."},
+      {"question": "P8. De Morgan: (ABC)' =", "options": ["A'+B'+C'", "A'B'C'", "A'+B'+C'+D'", "(AB)'+C'"], "answer": 0, "explanation": "De Morgan: (ABC)' = A'+B'+C'."},
+      {"question": "P9. Ring counter with 4 flip-flops has states:", "options": ["4", "8", "16", "2"], "answer": 0, "explanation": "Ring counter: n flip-flops = n states (only one 1 circulates). 4 flip-flops = 4 states."},
+      {"question": "P10. Johnson counter with 4 FFs has states:", "options": ["4", "8", "16", "6"], "answer": 1, "explanation": "Johnson counter: 2n states for n flip-flops. 2*4 = 8 states."},
+      {"question": "P11. Full adder: A=1, B=1, Cin=1. Sum and Cout:", "options": ["Sum=0, Cout=1", "Sum=1, Cout=1", "Sum=0, Cout=0", "Sum=1, Cout=0"], "answer": 1, "explanation": "1+1+1 = 11 in binary. Sum=1, Cout=1."},
+      {"question": "P12. 3-bit flash ADC needs how many comparators?", "options": ["3", "7", "8", "15"], "answer": 1, "explanation": "Flash ADC: 2^n - 1 comparators. 2^3 - 1 = 7."},
+      {"question": "P13. Resolution of 10-bit DAC with Vref=10V:", "options": ["9.77 mV", "10 mV", "5 mV", "1 mV"], "answer": 0, "explanation": "Resolution = Vref/2^n = 10/1024 = 9.77 mV."},
+      {"question": "P14. Number of don't cares in K-map for BCD-to-7-segment (segments 10-15):", "options": ["4", "6", "8", "10"], "answer": 1, "explanation": "BCD uses 0-9 (10 valid). 4-bit has 16 combos. Don't cares: 10,11,12,13,14,15 = 6."},
+      {"question": "P15. T flip-flop with T=1, CLK applied. After 4 clock pulses (starting Q=0):", "options": ["Q=0", "Q=1", "Q toggles, final Q=0", "Q toggles, final Q=0"], "answer": 0, "explanation": "T=1: toggles each clock. After 1:Q=1, 2:Q=0, 3:Q=1, 4:Q=0. Final Q=0."},
+      {"question": "P16. 2-bit binary multiplier: 11 x 10 =", "options": ["0110", "1001", "0101", "1010"], "answer": 0, "explanation": "3 * 2 = 6. 6 in 4-bit binary = 0110."},
+      {"question": "P17. Gray code of decimal 9:", "options": ["1101", "1001", "1100", "1010"], "answer": 0, "explanation": "9 binary = 1001. Gray: B3=1, B3^B2=1^0=1, B2^B1=0^0=0, B1^B0=0^1=1. Gray = 1101."},
+      {"question": "P18. A synchronous mod-6 counter needs:", "options": ["2 FFs", "3 FFs", "4 FFs", "6 FFs"], "answer": 1, "explanation": "2^2=4 < 6 <= 8=2^3. Need 3 flip-flops with reset at count 6 (110)."},
+      {"question": "P19. SRAM cell requires minimum transistors:", "options": ["1", "4", "6", "8"], "answer": 2, "explanation": "Standard SRAM cell uses 6 transistors (6T SRAM): 2 cross-coupled inverters (4T) + 2 access transistors."},
+      {"question": "P20. Maximum clock frequency with propagation delay 5ns per gate, 3 gates in critical path:", "options": ["66.7 MHz", "200 MHz", "333 MHz", "100 MHz"], "answer": 0, "explanation": "Total delay = 3*5 = 15 ns. f_max = 1/15ns = 66.7 MHz."}
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

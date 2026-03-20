@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rectifier Circuits: Controlled &amp; Uncontrolled | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Rectifier Circuits: Controlled &amp; Uncontrolled</h1>
+  <p class="article-section-tag">Power Electronics &mdash; AC-DC Converters</p>
+
+  <h2>1. Introduction to Rectification</h2>
+  <p>Rectification is the process of converting alternating current (AC) to direct current (DC). Rectifiers are classified based on the number of phases (single/three-phase), circuit topology (half-wave/full-wave/bridge), and whether the output is controllable (uncontrolled with diodes vs. controlled with thyristors).</p>
+
+  <h2>2. Performance Parameters</h2>
+  <table>
+    <tr><th>Parameter</th><th>Formula</th><th>Description</th></tr>
+    <tr><td>Average (DC) voltage</td><td><code>V_dc = (1/T) &int; v_o(t) dt</code></td><td>Mean value of output voltage</td></tr>
+    <tr><td>RMS voltage</td><td><code>V_rms = sqrt((1/T) &int; v_o&sup2;(t) dt)</code></td><td>Root mean square output voltage</td></tr>
+    <tr><td>Ripple factor</td><td><code>&gamma; = sqrt((V_rms/V_dc)&sup2; - 1)</code></td><td>Measure of AC content in DC output</td></tr>
+    <tr><td>Form factor</td><td><code>FF = V_rms / V_dc</code></td><td>Ratio of RMS to average; ideal = 1</td></tr>
+    <tr><td>Rectification efficiency</td><td><code>&eta; = P_dc / P_ac = V_dc&sup2; / V_rms&sup2;</code></td><td>How well AC is converted to DC</td></tr>
+    <tr><td>Transformer Utilization Factor</td><td><code>TUF = P_dc / VA_rating</code></td><td>Utilization of transformer capacity</td></tr>
+    <tr><td>Peak Inverse Voltage</td><td>PIV</td><td>Maximum reverse voltage across diode/thyristor</td></tr>
+  </table>
+
+  <h2>3. Single-Phase Uncontrolled Rectifiers</h2>
+
+  <h3>3.1 Half-Wave Rectifier</h3>
+  <p>Uses a single diode. Conducts only during the positive half-cycle of the AC input.</p>
+  <table>
+    <tr><th>Parameter</th><th>Value (R load)</th></tr>
+    <tr><td>V_dc</td><td><code>V_m / &pi; = 0.318 V_m</code></td></tr>
+    <tr><td>V_rms</td><td><code>V_m / 2 = 0.5 V_m</code></td></tr>
+    <tr><td>Ripple factor</td><td><code>1.21</code></td></tr>
+    <tr><td>Form factor</td><td><code>&pi;/2 = 1.57</code></td></tr>
+    <tr><td>Efficiency</td><td><code>40.6%</code></td></tr>
+    <tr><td>PIV</td><td><code>V_m</code></td></tr>
+    <tr><td>TUF</td><td><code>0.286</code></td></tr>
+    <tr><td>Fundamental ripple frequency</td><td><code>f</code> (same as supply)</td></tr>
+  </table>
+
+  <h3>3.2 Full-Wave Center-Tap Rectifier</h3>
+  <p>Uses two diodes with a center-tapped transformer. Both half-cycles are rectified.</p>
+  <table>
+    <tr><th>Parameter</th><th>Value (R load)</th></tr>
+    <tr><td>V_dc</td><td><code>2V_m / &pi; = 0.636 V_m</code></td></tr>
+    <tr><td>V_rms</td><td><code>V_m / &radic;2 = 0.707 V_m</code></td></tr>
+    <tr><td>Ripple factor</td><td><code>0.482</code></td></tr>
+    <tr><td>Form factor</td><td><code>&pi;/(2&radic;2) = 1.11</code></td></tr>
+    <tr><td>Efficiency</td><td><code>81.2%</code></td></tr>
+    <tr><td>PIV</td><td><code>2V_m</code></td></tr>
+    <tr><td>TUF</td><td><code>0.693</code></td></tr>
+    <tr><td>Fundamental ripple frequency</td><td><code>2f</code></td></tr>
+  </table>
+
+  <h3>3.3 Full-Wave Bridge Rectifier</h3>
+  <p>Uses four diodes in a bridge configuration. No center-tapped transformer needed.</p>
+  <p>Performance parameters are the same as the center-tap rectifier except:</p>
+  <ul>
+    <li><strong>PIV = V_m</strong> (instead of 2V_m) &mdash; major advantage</li>
+    <li><strong>TUF = 0.812</strong> (better transformer utilization)</li>
+    <li>Two diodes conduct simultaneously, so total diode drop = 2V_D</li>
+  </ul>
+
+  <div class="note">
+    <strong>Note:</strong> The bridge rectifier is the most commonly used uncontrolled rectifier topology due to its better TUF and lower PIV requirement.
+  </div>
+
+  <h2>4. Effect of Filter Capacitor</h2>
+  <p>Adding a capacitor across the load smooths the output. The ripple voltage for a full-wave rectifier with capacitor filter:</p>
+  <p><code>V_ripple(p-p) &asymp; I_dc / (2fC)</code></p>
+  <p><code>Ripple factor &gamma; &asymp; 1 / (4&radic;3 f R_L C)</code> (for full-wave)</p>
+  <p>The diode conduction angle decreases as C increases, leading to high peak diode currents.</p>
+
+  <h2>5. Single-Phase Controlled Rectifiers</h2>
+  <p>Replace diodes with thyristors (SCRs) to control the output voltage by varying the firing angle &alpha;.</p>
+
+  <h3>5.1 Single-Phase Half-Wave Controlled Rectifier</h3>
+  <p><strong>With R load:</strong></p>
+  <p><code>V_dc = (V_m / 2&pi;)(1 + cos &alpha;)</code></p>
+  <p>The thyristor conducts from &alpha; to &pi;, and turns off at the natural zero crossing.</p>
+
+  <p><strong>With RL load:</strong></p>
+  <p>The thyristor conducts beyond &pi; due to the inductive load. The extinction angle &beta; &gt; &pi; depends on the L/R ratio. With a freewheeling diode (FWD), the thyristor turns off at &pi; and the FWD carries the load current, improving the DC output:</p>
+  <p><code>V_dc(with FWD) = (V_m / 2&pi;)(1 + cos &alpha;)</code></p>
+
+  <h3>5.2 Single-Phase Full-Wave Controlled Bridge</h3>
+  <p><strong>Fully controlled (4 thyristors):</strong></p>
+  <p><code>V_dc = (2V_m / &pi;) cos &alpha;</code></p>
+  <p>For &alpha; &lt; 90&deg;: Rectifier mode (positive V_dc)<br>
+     For &alpha; &gt; 90&deg;: Inverter mode (negative V_dc) &mdash; requires active DC source for power to flow back to AC supply.</p>
+
+  <p><strong>Half-controlled (2 thyristors + 2 diodes):</strong></p>
+  <p><code>V_dc = (V_m / &pi;)(1 + cos &alpha;)</code></p>
+  <p>The half-controlled bridge has an inherent freewheeling action. It can only operate in rectifier mode (V_dc is always positive).</p>
+
+  <div class="example">
+    <strong>Example:</strong> A single-phase fully controlled bridge rectifier supplies a highly inductive load from 230V, 50Hz supply. For &alpha; = 30&deg;, find V_dc.<br>
+    <code>V_m = 230&radic;2 = 325.3 V</code><br>
+    <code>V_dc = (2 &times; 325.3 / &pi;) cos 30&deg; = 207.07 &times; 0.866 = 179.3 V</code>
+  </div>
+
+  <h2>6. Three-Phase Uncontrolled Rectifiers</h2>
+
+  <h3>6.1 Three-Phase Half-Wave (3-pulse)</h3>
+  <p>Three diodes, one per phase. Each diode conducts for 120&deg;.</p>
+  <p><code>V_dc = (3&radic;3 / 2&pi;) V_m = 0.827 V_m</code></p>
+  <p>Ripple factor = 0.183, Ripple frequency = 3f</p>
+
+  <h3>6.2 Three-Phase Full-Wave Bridge (6-pulse)</h3>
+  <p>Six diodes in bridge configuration. This is the most common three-phase rectifier.</p>
+  <p><code>V_dc = (3&radic;3 / &pi;) V_m = 1.654 V_m = 2.34 V_rms(line)</code></p>
+  <p>where V_m is the peak phase voltage and V_rms(line) is the line-to-line RMS voltage.</p>
+  <p>Ripple factor = 0.042, Ripple frequency = 6f, PIV = V_m(line) = &radic;3 V_m</p>
+
+  <table>
+    <tr><th>Rectifier Type</th><th>Pulse Number</th><th>V_dc / V_m</th><th>Ripple Factor</th><th>Ripple Freq</th></tr>
+    <tr><td>1-&phi; Half-wave</td><td>1</td><td>0.318</td><td>1.21</td><td>f</td></tr>
+    <tr><td>1-&phi; Full-wave</td><td>2</td><td>0.636</td><td>0.482</td><td>2f</td></tr>
+    <tr><td>3-&phi; Half-wave</td><td>3</td><td>0.827</td><td>0.183</td><td>3f</td></tr>
+    <tr><td>3-&phi; Full bridge</td><td>6</td><td>1.654</td><td>0.042</td><td>6f</td></tr>
+  </table>
+
+  <h2>7. Three-Phase Controlled Rectifiers</h2>
+
+  <h3>7.1 Three-Phase Half-Wave Controlled</h3>
+  <p><code>V_dc = (3&radic;3 V_m / 2&pi;) cos &alpha; = 0.827 V_m cos &alpha;</code></p>
+
+  <h3>7.2 Three-Phase Full Bridge Controlled</h3>
+  <p><code>V_dc = (3&radic;3 V_m / &pi;) cos &alpha; = 1.654 V_m cos &alpha;</code></p>
+  <p>This is the workhorse converter for high-power DC motor drives and HVDC transmission.</p>
+
+  <div class="important">
+    <strong>Important:</strong> For &alpha; &gt; 60&deg; with RL load (without FWD), the output voltage waveform has negative portions. For highly inductive load (continuous conduction), the average voltage follows the cos &alpha; formula regardless, and becomes negative for &alpha; &gt; 90&deg; (inverter operation).
+  </div>
+
+  <h2>8. Effect of Source Inductance</h2>
+  <p>In practice, the AC source has finite inductance L_s (due to transformer leakage and line inductance). This causes <strong>overlap</strong> (commutation overlap angle &mu;) during which two diodes/thyristors conduct simultaneously.</p>
+
+  <h3>Effect on Output Voltage</h3>
+  <p>The source inductance causes a voltage drop, reducing the DC output:</p>
+  <p>For a single-phase bridge: <code>V_dc = (2V_m/&pi;)cos &alpha; - (2&omega;L_s I_dc)/&pi;</code></p>
+  <p>For a three-phase bridge: <code>V_dc = (3&radic;3 V_m/&pi;)cos &alpha; - (3&omega;L_s I_dc)/&pi;</code></p>
+
+  <h3>Overlap Angle</h3>
+  <p>For a three-phase bridge rectifier:</p>
+  <p><code>cos(&alpha;) - cos(&alpha; + &mu;) = (2&omega;L_s I_dc) / (&radic;3 V_m)</code></p>
+
+  <div class="example">
+    <strong>Example:</strong> A 3-phase bridge rectifier has V_LL = 400V, L_s = 1 mH, I_dc = 100A, f = 50 Hz, &alpha; = 0&deg;. Find the voltage drop due to source inductance.<br>
+    <code>&Delta;V = 3&omega;L_s I_dc / &pi; = 3 &times; 314 &times; 0.001 &times; 100 / &pi; = 30 V</code><br>
+    <code>V_dc = 2.34 &times; 400 - 30 = 936 - 30 = 906 V</code>
+  </div>
+
+  <h2>9. Input Power Factor and Harmonics</h2>
+  <p>Controlled rectifiers draw non-sinusoidal current from the supply. The displacement power factor (DPF) depends on the firing angle:</p>
+  <p><code>DPF = cos &phi;_1 &asymp; cos &alpha;</code> (for ideal continuous conduction)</p>
+  <p>The total power factor includes the effect of harmonics:</p>
+  <p><code>PF = (I_1/I_s) &times; cos &alpha;</code></p>
+  <p>where I_1/I_s is the distortion factor. For a 6-pulse rectifier, the input current contains harmonics of order 6k &plusmn; 1 (5th, 7th, 11th, 13th, ...).</p>
+
+  <h2>10. Dual Converter</h2>
+  <p>Two fully controlled converters connected in anti-parallel to provide four-quadrant operation. Converter 1 operates in quadrants I and IV, while Converter 2 operates in quadrants II and III.</p>
+  <p>The firing angles are related: <code>&alpha;_1 + &alpha;_2 = &pi;</code> (180&deg;)</p>
+  <p>A circulating current reactor is used between the two converters to limit the circulating current when both are enabled simultaneously.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Rectifier Circuits",
+    "questions": [
+      {
+        "question": "The ripple factor of a single-phase full-wave rectifier with R load is:",
+        "options": ["1.21", "0.482", "0.183", "0.042"],
+        "answer": 1
+      },
+      {
+        "question": "The average DC output voltage of a single-phase fully controlled bridge with firing angle alpha is:",
+        "options": ["(V_m/pi)(1 + cos alpha)", "(2V_m/pi) cos alpha", "(V_m/2pi)(1 + cos alpha)", "(V_m/pi) cos alpha"],
+        "answer": 1
+      },
+      {
+        "question": "In a half-controlled bridge rectifier, the DC voltage can be:",
+        "options": ["Positive or negative", "Only positive", "Only negative", "Zero only"],
+        "answer": 1
+      },
+      {
+        "question": "The PIV of a single-phase bridge rectifier is:",
+        "options": ["V_m", "2V_m", "V_m/2", "sqrt(2) V_m"],
+        "answer": 0
+      },
+      {
+        "question": "A 3-phase full bridge rectifier has a ripple frequency of:",
+        "options": ["f", "2f", "3f", "6f"],
+        "answer": 3
+      },
+      {
+        "question": "The effect of source inductance on a rectifier is to:",
+        "options": ["Increase DC output voltage", "Reduce DC output voltage", "Have no effect on DC voltage", "Increase ripple factor to infinity"],
+        "answer": 1
+      },
+      {
+        "question": "In a dual converter, the relationship between firing angles is:",
+        "options": ["alpha_1 = alpha_2", "alpha_1 + alpha_2 = 90 degrees", "alpha_1 + alpha_2 = 180 degrees", "alpha_1 * alpha_2 = 180"],
+        "answer": 2
+      },
+      {
+        "question": "For a fully controlled rectifier operating in inverter mode:",
+        "options": ["alpha < 90 degrees", "alpha > 90 degrees", "alpha = 0 degrees", "alpha = 45 degrees"],
+        "answer": 1
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

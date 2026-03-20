@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electromagnetic Wave Propagation | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Electromagnetic Wave Propagation</h1>
+  <p class="article-section-tag">Electromagnetic Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Electromagnetic (EM) waves are the foundation of all wireless communication, radar, optical systems, and many other technologies. Understanding wave propagation, polarization, and boundary behavior is essential for the ESE examination.</p>
+
+  <h2>1. Uniform Plane Waves</h2>
+
+  <p>A <strong>uniform plane wave</strong> is an electromagnetic wave in which E and H lie in a plane perpendicular to the direction of propagation, and their amplitudes are constant over that plane.</p>
+
+  <p>For a wave propagating in the +z direction:</p>
+  <pre><code>E(z,t) = E_0 cos(&omega;t - &beta;z) a_x
+H(z,t) = H_0 cos(&omega;t - &beta;z) a_y</code></pre>
+
+  <p>Key relationships:</p>
+  <ul>
+    <li>E, H, and the propagation direction are mutually perpendicular (TEM wave)</li>
+    <li>E and H are in phase in a lossless medium</li>
+    <li>The ratio E/H = &eta; (intrinsic impedance of the medium)</li>
+  </ul>
+
+  <h2>2. Wave Parameters</h2>
+
+  <table>
+    <tr>
+      <th>Parameter</th>
+      <th>Symbol</th>
+      <th>Formula</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>Angular frequency</td>
+      <td>&omega;</td>
+      <td>2&pi;f</td>
+      <td>rad/s</td>
+    </tr>
+    <tr>
+      <td>Phase constant</td>
+      <td>&beta;</td>
+      <td>&omega;&radic;(&mu;&epsilon;) = 2&pi;/&lambda;</td>
+      <td>rad/m</td>
+    </tr>
+    <tr>
+      <td>Wavelength</td>
+      <td>&lambda;</td>
+      <td>v/f = 2&pi;/&beta;</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>Phase velocity</td>
+      <td>v_p</td>
+      <td>1/&radic;(&mu;&epsilon;) = &omega;/&beta;</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>Intrinsic impedance</td>
+      <td>&eta;</td>
+      <td>&radic;(&mu;/&epsilon;)</td>
+      <td>&Omega;</td>
+    </tr>
+    <tr>
+      <td>Free space impedance</td>
+      <td>&eta;_0</td>
+      <td>&radic;(&mu;_0/&epsilon;_0) &asymp; 377 &Omega;</td>
+      <td>&Omega;</td>
+    </tr>
+    <tr>
+      <td>Propagation constant</td>
+      <td>&gamma;</td>
+      <td>&alpha; + j&beta;</td>
+      <td>m&supmin;&sup1;</td>
+    </tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> An EM wave of frequency 100 MHz propagates in a dielectric with &epsilon;_r = 4, &mu;_r = 1.<br>
+    v_p = c/&radic;(&epsilon;_r) = 3&times;10&sup8;/2 = 1.5&times;10&sup8; m/s<br>
+    &lambda; = v_p/f = 1.5&times;10&sup8;/10&sup8; = 1.5 m<br>
+    &beta; = 2&pi;/&lambda; = 4.19 rad/m<br>
+    &eta; = &eta;_0/&radic;(&epsilon;_r) = 377/2 = 188.5 &Omega;
+  </div>
+
+  <h2>3. Wave Propagation in Lossy Media</h2>
+
+  <p>In a conducting medium with conductivity &sigma;, the propagation constant is complex:</p>
+  <pre><code>&gamma; = &alpha; + j&beta; = j&omega;&radic;(&mu;&epsilon;) &radic;(1 - j&sigma;/(&omega;&epsilon;))</code></pre>
+
+  <p>The wave attenuates as it propagates:</p>
+  <pre><code>E(z,t) = E_0 e^(-&alpha;z) cos(&omega;t - &beta;z) a_x</code></pre>
+
+  <h3>Loss Tangent</h3>
+  <pre><code>tan &delta; = &sigma;/(&omega;&epsilon;)</code></pre>
+  <p>This ratio classifies the medium:</p>
+  <ul>
+    <li><strong>Good dielectric:</strong> tan &delta; << 1 (&sigma; << &omega;&epsilon;)</li>
+    <li><strong>Good conductor:</strong> tan &delta; >> 1 (&sigma; >> &omega;&epsilon;)</li>
+  </ul>
+
+  <h3>Good Conductor Approximation</h3>
+  <pre><code>&alpha; &asymp; &beta; &asymp; &radic;(&pi;f&mu;&sigma;)
+&eta; &asymp; (1+j) &radic;(&omega;&mu;/(2&sigma;)) = (1+j)/(&sigma;&delta;)
+Skin depth: &delta; = 1/&alpha; = &radic;(2/(&omega;&mu;&sigma;))</code></pre>
+
+  <h3>Good Dielectric Approximation</h3>
+  <pre><code>&alpha; &asymp; &sigma;/2 &radic;(&mu;/&epsilon;)
+&beta; &asymp; &omega;&radic;(&mu;&epsilon;)
+&eta; &asymp; &radic;(&mu;/&epsilon;)</code></pre>
+
+  <h2>4. Polarization of Electromagnetic Waves</h2>
+
+  <p>Polarization describes the shape traced by the tip of the electric field vector as time progresses at a fixed point in space.</p>
+
+  <h3>Linear Polarization</h3>
+  <p>The electric field oscillates along a single direction. This occurs when E_x and E_y are in phase (or 180 degrees out of phase):</p>
+  <pre><code>E = (E_x a_x + E_y a_y) cos(&omega;t - &beta;z)</code></pre>
+  <p>The polarization angle is &theta; = arctan(E_y/E_x).</p>
+
+  <h3>Circular Polarization</h3>
+  <p>The electric field vector traces a circle. This requires two conditions:</p>
+  <ul>
+    <li>Equal amplitudes: |E_x| = |E_y|</li>
+    <li>Phase difference of &plusmn;90 degrees</li>
+  </ul>
+  <pre><code>RHCP: E = E_0 [cos(&omega;t - &beta;z) a_x - sin(&omega;t - &beta;z) a_y]
+LHCP: E = E_0 [cos(&omega;t - &beta;z) a_x + sin(&omega;t - &beta;z) a_y]</code></pre>
+
+  <div class="note">
+    <strong>Convention:</strong> Right-hand circular polarization (RHCP) means the field rotates clockwise when viewed from behind (in the direction of propagation). Left-hand (LHCP) rotates counter-clockwise.
+  </div>
+
+  <h3>Elliptical Polarization</h3>
+  <p>The most general case: the field traces an ellipse. This occurs when:</p>
+  <ul>
+    <li>Amplitudes are unequal (E_x &ne; E_y), OR</li>
+    <li>Phase difference is not 0, 90, or 180 degrees</li>
+  </ul>
+  <p>Linear and circular polarization are special cases of elliptical polarization.</p>
+
+  <table>
+    <tr>
+      <th>Polarization</th>
+      <th>Amplitude Condition</th>
+      <th>Phase Difference</th>
+    </tr>
+    <tr>
+      <td>Linear</td>
+      <td>Any</td>
+      <td>0 or 180 degrees</td>
+    </tr>
+    <tr>
+      <td>Circular (RHCP)</td>
+      <td>E_x = E_y</td>
+      <td>-90 degrees (E_y leads E_x)</td>
+    </tr>
+    <tr>
+      <td>Circular (LHCP)</td>
+      <td>E_x = E_y</td>
+      <td>+90 degrees (E_y lags E_x)</td>
+    </tr>
+    <tr>
+      <td>Elliptical</td>
+      <td>Any</td>
+      <td>Any other</td>
+    </tr>
+  </table>
+
+  <h2>5. Reflection and Refraction at Boundaries</h2>
+
+  <p>When an EM wave encounters a boundary between two media, part of the wave is reflected and part is transmitted (refracted).</p>
+
+  <h3>Normal Incidence</h3>
+  <p>For a wave traveling from medium 1 (&eta;_1) to medium 2 (&eta;_2):</p>
+  <pre><code>Reflection coefficient: &Gamma; = (&eta;_2 - &eta;_1)/(&eta;_2 + &eta;_1)
+Transmission coefficient: &tau; = 2&eta;_2/(&eta;_2 + &eta;_1)
+Relationship: 1 + &Gamma; = &tau;</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> A wave in free space hits a dielectric with &epsilon;_r = 9.<br>
+    &eta;_1 = 377 &Omega;, &eta;_2 = 377/3 = 125.67 &Omega;<br>
+    &Gamma; = (125.67 - 377)/(125.67 + 377) = -251.33/502.67 = -0.5<br>
+    &tau; = 2(125.67)/502.67 = 0.5<br>
+    Reflected power = |&Gamma;|&sup2; = 25%<br>
+    Transmitted power = 1 - |&Gamma;|&sup2; = 75%
+  </div>
+
+  <h3>Perfect Conductor Boundary</h3>
+  <p>When &eta;_2 = 0 (perfect conductor): &Gamma; = -1, &tau; = 0. The wave is totally reflected with a 180-degree phase reversal. A standing wave is formed.</p>
+
+  <h2>6. Oblique Incidence: Snell's Laws</h2>
+
+  <h3>Snell's Law of Reflection</h3>
+  <pre><code>&theta;_i = &theta;_r  (angle of incidence = angle of reflection)</code></pre>
+
+  <h3>Snell's Law of Refraction</h3>
+  <pre><code>n_1 sin &theta;_i = n_2 sin &theta;_t
+where n = &radic;(&epsilon;_r &mu;_r) is the refractive index</code></pre>
+
+  <h3>Perpendicular Polarization (TE or s-polarization)</h3>
+  <p>E is perpendicular to the plane of incidence:</p>
+  <pre><code>&Gamma;_perp = (&eta;_2 cos&theta;_i - &eta;_1 cos&theta;_t)/(&eta;_2 cos&theta;_i + &eta;_1 cos&theta;_t)
+&tau;_perp = 2&eta;_2 cos&theta;_i/(&eta;_2 cos&theta;_i + &eta;_1 cos&theta;_t)</code></pre>
+
+  <h3>Parallel Polarization (TM or p-polarization)</h3>
+  <p>E is parallel to the plane of incidence:</p>
+  <pre><code>&Gamma;_par = (&eta;_2 cos&theta;_t - &eta;_1 cos&theta;_i)/(&eta;_2 cos&theta;_t + &eta;_1 cos&theta;_i)
+&tau;_par = 2&eta;_2 cos&theta;_i/(&eta;_2 cos&theta;_t + &eta;_1 cos&theta;_i)</code></pre>
+
+  <h2>7. Brewster Angle</h2>
+
+  <p>The <strong>Brewster angle</strong> (polarizing angle) is the angle of incidence at which the reflected wave has zero amplitude for parallel (TM) polarization:</p>
+  <pre><code>&theta;_B = arctan(n_2/n_1) = arctan(&radic;(&epsilon;_2/&epsilon;_1))  [for non-magnetic media]</code></pre>
+
+  <div class="note">
+    <strong>Key Facts:</strong>
+    <ul>
+      <li>At Brewster angle, &Gamma;_parallel = 0 (no reflection for TM polarization)</li>
+      <li>The reflected and transmitted rays are perpendicular: &theta;_B + &theta;_t = 90 degrees</li>
+      <li>For perpendicular polarization, there is no Brewster angle (for non-magnetic media)</li>
+      <li>Brewster angle exists for perpendicular polarization only if &mu;_1 &ne; &mu;_2</li>
+    </ul>
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Find the Brewster angle for a wave going from air to glass (&epsilon;_r = 2.25).<br>
+    &theta;_B = arctan(&radic;(2.25/1)) = arctan(1.5) = 56.3 degrees
+  </div>
+
+  <h2>8. Total Internal Reflection</h2>
+
+  <p>When a wave travels from a denser medium to a rarer medium (n_1 > n_2), there exists a <strong>critical angle</strong> beyond which all the wave energy is reflected:</p>
+  <pre><code>&theta;_c = arcsin(n_2/n_1)</code></pre>
+
+  <p>For &theta;_i > &theta;_c, total internal reflection occurs. The transmitted wave becomes an evanescent wave that decays exponentially in medium 2.</p>
+
+  <div class="important">
+    <strong>Applications:</strong> Total internal reflection is the operating principle of optical fibers, prisms, and many optical devices.
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> For glass (n=1.5) to air (n=1) interface:<br>
+    &theta;_c = arcsin(1/1.5) = arcsin(0.667) = 41.8 degrees<br>
+    Any ray hitting the interface at more than 41.8 degrees will be totally reflected.
+  </div>
+
+  <h2>9. Standing Waves</h2>
+
+  <p>When a wave is reflected (e.g., from a perfect conductor), the incident and reflected waves superpose to create a standing wave:</p>
+  <pre><code>E_total = 2E_0 sin(&beta;z) sin(&omega;t)  [near PEC boundary at z=0]</code></pre>
+
+  <p>Characteristics:</p>
+  <ul>
+    <li>Nodes (zero amplitude) occur at z = n&lambda;/2 from the boundary</li>
+    <li>Antinodes (maximum amplitude) occur at z = (2n+1)&lambda;/4</li>
+    <li>Energy oscillates between electric and magnetic forms</li>
+    <li>No net power flow (S_avg = 0)</li>
+  </ul>
+
+  <h2>10. Wave Propagation in Different Media Summary</h2>
+
+  <table>
+    <tr>
+      <th>Medium</th>
+      <th>Attenuation &alpha;</th>
+      <th>Phase Velocity</th>
+      <th>Impedance &eta;</th>
+    </tr>
+    <tr>
+      <td>Free space</td>
+      <td>0</td>
+      <td>c = 3&times;10&sup8; m/s</td>
+      <td>377 &Omega; (real)</td>
+    </tr>
+    <tr>
+      <td>Lossless dielectric</td>
+      <td>0</td>
+      <td>c/&radic;(&epsilon;_r)</td>
+      <td>377/&radic;(&epsilon;_r) (real)</td>
+    </tr>
+    <tr>
+      <td>Lossy dielectric</td>
+      <td>Small, nonzero</td>
+      <td>&asymp; c/&radic;(&epsilon;_r)</td>
+      <td>Complex</td>
+    </tr>
+    <tr>
+      <td>Good conductor</td>
+      <td>&radic;(&pi;f&mu;&sigma;)</td>
+      <td>&radic;(4&pi;f/(&mu;&sigma;))</td>
+      <td>(1+j)/(&sigma;&delta;) (complex, 45 deg)</td>
+    </tr>
+    <tr>
+      <td>Perfect conductor</td>
+      <td>&infin;</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </table>
+
+  <h2>11. Power Reflection and Transmission</h2>
+
+  <p>The fraction of power reflected and transmitted:</p>
+  <pre><code>Power reflection coefficient = |&Gamma;|&sup2;
+Power transmission coefficient = 1 - |&Gamma;|&sup2;</code></pre>
+
+  <p>Note: The power transmission coefficient is NOT |&tau;|&sup2; unless the media have the same impedance. The correct relation involves the impedance ratio:</p>
+  <pre><code>Power transmitted/Power incident = (&eta;_1/&eta;_2)|&tau;|&sup2; cos&theta;_t / cos&theta;_i</code></pre>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: EM Wave Propagation",
+    "questions": [
+      {
+        "question": "The intrinsic impedance of free space is approximately:",
+        "options": ["120 ohms", "377 ohms", "277 ohms", "477 ohms"],
+        "answer": 1,
+        "explanation": "eta_0 = sqrt(mu_0/epsilon_0) = 120*pi approximately equal to 377 ohms."
+      },
+      {
+        "question": "For circular polarization, the two orthogonal components must have:",
+        "options": ["Equal amplitude and 0 degree phase difference", "Equal amplitude and 90 degree phase difference", "Unequal amplitude and 90 degree phase difference", "Any amplitude and 45 degree phase difference"],
+        "answer": 1,
+        "explanation": "Circular polarization requires equal amplitudes and a 90-degree phase difference between the two orthogonal components."
+      },
+      {
+        "question": "The Brewster angle for a wave from air to a medium with epsilon_r = 4 is:",
+        "options": ["26.6 degrees", "45 degrees", "63.4 degrees", "90 degrees"],
+        "answer": 2,
+        "explanation": "theta_B = arctan(sqrt(epsilon_2/epsilon_1)) = arctan(2) = 63.4 degrees."
+      },
+      {
+        "question": "Total internal reflection occurs when light travels from:",
+        "options": ["Rarer to denser medium", "Denser to rarer medium at angle > critical angle", "Any medium at 90 degrees", "Denser to rarer medium at any angle"],
+        "answer": 1,
+        "explanation": "Total internal reflection occurs only when light goes from a denser medium (higher n) to a rarer medium (lower n) at an angle exceeding the critical angle."
+      },
+      {
+        "question": "The loss tangent of a medium is defined as:",
+        "options": ["sigma * omega * epsilon", "sigma / (omega * epsilon)", "omega * epsilon / sigma", "epsilon / sigma"],
+        "answer": 1,
+        "explanation": "The loss tangent tan(delta) = sigma/(omega*epsilon) characterizes how lossy a medium is."
+      },
+      {
+        "question": "For a uniform plane wave in free space, E and H are:",
+        "options": ["Parallel to each other", "Perpendicular, with E leading H by 90 degrees", "Perpendicular and in phase", "At 45 degrees to each other"],
+        "answer": 2,
+        "explanation": "In a lossless medium like free space, E and H are perpendicular to each other and to the direction of propagation, and they are in phase."
+      },
+      {
+        "question": "When a wave reflects from a perfect conductor, the reflection coefficient is:",
+        "options": ["+1", "-1", "0", "0.5"],
+        "answer": 1,
+        "explanation": "For a perfect conductor, eta_2 = 0, so Gamma = (0 - eta_1)/(0 + eta_1) = -1. The wave is fully reflected with a 180-degree phase reversal."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

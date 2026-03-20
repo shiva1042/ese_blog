@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numerical Methods: Interpolation & Integration for ESE | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Numerical Methods: Interpolation &amp; Integration</h1>
+  <p class="article-section-tag">Engineering Mathematics | Numerical Methods</p>
+
+  <p>Numerical methods provide approximate solutions when analytical methods are impractical. This article covers root-finding, interpolation, numerical integration, and ODE solvers essential for ESE.</p>
+
+  <h2>1. Root Finding Methods</h2>
+
+  <h3>Bisection Method</h3>
+  <ul>
+    <li>Choose [a,b] such that f(a)*f(b) &lt; 0</li>
+    <li>Midpoint: c = (a+b)/2</li>
+    <li>If f(c) = 0, root found. If f(a)*f(c) &lt; 0, new interval = [a,c]. Else [c,b].</li>
+    <li><strong>Convergence:</strong> Linear. Error after n iterations: |error| &le; (b-a)/2<sup>n</sup></li>
+    <li>Always converges but slow</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> Find root of f(x) = x<sup>3</sup> - x - 1 in [1, 2].<br>
+    f(1) = -1 &lt; 0, f(2) = 5 &gt; 0. Midpoint c = 1.5, f(1.5) = 0.875 &gt; 0<br>
+    New interval: [1, 1.5]. Midpoint = 1.25, f(1.25) = -0.297 &lt; 0<br>
+    New interval: [1.25, 1.5]. Continue until desired accuracy.
+  </div>
+
+  <h3>Newton-Raphson Method</h3>
+  <div class="note">
+    <strong>Formula:</strong> <code>x<sub>n+1</sub> = x<sub>n</sub> - f(x<sub>n</sub>)/f'(x<sub>n</sub>)</code><br><br>
+    <strong>Convergence:</strong> Quadratic (fast). Requires f'(x) to not be 0 near root.<br>
+    <strong>Drawback:</strong> May diverge if initial guess is poor or f'(x) ~ 0.
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Find sqrt(5) using Newton-Raphson. Let f(x) = x<sup>2</sup> - 5, f'(x) = 2x.<br>
+    x<sub>0</sub> = 2: x<sub>1</sub> = 2 - (4-5)/(4) = 2 + 0.25 = 2.25<br>
+    x<sub>1</sub> = 2.25: x<sub>2</sub> = 2.25 - (5.0625-5)/4.5 = 2.25 - 0.0139 = <strong>2.2361</strong> (very close to sqrt(5) = 2.2360679...)
+  </div>
+
+  <h3>Secant Method</h3>
+  <p><code>x<sub>n+1</sub> = x<sub>n</sub> - f(x<sub>n</sub>) * (x<sub>n</sub> - x<sub>n-1</sub>) / (f(x<sub>n</sub>) - f(x<sub>n-1</sub>))</code></p>
+  <p>Does not require derivative. Convergence order: ~1.618 (superlinear).</p>
+
+  <h3>Fixed-Point Iteration</h3>
+  <p>Rewrite f(x) = 0 as x = g(x). Iterate: x<sub>n+1</sub> = g(x<sub>n</sub>).</p>
+  <p>Converges if |g'(x)| &lt; 1 near the root.</p>
+
+  <h3>Comparison of Methods</h3>
+  <table>
+    <tr><th>Method</th><th>Convergence Order</th><th>Needs f'(x)?</th><th>Always Converges?</th></tr>
+    <tr><td>Bisection</td><td>Linear (1)</td><td>No</td><td>Yes (if bracket exists)</td></tr>
+    <tr><td>Newton-Raphson</td><td>Quadratic (2)</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Secant</td><td>~1.618</td><td>No</td><td>No</td></tr>
+    <tr><td>Fixed-Point</td><td>Linear (1)</td><td>No</td><td>Conditional</td></tr>
+  </table>
+
+  <h2>2. Interpolation</h2>
+
+  <h3>Lagrange Interpolation</h3>
+  <pre><code>P(x) = sum_{i=0}^{n} y_i * L_i(x)
+
+where L_i(x) = product_{j=0, j!=i}^{n} (x - x_j) / (x_i - x_j)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Given points (1, 1), (2, 4), (3, 9). Find P(2.5).<br>
+    L<sub>0</sub>(2.5) = (2.5-2)(2.5-3)/((1-2)(1-3)) = (0.5)(-0.5)/((-1)(-2)) = -0.25/2 = -0.125<br>
+    L<sub>1</sub>(2.5) = (2.5-1)(2.5-3)/((2-1)(2-3)) = (1.5)(-0.5)/((1)(-1)) = 0.75<br>
+    L<sub>2</sub>(2.5) = (2.5-1)(2.5-2)/((3-1)(3-2)) = (1.5)(0.5)/(2)(1) = 0.375<br>
+    P(2.5) = 1*(-0.125) + 4*(0.75) + 9*(0.375) = -0.125 + 3 + 3.375 = <strong>6.25</strong>
+  </div>
+
+  <h3>Newton's Forward Difference Interpolation</h3>
+  <pre><code>P(x) = f[x_0] + s*Df[x_0] + s(s-1)/2! * D^2f[x_0] + ...
+
+where s = (x - x_0) / h, h = step size
+Df[x_0] = f[x_1] - f[x_0] (first forward difference)
+D^2f[x_0] = Df[x_1] - Df[x_0] (second forward difference)</code></pre>
+
+  <h3>Newton's Backward Difference Interpolation</h3>
+  <p>Used when interpolating near the end of the table. Uses backward differences.</p>
+
+  <h2>3. Numerical Integration</h2>
+
+  <h3>Trapezoidal Rule</h3>
+  <div class="note">
+    <code>integral(a to b) f(x)dx approx (h/2) * [f(x<sub>0</sub>) + 2*f(x<sub>1</sub>) + 2*f(x<sub>2</sub>) + ... + 2*f(x<sub>n-1</sub>) + f(x<sub>n</sub>)]</code><br>
+    where h = (b-a)/n<br>
+    <strong>Error:</strong> O(h<sup>2</sup>). Exact for polynomials of degree &le; 1.
+  </div>
+
+  <h3>Simpson's 1/3 Rule</h3>
+  <div class="note">
+    <code>integral(a to b) f(x)dx approx (h/3) * [f(x<sub>0</sub>) + 4*f(x<sub>1</sub>) + 2*f(x<sub>2</sub>) + 4*f(x<sub>3</sub>) + ... + 4*f(x<sub>n-1</sub>) + f(x<sub>n</sub>)]</code><br>
+    where n must be even, h = (b-a)/n<br>
+    <strong>Error:</strong> O(h<sup>4</sup>). Exact for polynomials of degree &le; 3.
+  </div>
+
+  <h3>Simpson's 3/8 Rule</h3>
+  <p>Uses cubic interpolation over groups of 3 intervals. n must be divisible by 3.</p>
+  <p><code>integral approx (3h/8) * [f(x<sub>0</sub>) + 3f(x<sub>1</sub>) + 3f(x<sub>2</sub>) + 2f(x<sub>3</sub>) + 3f(x<sub>4</sub>) + ...]</code></p>
+
+  <div class="example">
+    <strong>Example:</strong> Evaluate integral(0 to 1) e<sup>x</sup> dx using Trapezoidal rule with n = 4.<br>
+    h = 0.25. Points: x = 0, 0.25, 0.5, 0.75, 1.0<br>
+    f values: 1, 1.2840, 1.6487, 2.1170, 2.7183<br>
+    I = (0.25/2) * [1 + 2(1.2840) + 2(1.6487) + 2(2.1170) + 2.7183]<br>
+    = 0.125 * [1 + 2.5680 + 3.2974 + 4.2340 + 2.7183]<br>
+    = 0.125 * 13.8177 = <strong>1.7272</strong> (exact: e - 1 = 1.7183)
+  </div>
+
+  <h3>Comparison</h3>
+  <table>
+    <tr><th>Method</th><th>Error Order</th><th>Exact for Degree</th><th>Constraint</th></tr>
+    <tr><td>Trapezoidal</td><td>O(h<sup>2</sup>)</td><td>&le; 1</td><td>None</td></tr>
+    <tr><td>Simpson's 1/3</td><td>O(h<sup>4</sup>)</td><td>&le; 3</td><td>n even</td></tr>
+    <tr><td>Simpson's 3/8</td><td>O(h<sup>4</sup>)</td><td>&le; 3</td><td>n multiple of 3</td></tr>
+  </table>
+
+  <h2>4. Numerical Solution of ODEs</h2>
+
+  <h3>Euler's Method</h3>
+  <pre><code>Given: dy/dx = f(x, y), y(x_0) = y_0
+y_{n+1} = y_n + h * f(x_n, y_n)
+
+Order: 1 (error O(h^2) per step, O(h) globally)</code></pre>
+
+  <h3>Modified Euler's Method (Heun's Method)</h3>
+  <pre><code>Predictor: y*_{n+1} = y_n + h * f(x_n, y_n)
+Corrector: y_{n+1} = y_n + (h/2) * [f(x_n, y_n) + f(x_{n+1}, y*_{n+1})]
+
+Order: 2</code></pre>
+
+  <h3>Runge-Kutta 4th Order (RK4)</h3>
+  <div class="important">
+    <pre><code>k1 = h * f(x_n, y_n)
+k2 = h * f(x_n + h/2, y_n + k1/2)
+k3 = h * f(x_n + h/2, y_n + k2/2)
+k4 = h * f(x_n + h, y_n + k3)
+
+y_{n+1} = y_n + (1/6)(k1 + 2k2 + 2k3 + k4)</code></pre>
+    <strong>Order: 4</strong> (most commonly used in practice)
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Solve dy/dx = x + y, y(0) = 1, find y(0.1) using Euler's method.<br>
+    h = 0.1, f(x,y) = x + y<br>
+    y<sub>1</sub> = y<sub>0</sub> + h*f(x<sub>0</sub>, y<sub>0</sub>) = 1 + 0.1*(0 + 1) = <strong>1.1</strong><br>
+    (Exact: y(0.1) = 1.1103)
+  </div>
+
+  <h2>5. Curve Fitting</h2>
+  <h3>Least Squares Method</h3>
+  <p>For fitting y = a + bx to data points (x<sub>i</sub>, y<sub>i</sub>):</p>
+  <pre><code>b = [n*sum(x_i*y_i) - sum(x_i)*sum(y_i)] / [n*sum(x_i^2) - (sum(x_i))^2]
+a = y_bar - b * x_bar</code></pre>
+
+  <h2>6. Numerical Differentiation</h2>
+  <table>
+    <tr><th>Formula</th><th>Expression</th><th>Error</th></tr>
+    <tr><td>Forward difference</td><td>f'(x) approx [f(x+h) - f(x)] / h</td><td>O(h)</td></tr>
+    <tr><td>Backward difference</td><td>f'(x) approx [f(x) - f(x-h)] / h</td><td>O(h)</td></tr>
+    <tr><td>Central difference</td><td>f'(x) approx [f(x+h) - f(x-h)] / (2h)</td><td>O(h<sup>2</sup>)</td></tr>
+    <tr><td>Second derivative</td><td>f''(x) approx [f(x+h) - 2f(x) + f(x-h)] / h<sup>2</sup></td><td>O(h<sup>2</sup>)</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Numerical Methods",
+    "questions": [
+      {
+        "question": "Newton-Raphson method has which order of convergence?",
+        "options": ["Linear", "Quadratic", "Cubic", "Superlinear (~1.618)"],
+        "answer": 1,
+        "explanation": "Newton-Raphson has quadratic convergence (order 2), meaning the number of correct digits roughly doubles each iteration."
+      },
+      {
+        "question": "Simpson's 1/3 rule requires the number of intervals to be:",
+        "options": ["Any number", "Even", "Odd", "Multiple of 3"],
+        "answer": 1,
+        "explanation": "Simpson's 1/3 rule requires an even number of intervals (odd number of points)."
+      },
+      {
+        "question": "The error order of the Trapezoidal rule is:",
+        "options": ["O(h)", "O(h^2)", "O(h^3)", "O(h^4)"],
+        "answer": 1,
+        "explanation": "The Trapezoidal rule has error O(h^2), meaning halving h reduces error by factor 4."
+      },
+      {
+        "question": "Runge-Kutta 4th order method uses how many slope evaluations per step?",
+        "options": ["1", "2", "3", "4"],
+        "answer": 3,
+        "explanation": "RK4 computes k1, k2, k3, k4 -- four slope evaluations per step."
+      },
+      {
+        "question": "Which root-finding method always converges if a valid bracket is provided?",
+        "options": ["Newton-Raphson", "Secant", "Bisection", "Fixed-Point"],
+        "answer": 2,
+        "explanation": "Bisection method always converges when f(a)*f(b) < 0, though it is slower than other methods."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

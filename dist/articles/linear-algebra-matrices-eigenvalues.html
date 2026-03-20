@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linear Algebra: Matrices & Eigenvalues for ESE | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Linear Algebra: Matrices &amp; Eigenvalues</h1>
+  <p class="article-section-tag">Engineering Mathematics | Linear Algebra</p>
+
+  <p>Linear algebra is fundamental to many ECE subjects including signals &amp; systems, control systems, and communication. This article covers all essential topics with formulas, properties, and solved examples.</p>
+
+  <h2>1. Matrix Operations</h2>
+
+  <h3>Basic Operations</h3>
+  <table>
+    <tr><th>Operation</th><th>Rule</th><th>Size Requirement</th></tr>
+    <tr><td>Addition: A + B</td><td>(A+B)<sub>ij</sub> = A<sub>ij</sub> + B<sub>ij</sub></td><td>Same dimensions</td></tr>
+    <tr><td>Scalar Multiplication: kA</td><td>(kA)<sub>ij</sub> = k * A<sub>ij</sub></td><td>Any matrix</td></tr>
+    <tr><td>Matrix Multiplication: AB</td><td>(AB)<sub>ij</sub> = sum of A<sub>ik</sub> * B<sub>kj</sub></td><td>A: m*n, B: n*p gives m*p</td></tr>
+    <tr><td>Transpose: A<sup>T</sup></td><td>(A<sup>T</sup>)<sub>ij</sub> = A<sub>ji</sub></td><td>m*n becomes n*m</td></tr>
+  </table>
+
+  <h3>Important Properties</h3>
+  <ul>
+    <li><code>(AB)<sup>T</sup> = B<sup>T</sup>A<sup>T</sup></code></li>
+    <li><code>(AB)<sup>-1</sup> = B<sup>-1</sup>A<sup>-1</sup></code></li>
+    <li><code>det(AB) = det(A) * det(B)</code></li>
+    <li><code>det(kA) = k<sup>n</sup> * det(A)</code> for n*n matrix</li>
+    <li><code>det(A<sup>T</sup>) = det(A)</code></li>
+    <li><code>det(A<sup>-1</sup>) = 1/det(A)</code></li>
+  </ul>
+
+  <h3>Special Matrices</h3>
+  <table>
+    <tr><th>Type</th><th>Property</th></tr>
+    <tr><td>Symmetric</td><td>A<sup>T</sup> = A</td></tr>
+    <tr><td>Skew-Symmetric</td><td>A<sup>T</sup> = -A (diagonal elements are 0)</td></tr>
+    <tr><td>Orthogonal</td><td>A<sup>T</sup>A = AA<sup>T</sup> = I, so A<sup>-1</sup> = A<sup>T</sup></td></tr>
+    <tr><td>Hermitian</td><td>A<sup>H</sup> = A (conjugate transpose equals itself)</td></tr>
+    <tr><td>Unitary</td><td>A<sup>H</sup>A = I</td></tr>
+    <tr><td>Idempotent</td><td>A<sup>2</sup> = A</td></tr>
+    <tr><td>Involutory</td><td>A<sup>2</sup> = I</td></tr>
+    <tr><td>Nilpotent</td><td>A<sup>k</sup> = 0 for some positive integer k</td></tr>
+  </table>
+
+  <h2>2. Determinants</h2>
+
+  <h3>2x2 Determinant</h3>
+  <pre><code>det([a b; c d]) = ad - bc</code></pre>
+
+  <h3>3x3 Determinant (Sarrus' Rule or Cofactor Expansion)</h3>
+  <pre><code>det([a b c; d e f; g h i]) = a(ei - fh) - b(di - fg) + c(dh - eg)</code></pre>
+
+  <h3>Properties of Determinants</h3>
+  <ul>
+    <li>Swapping two rows/columns changes the sign</li>
+    <li>If two rows/columns are identical, det = 0</li>
+    <li>If a row/column is all zeros, det = 0</li>
+    <li>Adding a multiple of one row to another does not change det</li>
+    <li>Multiplying a row by scalar k multiplies det by k</li>
+    <li>det(triangular matrix) = product of diagonal elements</li>
+  </ul>
+
+  <h2>3. Rank of a Matrix</h2>
+
+  <h3>Definition</h3>
+  <p>Rank of a matrix = number of linearly independent rows (or columns) = number of non-zero rows in row echelon form.</p>
+
+  <h3>Finding Rank</h3>
+  <ol>
+    <li>Convert to row echelon form using elementary row operations</li>
+    <li>Count non-zero rows</li>
+  </ol>
+
+  <div class="note">
+    <strong>Quick checks:</strong>
+    <ul>
+      <li>If det(A) is not 0 for n*n matrix, rank = n (full rank)</li>
+      <li>rank(A) &le; min(m, n) for m*n matrix</li>
+      <li>rank(AB) &le; min(rank(A), rank(B))</li>
+      <li>rank(A + B) &le; rank(A) + rank(B)</li>
+    </ul>
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Find rank of A = [1 2 3; 2 4 6; 1 3 4]<br>
+    R2 = R2 - 2R1: [1 2 3; 0 0 0; 1 3 4]<br>
+    R3 = R3 - R1: [1 2 3; 0 0 0; 0 1 1]<br>
+    Swap R2 and R3: [1 2 3; 0 1 1; 0 0 0]<br>
+    <strong>Rank = 2</strong> (two non-zero rows)
+  </div>
+
+  <h2>4. Matrix Inverse</h2>
+
+  <h3>For 2x2 Matrix</h3>
+  <pre><code>A = [a b; c d]
+A^(-1) = (1/(ad-bc)) * [d -b; -c a]</code></pre>
+
+  <h3>Using Adjoint</h3>
+  <p><code>A<sup>-1</sup> = adj(A) / det(A)</code></p>
+  <p>where adj(A) = transpose of cofactor matrix</p>
+
+  <h3>Conditions for Invertibility</h3>
+  <ul>
+    <li>det(A) must not be 0</li>
+    <li>A must be square</li>
+    <li>A must have full rank</li>
+  </ul>
+
+  <h2>5. System of Linear Equations: Ax = b</h2>
+
+  <h3>Types of Solutions</h3>
+  <table>
+    <tr><th>Condition</th><th>Solution Type</th></tr>
+    <tr><td>rank(A) = rank([A|b]) = n (number of unknowns)</td><td>Unique solution</td></tr>
+    <tr><td>rank(A) = rank([A|b]) &lt; n</td><td>Infinitely many solutions</td></tr>
+    <tr><td>rank(A) &lt; rank([A|b])</td><td>No solution (inconsistent)</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Homogeneous System (Ax = 0):</strong>
+    <ul>
+      <li>Always has the trivial solution x = 0</li>
+      <li>Non-trivial solutions exist if and only if rank(A) &lt; n (number of unknowns)</li>
+      <li>For square matrix: non-trivial solutions exist iff det(A) = 0</li>
+    </ul>
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Solve: x + 2y = 5, 3x + 6y = 15<br>
+    A = [1 2; 3 6], b = [5; 15]<br>
+    [A|b] = [1 2 5; 3 6 15]. R2 = R2 - 3R1: [1 2 5; 0 0 0]<br>
+    rank(A) = rank([A|b]) = 1 &lt; n = 2<br>
+    <strong>Infinitely many solutions:</strong> x = 5 - 2t, y = t (for any real t)
+  </div>
+
+  <h2>6. Eigenvalues and Eigenvectors</h2>
+
+  <h3>Definition</h3>
+  <p>For a square matrix A, if <code>Ax = lambda * x</code> for some non-zero vector x, then lambda is an <strong>eigenvalue</strong> and x is the corresponding <strong>eigenvector</strong>.</p>
+
+  <h3>Finding Eigenvalues</h3>
+  <p>Solve the characteristic equation: <code>det(A - lambda*I) = 0</code></p>
+
+  <h3>Properties of Eigenvalues</h3>
+  <table>
+    <tr><th>Property</th><th>Formula</th></tr>
+    <tr><td>Sum of eigenvalues</td><td>= trace(A) = sum of diagonal elements</td></tr>
+    <tr><td>Product of eigenvalues</td><td>= det(A)</td></tr>
+    <tr><td>Eigenvalues of A<sup>-1</sup></td><td>= 1/lambda</td></tr>
+    <tr><td>Eigenvalues of A<sup>k</sup></td><td>= lambda<sup>k</sup></td></tr>
+    <tr><td>Eigenvalues of A + kI</td><td>= lambda + k</td></tr>
+    <tr><td>Eigenvalues of kA</td><td>= k * lambda</td></tr>
+    <tr><td>Eigenvalues of A<sup>T</sup></td><td>= same as eigenvalues of A</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> Find eigenvalues of A = [4 1; 2 3]<br>
+    det(A - lambda*I) = det([4-lambda 1; 2 3-lambda]) = (4-lambda)(3-lambda) - 2 = 0<br>
+    lambda^2 - 7*lambda + 10 = 0<br>
+    (lambda - 5)(lambda - 2) = 0<br>
+    <strong>Eigenvalues: lambda = 5 and lambda = 2</strong><br>
+    Check: trace = 4 + 3 = 7 = 5 + 2. det = 12 - 2 = 10 = 5 * 2.
+  </div>
+
+  <h3>Finding Eigenvectors</h3>
+  <p>For each eigenvalue lambda, solve <code>(A - lambda*I)x = 0</code></p>
+
+  <div class="example">
+    <strong>Continuing the example:</strong> For lambda = 5:<br>
+    (A - 5I)x = 0: [-1 1; 2 -2][x1; x2] = [0; 0]<br>
+    -x1 + x2 = 0, so x1 = x2. Eigenvector: [1; 1] (or any scalar multiple)<br><br>
+    For lambda = 2:<br>
+    (A - 2I)x = 0: [2 1; 2 1][x1; x2] = [0; 0]<br>
+    2x1 + x2 = 0, so x2 = -2x1. Eigenvector: [1; -2]
+  </div>
+
+  <h2>7. Cayley-Hamilton Theorem</h2>
+
+  <h3>Statement</h3>
+  <p>Every square matrix satisfies its own characteristic equation. If the characteristic equation is <code>lambda^2 - 7*lambda + 10 = 0</code>, then <code>A^2 - 7A + 10I = 0</code>.</p>
+
+  <h3>Applications</h3>
+  <ul>
+    <li>Finding A<sup>-1</sup>: From A<sup>2</sup> - 7A + 10I = 0, multiply by A<sup>-1</sup>: A - 7I + 10A<sup>-1</sup> = 0, so A<sup>-1</sup> = (7I - A)/10</li>
+    <li>Finding higher powers: A<sup>n</sup> can be expressed in terms of A and I</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> For A = [4 1; 2 3], characteristic equation: lambda^2 - 7*lambda + 10 = 0<br>
+    By Cayley-Hamilton: A^2 - 7A + 10I = 0<br>
+    A^(-1) = (7I - A)/10 = ([7 0; 0 7] - [4 1; 2 3])/10 = [3 -1; -2 4]/10 = [0.3 -0.1; -0.2 0.4]<br>
+    <strong>Verification:</strong> A * A^(-1) = [4 1; 2 3] * [0.3 -0.1; -0.2 0.4] = [1 0; 0 1] = I
+  </div>
+
+  <h2>8. Diagonalization</h2>
+
+  <h3>Conditions</h3>
+  <p>A matrix A is diagonalizable if it has n linearly independent eigenvectors (where A is n*n).</p>
+
+  <h3>Process</h3>
+  <ol>
+    <li>Find eigenvalues lambda<sub>1</sub>, lambda<sub>2</sub>, ..., lambda<sub>n</sub></li>
+    <li>Find corresponding eigenvectors v<sub>1</sub>, v<sub>2</sub>, ..., v<sub>n</sub></li>
+    <li>Form P = [v<sub>1</sub> v<sub>2</sub> ... v<sub>n</sub>] (column matrix of eigenvectors)</li>
+    <li>Then A = P * D * P<sup>-1</sup>, where D = diag(lambda<sub>1</sub>, ..., lambda<sub>n</sub>)</li>
+  </ol>
+
+  <div class="note">
+    <strong>Key Application:</strong> A<sup>k</sup> = P * D<sup>k</sup> * P<sup>-1</sup>, where D<sup>k</sup> = diag(lambda<sub>1</sub><sup>k</sup>, ..., lambda<sub>n</sub><sup>k</sup>). This makes computing high powers of matrices efficient.
+  </div>
+
+  <h3>When is a Matrix NOT Diagonalizable?</h3>
+  <ul>
+    <li>When it has repeated eigenvalues with insufficient eigenvectors (algebraic multiplicity &gt; geometric multiplicity)</li>
+    <li>Example: A = [2 1; 0 2] has eigenvalue 2 with algebraic multiplicity 2 but only one linearly independent eigenvector</li>
+  </ul>
+
+  <h2>9. Quadratic Forms</h2>
+  <p>A quadratic form Q = x<sup>T</sup>Ax, where A is symmetric, is:</p>
+  <table>
+    <tr><th>Type</th><th>Condition</th></tr>
+    <tr><td>Positive definite</td><td>All eigenvalues &gt; 0</td></tr>
+    <tr><td>Positive semi-definite</td><td>All eigenvalues &ge; 0</td></tr>
+    <tr><td>Negative definite</td><td>All eigenvalues &lt; 0</td></tr>
+    <tr><td>Negative semi-definite</td><td>All eigenvalues &le; 0</td></tr>
+    <tr><td>Indefinite</td><td>Both positive and negative eigenvalues</td></tr>
+  </table>
+
+  <h2>10. Quick Reference Formulas</h2>
+  <table>
+    <tr><th>Formula</th><th>Description</th></tr>
+    <tr><td>rank(A) + nullity(A) = n</td><td>Rank-Nullity theorem (n = number of columns)</td></tr>
+    <tr><td>det(adj(A)) = det(A)<sup>n-1</sup></td><td>For n*n matrix</td></tr>
+    <tr><td>adj(adj(A)) = det(A)<sup>n-2</sup> * A</td><td>For n*n matrix</td></tr>
+    <tr><td>(A<sup>T</sup>)<sup>-1</sup> = (A<sup>-1</sup>)<sup>T</sup></td><td>Transpose and inverse commute</td></tr>
+    <tr><td>rank(A<sup>T</sup>A) = rank(A)</td><td>Useful for least squares</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Linear Algebra",
+    "questions": [
+      {
+        "question": "If eigenvalues of a 3x3 matrix A are 1, 2, 3, what is det(A)?",
+        "options": ["6", "5", "3", "1"],
+        "answer": 0,
+        "explanation": "det(A) = product of eigenvalues = 1 * 2 * 3 = 6."
+      },
+      {
+        "question": "For a 3x3 matrix A with det(A) = 5, what is det(2A)?",
+        "options": ["10", "40", "20", "80"],
+        "answer": 1,
+        "explanation": "det(kA) = k^n * det(A) for n*n matrix. det(2A) = 2^3 * 5 = 40."
+      },
+      {
+        "question": "A homogeneous system Ax = 0 has non-trivial solutions when:",
+        "options": ["det(A) > 0", "det(A) = 0", "det(A) < 0", "rank(A) = n"],
+        "answer": 1,
+        "explanation": "Non-trivial solutions exist when det(A) = 0, which means rank(A) < n."
+      },
+      {
+        "question": "If A is a 2x2 matrix with eigenvalues 3 and 7, what are eigenvalues of A^(-1)?",
+        "options": ["3 and 7", "1/3 and 1/7", "-3 and -7", "9 and 49"],
+        "answer": 1,
+        "explanation": "Eigenvalues of A^(-1) are reciprocals of eigenvalues of A: 1/3 and 1/7."
+      },
+      {
+        "question": "A real symmetric matrix always has:",
+        "options": ["Complex eigenvalues", "Real eigenvalues", "Zero eigenvalues", "Negative eigenvalues"],
+        "answer": 1,
+        "explanation": "Real symmetric matrices always have real eigenvalues and orthogonal eigenvectors."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

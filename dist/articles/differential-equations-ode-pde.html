@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Differential Equations: ODE & PDE for ESE | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Differential Equations: ODE &amp; PDE for ESE</h1>
+  <p class="article-section-tag">Engineering Mathematics | Differential Equations</p>
+
+  <p>Differential equations form the mathematical backbone of circuit analysis, signal processing, control systems, and electromagnetic theory. This article covers all essential types with solution methods and ECE applications.</p>
+
+  <h2>1. First Order ODE: Classification &amp; Methods</h2>
+
+  <h3>Types of First Order ODE</h3>
+  <table>
+    <tr><th>Type</th><th>Form</th><th>Method</th></tr>
+    <tr><td>Separable</td><td>dy/dx = f(x)*g(y)</td><td>Separate variables and integrate</td></tr>
+    <tr><td>Homogeneous</td><td>dy/dx = f(y/x)</td><td>Substitute y = vx</td></tr>
+    <tr><td>Exact</td><td>M(x,y)dx + N(x,y)dy = 0 where dM/dy = dN/dx</td><td>Find potential function F where dF/dx = M, dF/dy = N</td></tr>
+    <tr><td>Linear</td><td>dy/dx + P(x)y = Q(x)</td><td>Integrating factor: IF = e<sup>integral P(x)dx</sup></td></tr>
+    <tr><td>Bernoulli</td><td>dy/dx + P(x)y = Q(x)y<sup>n</sup></td><td>Substitute v = y<sup>1-n</sup>, reduces to linear</td></tr>
+  </table>
+
+  <h3>Separable Equations</h3>
+  <div class="example">
+    <strong>Example:</strong> Solve dy/dx = x*y<br>
+    Separate: dy/y = x dx<br>
+    Integrate: ln|y| = x<sup>2</sup>/2 + C<br>
+    <strong>Solution: y = A*e<sup>x<sup>2</sup>/2</sup></strong> where A = e<sup>C</sup>
+  </div>
+
+  <h3>Linear First Order ODE</h3>
+  <div class="note">
+    <strong>Standard Method:</strong> For dy/dx + P(x)y = Q(x):<br>
+    1. Compute IF = e<sup>integral P(x)dx</sup><br>
+    2. Solution: y * IF = integral of [Q(x) * IF] dx + C
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Solve dy/dx + 2y = e<sup>-x</sup><br>
+    P(x) = 2, IF = e<sup>2x</sup><br>
+    y * e<sup>2x</sup> = integral of e<sup>-x</sup> * e<sup>2x</sup> dx = integral of e<sup>x</sup> dx = e<sup>x</sup> + C<br>
+    <strong>Solution: y = e<sup>-x</sup> + C*e<sup>-2x</sup></strong>
+  </div>
+
+  <h3>Exact Equations</h3>
+  <div class="example">
+    <strong>Example:</strong> Solve (2xy + 3)dx + (x<sup>2</sup> + 4y)dy = 0<br>
+    M = 2xy + 3, N = x<sup>2</sup> + 4y<br>
+    dM/dy = 2x, dN/dx = 2x (Equal, so exact)<br>
+    F = integral M dx = x<sup>2</sup>y + 3x + g(y)<br>
+    dF/dy = x<sup>2</sup> + g'(y) = N = x<sup>2</sup> + 4y, so g'(y) = 4y, g(y) = 2y<sup>2</sup><br>
+    <strong>Solution: x<sup>2</sup>y + 3x + 2y<sup>2</sup> = C</strong>
+  </div>
+
+  <h2>2. Second Order Linear ODE</h2>
+
+  <h3>Homogeneous: ay'' + by' + cy = 0</h3>
+  <p>Characteristic equation: <code>am<sup>2</sup> + bm + c = 0</code></p>
+  <table>
+    <tr><th>Nature of Roots</th><th>General Solution</th></tr>
+    <tr><td>Real distinct (m<sub>1</sub>, m<sub>2</sub>)</td><td>y = C<sub>1</sub>e<sup>m<sub>1</sub>x</sup> + C<sub>2</sub>e<sup>m<sub>2</sub>x</sup></td></tr>
+    <tr><td>Real repeated (m = m<sub>1</sub>)</td><td>y = (C<sub>1</sub> + C<sub>2</sub>x)e<sup>mx</sup></td></tr>
+    <tr><td>Complex (alpha +/- j*beta)</td><td>y = e<sup>alpha*x</sup>(C<sub>1</sub>cos(beta*x) + C<sub>2</sub>sin(beta*x))</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> Solve y'' - 5y' + 6y = 0<br>
+    Characteristic eq: m<sup>2</sup> - 5m + 6 = 0 gives (m-2)(m-3) = 0, m = 2, 3<br>
+    <strong>Solution: y = C<sub>1</sub>e<sup>2x</sup> + C<sub>2</sub>e<sup>3x</sup></strong>
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Solve y'' + 4y = 0<br>
+    m<sup>2</sup> + 4 = 0, m = +/- 2j (complex roots, alpha=0, beta=2)<br>
+    <strong>Solution: y = C<sub>1</sub>cos(2x) + C<sub>2</sub>sin(2x)</strong>
+  </div>
+
+  <h3>Non-Homogeneous: ay'' + by' + cy = f(x)</h3>
+  <p>General solution = Complementary Function (CF) + Particular Integral (PI)</p>
+
+  <h3>Methods for Finding Particular Integral</h3>
+
+  <h4>Method of Undetermined Coefficients</h4>
+  <table>
+    <tr><th>f(x)</th><th>Trial PI</th></tr>
+    <tr><td>e<sup>ax</sup></td><td>A*e<sup>ax</sup></td></tr>
+    <tr><td>sin(bx) or cos(bx)</td><td>A*cos(bx) + B*sin(bx)</td></tr>
+    <tr><td>x<sup>n</sup> (polynomial)</td><td>A<sub>n</sub>x<sup>n</sup> + A<sub>n-1</sub>x<sup>n-1</sup> + ... + A<sub>0</sub></td></tr>
+    <tr><td>e<sup>ax</sup>sin(bx)</td><td>e<sup>ax</sup>(A*cos(bx) + B*sin(bx))</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Modification Rule:</strong> If the trial PI is already part of the CF, multiply by x (or x<sup>2</sup> if needed) to get the correct trial form.
+  </div>
+
+  <h4>Operator Method (D = d/dx)</h4>
+  <ul>
+    <li>PI of e<sup>ax</sup>/f(D): Replace D by a. If f(a) = 0, use f'(a) and multiply by x.</li>
+    <li><code>1/f(D) * e<sup>ax</sup> = e<sup>ax</sup>/f(a)</code> if f(a) is not 0</li>
+    <li><code>1/(D<sup>2</sup>+a<sup>2</sup>) * sin(ax) = -x*cos(ax)/(2a)</code></li>
+    <li><code>1/f(D<sup>2</sup>) * sin(ax) = sin(ax)/f(-a<sup>2</sup>)</code> if f(-a<sup>2</sup>) is not 0</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> Solve y'' - 3y' + 2y = e<sup>3x</sup><br>
+    CF: m<sup>2</sup> - 3m + 2 = 0, (m-1)(m-2) = 0, CF = C<sub>1</sub>e<sup>x</sup> + C<sub>2</sub>e<sup>2x</sup><br>
+    PI = e<sup>3x</sup>/f(3) = e<sup>3x</sup>/(9-9+2) = e<sup>3x</sup>/2<br>
+    <strong>Solution: y = C<sub>1</sub>e<sup>x</sup> + C<sub>2</sub>e<sup>2x</sup> + e<sup>3x</sup>/2</strong>
+  </div>
+
+  <h2>3. Laplace Transform Method</h2>
+
+  <h3>Key Laplace Transforms</h3>
+  <table>
+    <tr><th>f(t)</th><th>F(s) = L{f(t)}</th></tr>
+    <tr><td>1</td><td>1/s</td></tr>
+    <tr><td>t<sup>n</sup></td><td>n!/s<sup>n+1</sup></td></tr>
+    <tr><td>e<sup>at</sup></td><td>1/(s-a)</td></tr>
+    <tr><td>sin(omega*t)</td><td>omega/(s<sup>2</sup>+omega<sup>2</sup>)</td></tr>
+    <tr><td>cos(omega*t)</td><td>s/(s<sup>2</sup>+omega<sup>2</sup>)</td></tr>
+    <tr><td>e<sup>at</sup>*sin(omega*t)</td><td>omega/((s-a)<sup>2</sup>+omega<sup>2</sup>)</td></tr>
+    <tr><td>u(t-a)*f(t-a)</td><td>e<sup>-as</sup>*F(s)</td></tr>
+    <tr><td>delta(t)</td><td>1</td></tr>
+  </table>
+
+  <h3>Properties</h3>
+  <ul>
+    <li><strong>Differentiation:</strong> L{f'(t)} = sF(s) - f(0)</li>
+    <li><strong>Second derivative:</strong> L{f''(t)} = s<sup>2</sup>F(s) - sf(0) - f'(0)</li>
+    <li><strong>Integration:</strong> L{integral of f(t)dt} = F(s)/s</li>
+    <li><strong>Frequency shift:</strong> L{e<sup>at</sup>f(t)} = F(s-a)</li>
+    <li><strong>Final value:</strong> lim(t-&gt;inf) f(t) = lim(s-&gt;0) sF(s)</li>
+    <li><strong>Initial value:</strong> lim(t-&gt;0+) f(t) = lim(s-&gt;inf) sF(s)</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> Solve y'' + 4y = sin(2t), y(0) = 0, y'(0) = 0 using Laplace transform.<br>
+    L{y'' + 4y} = L{sin(2t)}<br>
+    s<sup>2</sup>Y(s) - 0 - 0 + 4Y(s) = 2/(s<sup>2</sup>+4)<br>
+    Y(s)(s<sup>2</sup>+4) = 2/(s<sup>2</sup>+4)<br>
+    Y(s) = 2/(s<sup>2</sup>+4)<sup>2</sup><br>
+    Inverse Laplace: <strong>y(t) = (sin(2t) - 2t*cos(2t))/8</strong>
+  </div>
+
+  <h2>4. Partial Differential Equations</h2>
+
+  <h3>Classification of Second Order PDE</h3>
+  <p>General form: A*u<sub>xx</sub> + 2B*u<sub>xy</sub> + C*u<sub>yy</sub> + ... = 0</p>
+  <table>
+    <tr><th>Discriminant B<sup>2</sup> - AC</th><th>Type</th><th>Physical Example</th></tr>
+    <tr><td>&gt; 0</td><td>Hyperbolic</td><td>Wave equation</td></tr>
+    <tr><td>= 0</td><td>Parabolic</td><td>Heat/Diffusion equation</td></tr>
+    <tr><td>&lt; 0</td><td>Elliptic</td><td>Laplace equation</td></tr>
+  </table>
+
+  <h3>Heat Equation (1D)</h3>
+  <pre><code>du/dt = alpha * d^2u/dx^2
+
+Solution by separation: u(x,t) = X(x)*T(t)
+Leads to: T'/T = alpha * X''/X = -lambda (separation constant)
+X'' + lambda*X = 0 and T' + alpha*lambda*T = 0</code></pre>
+
+  <h3>Wave Equation (1D)</h3>
+  <pre><code>d^2u/dt^2 = c^2 * d^2u/dx^2
+
+D'Alembert solution: u(x,t) = f(x-ct) + g(x+ct)
+where f and g are determined by initial conditions</code></pre>
+
+  <h3>Laplace Equation</h3>
+  <pre><code>d^2u/dx^2 + d^2u/dy^2 = 0 (2D)
+Solved using separation of variables with boundary conditions</code></pre>
+
+  <h2>5. ECE Applications</h2>
+
+  <div class="note">
+    <strong>RC Circuit:</strong> RC * dv/dt + v = V<sub>s</sub> (first order linear ODE)<br>
+    <strong>RLC Circuit:</strong> LC * d<sup>2</sup>v/dt<sup>2</sup> + RC * dv/dt + v = V<sub>s</sub> (second order ODE)<br>
+    <strong>Transmission Line:</strong> Governed by coupled PDEs (Telegraph equations)<br>
+    <strong>EM Waves:</strong> Wave equation derived from Maxwell's equations
+  </div>
+
+  <h2>6. Euler-Cauchy Equation</h2>
+  <p>Form: <code>x<sup>2</sup>y'' + axy' + by = 0</code></p>
+  <p>Substitute y = x<sup>m</sup>, leading to auxiliary equation: m(m-1) + am + b = 0</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Differential Equations",
+    "questions": [
+      {
+        "question": "The integrating factor for dy/dx + (2/x)y = x^3 is:",
+        "options": ["e^(2x)", "x^2", "e^(x^2)", "1/x^2"],
+        "answer": 1,
+        "explanation": "IF = e^(integral 2/x dx) = e^(2*ln(x)) = x^2."
+      },
+      {
+        "question": "The solution of y'' + 9y = 0 is:",
+        "options": ["C1*e^(3x) + C2*e^(-3x)", "C1*cos(3x) + C2*sin(3x)", "(C1 + C2*x)*e^(3x)", "C1*cos(9x) + C2*sin(9x)"],
+        "answer": 1,
+        "explanation": "m^2 + 9 = 0 gives m = +/-3j. Solution: C1*cos(3x) + C2*sin(3x)."
+      },
+      {
+        "question": "L{e^(2t)} equals:",
+        "options": ["1/(s+2)", "1/(s-2)", "s/(s-2)", "2/(s^2+4)"],
+        "answer": 1,
+        "explanation": "The Laplace transform of e^(at) is 1/(s-a). So L{e^(2t)} = 1/(s-2)."
+      },
+      {
+        "question": "The heat equation is classified as:",
+        "options": ["Elliptic", "Hyperbolic", "Parabolic", "None of these"],
+        "answer": 2,
+        "explanation": "The heat equation du/dt = alpha*d^2u/dx^2 is parabolic (discriminant B^2 - AC = 0)."
+      },
+      {
+        "question": "For the ODE y'' - 4y' + 4y = 0, the roots are:",
+        "options": ["2 and -2", "2 (repeated)", "2j and -2j", "4 (single)"],
+        "answer": 1,
+        "explanation": "m^2 - 4m + 4 = (m-2)^2 = 0. Repeated root m = 2. Solution: (C1 + C2*x)*e^(2x)."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

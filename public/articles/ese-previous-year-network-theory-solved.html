@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Previous Year: Network Theory Solved | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ESE Previous Year: Network Theory Solved (15 Questions)</h1>
+  <p class="article-section-tag">Previous Years | Network Theory</p>
+  <p>Practice these 15 ESE-style previous year questions on Network Theory with detailed solutions. Topics cover KVL/KCL, Thevenin/Norton, transient analysis, AC circuits, resonance, and two-port networks.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "ESE Previous Year: Network Theory",
+    "questions": [
+      {"question": "PY1. A 10V battery with 2 ohm internal resistance is connected to a 3 ohm external resistance. Current in the circuit is:", "options": ["2 A", "3.33 A", "5 A", "1 A"], "answer": 0, "explanation": "I = V/(R_int + R_ext) = 10/(2+3) = 10/5 = 2A."},
+      {"question": "PY2. In a circuit, three resistors 6, 12, and 4 ohm are connected in parallel. Equivalent resistance:", "options": ["2 ohm", "3 ohm", "1.5 ohm", "4 ohm"], "answer": 0, "explanation": "1/R = 1/6+1/12+1/4 = 2/12+1/12+3/12 = 6/12 = 1/2. R_eq = 2 ohm."},
+      {"question": "PY3. Thevenin voltage across terminals A-B of a network is 15V and R_th=5 ohm. Load current when R_L=10 ohm:", "options": ["1 A", "1.5 A", "3 A", "0.5 A"], "answer": 0, "explanation": "I_L = V_th/(R_th+R_L) = 15/(5+10) = 15/15 = 1A."},
+      {"question": "PY4. Time constant of RC circuit with R=100k and C=10uF:", "options": ["0.1 s", "1 s", "10 s", "0.01 s"], "answer": 1, "explanation": "tau = RC = 100*10^3 * 10*10^-6 = 1 second."},
+      {"question": "PY5. In a series RLC circuit, at resonance the current is:", "options": ["Minimum", "Maximum", "Zero", "Lagging"], "answer": 1, "explanation": "At series resonance, Z=R (minimum), so current is maximum for a given source voltage."},
+      {"question": "PY6. Quality factor of series RLC with R=5, L=50mH, C=200uF:", "options": ["1", "2", "3.16", "10"], "answer": 2, "explanation": "Q = (1/R)*sqrt(L/C) = (1/5)*sqrt(50e-3/200e-6) = (1/5)*sqrt(250) = (1/5)*15.81 = 3.16."},
+      {"question": "PY7. Superposition theorem is applicable to:", "options": ["Non-linear circuits", "Linear circuits only", "Power calculations", "Any circuit"], "answer": 1, "explanation": "Superposition applies only to linear circuits. Cannot be used for power (power is non-linear)."},
+      {"question": "PY8. Norton current of a network with V_th=20V, R_th=4 ohm:", "options": ["5 A", "4 A", "80 A", "0.2 A"], "answer": 0, "explanation": "I_N = V_th/R_th = 20/4 = 5A."},
+      {"question": "PY9. For maximum power transfer in AC circuit, Z_L should be:", "options": ["Equal to Z_th", "Conjugate of Z_th", "Zero", "Infinity"], "answer": 1, "explanation": "For AC: Z_L = Z_th* (complex conjugate) for maximum power transfer."},
+      {"question": "PY10. An RL circuit with R=10, L=0.5H, step input 10V. Current at t=0.05s:", "options": ["0.632 A", "0.368 A", "1 A", "0 A"], "answer": 0, "explanation": "tau=L/R=0.05s. I(t)=(V/R)(1-e^(-t/tau))=1*(1-e^(-1))=1*0.632=0.632A."},
+      {"question": "PY11. Power factor of a pure capacitor circuit:", "options": ["1", "0.5", "0 leading", "0 lagging"], "answer": 2, "explanation": "Pure capacitor: current leads voltage by 90 degrees. PF = cos(90) = 0, leading."},
+      {"question": "PY12. In a balanced Wheatstone bridge, the galvanometer current is:", "options": ["Maximum", "Minimum but nonzero", "Zero", "Equal to source current"], "answer": 2, "explanation": "When bridge is balanced (R1/R2 = R3/R4), no current flows through the galvanometer."},
+      {"question": "PY13. ABCD parameters of a series impedance Z:", "options": ["A=1, B=Z, C=0, D=1", "A=1, B=0, C=Z, D=1", "A=Z, B=1, C=1, D=0", "A=0, B=Z, C=1, D=0"], "answer": 0, "explanation": "Series element: V1=V2+Z*I2 (but with sign convention), giving A=1, B=Z, C=0, D=1."},
+      {"question": "PY14. In a parallel RLC circuit, at resonance the admittance is:", "options": ["Maximum", "Minimum (1/R)", "Zero", "Infinity"], "answer": 1, "explanation": "At parallel resonance, B_L and B_C cancel, Y = G = 1/R (minimum admittance, maximum impedance)."},
+      {"question": "PY15. Reciprocity theorem states that in a linear bilateral network:", "options": ["V/I ratio is constant when source and measurement positions are interchanged", "Power is maximum", "Current is maximum", "Voltage is minimum"], "answer": 0, "explanation": "Reciprocity: the ratio of excitation to response remains the same when their positions are interchanged."}
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

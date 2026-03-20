@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S-Parameters &amp; Microwave Networks | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>S-Parameters &amp; Microwave Networks</h1>
+  <p class="article-section-tag">Microwave Engineering &mdash; Network Analysis</p>
+
+  <h2>1. Why S-Parameters?</h2>
+  <p>At microwave frequencies, conventional Z, Y, and ABCD parameters are difficult to measure because:</p>
+  <ul>
+    <li>Open and short circuits are hard to achieve (parasitic elements dominate)</li>
+    <li>Active devices may oscillate with open/short terminations</li>
+    <li>Voltage and current are not well-defined in waveguides</li>
+  </ul>
+  <p>Scattering (S) parameters use incident and reflected wave amplitudes instead of voltages and currents. They are measured with the ports terminated in matched loads (Z_0), which is easy to achieve at microwave frequencies.</p>
+
+  <h2>2. Definition of S-Parameters</h2>
+  <p>For an N-port network, define normalized wave amplitudes:</p>
+  <p><code>a_i = (V_i + Z_0 I_i) / (2 &radic;Z_0)</code> &mdash; incident wave at port i</p>
+  <p><code>b_i = (V_i &minus; Z_0 I_i) / (2 &radic;Z_0)</code> &mdash; reflected wave at port i</p>
+
+  <p>The S-parameters relate reflected waves to incident waves:</p>
+  <p><code>[b] = [S] [a]</code></p>
+
+  <h3>Two-Port S-Parameters</h3>
+  <pre><code>[ b_1 ]   [ S_11  S_12 ] [ a_1 ]
+[ b_2 ] = [ S_21  S_22 ] [ a_2 ]</code></pre>
+
+  <table>
+    <tr><th>Parameter</th><th>Measurement Condition</th><th>Physical Meaning</th></tr>
+    <tr><td>S_11 = b_1/a_1 | a_2=0</td><td>Port 2 matched (terminated in Z_0)</td><td>Input reflection coefficient</td></tr>
+    <tr><td>S_21 = b_2/a_1 | a_2=0</td><td>Port 2 matched</td><td>Forward transmission (gain)</td></tr>
+    <tr><td>S_12 = b_1/a_2 | a_1=0</td><td>Port 1 matched</td><td>Reverse transmission (isolation)</td></tr>
+    <tr><td>S_22 = b_2/a_2 | a_1=0</td><td>Port 1 matched</td><td>Output reflection coefficient</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Key insight:</strong> a_i = 0 means port i is terminated in Z_0 (matched), NOT open or short circuit. This is the fundamental difference from Z/Y parameter measurement.
+  </div>
+
+  <h3>Physical Interpretation</h3>
+  <ul>
+    <li><code>|S_11|&sup2;</code> = fraction of power reflected at input</li>
+    <li><code>|S_21|&sup2;</code> = fraction of power transmitted from input to output (power gain)</li>
+    <li><code>|S_12|&sup2;</code> = fraction of power transmitted from output to input (reverse isolation)</li>
+    <li><code>|S_22|&sup2;</code> = fraction of power reflected at output</li>
+  </ul>
+
+  <p>In dB: <code>Return Loss = &minus;20 log|S_11|</code>, <code>Insertion Loss = &minus;20 log|S_21|</code></p>
+
+  <h2>3. Properties of S-Matrix</h2>
+
+  <h3>3.1 Reciprocal Network</h3>
+  <p>A network with no active elements, ferrites, or plasmas. The S-matrix is symmetric:</p>
+  <p><code>[S] = [S]^T</code> (i.e., S_ij = S_ji)</p>
+  <p>Examples: passive filters, attenuators, couplers (without ferrite)</p>
+
+  <h3>3.2 Lossless Network</h3>
+  <p>A network that neither dissipates nor generates power. The S-matrix is unitary:</p>
+  <p><code>[S]^H [S] = [I]</code> (where [S]^H is the conjugate transpose)</p>
+  <p>This gives two conditions:</p>
+  <ul>
+    <li><strong>Sum of squares of any column = 1:</strong> <code>&sum;_i |S_ij|&sup2; = 1</code> for each j</li>
+    <li><strong>Dot product of any two different columns = 0:</strong> <code>&sum;_i S_ik* S_ij = 0</code> for k &ne; j</li>
+  </ul>
+
+  <h3>3.3 Matched Network</h3>
+  <p>All ports matched (no reflection): S_ii = 0 for all i. The diagonal elements are zero.</p>
+
+  <div class="important">
+    <strong>ESE Key Theorem:</strong> A lossless, reciprocal, matched 3-port network is IMPOSSIBLE. Proof: The unitary condition for a 3&times;3 S-matrix with zero diagonal cannot be satisfied. This is why a lossless matched 3-port power divider does not exist, and why circulators (which ARE matched 3-port devices) must be non-reciprocal (use ferrite).
+  </div>
+
+  <h2>4. S-Parameter Properties of Common Devices</h2>
+  <table>
+    <tr><th>Device</th><th>Reciprocal</th><th>Lossless</th><th>Matched</th><th>Key S-matrix property</th></tr>
+    <tr><td>Ideal isolator</td><td>No</td><td>No</td><td>Yes</td><td>S_21 = 1, S_12 = 0</td></tr>
+    <tr><td>Ideal circulator</td><td>No</td><td>Yes</td><td>Yes</td><td>S_21=S_32=S_13=1, others=0</td></tr>
+    <tr><td>Ideal 3dB coupler</td><td>Yes</td><td>Yes</td><td>Yes</td><td>|S_ij| = 1/&radic;2 for coupled ports</td></tr>
+    <tr><td>Lossless transmission line</td><td>Yes</td><td>Yes</td><td>Yes</td><td>S_11=S_22=0, |S_21|=|S_12|=1</td></tr>
+    <tr><td>Attenuator</td><td>Yes</td><td>No</td><td>Yes</td><td>|S_21| &lt; 1</td></tr>
+    <tr><td>Amplifier</td><td>No</td><td>No</td><td>Depends</td><td>|S_21| &gt; 1</td></tr>
+  </table>
+
+  <h2>5. Conversion Between Parameter Sets</h2>
+
+  <h3>S to Z Conversion (Two-Port)</h3>
+  <p><code>Z_11 = Z_0 [(1+S_11)(1-S_22) + S_12 S_21] / [(1-S_11)(1-S_22) - S_12 S_21]</code></p>
+  <p><code>Z_21 = Z_0 [2 S_21] / [(1-S_11)(1-S_22) - S_12 S_21]</code></p>
+
+  <h3>Z to S Conversion</h3>
+  <p><code>S_11 = [(Z_11-Z_0)(Z_22+Z_0) - Z_12 Z_21] / &Delta;</code></p>
+  <p><code>S_21 = [2 Z_21 Z_0] / &Delta;</code></p>
+  <p>where <code>&Delta; = (Z_11+Z_0)(Z_22+Z_0) - Z_12 Z_21</code></p>
+
+  <h3>Simplified Cases</h3>
+  <p>For a one-port (load impedance Z_L):</p>
+  <p><code>S_11 = &Gamma; = (Z_L &minus; Z_0) / (Z_L + Z_0)</code></p>
+  <p><code>Z_L = Z_0 (1 + S_11) / (1 &minus; S_11)</code></p>
+
+  <h2>6. Signal Flow Graphs</h2>
+  <p>Signal flow graphs provide a visual method for analyzing microwave networks. Mason's rule is used to find the transfer function of complex networks.</p>
+
+  <h3>Mason's Rule</h3>
+  <p><code>T = &sum;_k T_k &Delta;_k / &Delta;</code></p>
+  <p>where T_k = gain of kth forward path, &Delta; = 1 &minus; &sum;L_1 + &sum;L_2 &minus; ... (L_n = product of n non-touching loop gains), and &Delta;_k = cofactor for path k (value of &Delta; with loops touching path k removed).</p>
+
+  <div class="example">
+    <strong>Example:</strong> Find the input reflection coefficient of a two-port terminated in load &Gamma;_L.<br>
+    Using signal flow graph: <code>&Gamma;_in = S_11 + S_12 S_21 &Gamma;_L / (1 &minus; S_22 &Gamma;_L)</code><br>
+    This is the fundamental equation for amplifier design and matching network analysis.
+  </div>
+
+  <h2>7. Network Analyzer Measurement</h2>
+  <p>A Vector Network Analyzer (VNA) measures the magnitude and phase of S-parameters by:</p>
+  <ol>
+    <li>Generating a swept-frequency signal</li>
+    <li>Separating incident and reflected waves using directional couplers</li>
+    <li>Measuring the complex ratio of reflected/transmitted to incident waves</li>
+  </ol>
+
+  <h3>Calibration</h3>
+  <p>VNA calibration removes systematic errors using known standards:</p>
+  <table>
+    <tr><th>Calibration Type</th><th>Standards Used</th><th>Error Terms Corrected</th></tr>
+    <tr><td>SOLT</td><td>Short, Open, Load, Through</td><td>12 (full two-port)</td></tr>
+    <tr><td>TRL</td><td>Through, Reflect, Line</td><td>12 (no precision load needed)</td></tr>
+    <tr><td>Response cal</td><td>Through only</td><td>1 (normalization only)</td></tr>
+  </table>
+
+  <h2>8. Stability Analysis Using S-Parameters</h2>
+  <p>For an amplifier, unconditional stability requires:</p>
+  <p><code>K = (1 &minus; |S_11|&sup2; &minus; |S_22|&sup2; + |&Delta;|&sup2;) / (2|S_12 S_21|) &gt; 1</code></p>
+  <p>and <code>|&Delta;| = |S_11 S_22 &minus; S_12 S_21| &lt; 1</code></p>
+  <p>where K is the Rollett stability factor. If both conditions are met, the device is unconditionally stable for any passive source and load impedance.</p>
+
+  <h2>9. Power Gain Definitions</h2>
+  <table>
+    <tr><th>Gain</th><th>Definition</th><th>Depends On</th></tr>
+    <tr><td>Transducer gain G_T</td><td>P_delivered to load / P_available from source</td><td>Source and load impedance</td></tr>
+    <tr><td>Power gain G_P</td><td>P_delivered to load / P_input to network</td><td>Load impedance only</td></tr>
+    <tr><td>Available gain G_A</td><td>P_available from network / P_available from source</td><td>Source impedance only</td></tr>
+    <tr><td>Maximum available gain G_MA</td><td>G_T with conjugate match at both ports</td><td>Device only (K &gt; 1)</td></tr>
+    <tr><td>Unilateral gain G_TU</td><td>G_T with S_12 = 0 (assumed)</td><td>Simplified design</td></tr>
+  </table>
+
+  <p>Maximum available gain (K &gt; 1):</p>
+  <p><code>G_MA = |S_21/S_12| (K &minus; &radic;(K&sup2; &minus; 1))</code></p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: S-Parameters",
+    "questions": [
+      {
+        "question": "S_11 is measured with:",
+        "options": ["Port 2 open", "Port 2 shorted", "Port 2 matched (terminated in Z_0)", "Port 2 connected to source"],
+        "answer": 2
+      },
+      {
+        "question": "For a reciprocal network, the S-matrix is:",
+        "options": ["Unitary", "Symmetric (S_ij = S_ji)", "Diagonal", "Anti-symmetric"],
+        "answer": 1
+      },
+      {
+        "question": "A lossless network has a _____ S-matrix.",
+        "options": ["Symmetric", "Unitary", "Diagonal", "Singular"],
+        "answer": 1
+      },
+      {
+        "question": "A lossless, reciprocal, matched ___-port network is impossible.",
+        "options": ["2", "3", "4", "5"],
+        "answer": 1
+      },
+      {
+        "question": "The return loss in dB is equal to:",
+        "options": ["20 log|S_11|", "-20 log|S_11|", "10 log|S_21|", "-10 log|S_21|"],
+        "answer": 1
+      },
+      {
+        "question": "The Rollett stability factor K must be greater than ___ for unconditional stability.",
+        "options": ["0", "0.5", "1", "2"],
+        "answer": 2
+      },
+      {
+        "question": "|S_21|^2 represents:",
+        "options": ["Reflected power fraction", "Transmitted power fraction", "Total power", "Reactive power"],
+        "answer": 1
+      },
+      {
+        "question": "TRL calibration uses which standards?",
+        "options": ["Short, Open, Load", "Through, Reflect, Line", "Through, Open, Short", "Match, Short, Open"],
+        "answer": 1
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noise, SNR & Receiver Performance | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Noise, SNR &amp; Receiver Performance</h1>
+  <p class="article-section-tag">Communication Systems &mdash; ESE Electronics &amp; Telecommunication</p>
+
+  <h2>1. Types of Noise in Communication Systems</h2>
+
+  <h3>1.1 Thermal Noise (Johnson-Nyquist Noise)</h3>
+  <div class="important">
+    <strong>Thermal noise</strong> is caused by random motion of electrons in a conductor due to thermal agitation. It is present in all electronic devices at temperatures above absolute zero.
+    <br><br>
+    <strong>Properties:</strong>
+    <ul>
+      <li>White noise: uniform power spectral density across all frequencies</li>
+      <li>Gaussian amplitude distribution</li>
+      <li>Power spectral density: <code>S_n(f) = N_0/2 = kT/2</code> (watts/Hz, two-sided)</li>
+      <li>Noise power in bandwidth B: <code>N = kTB</code> (watts)</li>
+    </ul>
+    <br>
+    Where:
+    <ul>
+      <li><code>k</code> = Boltzmann's constant = 1.38 x 10^(-23) J/K</li>
+      <li><code>T</code> = absolute temperature in Kelvin</li>
+      <li><code>B</code> = bandwidth in Hz</li>
+    </ul>
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Thermal noise power at room temperature (T = 290K) in 1 MHz bandwidth:
+    <br>N = kTB = 1.38 x 10^(-23) * 290 * 10^6 = 4 x 10^(-15) W
+    <br>In dBm: N = 10*log10(4 x 10^(-12)) = -114 dBm
+    <br><br>
+    Useful reference: At T = 290K, N = -174 dBm/Hz (thermal noise floor per Hz)
+    <br>So at bandwidth B: N(dBm) = -174 + 10*log10(B)
+  </div>
+
+  <h3>1.2 Shot Noise</h3>
+  <pre><code>Caused by the discrete nature of current flow (random arrival
+of electrons/photons at a junction).
+
+Mean square noise current: i_n^2 = 2*q*I_dc*B
+
+where:
+  q = electron charge = 1.6 x 10^(-19) C
+  I_dc = DC bias current
+  B = bandwidth
+
+Dominant in: photodiodes, transistor junctions, diodes</code></pre>
+
+  <h3>1.3 Flicker Noise (1/f Noise)</h3>
+  <pre><code>Power spectral density proportional to 1/f.
+Dominant at low frequencies (below corner frequency f_c).
+Caused by impurities and defects in semiconductor materials.
+Significant in: FETs, MOSFETs, BJTs (at low frequencies)</code></pre>
+
+  <h3>1.4 Other Noise Types</h3>
+  <table>
+    <tr><th>Type</th><th>Source</th><th>Characteristics</th></tr>
+    <tr><td>Intermodulation noise</td><td>Nonlinear mixing of signals</td><td>Produces spurious frequencies</td></tr>
+    <tr><td>Crosstalk</td><td>Coupling between adjacent channels</td><td>Intelligible interference</td></tr>
+    <tr><td>Atmospheric noise</td><td>Lightning, solar activity</td><td>Impulsive, decreases with frequency</td></tr>
+    <tr><td>Cosmic noise</td><td>Stars, galaxies</td><td>Significant at VHF and below</td></tr>
+    <tr><td>Quantization noise</td><td>ADC/DAC conversion</td><td>Uniform distribution, Delta^2/12</td></tr>
+  </table>
+
+  <h2>2. Noise Figure (NF)</h2>
+
+  <h3>2.1 Definition</h3>
+  <div class="important">
+    <strong>Noise Figure (F):</strong> The ratio of the SNR at the input to the SNR at the output of a device.
+    <br><br>
+    <code>F = SNR_in / SNR_out</code> (always >= 1)
+    <br><br>
+    <code>NF = 10*log10(F)</code> dB (always >= 0 dB)
+    <br><br>
+    A noise figure of 1 (0 dB) represents a perfect noiseless device.
+    <br><br>
+    <strong>Equivalent interpretation:</strong>
+    <br><code>F = (total output noise power) / (output noise due to input source only)</code>
+    <br><code>F = 1 + T_e/T_0</code>
+    <br>where T_0 = 290 K (standard reference temperature)
+  </div>
+
+  <h3>2.2 Noise Figure of Passive Devices</h3>
+  <p>For a passive device (attenuator, cable, filter) with loss L (where L >= 1 is the ratio of input to output power):</p>
+  <pre><code>F = L  (noise figure equals the loss)
+NF = Attenuation (in dB)
+
+Example: A 3-dB attenuator has F = 2, NF = 3 dB.
+A cable with 6 dB loss has F = 4, NF = 6 dB.</code></pre>
+
+  <h2>3. Equivalent Noise Temperature</h2>
+  <div class="important">
+    <strong>Equivalent Noise Temperature (T_e):</strong>
+    <br>The temperature at which a noiseless version of the device, with a resistive source at temperature T_e, would produce the same output noise.
+    <br><br>
+    <code>T_e = T_0 * (F - 1)</code>
+    <br><code>F = 1 + T_e / T_0</code>
+    <br><br>
+    Where T_0 = 290 K (standard reference temperature).
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> An amplifier with NF = 2 dB:
+    <br>F = 10^(2/10) = 1.585
+    <br>T_e = 290 * (1.585 - 1) = 290 * 0.585 = 169.6 K
+    <br><br>
+    An amplifier with NF = 0.5 dB (low-noise amplifier):
+    <br>F = 10^(0.5/10) = 1.122
+    <br>T_e = 290 * 0.122 = 35.4 K
+  </div>
+
+  <h2>4. Friis Formula for Cascaded Stages</h2>
+  <div class="important">
+    <strong>Friis Formula (Noise Figure):</strong>
+    <br><code>F_total = F_1 + (F_2 - 1)/G_1 + (F_3 - 1)/(G_1*G_2) + (F_4 - 1)/(G_1*G_2*G_3) + ...</code>
+    <br><br>
+    <strong>Friis Formula (Noise Temperature):</strong>
+    <br><code>T_total = T_1 + T_2/G_1 + T_3/(G_1*G_2) + T_4/(G_1*G_2*G_3) + ...</code>
+    <br><br>
+    Where F_i, G_i, T_i are the noise figure, gain, and noise temperature of stage i.
+    <br><br>
+    <strong>Key insight:</strong> The first stage dominates the overall noise performance. A low-noise amplifier (LNA) at the front end is critical.
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> A receiver chain consists of:
+    <br>Stage 1 (LNA): G_1 = 20 dB (100), NF_1 = 1 dB (F_1 = 1.26)
+    <br>Stage 2 (Mixer): G_2 = -6 dB (0.25), NF_2 = 6 dB (F_2 = 4)
+    <br>Stage 3 (IF Amp): G_3 = 30 dB (1000), NF_3 = 3 dB (F_3 = 2)
+    <br><br>
+    F_total = 1.26 + (4-1)/100 + (2-1)/(100*0.25)
+    <br>F_total = 1.26 + 0.03 + 0.04 = 1.33
+    <br>NF_total = 10*log10(1.33) = 1.24 dB
+    <br><br>
+    Notice: the overall NF (1.24 dB) is dominated by the first stage (1 dB). The high-noise mixer (6 dB NF) contributes very little because it is preceded by the high-gain LNA.
+  </div>
+
+  <h3>4.1 Effect of Input Cable/Loss Before LNA</h3>
+  <div class="note">
+    <strong>Critical point:</strong> If a lossy cable (loss L, NF = L) precedes the LNA:
+    <br><code>F_total = L + (F_LNA - 1)*L/1 + ...</code> Wait:
+    <br><br>
+    Actually, the cable is stage 1: F_1 = L, G_1 = 1/L
+    <br><code>F_total = L + (F_LNA - 1)*L + (F_3 - 1)*L/G_LNA + ...</code>
+    <br><br>
+    Wait, let me be precise. Cable gain G_cable = 1/L. So:
+    <br><code>F_total = F_cable + (F_LNA - 1)/G_cable = L + (F_LNA - 1)*L</code>
+    <br><code>= L * F_LNA</code>
+    <br><br>
+    In dB: NF_total = NF_cable + NF_LNA
+    <br><br>
+    <strong>A 3-dB cable loss before the LNA adds 3 dB directly to the system noise figure!</strong>
+    This is why the LNA should be placed as close to the antenna as possible.
+  </div>
+
+  <h2>5. SNR Calculations</h2>
+
+  <h3>5.1 Basic SNR</h3>
+  <pre><code>SNR = Signal Power / Noise Power = S / N
+
+In dB: SNR(dB) = 10*log10(S/N)
+
+For a receiver:
+S = received signal power
+N = kTB * F_total (total noise power at receiver output, referred to input)
+
+SNR = S / (k * T_sys * B)
+
+where T_sys = T_antenna + T_receiver</code></pre>
+
+  <h3>5.2 Link Budget</h3>
+  <pre><code>Received power (Friis transmission equation):
+P_r = P_t * G_t * G_r * (lambda / (4*pi*d))^2
+
+In dB:
+P_r(dBm) = P_t(dBm) + G_t(dBi) + G_r(dBi) - FSPL(dB)
+
+Free Space Path Loss:
+FSPL(dB) = 20*log10(4*pi*d/lambda) = 20*log10(d) + 20*log10(f) + 32.44
+  (d in km, f in MHz)
+
+SNR at receiver output:
+SNR(dB) = P_r(dBm) - N(dBm)
+        = P_r(dBm) - (-174 + 10*log10(B) + NF) dBm</code></pre>
+
+  <h2>6. Noise Bandwidth</h2>
+  <pre><code>The noise bandwidth B_n of a system with transfer function H(f):
+
+B_n = (1/|H(f_0)|^2) * integral from 0 to infinity of |H(f)|^2 df
+
+where f_0 is the frequency of maximum gain.
+
+For an ideal rectangular filter: B_n = B (3-dB bandwidth)
+For a single-pole RC filter: B_n = pi/2 * B_3dB = 1.57 * B_3dB
+For a Butterworth filter of order n: B_n = B_3dB * pi/(2n) * (1/sin(pi/(2n)))</code></pre>
+
+  <table>
+    <tr><th>Filter Type</th><th>B_n / B_3dB</th></tr>
+    <tr><td>Ideal rectangular</td><td>1.000</td></tr>
+    <tr><td>1st order (RC)</td><td>1.571</td></tr>
+    <tr><td>2nd order Butterworth</td><td>1.111</td></tr>
+    <tr><td>3rd order Butterworth</td><td>1.047</td></tr>
+    <tr><td>4th order Butterworth</td><td>1.026</td></tr>
+  </table>
+
+  <h2>7. System Temperature and Antenna Noise</h2>
+  <pre><code>The system noise temperature:
+T_sys = T_antenna + T_receiver
+
+Antenna noise temperature depends on:
+- Direction the antenna points (sky vs ground)
+- Frequency (atmospheric absorption, cosmic background)
+- Sky temperature: 3-50 K (pointed at cold sky, microwave frequencies)
+- Ground temperature: 250-300 K
+- Sun: ~6000 K (if in beam)
+
+Receiver noise temperature:
+T_receiver = T_e (equivalent noise temperature of the receiver chain)</code></pre>
+
+  <h2>8. Sensitivity and Dynamic Range</h2>
+
+  <h3>8.1 Receiver Sensitivity</h3>
+  <div class="important">
+    <strong>Sensitivity:</strong> The minimum input signal power required for acceptable output quality (specified BER or SNR).
+    <br><br>
+    <code>P_sensitivity = kTB * F * SNR_min</code>
+    <br><br>
+    In dBm: <code>P_sensitivity = -174 + 10*log10(B) + NF + SNR_min(dB)</code>
+    <br><br>
+    Lower NF and narrower bandwidth improve sensitivity.
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Find the sensitivity of a receiver with NF = 6 dB, B = 200 kHz, required SNR = 12 dB.
+    <br>P_sensitivity = -174 + 10*log10(200000) + 6 + 12
+    <br>= -174 + 53 + 6 + 12
+    <br>= -103 dBm
+  </div>
+
+  <h3>8.2 Dynamic Range</h3>
+  <pre><code>Dynamic range = maximum signal / minimum signal the receiver can handle
+
+Spurious-free dynamic range (SFDR):
+SFDR = (2/3) * (IIP3 - noise floor)  in dB
+
+where IIP3 = input third-order intercept point
+
+Blocking dynamic range:
+BDR = P_1dB - P_sensitivity</code></pre>
+
+  <h2>9. Noise Performance of Modulation Systems</h2>
+  <table>
+    <tr><th>System</th><th>Output SNR</th><th>Threshold</th></tr>
+    <tr><td>DSB-SC</td><td><code>SNR_o = gamma</code> (where gamma = S/(N_0*W))</td><td>No sharp threshold</td></tr>
+    <tr><td>AM (m_a = 1)</td><td><code>SNR_o = gamma / 3</code></td><td>No sharp threshold</td></tr>
+    <tr><td>SSB</td><td><code>SNR_o = gamma</code></td><td>No sharp threshold</td></tr>
+    <tr><td>FM</td><td><code>SNR_o = 3*beta^2*(beta+1)*gamma</code></td><td>~10 dB CNR</td></tr>
+    <tr><td>PM</td><td><code>SNR_o = beta_p^2 * gamma</code></td><td>~10 dB CNR</td></tr>
+  </table>
+
+  <h2>10. Noise in Digital Systems</h2>
+  <pre><code>For digital communication over AWGN channels:
+
+BER depends on E_b/N_0 (energy per bit to noise spectral density ratio):
+
+E_b/N_0 = (S/R_b) / (N_0) = (S*T_b) / (N_0) = SNR * (B/R_b)
+
+Relationship: E_b/N_0 = SNR * (B/R_b)
+
+For various schemes:
+BPSK:   P_e = Q(sqrt(2*E_b/N_0))
+BFSK:   P_e = Q(sqrt(E_b/N_0))
+DPSK:   P_e = 0.5*exp(-E_b/N_0)
+16-QAM: P_e ≈ (3/8)*erfc(sqrt((2/5)*E_b/N_0))</code></pre>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Noise & SNR",
+    "questions": [
+      {
+        "question": "The thermal noise power at T = 290K in a 10 MHz bandwidth is approximately:",
+        "options": ["-134 dBm", "-104 dBm", "-174 dBm", "-114 dBm"],
+        "answer": 1,
+        "explanation": "N(dBm) = -174 + 10*log10(B) = -174 + 10*log10(10^7) = -174 + 70 = -104 dBm."
+      },
+      {
+        "question": "In the Friis formula for cascaded stages, which stage dominates the overall noise figure?",
+        "options": ["The last stage", "The stage with highest gain", "The first stage", "The stage with lowest NF"],
+        "answer": 2,
+        "explanation": "The Friis formula shows that the first stage noise figure adds directly, while subsequent stages are divided by the preceding gains. Hence the first stage dominates."
+      },
+      {
+        "question": "A cable with 6 dB loss before an LNA with 2 dB NF gives a system NF of:",
+        "options": ["2 dB", "6 dB", "8 dB", "4 dB"],
+        "answer": 2,
+        "explanation": "When a lossy element precedes the LNA, NF_total = NF_cable + NF_LNA = 6 + 2 = 8 dB (in the cascade, NF_total = L * F_LNA)."
+      },
+      {
+        "question": "The equivalent noise temperature of an amplifier with NF = 3 dB is:",
+        "options": ["290 K", "145 K", "580 K", "435 K"],
+        "answer": 0,
+        "explanation": "F = 10^(3/10) = 2. T_e = 290*(F-1) = 290*(2-1) = 290 K."
+      },
+      {
+        "question": "Shot noise current is proportional to:",
+        "options": ["Temperature", "Square root of DC current and bandwidth", "Resistance", "Frequency squared"],
+        "answer": 1,
+        "explanation": "i_n_rms = sqrt(2*q*I_dc*B). Shot noise is proportional to the square root of both the DC current and the bandwidth."
+      },
+      {
+        "question": "The noise bandwidth of a single-pole RC filter compared to its 3-dB bandwidth is:",
+        "options": ["Equal", "1.57 times larger", "2 times larger", "0.5 times smaller"],
+        "answer": 1,
+        "explanation": "For a single-pole RC filter, B_n = (pi/2)*B_3dB = 1.571*B_3dB. The noise bandwidth is wider than the 3-dB bandwidth."
+      },
+      {
+        "question": "A receiver with NF = 4 dB, bandwidth 100 kHz, and required SNR of 10 dB has sensitivity of:",
+        "options": ["-110 dBm", "-100 dBm", "-120 dBm", "-130 dBm"],
+        "answer": 0,
+        "explanation": "P_sens = -174 + 10*log10(10^5) + 4 + 10 = -174 + 50 + 4 + 10 = -110 dBm."
+      },
+      {
+        "question": "Thermal noise is characterized as:",
+        "options": ["White and Gaussian", "White and uniform", "Pink and Gaussian", "Colored and Rayleigh"],
+        "answer": 0,
+        "explanation": "Thermal noise has a flat (white) power spectral density across all frequencies and its amplitude follows a Gaussian (normal) distribution."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

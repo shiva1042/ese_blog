@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>State Space Representation | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>State Space Representation</h1>
+  <p class="article-section-tag">Control Systems &mdash; ESE Electronics &amp; Telecommunication</p>
+
+  <h2>1. Introduction to State Space</h2>
+  <p>State space representation is a mathematical model of a system expressed as a set of first-order differential equations using <strong>state variables</strong>. Unlike the transfer function approach, state space can represent MIMO (Multiple Input, Multiple Output) systems and captures the internal dynamics of the system.</p>
+
+  <div class="note">
+    <strong>Key Concepts:</strong>
+    <ul>
+      <li><strong>State:</strong> The minimum set of variables (state variables) that completely describe the system at any time t, given the input for t >= t_0 and the state at t = t_0</li>
+      <li><strong>State Vector:</strong> The column vector x(t) containing all state variables</li>
+      <li><strong>State Space:</strong> The n-dimensional space whose axes are the state variables</li>
+      <li>The number of state variables equals the order of the system (number of independent energy storage elements)</li>
+    </ul>
+  </div>
+
+  <h2>2. State Space Equations</h2>
+  <p>The standard state space representation of an LTI system:</p>
+
+  <div class="important">
+    <strong>State Equation:</strong> <code>x_dot(t) = A * x(t) + B * u(t)</code>
+    <br><strong>Output Equation:</strong> <code>y(t) = C * x(t) + D * u(t)</code>
+    <br><br>
+    Where:
+    <ul>
+      <li><code>x(t)</code> = state vector (n x 1)</li>
+      <li><code>u(t)</code> = input vector (p x 1)</li>
+      <li><code>y(t)</code> = output vector (q x 1)</li>
+      <li><code>A</code> = system matrix (n x n)</li>
+      <li><code>B</code> = input matrix (n x p)</li>
+      <li><code>C</code> = output matrix (q x n)</li>
+      <li><code>D</code> = feedforward matrix (q x p), often zero</li>
+    </ul>
+  </div>
+
+  <h2>3. Converting Differential Equation to State Space</h2>
+
+  <h3>3.1 When the Transfer Function Has No Zeros</h3>
+  <p>For: <code>G(s) = b_0 / (s^n + a_(n-1)*s^(n-1) + ... + a_1*s + a_0)</code></p>
+  <p>Choose state variables as: <code>x_1 = y, x_2 = y_dot, x_3 = y_ddot, ...</code></p>
+
+  <pre><code>State equations (Phase Variable / Controllable Canonical Form):
+
+x_1_dot = x_2
+x_2_dot = x_3
+...
+x_(n-1)_dot = x_n
+x_n_dot = -a_0*x_1 - a_1*x_2 - ... - a_(n-1)*x_n + b_0*u
+
+A = | 0      1      0    ...  0     |     B = | 0  |
+    | 0      0      1    ...  0     |         | 0  |
+    | .      .      .    ...  .     |         | .  |
+    | 0      0      0    ...  1     |         | 0  |
+    | -a_0  -a_1  -a_2  ... -a_(n-1)|         | b_0|
+
+C = [1  0  0  ...  0]     D = [0]</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Convert <code>d^2y/dt^2 + 5dy/dt + 6y = u(t)</code> to state space.
+    <br><br>
+    Let x_1 = y, x_2 = dy/dt:
+    <br><code>x_1_dot = x_2</code>
+    <br><code>x_2_dot = -6*x_1 - 5*x_2 + u</code>
+    <br><br>
+    <code>A = [0  1; -6  -5],  B = [0; 1],  C = [1  0],  D = [0]</code>
+    <br><br>
+    Eigenvalues of A: det(sI - A) = s^2 + 5s + 6 = (s+2)(s+3), so poles at s = -2, -3.
+  </div>
+
+  <h3>3.2 When the Transfer Function Has Zeros</h3>
+  <p>For: <code>G(s) = (b_m*s^m + ... + b_1*s + b_0) / (s^n + a_(n-1)*s^(n-1) + ... + a_0)</code></p>
+  <p>The controllable canonical form uses a different structure where the C matrix captures the zeros and the B matrix remains simple.</p>
+
+  <h2>4. Canonical Forms</h2>
+
+  <h3>4.1 Controllable Canonical Form (CCF)</h3>
+  <pre><code>A_c = | 0      1      0    ...  0     |     B_c = | 0 |
+      | 0      0      1    ...  0     |           | 0 |
+      | .      .      .    ...  .     |           | . |
+      | 0      0      0    ...  1     |           | 0 |
+      | -a_0  -a_1  -a_2  ... -a_(n-1)|           | 1 |
+
+C_c = [b_0 - a_0*b_n,  b_1 - a_1*b_n, ..., b_(n-1) - a_(n-1)*b_n]
+D_c = b_n  (leading coefficient of numerator if degree m = n)</code></pre>
+
+  <h3>4.2 Observable Canonical Form (OCF)</h3>
+  <pre><code>A_o = | 0     0   ...  0    -a_0    |     B_o = | b_0 - a_0*b_n    |
+      | 1     0   ...  0    -a_1    |           | b_1 - a_1*b_n    |
+      | 0     1   ...  0    -a_2    |           | .                |
+      | .     .   ...  .     .      |           | .                |
+      | 0     0   ...  1   -a_(n-1) |           | b_(n-1)-a_(n-1)*b_n|
+
+C_o = [0  0  ...  0  1]
+D_o = b_n</code></pre>
+
+  <h3>4.3 Diagonal (Jordan) Canonical Form</h3>
+  <p>When all eigenvalues of A are distinct:</p>
+  <pre><code>A_d = | lambda_1    0       ...    0      |
+      |    0     lambda_2   ...    0      |
+      |    .        .       ...    .      |
+      |    0        0       ... lambda_n  |</code></pre>
+  <p>Obtained by the transformation <code>z = P^(-1) * x</code>, where P is the modal matrix (columns are eigenvectors of A).</p>
+
+  <h2>5. State Transition Matrix</h2>
+  <p>The solution to the state equation <code>x_dot = Ax + Bu</code> is:</p>
+
+  <div class="important">
+    <strong>x(t) = e^(At) * x(0) + integral from 0 to t of [e^(A(t-tau)) * B * u(tau)] d(tau)</strong>
+    <br><br>
+    The <strong>state transition matrix</strong> (STM) is:
+    <br><code>Phi(t) = e^(At) = L^(-1){(sI - A)^(-1)}</code>
+    <br><br>
+    Properties of STM:
+    <ul>
+      <li><code>Phi(0) = I</code> (identity matrix)</li>
+      <li><code>Phi^(-1)(t) = Phi(-t)</code></li>
+      <li><code>Phi(t_1 + t_2) = Phi(t_1) * Phi(t_2)</code></li>
+      <li><code>Phi(t_2 - t_1) * Phi(t_1 - t_0) = Phi(t_2 - t_0)</code></li>
+      <li><code>[Phi(t)]^k = Phi(kt)</code></li>
+    </ul>
+  </div>
+
+  <h3>5.1 Computing e^(At)</h3>
+  <p>Methods to compute the state transition matrix:</p>
+  <ol>
+    <li><strong>Laplace transform method:</strong> <code>e^(At) = L^(-1){(sI - A)^(-1)}</code></li>
+    <li><strong>Series expansion:</strong> <code>e^(At) = I + At + (At)^2/2! + (At)^3/3! + ...</code></li>
+    <li><strong>Diagonalization:</strong> If <code>A = P * Lambda * P^(-1)</code>, then <code>e^(At) = P * e^(Lambda*t) * P^(-1)</code></li>
+    <li><strong>Cayley-Hamilton method:</strong> Express e^(At) as a polynomial in A of degree (n-1)</li>
+  </ol>
+
+  <div class="example">
+    <strong>Example:</strong> Find the state transition matrix for A = [0 1; -2 -3].
+    <br><br>
+    <code>sI - A = [s -1; 2 s+3]</code>
+    <br><code>(sI - A)^(-1) = [s+3  1; -2  s] / (s^2 + 3s + 2) = [s+3  1; -2  s] / ((s+1)(s+2))</code>
+    <br><br>
+    Using partial fractions on each element and taking inverse Laplace:
+    <br><code>Phi(t) = [2e^(-t) - e^(-2t),    e^(-t) - e^(-2t)  ]</code>
+    <br><code>         [-2e^(-t) + 2e^(-2t), -e^(-t) + 2e^(-2t) ]</code>
+  </div>
+
+  <h2>6. Transfer Function from State Space</h2>
+  <div class="important">
+    <strong>G(s) = C * (sI - A)^(-1) * B + D</strong>
+    <br><br>
+    This can also be written as:
+    <br><code>G(s) = C * adj(sI - A) * B / det(sI - A) + D</code>
+    <br><br>
+    The characteristic polynomial is <code>det(sI - A)</code>, and its roots are the eigenvalues of A (which are the poles of the transfer function).
+  </div>
+
+  <h2>7. Controllability</h2>
+  <p>A system is <strong>controllable</strong> if it is possible to transfer the system from any initial state to any desired final state in a finite time using the control input.</p>
+
+  <div class="note">
+    <strong>Controllability Matrix:</strong>
+    <br><code>M_c = [B  AB  A^2*B  ...  A^(n-1)*B]</code>
+    <br><br>
+    The system is controllable if and only if <code>rank(M_c) = n</code> (full rank).
+    <br>For SISO systems: M_c is n x n and controllability requires <code>det(M_c) != 0</code>.
+  </div>
+
+  <h3>7.1 Physical Interpretation</h3>
+  <ul>
+    <li>If a system is not controllable, there exist modes (associated with eigenvalues) that cannot be influenced by the input</li>
+    <li>Uncontrollable modes correspond to pole-zero cancellations in the transfer function</li>
+    <li>The diagonal canonical form directly reveals which states are controllable (non-zero corresponding B entries)</li>
+  </ul>
+
+  <h2>8. Observability</h2>
+  <p>A system is <strong>observable</strong> if every initial state x(0) can be uniquely determined from the output y(t) measured over a finite time interval, given the input u(t).</p>
+
+  <div class="note">
+    <strong>Observability Matrix:</strong>
+    <br><code>M_o = [C; CA; CA^2; ...; CA^(n-1)]</code> (vertical stacking)
+    <br><br>
+    The system is observable if and only if <code>rank(M_o) = n</code> (full rank).
+    <br>For SISO systems: M_o is n x n and observability requires <code>det(M_o) != 0</code>.
+  </div>
+
+  <h3>8.1 Duality</h3>
+  <p>The pair (A, B) is controllable if and only if (A^T, B^T) is observable (where B^T plays the role of C^T). This duality principle allows results for controllability to be directly applied to observability and vice versa.</p>
+
+  <h2>9. Relationship Between Transfer Function and State Space Properties</h2>
+  <table>
+    <tr><th>Property</th><th>Effect on Transfer Function</th></tr>
+    <tr><td>Controllable and Observable</td><td>Transfer function has no pole-zero cancellations; state space is a minimal realization</td></tr>
+    <tr><td>Not Controllable</td><td>Uncontrollable mode appears as a pole-zero cancellation</td></tr>
+    <tr><td>Not Observable</td><td>Unobservable mode appears as a pole-zero cancellation</td></tr>
+    <tr><td>Neither Controllable nor Observable</td><td>Additional cancellations; TF order is less than state dimension</td></tr>
+  </table>
+
+  <h2>10. State Feedback and Pole Placement</h2>
+  <p>Using state feedback <code>u = -K*x + r</code>, the closed-loop system becomes:</p>
+  <pre><code>x_dot = (A - B*K) * x + B * r</code></pre>
+  <p>The closed-loop poles are the eigenvalues of <code>(A - B*K)</code>.</p>
+
+  <div class="important">
+    <strong>Pole Placement Theorem:</strong> If the system (A, B) is controllable, then the gain matrix K can be chosen to place the closed-loop poles at any desired locations (for a SISO system with n state variables, K is a 1 x n vector).
+  </div>
+
+  <h2>11. Cayley-Hamilton Theorem</h2>
+  <p>Every square matrix satisfies its own characteristic equation. If the characteristic polynomial is:</p>
+  <pre><code>det(sI - A) = s^n + a_(n-1)*s^(n-1) + ... + a_1*s + a_0 = 0</code></pre>
+  <p>Then: <code>A^n + a_(n-1)*A^(n-1) + ... + a_1*A + a_0*I = 0</code></p>
+  <p>This means A^n can be expressed as a linear combination of I, A, A^2, ..., A^(n-1).</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: State Space Representation",
+    "questions": [
+      {
+        "question": "The state transition matrix Phi(0) equals:",
+        "options": ["Zero matrix", "A matrix", "Identity matrix I", "Inverse of A"],
+        "answer": 2,
+        "explanation": "Phi(0) = e^(A*0) = e^0 = I (identity matrix). This is a fundamental property of the state transition matrix."
+      },
+      {
+        "question": "The transfer function from state space is given by:",
+        "options": ["G(s) = A*(sI-B)^(-1)*C", "G(s) = C*(sI-A)^(-1)*B + D", "G(s) = B*(sI-C)^(-1)*A", "G(s) = (sI-A)*B*C"],
+        "answer": 1,
+        "explanation": "G(s) = C*(sI-A)^(-1)*B + D. This is derived by taking the Laplace transform of the state and output equations."
+      },
+      {
+        "question": "A system with A = [0 1; -6 -5], B = [0; 1] has controllability matrix M_c =",
+        "options": ["[0 1; 1 -5]", "[1 0; 0 1]", "[0 1; -6 -5]", "[1 -5; 0 1]"],
+        "answer": 0,
+        "explanation": "M_c = [B  AB] = [0  0*0+1*1; 1  0*(-6)+1*(-5)] = [0  1; 1  -5]. det = 0*(-5)-1*1 = -1 ≠ 0, so controllable."
+      },
+      {
+        "question": "The eigenvalues of the system matrix A are equivalent to:",
+        "options": ["The zeros of the transfer function", "The poles of the transfer function", "The gain of the system", "The damping ratio"],
+        "answer": 1,
+        "explanation": "The eigenvalues of A are the roots of det(sI-A) = 0, which is the characteristic polynomial, giving the poles of the transfer function."
+      },
+      {
+        "question": "For pole placement, the necessary and sufficient condition is that the system must be:",
+        "options": ["Observable", "Controllable", "Both controllable and observable", "Stable"],
+        "answer": 1,
+        "explanation": "The pole placement theorem requires the system to be controllable. Observability is needed for observer design, not for pole placement itself."
+      },
+      {
+        "question": "The Cayley-Hamilton theorem states that every matrix:",
+        "options": ["Is diagonalizable", "Has distinct eigenvalues", "Satisfies its own characteristic equation", "Is invertible"],
+        "answer": 2,
+        "explanation": "The Cayley-Hamilton theorem states that every square matrix satisfies its own characteristic equation, meaning A^n can be expressed in terms of lower powers of A."
+      },
+      {
+        "question": "If a state is not observable, it results in:",
+        "options": ["A pole at the origin", "A pole-zero cancellation in the transfer function", "System instability", "Increased gain"],
+        "answer": 1,
+        "explanation": "An unobservable mode corresponds to a pole-zero cancellation in the transfer function. The mode exists internally but is not visible in the input-output relationship."
+      },
+      {
+        "question": "The diagonal canonical form of A requires:",
+        "options": ["All eigenvalues to be zero", "All eigenvalues to be distinct", "The system to be controllable", "The system to be stable"],
+        "answer": 1,
+        "explanation": "The diagonal canonical form requires all eigenvalues to be distinct so that n linearly independent eigenvectors exist. For repeated eigenvalues, the Jordan form is used instead."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

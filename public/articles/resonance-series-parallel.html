@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Series &amp; Parallel Resonance | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true});</script>
+</head>
+<body>
+<article>
+  <h1>Series &amp; Parallel Resonance</h1>
+  <p class="article-section-tag">Network Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Resonance is one of the most important phenomena in electrical circuits and finds applications in filters, oscillators, tuning circuits, and communication systems. This article provides a thorough treatment of both series and parallel resonance with all formulas, derivations, and solved examples needed for the ESE exam.</p>
+
+  <!-- Definition -->
+  <h2>1. What is Resonance?</h2>
+  <p>Resonance occurs in an AC circuit containing both inductive and capacitive elements when the total reactive component of the impedance (or admittance) becomes zero. At resonance, the circuit behaves as a purely resistive network.</p>
+
+  <pre><code>Resonance condition:  X_L = X_C
+                      &omega;L = 1/(&omega;C)
+
+Resonant frequency:   &omega;_0 = 1/&radic;(LC)
+                      f_0 = 1/(2&pi;&radic;(LC))</code></pre>
+
+  <!-- Series Resonance -->
+  <h2>2. Series Resonance (Series RLC Circuit)</h2>
+
+  <h3>Circuit Configuration</h3>
+  <p>A series combination of R, L, and C driven by an AC voltage source V<sub>s</sub>.</p>
+
+  <pre><code>Z = R + j(&omega;L &minus; 1/(&omega;C))
+  = R + j(X_L &minus; X_C)
+
+At resonance (&omega; = &omega;_0):
+  Z = R  (minimum impedance)
+  I = V_s / R  (maximum current)</code></pre>
+
+  <h3>Key Properties at Series Resonance</h3>
+  <table>
+    <tr><th>Property</th><th>Value at Resonance</th></tr>
+    <tr><td>Impedance |Z|</td><td>R (minimum, purely resistive)</td></tr>
+    <tr><td>Current I</td><td>V<sub>s</sub>/R (maximum)</td></tr>
+    <tr><td>Phase angle &theta;</td><td>0&deg; (voltage and current in phase)</td></tr>
+    <tr><td>Power factor</td><td>1 (unity)</td></tr>
+    <tr><td>Voltage across L (V<sub>L</sub>)</td><td>QV<sub>s</sub> (can exceed source voltage!)</td></tr>
+    <tr><td>Voltage across C (V<sub>C</sub>)</td><td>QV<sub>s</sub> (can exceed source voltage!)</td></tr>
+    <tr><td>V<sub>L</sub> + V<sub>C</sub></td><td>0 (they cancel each other)</td></tr>
+    <tr><td>Energy</td><td>Oscillates between L and C; total energy constant</td></tr>
+  </table>
+
+  <h3>Quality Factor (Q-Factor) for Series RLC</h3>
+  <pre><code>Q = &omega;_0 L / R = 1/(&omega;_0 C R) = (1/R)&radic;(L/C)
+
+Q represents:
+  1. Voltage magnification factor at resonance
+  2. Ratio of reactive power to active power
+  3. Selectivity of the circuit
+  4. 2&pi; &times; (max energy stored / energy dissipated per cycle)</code></pre>
+
+  <div class="note">
+    <strong>Note:</strong> A high Q means the circuit is highly selective (narrow bandwidth) and produces large voltage magnification. In practice, Q values of 10 to 100+ are common in RF circuits.
+  </div>
+
+  <h3>Bandwidth and Half-Power Frequencies</h3>
+  <pre><code>Bandwidth:  BW = &omega;_0 / Q = R/L  (in rad/s)
+            BW = f_0 / Q  (in Hz)
+
+Half-power frequencies (&omega;_1 and &omega;_2):
+  At these frequencies, |I| = I_max / &radic;2, and power = P_max / 2
+
+  &omega;_1 = &omega;_0 &radic;(1 + 1/(4Q&sup2;)) &minus; &omega;_0/(2Q)  (lower)
+  &omega;_2 = &omega;_0 &radic;(1 + 1/(4Q&sup2;)) + &omega;_0/(2Q)  (upper)
+
+For high Q (Q &ge; 10), approximately:
+  &omega;_1 &asymp; &omega;_0 &minus; BW/2
+  &omega;_2 &asymp; &omega;_0 + BW/2
+
+Important relationship:
+  &omega;_0 = &radic;(&omega;_1 &times; &omega;_2)  (geometric mean, exact)
+  BW = &omega;_2 &minus; &omega;_1  (exact)</code></pre>
+
+  <div class="example">
+    <strong>Example 1:</strong> A series RLC circuit has R = 10 &Omega;, L = 0.1 H, C = 10 &mu;F. Find f<sub>0</sub>, Q, BW, and the half-power frequencies.<br><br>
+    <code>f<sub>0</sub> = 1/(2&pi;&radic;(LC)) = 1/(2&pi;&radic;(0.1 &times; 10 &times; 10<sup>&minus;6</sup>))</code><br>
+    <code>= 1/(2&pi;&radic;(10<sup>&minus;6</sup>)) = 1/(2&pi; &times; 10<sup>&minus;3</sup>) = 159.15 Hz</code><br><br>
+    <code>&omega;<sub>0</sub> = 2&pi;f<sub>0</sub> = 1000 rad/s</code><br><br>
+    <code>Q = &omega;<sub>0</sub>L/R = 1000 &times; 0.1/10 = 10</code><br><br>
+    <code>BW = f<sub>0</sub>/Q = 159.15/10 = 15.915 Hz</code><br>
+    <code>BW = R/L = 10/0.1 = 100 rad/s</code><br><br>
+    Since Q = 10 (high Q):<br>
+    <code>f<sub>1</sub> &asymp; 159.15 &minus; 15.915/2 = 151.19 Hz</code><br>
+    <code>f<sub>2</sub> &asymp; 159.15 + 15.915/2 = 167.11 Hz</code><br><br>
+    Voltage magnification at resonance: V<sub>L</sub> = V<sub>C</sub> = Q &times; V<sub>s</sub> = 10 V<sub>s</sub>
+  </div>
+
+  <!-- Parallel Resonance -->
+  <h2>3. Parallel Resonance (Parallel RLC Circuit)</h2>
+
+  <h3>Ideal Parallel RLC Circuit</h3>
+  <p>A parallel combination of R, L, and C driven by an AC current source I<sub>s</sub>.</p>
+
+  <pre><code>Y = 1/R + j(&omega;C &minus; 1/(&omega;L))
+  = G + j(B_C &minus; B_L)
+
+At resonance (&omega; = &omega;_0):
+  Y = 1/R = G  (minimum admittance, maximum impedance)
+  V = I_s &times; R  (maximum voltage)
+  I_L = I_C  (equal and opposite, cancel out)</code></pre>
+
+  <h3>Key Properties at Parallel Resonance</h3>
+  <table>
+    <tr><th>Property</th><th>Value at Resonance</th></tr>
+    <tr><td>Admittance |Y|</td><td>1/R (minimum, purely conductive)</td></tr>
+    <tr><td>Impedance |Z|</td><td>R (maximum)</td></tr>
+    <tr><td>Voltage V</td><td>I<sub>s</sub> &times; R (maximum)</td></tr>
+    <tr><td>Phase angle</td><td>0&deg; (V and I<sub>s</sub> in phase)</td></tr>
+    <tr><td>Power factor</td><td>1 (unity)</td></tr>
+    <tr><td>Current through L</td><td>QI<sub>s</sub> (current magnification)</td></tr>
+    <tr><td>Current through C</td><td>QI<sub>s</sub> (current magnification)</td></tr>
+    <tr><td>Line current</td><td>Minimum (= I<sub>s</sub>)</td></tr>
+  </table>
+
+  <h3>Quality Factor for Parallel RLC</h3>
+  <pre><code>Q = R / (&omega;_0 L) = &omega;_0 C R = R &radic;(C/L)
+
+Note: This is the reciprocal relationship compared to series RLC!</code></pre>
+
+  <h3>Practical Parallel Resonant Circuit (Inductor with Resistance)</h3>
+  <p>In practice, the inductor has a series resistance r. For a practical tank circuit (L with series r, in parallel with C):</p>
+
+  <pre><code>Resonant frequency:  &omega;_0 = &radic;(1/(LC) &minus; r&sup2;/L&sup2;)
+                     f_0 = (1/(2&pi;)) &radic;(1/(LC) &minus; r&sup2;/L&sup2;)
+
+If r &lt;&lt; &radic;(L/C):  &omega;_0 &asymp; 1/&radic;(LC)
+
+Dynamic impedance at resonance:  Z_d = L/(rC)  (purely resistive)
+
+Q = &omega;_0 L / r = (1/r)&radic;(L/C)  (for practical coil)</code></pre>
+
+  <div class="important">
+    <strong>ESE Exam Tip:</strong> For a practical parallel resonant circuit, the resonant frequency depends on the coil resistance r. Only when r = 0 (ideal) does &omega;<sub>0</sub> = 1/&radic;(LC). The dynamic impedance L/(rC) is a frequently asked quantity.
+  </div>
+
+  <!-- Comparison Table -->
+  <h2>4. Series vs. Parallel Resonance Comparison</h2>
+  <table>
+    <tr><th>Parameter</th><th>Series Resonance</th><th>Parallel Resonance</th></tr>
+    <tr><td>Resonant frequency</td><td>1/&radic;(LC)</td><td>1/&radic;(LC) (ideal)</td></tr>
+    <tr><td>Impedance at resonance</td><td>Minimum (= R)</td><td>Maximum (= R or L/rC)</td></tr>
+    <tr><td>Current at resonance</td><td>Maximum</td><td>Minimum (line current)</td></tr>
+    <tr><td>Magnification</td><td>Voltage magnification</td><td>Current magnification</td></tr>
+    <tr><td>Q factor</td><td>&omega;<sub>0</sub>L/R = 1/(&omega;<sub>0</sub>CR)</td><td>R/(&omega;<sub>0</sub>L) = &omega;<sub>0</sub>CR</td></tr>
+    <tr><td>Bandwidth</td><td>R/L = &omega;<sub>0</sub>/Q</td><td>&omega;<sub>0</sub>/Q</td></tr>
+    <tr><td>Nature</td><td>Acceptor circuit</td><td>Rejector circuit</td></tr>
+    <tr><td>Application</td><td>Band-pass filter (passes f<sub>0</sub>)</td><td>Band-stop filter (rejects f<sub>0</sub>)</td></tr>
+  </table>
+
+  <h2>5. Selectivity</h2>
+  <p>Selectivity refers to the ability of a resonant circuit to discriminate between the desired frequency and all other frequencies. Higher Q means better selectivity (narrower bandwidth).</p>
+
+  <pre><code>Selectivity = f_0 / BW = Q
+
+High Q &rarr; Narrow bandwidth &rarr; High selectivity
+Low Q  &rarr; Wide bandwidth &rarr; Low selectivity</code></pre>
+
+  <h2>6. Frequency Response Behavior</h2>
+  <table>
+    <tr><th>Frequency Range</th><th>Series RLC</th><th>Parallel RLC</th></tr>
+    <tr><td>&omega; &lt; &omega;<sub>0</sub></td><td>Capacitive (X<sub>C</sub> &gt; X<sub>L</sub>), I leads V</td><td>Inductive (B<sub>L</sub> &gt; B<sub>C</sub>)</td></tr>
+    <tr><td>&omega; = &omega;<sub>0</sub></td><td>Resistive, unity pf</td><td>Resistive, unity pf</td></tr>
+    <tr><td>&omega; &gt; &omega;<sub>0</sub></td><td>Inductive (X<sub>L</sub> &gt; X<sub>C</sub>), V leads I</td><td>Capacitive (B<sub>C</sub> &gt; B<sub>L</sub>)</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example 2:</strong> A parallel RLC circuit has R = 100 k&Omega;, L = 0.5 mH, C = 200 pF. Find f<sub>0</sub>, Q, and BW.<br><br>
+    <code>f<sub>0</sub> = 1/(2&pi;&radic;(LC)) = 1/(2&pi;&radic;(0.5 &times; 10<sup>&minus;3</sup> &times; 200 &times; 10<sup>&minus;12</sup>))</code><br>
+    <code>= 1/(2&pi;&radic;(10<sup>&minus;13</sup>)) = 1/(2&pi; &times; 3.162 &times; 10<sup>&minus;7</sup>)</code><br>
+    <code>= 503.3 kHz</code><br><br>
+    <code>&omega;<sub>0</sub> = 2&pi; &times; 503300 = 3.162 &times; 10<sup>6</sup> rad/s</code><br><br>
+    <code>Q = R/(&omega;<sub>0</sub>L) = 100000/(3.162 &times; 10<sup>6</sup> &times; 0.5 &times; 10<sup>&minus;3</sup>) = 100000/1581 = 63.25</code><br><br>
+    <code>BW = f<sub>0</sub>/Q = 503300/63.25 = 7957 Hz &asymp; 7.96 kHz</code>
+  </div>
+
+  <h2>7. Energy at Resonance</h2>
+  <pre><code>At resonance, the total energy stored in L and C remains constant:
+
+  W_L(t) = (1/2)L i&sup2;(t)
+  W_C(t) = (1/2)C v_C&sup2;(t)
+  W_total = W_L + W_C = constant = (1/2)L I&sup2;_max = (1/2)C V&sup2;_C,max
+
+Energy oscillates between L and C at twice the resonant frequency.
+The source only supplies energy to compensate for resistive losses.</code></pre>
+
+  <div class="important">
+    <strong>Common ESE Questions on Resonance:</strong>
+    <ul>
+      <li>Finding resonant frequency when L, C are given</li>
+      <li>Computing Q factor, bandwidth, half-power frequencies</li>
+      <li>Voltage/current magnification at resonance</li>
+      <li>Dynamic impedance of practical tank circuit: Z<sub>d</sub> = L/(rC)</li>
+      <li>Effect of changing R on bandwidth (BW = R/L for series)</li>
+      <li>Comparison of series and parallel resonance properties</li>
+    </ul>
+  </div>
+
+  <!-- Quiz -->
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Series & Parallel Resonance",
+    "questions": [
+      {
+        "question": "At series resonance, the impedance of the circuit is:",
+        "options": ["Maximum", "Minimum and equal to R", "Zero", "Equal to ωL"],
+        "answer": 1,
+        "explanation": "At series resonance, X_L = X_C and they cancel. The impedance reduces to just R, which is the minimum value."
+      },
+      {
+        "question": "The resonant frequency of an LC circuit is:",
+        "options": ["1/(2π√(LC))", "2π√(LC)", "1/(LC)", "√(LC)/(2π)"],
+        "answer": 0,
+        "explanation": "f_0 = 1/(2π√(LC)). This is derived from the condition ωL = 1/(ωC), giving ω_0 = 1/√(LC)."
+      },
+      {
+        "question": "In a series RLC circuit, if Q = 50, the voltage across the capacitor at resonance is:",
+        "options": ["Equal to source voltage", "50 times the source voltage", "1/50 of source voltage", "Zero"],
+        "answer": 1,
+        "explanation": "Q is the voltage magnification factor in a series RLC circuit. V_C = Q × V_s = 50 × V_s at resonance."
+      },
+      {
+        "question": "The bandwidth of a series RLC circuit is:",
+        "options": ["ωL/R", "R/(ωL)", "R/L", "L/R"],
+        "answer": 2,
+        "explanation": "Bandwidth BW = R/L (in rad/s) = f_0/Q. It depends only on R and L, not on C."
+      },
+      {
+        "question": "At parallel resonance, the circuit behaves as a:",
+        "options": ["Short circuit", "Open circuit for ideal, high impedance for practical", "Pure inductance", "Pure capacitance"],
+        "answer": 1,
+        "explanation": "At parallel resonance with ideal components, impedance is maximum (= R). For a practical tank circuit, it equals L/(rC), which is very high."
+      },
+      {
+        "question": "The dynamic impedance of a practical tank circuit at resonance is:",
+        "options": ["L/(RC)", "L/(rC)", "rC/L", "RC/L"],
+        "answer": 1,
+        "explanation": "For a practical parallel resonant circuit (inductor with series resistance r in parallel with C), the dynamic impedance = L/(rC)."
+      },
+      {
+        "question": "If Q factor of a resonant circuit is doubled (by halving R in series RLC), the bandwidth:",
+        "options": ["Doubles", "Halves", "Remains same", "Quadruples"],
+        "answer": 1,
+        "explanation": "BW = f_0/Q. If Q doubles, BW halves. Alternatively, BW = R/L; halving R halves the bandwidth."
+      },
+      {
+        "question": "The half-power frequencies ω_1 and ω_2 are related to ω_0 by:",
+        "options": ["ω_0 = (ω_1 + ω_2)/2 (arithmetic mean)", "ω_0 = √(ω_1 × ω_2) (geometric mean)", "ω_0 = 2ω_1ω_2/(ω_1 + ω_2) (harmonic mean)", "ω_0 = ω_2 - ω_1"],
+        "answer": 1,
+        "explanation": "The resonant frequency is the geometric mean of the half-power frequencies: ω_0 = √(ω_1 × ω_2). This is an exact relationship."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

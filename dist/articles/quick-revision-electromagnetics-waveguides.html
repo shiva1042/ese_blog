@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Revision: Electromagnetics & Waveguides | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Quick Revision: Electromagnetics &amp; Waveguides</h1>
+  <p class="article-section-tag">Quick Revision | Electromagnetic Theory</p>
+
+  <h2>1. Maxwell's Equations</h2>
+  <table>
+    <tr><th>Equation</th><th>Differential Form</th><th>Integral Form</th></tr>
+    <tr><td>Gauss's Law (E)</td><td>div(D) = rho<sub>v</sub></td><td>closed_surface_integral D.dS = Q<sub>enc</sub></td></tr>
+    <tr><td>Gauss's Law (B)</td><td>div(B) = 0</td><td>closed_surface_integral B.dS = 0</td></tr>
+    <tr><td>Faraday's Law</td><td>curl(E) = -dB/dt</td><td>closed_line_integral E.dl = -d(phi<sub>B</sub>)/dt</td></tr>
+    <tr><td>Ampere's Law</td><td>curl(H) = J + dD/dt</td><td>closed_line_integral H.dl = I<sub>enc</sub> + d(phi<sub>D</sub>)/dt</td></tr>
+  </table>
+
+  <h3>Constitutive Relations</h3>
+  <ul>
+    <li><code>D = epsilon * E = epsilon<sub>0</sub> * epsilon<sub>r</sub> * E</code></li>
+    <li><code>B = mu * H = mu<sub>0</sub> * mu<sub>r</sub> * H</code></li>
+    <li><code>J = sigma * E</code> (Ohm's law in point form)</li>
+  </ul>
+
+  <h2>2. Wave Equations</h2>
+  <pre><code>In free space:
+nabla^2(E) = mu*epsilon * d^2(E)/dt^2
+nabla^2(H) = mu*epsilon * d^2(H)/dt^2
+
+Phase velocity: v_p = 1/sqrt(mu*epsilon) = c/sqrt(mu_r * epsilon_r)
+c = 3 * 10^8 m/s (speed of light)
+
+Intrinsic impedance: eta = sqrt(mu/epsilon)
+Free space: eta_0 = 120*pi = 377 ohms
+
+Wavelength: lambda = v_p / f
+Wavenumber: k = omega * sqrt(mu*epsilon) = 2*pi/lambda</code></pre>
+
+  <h2>3. Plane Wave</h2>
+  <table>
+    <tr><th>Parameter</th><th>Formula</th></tr>
+    <tr><td>E-field</td><td>E = E<sub>0</sub> * e<sup>-j*k*z</sup> (propagating in +z)</td></tr>
+    <tr><td>H-field</td><td>H = E<sub>0</sub>/eta * e<sup>-j*k*z</sup></td></tr>
+    <tr><td>Poynting vector</td><td>S = E x H* / 2 (average power)</td></tr>
+    <tr><td>Average power density</td><td>|S<sub>avg</sub>| = |E<sub>0</sub>|<sup>2</sup> / (2*eta)</td></tr>
+    <tr><td>Skin depth</td><td>delta = 1/sqrt(pi*f*mu*sigma)</td></tr>
+  </table>
+
+  <h3>Reflection and Transmission</h3>
+  <table>
+    <tr><th>Coefficient</th><th>Normal Incidence</th></tr>
+    <tr><td>Reflection (Gamma)</td><td>(eta<sub>2</sub> - eta<sub>1</sub>) / (eta<sub>2</sub> + eta<sub>1</sub>)</td></tr>
+    <tr><td>Transmission (tau)</td><td>2*eta<sub>2</sub> / (eta<sub>2</sub> + eta<sub>1</sub>)</td></tr>
+    <tr><td>Relation</td><td>1 + Gamma = tau</td></tr>
+  </table>
+
+  <h2>4. Transmission Lines</h2>
+  <table>
+    <tr><th>Parameter</th><th>Formula</th></tr>
+    <tr><td>Characteristic impedance</td><td>Z<sub>0</sub> = sqrt((R+j*omega*L)/(G+j*omega*C))</td></tr>
+    <tr><td>Lossless Z<sub>0</sub></td><td>Z<sub>0</sub> = sqrt(L/C)</td></tr>
+    <tr><td>Propagation constant</td><td>gamma = alpha + j*beta = sqrt((R+j*omega*L)(G+j*omega*C))</td></tr>
+    <tr><td>Phase velocity</td><td>v<sub>p</sub> = omega/beta = 1/sqrt(LC) (lossless)</td></tr>
+    <tr><td>Reflection coefficient</td><td>Gamma = (Z<sub>L</sub> - Z<sub>0</sub>) / (Z<sub>L</sub> + Z<sub>0</sub>)</td></tr>
+    <tr><td>VSWR</td><td>S = (1 + |Gamma|) / (1 - |Gamma|)</td></tr>
+    <tr><td>Input impedance</td><td>Z<sub>in</sub> = Z<sub>0</sub> * (Z<sub>L</sub> + j*Z<sub>0</sub>*tan(beta*l)) / (Z<sub>0</sub> + j*Z<sub>L</sub>*tan(beta*l))</td></tr>
+  </table>
+
+  <h3>Special Cases</h3>
+  <table>
+    <tr><th>Load</th><th>Gamma</th><th>VSWR</th><th>Z<sub>in</sub> at lambda/4</th></tr>
+    <tr><td>Matched (Z<sub>L</sub>=Z<sub>0</sub>)</td><td>0</td><td>1</td><td>Z<sub>0</sub></td></tr>
+    <tr><td>Open (Z<sub>L</sub>=inf)</td><td>+1</td><td>inf</td><td>0 (short)</td></tr>
+    <tr><td>Short (Z<sub>L</sub>=0)</td><td>-1</td><td>inf</td><td>inf (open)</td></tr>
+  </table>
+  <div class="note">
+    <strong>Quarter-wave transformer:</strong> Z<sub>in</sub> = Z<sub>0</sub><sup>2</sup>/Z<sub>L</sub> -- used for impedance matching.
+  </div>
+
+  <h2>5. Smith Chart Quick Reference</h2>
+  <ul>
+    <li>Center = Z<sub>0</sub> (matched), right edge = open, left edge = short</li>
+    <li>Normalized impedance: z = Z/Z<sub>0</sub> = r + jx</li>
+    <li>Move clockwise toward generator (away from load)</li>
+    <li>One full rotation = lambda/2</li>
+    <li>Admittance: diametrically opposite point on chart</li>
+    <li>Constant |Gamma| circles = constant VSWR circles</li>
+    <li>Upper half = inductive (positive reactance)</li>
+    <li>Lower half = capacitive (negative reactance)</li>
+  </ul>
+
+  <h2>6. Waveguide Modes &amp; Cutoffs</h2>
+
+  <h3>Rectangular Waveguide (a &gt; b)</h3>
+  <table>
+    <tr><th>Parameter</th><th>Formula</th></tr>
+    <tr><td>Cutoff frequency</td><td>f<sub>c,mn</sub> = (1/2*sqrt(mu*epsilon)) * sqrt((m/a)<sup>2</sup> + (n/b)<sup>2</sup>)</td></tr>
+    <tr><td>Dominant mode</td><td>TE<sub>10</sub>: f<sub>c</sub> = c/(2a) (for air-filled)</td></tr>
+    <tr><td>Guide wavelength</td><td>lambda<sub>g</sub> = lambda / sqrt(1 - (f<sub>c</sub>/f)<sup>2</sup>)</td></tr>
+    <tr><td>Phase velocity</td><td>v<sub>p</sub> = c / sqrt(1 - (f<sub>c</sub>/f)<sup>2</sup>) &gt; c</td></tr>
+    <tr><td>Group velocity</td><td>v<sub>g</sub> = c * sqrt(1 - (f<sub>c</sub>/f)<sup>2</sup>) &lt; c</td></tr>
+    <tr><td>v<sub>p</sub> * v<sub>g</sub></td><td>= c<sup>2</sup></td></tr>
+    <tr><td>Wave impedance (TE)</td><td>Z<sub>TE</sub> = eta / sqrt(1 - (f<sub>c</sub>/f)<sup>2</sup>)</td></tr>
+    <tr><td>Wave impedance (TM)</td><td>Z<sub>TM</sub> = eta * sqrt(1 - (f<sub>c</sub>/f)<sup>2</sup>)</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Key Facts:</strong><br>
+    - TEM mode does NOT exist in single-conductor waveguides<br>
+    - TM<sub>mn</sub>: both m and n must be nonzero<br>
+    - TE<sub>mn</sub>: either m or n can be zero (not both)<br>
+    - Dominant mode for rectangular: TE<sub>10</sub>; for circular: TE<sub>11</sub>
+  </div>
+
+  <h3>Circular Waveguide</h3>
+  <table>
+    <tr><th>Mode</th><th>Cutoff (f<sub>c</sub>)</th></tr>
+    <tr><td>TE<sub>11</sub> (dominant)</td><td>1.841*c / (2*pi*a)</td></tr>
+    <tr><td>TM<sub>01</sub></td><td>2.405*c / (2*pi*a)</td></tr>
+    <tr><td>TE<sub>01</sub></td><td>3.832*c / (2*pi*a)</td></tr>
+  </table>
+
+  <h2>7. Antenna Basics</h2>
+  <table>
+    <tr><th>Parameter</th><th>Formula</th></tr>
+    <tr><td>Directivity</td><td>D = 4*pi*U<sub>max</sub> / P<sub>rad</sub></td></tr>
+    <tr><td>Gain</td><td>G = eta<sub>antenna</sub> * D</td></tr>
+    <tr><td>Effective area</td><td>A<sub>e</sub> = G*lambda<sup>2</sup> / (4*pi)</td></tr>
+    <tr><td>Friis equation</td><td>P<sub>r</sub>/P<sub>t</sub> = G<sub>t</sub>*G<sub>r</sub>*(lambda/(4*pi*R))<sup>2</sup></td></tr>
+    <tr><td>Half-wave dipole gain</td><td>G = 1.64 (2.15 dBi)</td></tr>
+    <tr><td>Hertzian dipole radiation resistance</td><td>R<sub>rad</sub> = 80*pi<sup>2</sup>*(dl/lambda)<sup>2</sup></td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Electromagnetics & Waveguides",
+    "questions": [
+      {
+        "question": "The intrinsic impedance of free space is approximately:",
+        "options": ["120 ohms", "277 ohms", "377 ohms", "477 ohms"],
+        "answer": 2,
+        "explanation": "eta_0 = sqrt(mu_0/epsilon_0) = 120*pi = approximately 377 ohms."
+      },
+      {
+        "question": "The dominant mode in a rectangular waveguide (a > b) is:",
+        "options": ["TM10", "TE10", "TE11", "TEM"],
+        "answer": 1,
+        "explanation": "TE10 has the lowest cutoff frequency for a > b, making it the dominant mode."
+      },
+      {
+        "question": "For a lossless transmission line, VSWR = 1 means:",
+        "options": ["Maximum reflection", "No load connected", "Perfect impedance match", "Short circuit"],
+        "answer": 2,
+        "explanation": "VSWR = 1 means |Gamma| = 0, which means Z_L = Z_0 (perfect match, no reflection)."
+      },
+      {
+        "question": "In a waveguide, v_p * v_g equals:",
+        "options": ["c", "c^2", "1", "c/2"],
+        "answer": 1,
+        "explanation": "The product of phase velocity and group velocity equals c^2 in a waveguide."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

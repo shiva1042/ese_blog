@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Root Locus Technique | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Root Locus Technique</h1>
+  <p class="article-section-tag">Control Systems &mdash; ESE Electronics &amp; Telecommunication</p>
+
+  <h2>1. Introduction</h2>
+  <p>The <strong>root locus</strong> is a graphical technique that shows how the closed-loop poles of a system move in the s-plane as a system parameter (typically the gain K) varies from 0 to infinity. Developed by Walter R. Evans, it provides direct visual insight into the effect of gain on system stability and transient response.</p>
+
+  <div class="note">
+    <strong>Characteristic Equation:</strong> For a system with open-loop transfer function <code>G(s)H(s) = K * N(s)/D(s)</code>, the characteristic equation is:
+    <br><code>1 + K * N(s)/D(s) = 0</code>
+    <br>Or equivalently: <code>D(s) + K * N(s) = 0</code>
+    <br><br>
+    The root locus plots the roots of this equation as K varies from 0 to +infinity.
+  </div>
+
+  <h2>2. Angle and Magnitude Conditions</h2>
+  <p>A point s_0 lies on the root locus if and only if:</p>
+
+  <div class="important">
+    <strong>Angle Condition (necessary and sufficient):</strong>
+    <br><code>angle[G(s_0)H(s_0)] = (2q + 1) * 180 degrees,  q = 0, 1, 2, ...</code>
+    <br>(for the standard negative feedback root locus)
+    <br><br>
+    <strong>Magnitude Condition (to find K at that point):</strong>
+    <br><code>|G(s_0)H(s_0)| = 1</code>
+    <br>Therefore: <code>K = 1 / |N(s_0)/D(s_0)| = |D(s_0)| / |N(s_0)|</code>
+  </div>
+
+  <h2>3. Rules for Constructing Root Locus</h2>
+  <p>Let n = number of open-loop poles and m = number of open-loop zeros of G(s)H(s).</p>
+
+  <h3>Rule 1: Number of Branches</h3>
+  <p>The root locus has <strong>n branches</strong> (one for each open-loop pole). Each branch starts at an open-loop pole (K = 0) and ends at an open-loop zero (K = infinity). If n > m, then (n - m) branches go to zeros at infinity along asymptotes.</p>
+
+  <h3>Rule 2: Symmetry</h3>
+  <p>The root locus is <strong>symmetric about the real axis</strong> because complex roots always occur in conjugate pairs.</p>
+
+  <h3>Rule 3: Real Axis Segments</h3>
+  <div class="note">
+    A point on the real axis is on the root locus if the <strong>total number of real open-loop poles and zeros to its right is odd</strong>.
+  </div>
+
+  <h3>Rule 4: Asymptotes</h3>
+  <p>The (n - m) branches going to infinity approach asymptotes with:</p>
+  <pre><code>Angles: theta_q = (2q + 1) * 180 / (n - m),    q = 0, 1, ..., (n-m-1)
+
+Centroid (intersection on real axis):
+sigma_a = (sum of poles - sum of zeros) / (n - m)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> For G(s)H(s) = K / [s(s+1)(s+3)], n = 3, m = 0.
+    <br>Number of asymptotes = 3 - 0 = 3
+    <br>Angles: 180/3 = 60, 540/3 = 180, 900/3 = 300 degrees (i.e., 60, 180, -60)
+    <br>Centroid: (0 + (-1) + (-3) - 0) / 3 = -4/3 = -1.333
+  </div>
+
+  <h3>Rule 5: Breakaway and Break-in Points</h3>
+  <p>Points where root locus branches leave (breakaway) or enter (break-in) the real axis are found by solving:</p>
+  <pre><code>dK/ds = 0
+
+where K = -D(s)/N(s) from the characteristic equation D(s) + K*N(s) = 0</code></pre>
+
+  <div class="note">
+    <strong>Alternative method:</strong> Solve <code>N'(s)D(s) - N(s)D'(s) = 0</code> and check which roots lie on the root locus (on the real axis segment that is part of the locus, with K > 0).
+  </div>
+
+  <h3>Rule 6: Angle of Departure and Arrival</h3>
+  <p>For a complex pole p_i:</p>
+  <pre><code>Angle of departure = 180 - (sum of angles from all other poles to p_i)
+                    + (sum of angles from all zeros to p_i)</code></pre>
+
+  <p>For a complex zero z_j:</p>
+  <pre><code>Angle of arrival = 180 - (sum of angles from all zeros except z_j to z_j)
+                 + (sum of angles from all poles to z_j)</code></pre>
+
+  <h3>Rule 7: Intersection with the Imaginary Axis</h3>
+  <div class="important">
+    The crossing point(s) with the jw axis can be found by:
+    <ul>
+      <li><strong>Method 1:</strong> Substitute <code>s = jw</code> in the characteristic equation, separate real and imaginary parts, and solve the two equations simultaneously for K and w.</li>
+      <li><strong>Method 2:</strong> Use the Routh array. The value of K that makes a row zero gives the critical gain, and the auxiliary polynomial gives the crossing frequency.</li>
+    </ul>
+  </div>
+
+  <div class="example">
+    <strong>Example &mdash; Complete Root Locus:</strong>
+    <br>G(s)H(s) = K / [s(s+2)(s+4)]
+    <br><br>
+    <strong>Open-loop poles:</strong> 0, -2, -4 (n = 3, m = 0)
+    <br><br>
+    <strong>Rule 1:</strong> 3 branches, all go to infinity
+    <br><strong>Rule 3:</strong> Real axis segments: (-infinity, -4), (-2, 0)
+    <br><strong>Rule 4:</strong> 3 asymptotes at 60, 180, 300 degrees. Centroid = (0-2-4)/3 = -2
+    <br><br>
+    <strong>Rule 5 (Breakaway):</strong>
+    <br>K = -s(s+2)(s+4) = -(s^3 + 6s^2 + 8s)
+    <br>dK/ds = -(3s^2 + 12s + 8) = 0
+    <br>s = (-12 +/- sqrt(144 - 96)) / 6 = (-12 +/- 6.93) / 6
+    <br>s = -0.845 or s = -3.155
+    <br>Only s = -0.845 is on the locus segment (-2, 0). This is the breakaway point.
+    <br><br>
+    <strong>Rule 7 (jw crossing):</strong>
+    <br>Characteristic equation: s^3 + 6s^2 + 8s + K = 0
+    <br>Routh array: s^3:[1, 8], s^2:[6, K], s^1:[(48-K)/6, 0], s^0:[K]
+    <br>For marginal stability: (48-K)/6 = 0 => K = 48
+    <br>Auxiliary polynomial: 6s^2 + 48 = 0 => s = +/- j*2*sqrt(2) ≈ +/- j2.83
+    <br><br>
+    <strong>The locus crosses the imaginary axis at s = +/- j2.83 with K = 48.</strong>
+  </div>
+
+  <h2>4. Gain Margin from Root Locus</h2>
+  <p>The gain margin is the factor by which the gain can be increased before the system becomes unstable:</p>
+  <pre><code>Gain Margin = K_marginal / K_design
+
+where K_marginal is the gain at which the root locus crosses the jw axis.</code></pre>
+
+  <h2>5. Root Locus for Positive Feedback (Complementary Root Locus)</h2>
+  <p>For positive feedback, the characteristic equation is <code>1 - G(s)H(s) = 0</code>. The rules change:</p>
+  <ul>
+    <li>Angle condition: <code>angle[G(s)H(s)] = 2q * 180 degrees</code> (even multiples of 180)</li>
+    <li>Real axis segments: total number of poles + zeros to the right must be <strong>even</strong> (including zero)</li>
+    <li>Asymptote angles: <code>theta_q = 2q * 180 / (n - m)</code></li>
+  </ul>
+
+  <h2>6. Root Locus for Negative K (K: 0 to -infinity)</h2>
+  <p>This is equivalent to the complementary root locus (positive feedback case). The angle condition becomes 0 (or multiples of 360 degrees).</p>
+
+  <h2>7. Effect of Adding Poles and Zeros</h2>
+
+  <h3>7.1 Adding a Pole</h3>
+  <ul>
+    <li>Pushes the root locus toward the right half plane (destabilizing effect)</li>
+    <li>Reduces the gain margin</li>
+    <li>Changes asymptote angles (more branches go to infinity)</li>
+    <li>Moves centroid to the right</li>
+  </ul>
+
+  <h3>7.2 Adding a Zero</h3>
+  <ul>
+    <li>Pulls the root locus toward the left half plane (stabilizing effect)</li>
+    <li>Increases the gain margin</li>
+    <li>Reduces the number of asymptotes (fewer branches go to infinity)</li>
+    <li>Moves centroid to the left</li>
+  </ul>
+
+  <h2>8. Compensator Design Using Root Locus</h2>
+
+  <h3>8.1 Lead Compensator</h3>
+  <p>Transfer function: <code>G_c(s) = (s + z_c) / (s + p_c)</code> where <code>|z_c| &lt; |p_c|</code></p>
+  <p>The zero is closer to the origin than the pole. Effect: adds phase lead, improves transient response, increases bandwidth.</p>
+
+  <h3>8.2 Lag Compensator</h3>
+  <p>Transfer function: <code>G_c(s) = (s + z_c) / (s + p_c)</code> where <code>|z_c| &gt; |p_c|</code></p>
+  <p>The pole is closer to the origin than the zero. Effect: improves steady-state accuracy without significantly affecting transient response.</p>
+
+  <h3>8.3 Design Procedure</h3>
+  <ol>
+    <li>Determine the desired closed-loop pole location from the given specifications (zeta and omega_n)</li>
+    <li>Check if the uncompensated root locus passes through the desired point</li>
+    <li>If not, calculate the angle deficiency (the additional angle needed)</li>
+    <li>Place the compensator zero and pole to provide this angle</li>
+    <li>Use the magnitude condition to find the required gain</li>
+  </ol>
+
+  <h2>9. Summary Table: Root Locus Construction</h2>
+  <table>
+    <tr><th>Rule</th><th>Result</th></tr>
+    <tr><td>Number of branches</td><td>n (number of OL poles)</td></tr>
+    <tr><td>Start points (K=0)</td><td>Open-loop poles</td></tr>
+    <tr><td>End points (K=inf)</td><td>Open-loop zeros (including those at infinity)</td></tr>
+    <tr><td>Real axis segments</td><td>Odd number of real poles+zeros to the right</td></tr>
+    <tr><td>Asymptote angles</td><td>(2q+1)*180/(n-m)</td></tr>
+    <tr><td>Centroid</td><td>(sum of poles - sum of zeros)/(n-m)</td></tr>
+    <tr><td>Breakaway/Break-in</td><td>dK/ds = 0 on the locus</td></tr>
+    <tr><td>jw axis crossing</td><td>Routh criterion or s = jw substitution</td></tr>
+    <tr><td>Angle of departure</td><td>180 - (angles from other poles) + (angles from zeros)</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Root Locus Technique",
+    "questions": [
+      {
+        "question": "For G(s)H(s) = K/[s(s+4)(s+6)], how many asymptotes does the root locus have?",
+        "options": ["1", "2", "3", "4"],
+        "answer": 2,
+        "explanation": "Number of asymptotes = n - m = 3 - 0 = 3 (3 poles, 0 zeros)."
+      },
+      {
+        "question": "The centroid of asymptotes for G(s)H(s) = K/[s(s+2)(s+5)] is:",
+        "options": ["-7/3", "-2.33", "Both A and B", "-3.5"],
+        "answer": 2,
+        "explanation": "Centroid = (0 + (-2) + (-5)) / (3 - 0) = -7/3 = -2.33. Both A and B are the same value."
+      },
+      {
+        "question": "A point on the real axis lies on the root locus if the number of real poles and zeros to its right is:",
+        "options": ["Even", "Odd", "Zero", "Equal to the system order"],
+        "answer": 1,
+        "explanation": "A point on the real axis is part of the root locus if there is an odd number of real open-loop poles and zeros to its right."
+      },
+      {
+        "question": "Breakaway points on the root locus are found by solving:",
+        "options": ["dK/ds = 0", "K = 0", "1 + G(s)H(s) = 0", "G(s)H(s) = 1"],
+        "answer": 0,
+        "explanation": "Breakaway (and break-in) points occur where the gain K is at a local maximum or minimum on the real axis, found by setting dK/ds = 0."
+      },
+      {
+        "question": "Adding a zero to the open-loop transfer function generally:",
+        "options": ["Destabilizes the system", "Moves the root locus toward the RHP", "Moves the root locus toward the LHP", "Has no effect on stability"],
+        "answer": 2,
+        "explanation": "Adding a zero pulls the root locus toward the left half plane, which has a stabilizing effect and increases the gain margin."
+      },
+      {
+        "question": "The root locus starts at K = 0 at the:",
+        "options": ["Closed-loop poles", "Open-loop zeros", "Open-loop poles", "Origin"],
+        "answer": 2,
+        "explanation": "At K = 0, the characteristic equation reduces to D(s) = 0, so the closed-loop poles coincide with the open-loop poles."
+      },
+      {
+        "question": "For a complementary root locus (positive feedback), the angle condition is:",
+        "options": ["(2q+1) * 180 degrees", "2q * 180 degrees", "90 degrees", "45 degrees"],
+        "answer": 1,
+        "explanation": "For positive feedback, the angle condition is angle[G(s)H(s)] = 2q * 180 degrees (even multiples), compared to odd multiples for negative feedback."
+      },
+      {
+        "question": "The asymptote angles for G(s)H(s) = K(s+1)/[s(s+3)(s+5)] are:",
+        "options": ["90 and 270 degrees", "60, 180, and 300 degrees", "90 and -90 degrees", "0 and 180 degrees"],
+        "answer": 0,
+        "explanation": "n - m = 3 - 1 = 2 asymptotes. Angles = (2q+1)*180/2 for q=0,1: 90 and 270 degrees."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

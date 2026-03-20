@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optical Detectors: PIN &amp; APD | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Optical Detectors: PIN Photodiode &amp; APD</h1>
+  <p class="article-section-tag">Optical Communication &mdash; Photodetectors</p>
+
+  <h2>1. Photodetection Fundamentals</h2>
+  <p>Optical detectors convert incident light into electrical current through the photoelectric effect. A photon with energy E = h&nu; &ge; E_g generates an electron-hole pair in the semiconductor.</p>
+
+  <h3>Cutoff Wavelength</h3>
+  <p><code>&lambda;_c = hc/E_g = 1.24/E_g(&mu;m, eV)</code></p>
+  <p>Only photons with &lambda; &lt; &lambda;_c can generate carriers.</p>
+
+  <table>
+    <tr><th>Material</th><th>E_g (eV)</th><th>&lambda;_c (&mu;m)</th><th>Wavelength Range</th></tr>
+    <tr><td>Si</td><td>1.12</td><td>1.1</td><td>400&ndash;1000 nm</td></tr>
+    <tr><td>Ge</td><td>0.67</td><td>1.85</td><td>800&ndash;1600 nm</td></tr>
+    <tr><td>InGaAs</td><td>0.73</td><td>1.7</td><td>1000&ndash;1700 nm</td></tr>
+    <tr><td>InGaAsP</td><td>0.73&ndash;1.35</td><td>0.92&ndash;1.7</td><td>Tunable</td></tr>
+  </table>
+
+  <h2>2. Key Parameters</h2>
+
+  <h3>Responsivity</h3>
+  <p><code>R = I_ph / P_opt = &eta;_q q&lambda; / (hc) = &eta;_q &lambda;(&mu;m) / 1.24</code> (A/W)</p>
+  <p>where &eta;_q is the quantum efficiency.</p>
+
+  <h3>Quantum Efficiency</h3>
+  <p><code>&eta;_q = (number of electron-hole pairs) / (number of incident photons) = I_ph / (q P_opt/(h&nu;))</code></p>
+  <p>Typical values: 60&ndash;90% for PIN, 70&ndash;95% for well-designed detectors.</p>
+
+  <div class="example">
+    <strong>Example:</strong> An InGaAs PIN photodiode at 1550 nm with &eta;_q = 0.85.<br>
+    R = 0.85 &times; 1.55 / 1.24 = 1.063 A/W<br>
+    For P_opt = &minus;20 dBm = 10 &mu;W: I_ph = 1.063 &times; 10 &times; 10^-6 = 10.6 &mu;A
+  </div>
+
+  <h2>3. PIN Photodiode</h2>
+  <p>The PIN photodiode has a wide intrinsic (undoped) region between the p and n layers. This increases the depletion width, improving photon absorption efficiency and reducing junction capacitance.</p>
+
+  <h3>Operation</h3>
+  <p>The PIN is reverse-biased (typically 5&ndash;20 V). Photons absorbed in the intrinsic region generate electron-hole pairs. The electric field sweeps carriers to the contacts, producing a photocurrent.</p>
+
+  <h3>Response Speed</h3>
+  <p>The bandwidth is limited by:</p>
+  <ol>
+    <li><strong>Transit time:</strong> <code>t_tr = w/v_d</code> where w = depletion width, v_d = carrier drift velocity (~10^7 cm/s at saturation)</li>
+    <li><strong>RC time constant:</strong> <code>t_RC = 2.2 (R_s + R_L) C_j</code> where C_j = &epsilon;A/w (junction capacitance)</li>
+    <li><strong>Diffusion time:</strong> For carriers generated outside the depletion region (slow, should be minimized)</li>
+  </ol>
+  <p>3 dB bandwidth: <code>f_3dB = 1 / (2&pi; &radic;(t_tr&sup2; + t_RC&sup2;))</code></p>
+
+  <div class="note">
+    <strong>Trade-off:</strong> Increasing depletion width w improves quantum efficiency but increases transit time. Decreasing w improves speed but reduces efficiency and increases capacitance. Optimal w is chosen for the desired bandwidth-efficiency product.
+  </div>
+
+  <h3>PIN Performance</h3>
+  <table>
+    <tr><th>Parameter</th><th>Si PIN</th><th>InGaAs PIN</th></tr>
+    <tr><td>Wavelength range</td><td>400&ndash;1000 nm</td><td>1000&ndash;1700 nm</td></tr>
+    <tr><td>Responsivity</td><td>0.4&ndash;0.6 A/W</td><td>0.8&ndash;1.1 A/W</td></tr>
+    <tr><td>Dark current</td><td>1&ndash;10 nA</td><td>0.5&ndash;5 nA</td></tr>
+    <tr><td>Bandwidth</td><td>Up to 1 GHz</td><td>Up to 40+ GHz</td></tr>
+    <tr><td>Bias voltage</td><td>5&ndash;20 V</td><td>2&ndash;10 V</td></tr>
+  </table>
+
+  <h2>4. Avalanche Photodiode (APD)</h2>
+  <p>The APD provides internal current gain through impact ionization (avalanche multiplication). It has a high-field multiplication region where photogenerated carriers gain enough energy to create secondary electron-hole pairs.</p>
+
+  <h3>Structure</h3>
+  <p>Typical structure: p+ - i - p - n+ (separate absorption and multiplication, SAM). The absorption occurs in the intrinsic region; multiplication occurs in the high-field p-n junction.</p>
+
+  <h3>Multiplication Factor</h3>
+  <p><code>M = I_APD / I_PIN = 1 / (1 &minus; (V/V_BR)^n)</code></p>
+  <p>where V_BR is the breakdown voltage and n depends on the material (3&ndash;6 for Si, 1&ndash;2 for InGaAs).</p>
+  <p>Typical M values: 50&ndash;300 for Si APD, 10&ndash;30 for InGaAs APD.</p>
+
+  <h3>Responsivity with Gain</h3>
+  <p><code>R_APD = M &times; R_PIN = M &times; &eta;_q &lambda; / 1.24</code></p>
+
+  <h3>Excess Noise Factor</h3>
+  <p>The avalanche process introduces excess noise characterized by the excess noise factor F(M):</p>
+  <p><code>F(M) = k_eff M + (1 &minus; k_eff)(2 &minus; 1/M)</code></p>
+  <p>where k_eff = &alpha;_h/&alpha;_e (ionization ratio, ratio of hole to electron ionization rates).</p>
+  <p>For minimum noise: k_eff should be as small as possible. Si has k_eff &asymp; 0.02 (excellent). InGaAs has k_eff &asymp; 0.5&ndash;0.7 (higher noise).</p>
+
+  <div class="important">
+    <strong>APD Advantage:</strong> The internal gain of APD improves sensitivity by 5&ndash;15 dB compared to PIN at the same bit rate, but at the cost of higher bias voltage (30&ndash;300 V) and excess noise. There exists an optimum gain M_opt that maximizes SNR.
+  </div>
+
+  <h2>5. Noise in Optical Receivers</h2>
+
+  <h3>Shot Noise</h3>
+  <p>Due to the discrete nature of photon detection and carrier generation:</p>
+  <p><code>i_shot&sup2; = 2q(I_ph + I_dark) B</code> (for PIN)</p>
+  <p><code>i_shot&sup2; = 2q(I_ph + I_dark) M&sup2; F(M) B</code> (for APD)</p>
+
+  <h3>Thermal Noise (Johnson Noise)</h3>
+  <p>Due to random thermal motion of electrons in the load resistance:</p>
+  <p><code>i_thermal&sup2; = 4kT B / R_L</code></p>
+
+  <h3>Signal-to-Noise Ratio</h3>
+  <p><code>SNR = I_ph&sup2; / (i_shot&sup2; + i_thermal&sup2;)</code></p>
+
+  <p>For PIN: <code>SNR = (R P_opt)&sup2; / (2q R P_opt B + 4kTB/R_L)</code></p>
+  <p>For APD: <code>SNR = (M R P_opt)&sup2; / (2q R P_opt M&sup2; F(M) B + 4kTB/R_L)</code></p>
+
+  <h3>Noise-Equivalent Power (NEP)</h3>
+  <p>The optical power that produces SNR = 1 in a 1 Hz bandwidth:</p>
+  <p><code>NEP = i_n / R</code> (W/&radic;Hz)</p>
+  <p>Specific detectivity: <code>D* = &radic;A / NEP</code> (cm &radic;Hz / W)</p>
+
+  <h2>6. Receiver Sensitivity</h2>
+  <p>The minimum optical power required to achieve a specified bit error rate (BER). For BER = 10^-9 (Q = 6):</p>
+  <p>For PIN receiver (thermal noise limited): <code>P_min &asymp; Q &radic;(4kTB/R_L) / (R)</code></p>
+
+  <p>The quantum limit (shot noise limited, ideal): <code>P_min = Q&sup2; h&nu; B / &eta;</code></p>
+  <p>At 1550 nm, 10 Gbps: quantum limit &asymp; &minus;44.7 dBm. Practical receivers achieve &minus;25 to &minus;35 dBm.</p>
+
+  <h2>7. Comparison: PIN vs APD</h2>
+  <table>
+    <tr><th>Parameter</th><th>PIN</th><th>APD</th></tr>
+    <tr><td>Internal gain</td><td>1 (no gain)</td><td>10&ndash;300</td></tr>
+    <tr><td>Bias voltage</td><td>2&ndash;20 V</td><td>30&ndash;300 V</td></tr>
+    <tr><td>Excess noise</td><td>None</td><td>F(M) factor</td></tr>
+    <tr><td>Sensitivity advantage</td><td>Reference</td><td>5&ndash;15 dB better</td></tr>
+    <tr><td>Bandwidth</td><td>Up to 100 GHz</td><td>Up to 10 GHz (limited by gain-bandwidth product)</td></tr>
+    <tr><td>Temperature sensitivity</td><td>Low</td><td>High (M varies with temperature)</td></tr>
+    <tr><td>Cost</td><td>Lower</td><td>Higher</td></tr>
+    <tr><td>Complexity</td><td>Simple</td><td>Needs gain control circuit</td></tr>
+  </table>
+
+  <h2>8. Receiver Front-End Configurations</h2>
+  <ul>
+    <li><strong>Low-impedance (LZ):</strong> R_L = 50 &Omega;. Widest bandwidth but highest thermal noise (worst sensitivity).</li>
+    <li><strong>High-impedance (HZ):</strong> Large R_L with equalizer. Low noise but requires equalization and has limited dynamic range.</li>
+    <li><strong>Transimpedance (TIA):</strong> Op-amp with feedback resistor R_f. Best compromise: wide bandwidth, good sensitivity, large dynamic range. Most common in practice.</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Optical Detectors",
+    "questions": [
+      {
+        "question": "The responsivity of a photodiode is expressed in:",
+        "options": ["Watts", "Amperes per Watt", "Volts per Watt", "Dimensionless"],
+        "answer": 1
+      },
+      {
+        "question": "The PIN photodiode achieves wide bandwidth by:",
+        "options": ["Using avalanche gain", "Having a wide intrinsic depletion region", "Operating in forward bias", "Using compound semiconductors only"],
+        "answer": 1
+      },
+      {
+        "question": "The excess noise factor F(M) in an APD is minimized when:",
+        "options": ["k_eff is large", "k_eff is small (close to 0)", "k_eff = 1", "M is very large"],
+        "answer": 1
+      },
+      {
+        "question": "InGaAs detectors are used for the _____ nm window.",
+        "options": ["850", "1310 and 1550", "400-700", "2000-3000"],
+        "answer": 1
+      },
+      {
+        "question": "APD provides _____ dB sensitivity improvement over PIN.",
+        "options": ["1-2", "5-15", "20-30", "50+"],
+        "answer": 1
+      },
+      {
+        "question": "The transimpedance amplifier (TIA) is preferred because it offers:",
+        "options": ["Highest possible gain", "Good bandwidth, sensitivity, and dynamic range", "Lowest cost", "Simplest circuit"],
+        "answer": 1
+      },
+      {
+        "question": "Shot noise in a photodiode is proportional to:",
+        "options": ["Photocurrent squared", "Square root of photocurrent", "Photocurrent (linearly)", "Independent of photocurrent"],
+        "answer": 2
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

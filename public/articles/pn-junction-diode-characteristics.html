@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PN Junction Diode Characteristics | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>PN Junction Diode: Formation, Characteristics &amp; Breakdown Mechanisms</h1>
+  <div class="article-section-tag">Electronic Devices &amp; Circuits &mdash; ESE Electronics &amp; Telecom</div>
+
+  <h2>1. PN Junction Formation</h2>
+  <p>A PN junction is formed when a p-type semiconductor (doped with trivalent impurities like Boron) is brought into intimate contact with an n-type semiconductor (doped with pentavalent impurities like Phosphorus). At the metallurgical junction, a concentration gradient causes majority carriers to diffuse across the boundary:</p>
+  <ul>
+    <li><strong>Electrons</strong> diffuse from n-side to p-side.</li>
+    <li><strong>Holes</strong> diffuse from p-side to n-side.</li>
+  </ul>
+  <p>As carriers cross the junction, they leave behind immobile ionized dopant atoms. This creates a region depleted of mobile carriers called the <strong>depletion region</strong> (also known as the space-charge region or transition region).</p>
+
+  <h3>1.1 Built-in Potential (Contact Potential)</h3>
+  <p>The electric field set up by the uncovered ions opposes further diffusion. At thermal equilibrium, a built-in potential <code>V_bi</code> is established:</p>
+  <pre><code>V_bi = (kT / q) * ln(N_A * N_D / n_i^2)</code></pre>
+  <p>where:</p>
+  <ul>
+    <li><code>k</code> = Boltzmann constant = 1.38 x 10^-23 J/K</li>
+    <li><code>T</code> = absolute temperature in Kelvin</li>
+    <li><code>q</code> = electronic charge = 1.6 x 10^-19 C</li>
+    <li><code>N_A</code> = acceptor concentration on p-side</li>
+    <li><code>N_D</code> = donor concentration on n-side</li>
+    <li><code>n_i</code> = intrinsic carrier concentration</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> For a silicon PN junction at 300 K with N_A = 10^17 cm^-3 and N_D = 10^16 cm^-3, and n_i = 1.5 x 10^10 cm^-3:<br>
+    V_bi = 0.026 * ln(10^17 * 10^16 / (1.5 x 10^10)^2) = 0.026 * ln(4.44 x 10^12) = 0.026 * 29.12 = <strong>0.757 V</strong>
+  </div>
+
+  <h2>2. Depletion Region</h2>
+  <h3>2.1 Depletion Width</h3>
+  <p>Using the depletion approximation and solving Poisson's equation, the total depletion width <code>W</code> is:</p>
+  <pre><code>W = sqrt( (2 * epsilon_s / q) * (1/N_A + 1/N_D) * (V_bi - V_A) )</code></pre>
+  <p>where <code>V_A</code> is the applied voltage (positive for forward bias, negative for reverse bias) and <code>epsilon_s</code> is the permittivity of the semiconductor.</p>
+
+  <h3>2.2 Depletion Width on Each Side</h3>
+  <p>The depletion region extends more into the lightly doped side:</p>
+  <pre><code>x_p = W * N_D / (N_A + N_D)
+x_n = W * N_A / (N_A + N_D)</code></pre>
+
+  <div class="note">
+    <strong>Key Point:</strong> The depletion width is inversely related to the doping concentration. In a one-sided junction (e.g., p+n), the depletion region extends almost entirely into the lightly doped n-side.
+  </div>
+
+  <h3>2.3 Maximum Electric Field</h3>
+  <p>The peak electric field occurs at the metallurgical junction:</p>
+  <pre><code>E_max = q * N_D * x_n / epsilon_s = q * N_A * x_p / epsilon_s</code></pre>
+
+  <h2>3. Forward Bias Characteristics</h2>
+  <p>When an external voltage is applied with the positive terminal connected to the p-side (forward bias):</p>
+  <ul>
+    <li>The applied voltage opposes the built-in potential, reducing the barrier height to <code>(V_bi - V_F)</code>.</li>
+    <li>The depletion width decreases.</li>
+    <li>Majority carriers are injected across the junction (minority carrier injection).</li>
+    <li>A significant current flows that increases exponentially with voltage.</li>
+  </ul>
+
+  <h3>3.1 Shockley Diode Equation</h3>
+  <p>The ideal diode current-voltage relationship is given by the Shockley equation:</p>
+  <pre><code>I = I_s * (exp(V / (n * V_T)) - 1)</code></pre>
+  <p>where:</p>
+  <table>
+    <tr><th>Symbol</th><th>Meaning</th><th>Typical Value</th></tr>
+    <tr><td>I_s</td><td>Reverse saturation current</td><td>10^-12 to 10^-14 A (Si)</td></tr>
+    <tr><td>V_T</td><td>Thermal voltage = kT/q</td><td>~26 mV at 300 K</td></tr>
+    <tr><td>n</td><td>Ideality factor (emission coefficient)</td><td>1 (diffusion) to 2 (recombination)</td></tr>
+    <tr><td>V</td><td>Applied voltage</td><td>--</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>ESE Important:</strong> The ideality factor n = 1 when diffusion current dominates (high forward bias). n = 2 when recombination current in the depletion region dominates (low forward bias). For real diodes, 1 &le; n &le; 2.
+  </div>
+
+  <h3>3.2 Reverse Saturation Current</h3>
+  <pre><code>I_s = A * q * n_i^2 * (D_p / (L_p * N_D) + D_n / (L_n * N_A))</code></pre>
+  <p>where A is the junction area, D_p and D_n are diffusion coefficients, and L_p, L_n are diffusion lengths of holes and electrons respectively.</p>
+
+  <h3>3.3 Temperature Dependence</h3>
+  <p>The reverse saturation current approximately doubles for every 10 degree Celsius rise in temperature. The cut-in voltage decreases by approximately <strong>-2 mV/degree C</strong> for silicon diodes.</p>
+
+  <h2>4. Reverse Bias Characteristics</h2>
+  <p>When the external voltage reverse-biases the junction (positive terminal to n-side):</p>
+  <ul>
+    <li>The barrier height increases to <code>(V_bi + V_R)</code>.</li>
+    <li>The depletion width increases.</li>
+    <li>Only a tiny reverse saturation current <code>I_s</code> flows due to minority carrier drift.</li>
+    <li>Current remains approximately constant and equal to -I_s until breakdown occurs.</li>
+  </ul>
+
+  <h2>5. Breakdown Mechanisms</h2>
+
+  <h3>5.1 Zener Breakdown</h3>
+  <table>
+    <tr><th>Property</th><th>Detail</th></tr>
+    <tr><td>Mechanism</td><td>Quantum mechanical tunneling of electrons through the narrow depletion region</td></tr>
+    <tr><td>Doping</td><td>Occurs in heavily doped junctions (narrow depletion width &lt; 10 nm)</td></tr>
+    <tr><td>Breakdown voltage</td><td>Typically &lt; 5 V</td></tr>
+    <tr><td>Temperature coefficient</td><td>Negative (breakdown voltage decreases with temperature)</td></tr>
+    <tr><td>V-I curve</td><td>Gradual breakdown knee</td></tr>
+  </table>
+
+  <h3>5.2 Avalanche Breakdown</h3>
+  <table>
+    <tr><th>Property</th><th>Detail</th></tr>
+    <tr><td>Mechanism</td><td>Impact ionization &mdash; carriers gain enough energy to knock out electron-hole pairs</td></tr>
+    <tr><td>Doping</td><td>Occurs in lightly doped junctions (wide depletion region)</td></tr>
+    <tr><td>Breakdown voltage</td><td>Typically &gt; 7 V</td></tr>
+    <tr><td>Temperature coefficient</td><td>Positive (breakdown voltage increases with temperature)</td></tr>
+    <tr><td>V-I curve</td><td>Sharp breakdown knee</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>ESE Tip:</strong> For breakdown voltage between 5 V and 7 V, both Zener and avalanche mechanisms contribute. At exactly ~5.6 V, the two temperature coefficients cancel, giving a near-zero temperature coefficient &mdash; ideal for voltage reference applications.
+  </div>
+
+  <h2>6. Junction Capacitance</h2>
+
+  <h3>6.1 Transition (Depletion) Capacitance</h3>
+  <p>The depletion region behaves like a parallel-plate capacitor with a voltage-dependent width:</p>
+  <pre><code>C_j = C_j0 / (1 - V_A / V_bi)^m</code></pre>
+  <p>where:</p>
+  <ul>
+    <li><code>C_j0</code> = zero-bias junction capacitance</li>
+    <li><code>m</code> = grading coefficient (m = 1/2 for abrupt junction, m = 1/3 for linearly graded junction)</li>
+  </ul>
+  <p>This capacitance dominates under <strong>reverse bias</strong> and is used in varactor diode applications.</p>
+
+  <h3>6.2 Diffusion (Storage) Capacitance</h3>
+  <p>Under forward bias, excess minority carriers are stored near the junction. The associated capacitance is:</p>
+  <pre><code>C_d = tau_T * g_d = tau_T * (I / (n * V_T))</code></pre>
+  <p>where <code>tau_T</code> is the transit time and <code>g_d</code> is the small-signal conductance. This capacitance dominates under <strong>forward bias</strong> and is much larger than C_j.</p>
+
+  <div class="example">
+    <strong>Example:</strong> A silicon diode with I_s = 10^-14 A operates at a forward current of 1 mA. Find the small-signal resistance and diffusion capacitance if tau_T = 20 ns.<br><br>
+    Small-signal conductance: g_d = I / V_T = 1 x 10^-3 / 0.026 = 38.46 mS<br>
+    Small-signal resistance: r_d = 1 / g_d = <strong>26 ohms</strong><br>
+    Diffusion capacitance: C_d = tau_T * g_d = 20 x 10^-9 * 38.46 x 10^-3 = <strong>0.769 nF</strong>
+  </div>
+
+  <h2>7. Comparison Table: Forward vs Reverse Bias</h2>
+  <table>
+    <tr><th>Parameter</th><th>Forward Bias</th><th>Reverse Bias</th></tr>
+    <tr><td>External voltage polarity</td><td>+ to p-side, - to n-side</td><td>+ to n-side, - to p-side</td></tr>
+    <tr><td>Barrier potential</td><td>Decreases (V_bi - V_F)</td><td>Increases (V_bi + V_R)</td></tr>
+    <tr><td>Depletion width</td><td>Decreases</td><td>Increases</td></tr>
+    <tr><td>Current</td><td>Large, exponential</td><td>Very small (~I_s), constant</td></tr>
+    <tr><td>Dominant capacitance</td><td>Diffusion capacitance C_d</td><td>Transition capacitance C_j</td></tr>
+    <tr><td>Resistance</td><td>Low (~tens of ohms)</td><td>Very high (~megaohms)</td></tr>
+  </table>
+
+  <h2>8. Diode I-V Characteristic Curve Regions</h2>
+  <table>
+    <tr><th>Region</th><th>Voltage Range</th><th>Current Behavior</th></tr>
+    <tr><td>Forward active</td><td>V &gt; V_gamma (0.7 V for Si, 0.3 V for Ge)</td><td>Exponential increase</td></tr>
+    <tr><td>Forward (below cut-in)</td><td>0 &lt; V &lt; V_gamma</td><td>Negligible current</td></tr>
+    <tr><td>Reverse bias</td><td>-V_BR &lt; V &lt; 0</td><td>Approximately -I_s</td></tr>
+    <tr><td>Breakdown</td><td>V &lt; -V_BR</td><td>Sharp increase (destructive unless Zener diode)</td></tr>
+  </table>
+
+  <h2>9. Important Formulas Summary</h2>
+  <table>
+    <tr><th>Formula</th><th>Description</th></tr>
+    <tr><td><code>V_bi = V_T * ln(N_A * N_D / n_i^2)</code></td><td>Built-in potential</td></tr>
+    <tr><td><code>I = I_s * (e^(V/nV_T) - 1)</code></td><td>Shockley diode equation</td></tr>
+    <tr><td><code>r_d = nV_T / I_D</code></td><td>Dynamic (AC) resistance</td></tr>
+    <tr><td><code>C_j = C_j0 / (1 - V/V_bi)^m</code></td><td>Junction capacitance</td></tr>
+    <tr><td><code>C_d = tau_T * I / (nV_T)</code></td><td>Diffusion capacitance</td></tr>
+    <tr><td><code>W = sqrt(2*eps*(V_bi-V)*(N_A+N_D)/(q*N_A*N_D))</code></td><td>Depletion width</td></tr>
+  </table>
+
+  <h2>10. Practical Considerations for ESE</h2>
+  <ul>
+    <li>Silicon diode cut-in voltage: ~0.7 V; Germanium: ~0.3 V; GaAs: ~1.1 V</li>
+    <li>Reverse saturation current for Si is much smaller than for Ge (wider bandgap).</li>
+    <li>The ideality factor is crucial for determining the dominant current mechanism.</li>
+    <li>Temperature effects: I_s doubles every 10 degrees C; V_gamma decreases by ~2 mV/degree C.</li>
+    <li>In circuit analysis, the piecewise-linear model (0.7 V drop + dynamic resistance) is commonly used.</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: PN Junction Diode Characteristics",
+    "questions": [
+      {
+        "question": "The built-in potential of a PN junction increases with:",
+        "options": ["Increase in doping concentration", "Decrease in doping concentration", "Increase in temperature", "Increase in intrinsic carrier concentration"],
+        "answer": 0,
+        "explanation": "V_bi = V_T * ln(N_A * N_D / n_i^2). Increasing N_A or N_D increases the argument of the logarithm, hence V_bi increases."
+      },
+      {
+        "question": "In the Shockley diode equation, an ideality factor n = 2 indicates:",
+        "options": ["Diffusion current dominates", "Recombination current in the depletion region dominates", "Avalanche breakdown is occurring", "The diode is in reverse bias"],
+        "answer": 1,
+        "explanation": "n = 2 corresponds to recombination current in the space-charge region, which dominates at low forward bias. n = 1 corresponds to diffusion current."
+      },
+      {
+        "question": "Zener breakdown occurs in PN junctions that are:",
+        "options": ["Lightly doped with wide depletion region", "Heavily doped with narrow depletion region", "Moderately doped", "Undoped (intrinsic)"],
+        "answer": 1,
+        "explanation": "Zener breakdown is a tunneling phenomenon that requires a very narrow depletion region, which occurs in heavily doped junctions."
+      },
+      {
+        "question": "The temperature coefficient of avalanche breakdown voltage is:",
+        "options": ["Negative", "Positive", "Zero", "Cannot be determined"],
+        "answer": 1,
+        "explanation": "In avalanche breakdown, increased temperature means more lattice scattering, so carriers need a higher voltage to gain sufficient energy for impact ionization. Hence the coefficient is positive."
+      },
+      {
+        "question": "Under forward bias, the dominant capacitance in a PN junction diode is:",
+        "options": ["Transition capacitance", "Diffusion (storage) capacitance", "Parasitic capacitance", "Oxide capacitance"],
+        "answer": 1,
+        "explanation": "Under forward bias, excess minority carriers stored near the junction give rise to a large diffusion capacitance that dominates over the transition capacitance."
+      },
+      {
+        "question": "The depletion width of a PN junction under reverse bias:",
+        "options": ["Decreases", "Remains constant", "Increases", "Becomes zero"],
+        "answer": 2,
+        "explanation": "Reverse bias increases the effective barrier (V_bi + V_R), which increases the depletion width as W is proportional to sqrt(V_bi + V_R)."
+      },
+      {
+        "question": "For a one-sided p+n junction, the depletion region extends primarily into the:",
+        "options": ["p+ side", "n side", "Both sides equally", "Neither side"],
+        "answer": 1,
+        "explanation": "In a one-sided junction where N_A >> N_D, the depletion width on the n-side x_n >> x_p. The depletion region extends mostly into the lightly doped side."
+      },
+      {
+        "question": "The dynamic (AC) resistance of a forward-biased diode carrying 1 mA at 300 K (with n=1) is approximately:",
+        "options": ["26 ohms", "52 ohms", "260 ohms", "2.6 ohms"],
+        "answer": 0,
+        "explanation": "r_d = nV_T / I_D = 1 * 26 mV / 1 mA = 26 ohms."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

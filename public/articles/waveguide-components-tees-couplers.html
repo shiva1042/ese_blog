@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waveguide Components: Tees &amp; Couplers | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Waveguide Components: Tees, Couplers &amp; Passive Devices</h1>
+  <p class="article-section-tag">Microwave Engineering &mdash; Waveguide Junctions &amp; Devices</p>
+
+  <h2>1. Waveguide Tee Junctions</h2>
+
+  <h3>1.1 E-Plane Tee (Series Tee)</h3>
+  <p>The branch arm is connected in the plane of the electric field (narrow wall of rectangular waveguide). When a signal enters the E-arm (port 3), it splits into ports 1 and 2 with equal amplitude but opposite phase (180&deg; phase difference).</p>
+  <p>Properties:</p>
+  <ul>
+    <li>Input at port 3 splits equally to ports 1 and 2 with 180&deg; phase difference</li>
+    <li>Input at port 1 divides between ports 2 and 3</li>
+    <li>Acts as a series junction (voltages add)</li>
+  </ul>
+
+  <h3>1.2 H-Plane Tee (Shunt Tee)</h3>
+  <p>The branch arm is connected in the plane of the magnetic field (broad wall). When a signal enters the H-arm (port 3), it splits into ports 1 and 2 with equal amplitude and same phase (0&deg; phase difference).</p>
+  <p>Properties:</p>
+  <ul>
+    <li>Input at port 3 splits equally to ports 1 and 2 with same phase</li>
+    <li>Acts as a shunt junction (currents add)</li>
+  </ul>
+
+  <h3>1.3 Magic Tee (Hybrid Tee)</h3>
+  <p>The magic tee combines both E-plane and H-plane tees, creating a four-port device with remarkable properties.</p>
+
+  <h3>S-Matrix of Magic Tee</h3>
+  <pre><code>        [  0    0   1/sqrt(2)   1/sqrt(2) ]
+  [S] = [  0    0   1/sqrt(2)  -1/sqrt(2) ]
+        [ 1/sqrt(2)  1/sqrt(2)    0         0     ]
+        [ 1/sqrt(2) -1/sqrt(2)    0         0     ]</code></pre>
+
+  <p>Key properties of the ideal magic tee:</p>
+  <ul>
+    <li><strong>Port 3 (H-arm) to Ports 1,2:</strong> Equal split, same phase</li>
+    <li><strong>Port 4 (E-arm) to Ports 1,2:</strong> Equal split, opposite phase</li>
+    <li><strong>Ports 3 and 4 are isolated:</strong> S_34 = S_43 = 0</li>
+    <li><strong>Ports 1 and 2 are isolated:</strong> S_12 = S_21 = 0</li>
+  </ul>
+
+  <div class="important">
+    <strong>Applications of Magic Tee:</strong>
+    <ul>
+      <li><strong>Balanced mixer:</strong> LO enters H-arm, signal enters E-arm, diodes at ports 1 and 2</li>
+      <li><strong>Impedance measurement:</strong> Used in bridge circuits</li>
+      <li><strong>Duplexer:</strong> Transmitter at E-arm, receiver at H-arm</li>
+      <li><strong>Power combiner/splitter</strong></li>
+    </ul>
+  </div>
+
+  <h2>2. Directional Couplers</h2>
+  <p>A directional coupler is a four-port device that samples a small portion of the power from one transmission line into another, with directional properties.</p>
+
+  <h3>Key Parameters</h3>
+  <table>
+    <tr><th>Parameter</th><th>Definition</th><th>Formula (dB)</th></tr>
+    <tr><td>Coupling (C)</td><td>Fraction of input power coupled to the coupled port</td><td><code>C = &minus;10 log(P_3/P_1)</code></td></tr>
+    <tr><td>Directivity (D)</td><td>Ratio of power at coupled port to isolated port</td><td><code>D = &minus;10 log(P_4/P_3)</code></td></tr>
+    <tr><td>Isolation (I)</td><td>Ratio of input power to isolated port power</td><td><code>I = C + D = &minus;10 log(P_4/P_1)</code></td></tr>
+    <tr><td>Insertion loss</td><td>Loss in the main line</td><td><code>IL = &minus;10 log(P_2/P_1)</code></td></tr>
+  </table>
+
+  <p>Port convention: Port 1 (Input), Port 2 (Through/Direct), Port 3 (Coupled), Port 4 (Isolated)</p>
+
+  <h3>Types of Directional Couplers</h3>
+
+  <h4>Two-Hole Coupler</h4>
+  <p>Two holes separated by &lambda;_g/4 in the common wall between two waveguides. The forward coupled wave adds constructively; the backward coupled wave cancels. Directivity depends on hole spacing accuracy.</p>
+
+  <h4>Bethe Hole Coupler</h4>
+  <p>Single small hole coupling. Used for loose coupling (20&ndash;60 dB). Coupling depends on hole size and position.</p>
+
+  <h4>Branch-Line Coupler</h4>
+  <p>Four-port device using &lambda;/4 transmission line sections. Creates a 3 dB coupler (quadrature hybrid) with 90&deg; phase difference between outputs.</p>
+
+  <h3>3 dB Hybrid Coupler (Quadrature Hybrid)</h3>
+  <p>Splits power equally with 90&deg; phase difference.</p>
+  <pre><code>S-matrix (ideal 3dB, 90-degree hybrid):
+        [  0    -j/sqrt(2)  -1/sqrt(2)   0   ]
+  [S] = [-j/sqrt(2)   0        0    -1/sqrt(2)]
+        [-1/sqrt(2)    0        0    -j/sqrt(2)]
+        [  0    -1/sqrt(2)  -j/sqrt(2)   0   ]</code></pre>
+
+  <h2>3. Hybrid Ring (Rat-Race Coupler)</h2>
+  <p>A ring with circumference 3&lambda;/2 and four ports at specific positions. Port spacing: &lambda;/4, &lambda;/4, &lambda;/4, 3&lambda;/4.</p>
+
+  <p>Properties:</p>
+  <ul>
+    <li>Ports 1 and 3: Isolated (opposite sides of &lambda;/2 path)</li>
+    <li>Input at port 1: Equal split to ports 2 and 4, with 0&deg; phase difference</li>
+    <li>Input at port 4: Equal split to ports 1 and 3, with 180&deg; phase difference</li>
+  </ul>
+
+  <p>Applications: Sum-difference networks, balanced mixers, power combiners.</p>
+
+  <h2>4. Attenuators</h2>
+  <p>Waveguide attenuators provide controlled signal reduction.</p>
+
+  <h3>Types</h3>
+  <table>
+    <tr><th>Type</th><th>Mechanism</th><th>Characteristics</th></tr>
+    <tr><td>Resistive card (flap)</td><td>Lossy dielectric card inserted through slot</td><td>Variable, simple, moderate precision</td></tr>
+    <tr><td>Rotary vane</td><td>Circular waveguide with resistive vane that rotates</td><td>Precision, follows cos&sup2;&theta; law</td></tr>
+    <tr><td>Cutoff (piston)</td><td>Below-cutoff waveguide section</td><td>Very high precision, used as standard</td></tr>
+  </table>
+
+  <p>Cutoff attenuator: <code>Attenuation(dB) = 54.6 L / a</code> (per meter, for circular waveguide below cutoff, where a is the radius and L is the length).</p>
+
+  <h2>5. Phase Shifters</h2>
+  <p>Provide controlled phase change without significant amplitude change.</p>
+  <ul>
+    <li><strong>Dielectric slab:</strong> A dielectric slab moved across the waveguide cross-section changes the phase velocity</li>
+    <li><strong>Rotary phase shifter:</strong> Uses two quarter-wave plates and a rotatable half-wave plate in circular waveguide. Phase shift = 2&theta; (where &theta; is the rotation angle)</li>
+    <li><strong>Ferrite phase shifter:</strong> Magnetic bias controls the permeability and hence the phase velocity. Used in phased arrays.</li>
+  </ul>
+
+  <h2>6. Circulators</h2>
+  <p>A circulator is a non-reciprocal device (uses ferrite) that routes signals in a specific direction around a loop. For a 3-port circulator:</p>
+  <ul>
+    <li>Port 1 &rarr; Port 2 (with minimal loss)</li>
+    <li>Port 2 &rarr; Port 3</li>
+    <li>Port 3 &rarr; Port 1</li>
+    <li>Reverse direction: high isolation</li>
+  </ul>
+
+  <h3>S-Matrix of Ideal 3-Port Circulator</h3>
+  <pre><code>        [ 0  0  1 ]
+  [S] = [ 1  0  0 ]
+        [ 0  1  0 ]</code></pre>
+
+  <p>Key parameters: Insertion loss (0.2&ndash;0.5 dB), Isolation (20&ndash;30 dB), Bandwidth (10&ndash;20%)</p>
+
+  <h3>Applications</h3>
+  <ul>
+    <li><strong>Duplexer:</strong> Connects transmitter and receiver to same antenna (Tx &rarr; Antenna &rarr; Rx)</li>
+    <li><strong>Isolator protection:</strong> Circulator + matched load = isolator</li>
+    <li><strong>Reflection amplifier:</strong> Circulator + negative resistance device</li>
+  </ul>
+
+  <h2>7. Isolators</h2>
+  <p>An isolator is a two-port non-reciprocal device that passes signals in one direction with low loss and absorbs signals in the reverse direction.</p>
+
+  <h3>Types</h3>
+  <ul>
+    <li><strong>Faraday rotation isolator:</strong> Uses 45&deg; Faraday rotation in a ferrite rod. Forward wave passes through; reverse wave is rotated to the wrong polarization and absorbed.</li>
+    <li><strong>Resonance absorption isolator:</strong> At ferromagnetic resonance, the ferrite absorbs one circular polarization. Position the ferrite where the desired polarization exists for reverse wave.</li>
+  </ul>
+
+  <p>Typical performance: Insertion loss: 0.2&ndash;1 dB, Isolation: 20&ndash;40 dB</p>
+
+  <div class="note">
+    <strong>Important:</strong> Circulators and isolators are non-reciprocal devices. Their S-matrices are NOT symmetric (S_ij &ne; S_ji). This is possible only because of the ferrite material, which breaks time-reversal symmetry through the applied DC magnetic field.
+  </div>
+
+  <h2>8. Waveguide Bends, Twists, and Transitions</h2>
+  <ul>
+    <li><strong>E-bend:</strong> Bend in E-plane. Minimum radius &asymp; 2&lambda;_g for low reflection.</li>
+    <li><strong>H-bend:</strong> Bend in H-plane. Minimum radius &asymp; 2&lambda;_g.</li>
+    <li><strong>Twist:</strong> Rotates polarization. Length &ge; 2&lambda;_g for gradual transition.</li>
+    <li><strong>Waveguide-to-coax transition:</strong> Probe antenna inserted &lambda;/4 from short, at the center of the broad wall.</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Waveguide Components",
+    "questions": [
+      {
+        "question": "In a magic tee, input at the E-arm splits to the collinear ports with:",
+        "options": ["Same phase", "180 degree phase difference", "90 degree phase difference", "Random phase"],
+        "answer": 1
+      },
+      {
+        "question": "The isolation of a directional coupler equals:",
+        "options": ["Coupling - Directivity", "Coupling + Directivity", "Coupling * Directivity", "Coupling / Directivity"],
+        "answer": 1
+      },
+      {
+        "question": "A 3-port circulator routes signal from port 1 to:",
+        "options": ["Port 3", "Port 2", "Both ports 2 and 3", "Back to port 1"],
+        "answer": 1
+      },
+      {
+        "question": "The S-matrix of a circulator is NOT symmetric because it is:",
+        "options": ["Lossy", "Non-reciprocal", "Mismatched", "Narrowband"],
+        "answer": 1
+      },
+      {
+        "question": "A rotary vane attenuator follows the law:",
+        "options": ["Linear with angle", "cos(theta)", "cos^2(theta)", "sin(theta)"],
+        "answer": 2
+      },
+      {
+        "question": "The circumference of a rat-race coupler is:",
+        "options": ["lambda/2", "lambda", "3*lambda/2", "2*lambda"],
+        "answer": 2
+      },
+      {
+        "question": "In a magic tee, which pairs of ports are isolated?",
+        "options": ["1&2 and 3&4", "1&3 and 2&4", "1&4 and 2&3", "None are isolated"],
+        "answer": 0
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

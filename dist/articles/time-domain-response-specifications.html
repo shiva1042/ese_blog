@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Domain Response & Specifications | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Time Domain Response &amp; Specifications</h1>
+  <p class="article-section-tag">Control Systems &mdash; ESE Electronics &amp; Telecommunication</p>
+
+  <h2>1. Test Signals in Control Systems</h2>
+  <p>Standard test signals are used to evaluate system performance because they are mathematically simple and approximate many practical inputs.</p>
+
+  <table>
+    <tr><th>Signal</th><th>Time Domain</th><th>Laplace Transform</th><th>Use</th></tr>
+    <tr><td>Impulse</td><td><code>delta(t)</code></td><td><code>1</code></td><td>Determines system transfer function directly</td></tr>
+    <tr><td>Step</td><td><code>u(t)</code></td><td><code>1/s</code></td><td>Most common; tests steady-state and transient behavior</td></tr>
+    <tr><td>Ramp</td><td><code>t * u(t)</code></td><td><code>1/s^2</code></td><td>Tests ability to follow linearly increasing inputs</td></tr>
+    <tr><td>Parabolic</td><td><code>(t^2/2) * u(t)</code></td><td><code>1/s^3</code></td><td>Tests for acceleration inputs</td></tr>
+  </table>
+
+  <h2>2. First-Order System Response</h2>
+
+  <h3>2.1 Standard Form</h3>
+  <p>The transfer function of a first-order system is:</p>
+  <pre><code>G(s) = 1 / (tau * s + 1)</code></pre>
+  <p>where <code>tau</code> is the <strong>time constant</strong>.</p>
+
+  <h3>2.2 Step Response of First-Order System</h3>
+  <p>For a unit step input <code>R(s) = 1/s</code>:</p>
+  <pre><code>C(s) = 1 / [s(tau*s + 1)]
+
+c(t) = 1 - e^(-t/tau),  for t >= 0</code></pre>
+
+  <div class="note">
+    <strong>Key Results for First-Order Step Response:</strong>
+    <ul>
+      <li>At <code>t = tau</code>: output reaches 63.2% of final value</li>
+      <li>At <code>t = 2*tau</code>: output reaches 86.5%</li>
+      <li>At <code>t = 3*tau</code>: output reaches 95.0%</li>
+      <li>At <code>t = 4*tau</code>: output reaches 98.2%</li>
+      <li>At <code>t = 5*tau</code>: output reaches 99.3% (practically at steady state)</li>
+      <li>Settling time (2% criterion): <code>t_s = 4*tau</code></li>
+      <li>Settling time (5% criterion): <code>t_s = 3*tau</code></li>
+      <li>No overshoot, no oscillations</li>
+    </ul>
+  </div>
+
+  <h3>2.3 Ramp Response of First-Order System</h3>
+  <pre><code>c(t) = t - tau + tau * e^(-t/tau)
+
+Steady-state error = tau (constant)</code></pre>
+
+  <h2>3. Second-Order System Response</h2>
+
+  <h3>3.1 Standard Form</h3>
+  <p>The standard second-order closed-loop transfer function is:</p>
+  <pre><code>G(s) = omega_n^2 / (s^2 + 2*zeta*omega_n*s + omega_n^2)</code></pre>
+  <p>where:</p>
+  <ul>
+    <li><code>omega_n</code> = natural frequency (rad/s)</li>
+    <li><code>zeta</code> (zeta) = damping ratio (dimensionless)</li>
+  </ul>
+
+  <h3>3.2 Location of Poles</h3>
+  <p>The characteristic equation is: <code>s^2 + 2*zeta*omega_n*s + omega_n^2 = 0</code></p>
+  <pre><code>Poles: s = -zeta*omega_n +/- omega_n * sqrt(zeta^2 - 1)</code></pre>
+
+  <table>
+    <tr><th>Damping Ratio (zeta)</th><th>Pole Location</th><th>Response Type</th></tr>
+    <tr><td><code>zeta = 0</code></td><td>Purely imaginary: <code>s = +/- j*omega_n</code></td><td>Undamped (sustained oscillations)</td></tr>
+    <tr><td><code>0 &lt; zeta &lt; 1</code></td><td>Complex conjugate: <code>s = -zeta*omega_n +/- j*omega_d</code></td><td>Underdamped (oscillatory, decaying)</td></tr>
+    <tr><td><code>zeta = 1</code></td><td>Repeated real: <code>s = -omega_n, -omega_n</code></td><td>Critically damped (fastest non-oscillatory)</td></tr>
+    <tr><td><code>zeta &gt; 1</code></td><td>Two distinct real negative poles</td><td>Overdamped (sluggish, no oscillations)</td></tr>
+    <tr><td><code>zeta &lt; 0</code></td><td>Poles in right half plane</td><td>Unstable (growing oscillations or divergence)</td></tr>
+  </table>
+
+  <h3>3.3 Damped Natural Frequency</h3>
+  <div class="important">
+    <code>omega_d = omega_n * sqrt(1 - zeta^2)</code>
+    <br>This is the actual frequency of oscillation for underdamped systems (0 &lt; zeta &lt; 1).
+  </div>
+
+  <h2>4. Time Domain Specifications (Underdamped Second-Order System)</h2>
+  <p>For the unit step response of the standard underdamped second-order system:</p>
+
+  <pre><code>c(t) = 1 - (e^(-zeta*omega_n*t) / sqrt(1 - zeta^2)) * sin(omega_d*t + phi)
+
+where phi = arccos(zeta) = arctan(sqrt(1 - zeta^2) / zeta)</code></pre>
+
+  <h3>4.1 Rise Time (t_r)</h3>
+  <p>Time for the response to go from 0% to 100% of the final value (for underdamped) or from 10% to 90% (for overdamped).</p>
+  <div class="note">
+    <code>t_r = (pi - phi) / omega_d</code>
+    <br>where <code>phi = arccos(zeta)</code>
+    <br><br>
+    Approximate formula: <code>t_r ≈ (1.8) / omega_n</code> for <code>zeta = 0.6</code> (commonly used approximation)
+    <br>More general: <code>t_r ≈ (0.8 + 2.5*zeta) / omega_n</code> for <code>0.3 &lt; zeta &lt; 0.8</code>
+  </div>
+
+  <h3>4.2 Peak Time (t_p)</h3>
+  <p>Time at which the response reaches its maximum (first peak).</p>
+  <div class="note">
+    <code>t_p = pi / omega_d = pi / (omega_n * sqrt(1 - zeta^2))</code>
+  </div>
+
+  <h3>4.3 Maximum Overshoot (M_p)</h3>
+  <p>The maximum amount by which the response exceeds the final steady-state value.</p>
+  <div class="important">
+    <strong>Percentage Overshoot:</strong>
+    <br><code>%M_p = 100 * e^(-zeta*pi / sqrt(1 - zeta^2))</code>
+    <br><br>
+    This depends ONLY on the damping ratio zeta.
+    <br><br>
+    <strong>Key values:</strong>
+    <table>
+      <tr><th>zeta</th><th>% Overshoot</th></tr>
+      <tr><td>0</td><td>100%</td></tr>
+      <tr><td>0.1</td><td>72.9%</td></tr>
+      <tr><td>0.2</td><td>52.7%</td></tr>
+      <tr><td>0.3</td><td>37.2%</td></tr>
+      <tr><td>0.4</td><td>25.4%</td></tr>
+      <tr><td>0.5</td><td>16.3%</td></tr>
+      <tr><td>0.6</td><td>9.5%</td></tr>
+      <tr><td>0.7</td><td>4.6%</td></tr>
+      <tr><td>0.8</td><td>1.5%</td></tr>
+      <tr><td>1.0</td><td>0%</td></tr>
+    </table>
+  </div>
+
+  <h3>4.4 Settling Time (t_s)</h3>
+  <p>Time for the response to settle within a specified percentage of the final value.</p>
+  <div class="note">
+    <strong>2% criterion:</strong> <code>t_s = 4 / (zeta * omega_n)</code>
+    <br><strong>5% criterion:</strong> <code>t_s = 3 / (zeta * omega_n)</code>
+    <br><br>
+    Note: <code>zeta * omega_n = sigma</code> (the real part of the poles, also called the damping coefficient).
+  </div>
+
+  <h3>4.5 Delay Time (t_d)</h3>
+  <p>Time for the response to reach 50% of the final value.</p>
+  <pre><code>t_d ≈ (1 + 0.7*zeta) / omega_n</code></pre>
+
+  <h3>4.6 Steady-State Error</h3>
+  <p>For the standard second-order system with unity feedback and step input, the steady-state error is zero. For ramp and parabolic inputs, the error depends on the system type.</p>
+
+  <h2>5. Summary of Time-Domain Specifications</h2>
+  <table>
+    <tr><th>Specification</th><th>Formula</th><th>Depends On</th></tr>
+    <tr><td>Rise Time (t_r)</td><td><code>(pi - phi) / omega_d</code></td><td>Both zeta and omega_n</td></tr>
+    <tr><td>Peak Time (t_p)</td><td><code>pi / omega_d</code></td><td>Both zeta and omega_n</td></tr>
+    <tr><td>Max Overshoot (%M_p)</td><td><code>100 * e^(-zeta*pi/sqrt(1-zeta^2))</code></td><td>Only zeta</td></tr>
+    <tr><td>Settling Time (t_s, 2%)</td><td><code>4 / (zeta * omega_n)</code></td><td>Both zeta and omega_n</td></tr>
+    <tr><td>Settling Time (t_s, 5%)</td><td><code>3 / (zeta * omega_n)</code></td><td>Both zeta and omega_n</td></tr>
+    <tr><td>Delay Time (t_d)</td><td><code>(1 + 0.7*zeta) / omega_n</code></td><td>Both zeta and omega_n</td></tr>
+  </table>
+
+  <h2>6. Effect of Poles and Zeros on Response</h2>
+
+  <h3>6.1 Effect of Adding Poles</h3>
+  <ul>
+    <li>Adding a pole to the left-half plane makes the system more sluggish (increases rise time)</li>
+    <li>The additional pole increases the order, potentially adding overshoot</li>
+    <li>A pole close to the origin (slow pole) dominates the response</li>
+    <li>A pole far from the origin (fast pole) has negligible effect on the transient response</li>
+  </ul>
+
+  <h3>6.2 Effect of Adding Zeros</h3>
+  <ul>
+    <li>A left-half plane zero speeds up the response (decreases rise time)</li>
+    <li>It increases the overshoot</li>
+    <li>A right-half plane (non-minimum phase) zero causes an initial undershoot</li>
+    <li>A zero near a pole approximately cancels its effect (pole-zero cancellation)</li>
+  </ul>
+
+  <h3>6.3 Dominant Poles</h3>
+  <div class="important">
+    <strong>Dominant pole approximation:</strong> In a higher-order system, poles closest to the imaginary axis dominate the transient response. If other poles are at least 5-10 times farther from the imaginary axis, the system can be approximated as a second-order system using only the dominant poles.
+  </div>
+
+  <h2>7. Steady-State Error Analysis</h2>
+
+  <h3>7.1 Error Constants</h3>
+  <table>
+    <tr><th>Error Constant</th><th>Definition</th><th>For Input</th></tr>
+    <tr><td>Position constant (K_p)</td><td><code>lim(s->0) G(s)</code></td><td>Step</td></tr>
+    <tr><td>Velocity constant (K_v)</td><td><code>lim(s->0) s*G(s)</code></td><td>Ramp</td></tr>
+    <tr><td>Acceleration constant (K_a)</td><td><code>lim(s->0) s^2*G(s)</code></td><td>Parabolic</td></tr>
+  </table>
+
+  <h3>7.2 Steady-State Error by System Type</h3>
+  <table>
+    <tr><th>Input</th><th>Type 0</th><th>Type 1</th><th>Type 2</th></tr>
+    <tr><td>Step</td><td><code>1/(1+K_p)</code></td><td>0</td><td>0</td></tr>
+    <tr><td>Ramp</td><td>Infinity</td><td><code>1/K_v</code></td><td>0</td></tr>
+    <tr><td>Parabolic</td><td>Infinity</td><td>Infinity</td><td><code>1/K_a</code></td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> A unity feedback system has <code>G(s) = 100 / [s(s+5)(s+20)]</code>.
+    <br><br>
+    System type = 1 (one pole at origin)
+    <br>K_v = lim(s->0) s * G(s) = lim(s->0) s * 100/[s(s+5)(s+20)] = 100/100 = 1
+    <br>Steady-state error for unit ramp = 1/K_v = 1
+    <br>Steady-state error for unit step = 0 (Type 1 system)
+  </div>
+
+  <h2>8. Impulse Response</h2>
+  <p>The impulse response is the inverse Laplace transform of the transfer function itself (since the Laplace transform of the impulse is 1):</p>
+  <pre><code>For underdamped second-order system:
+g(t) = (omega_n / sqrt(1-zeta^2)) * e^(-zeta*omega_n*t) * sin(omega_d*t)</code></pre>
+
+  <div class="note">
+    <strong>Relationship:</strong> The step response is the integral of the impulse response, and conversely, the impulse response is the derivative of the step response.
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Time Domain Response",
+    "questions": [
+      {
+        "question": "A second-order system has zeta = 0.5 and omega_n = 10 rad/s. The damped natural frequency is:",
+        "options": ["5 rad/s", "8.66 rad/s", "10 rad/s", "7.07 rad/s"],
+        "answer": 1,
+        "explanation": "omega_d = omega_n * sqrt(1 - zeta^2) = 10 * sqrt(1 - 0.25) = 10 * sqrt(0.75) = 10 * 0.866 = 8.66 rad/s."
+      },
+      {
+        "question": "The percentage overshoot of a second-order system depends only on:",
+        "options": ["Natural frequency", "Damping ratio", "Both natural frequency and damping ratio", "Gain"],
+        "answer": 1,
+        "explanation": "%Mp = 100 * exp(-zeta*pi/sqrt(1-zeta^2)), which is a function of zeta only."
+      },
+      {
+        "question": "For a first-order system with time constant tau = 0.5s, the settling time (2% criterion) is:",
+        "options": ["0.5 s", "1.0 s", "1.5 s", "2.0 s"],
+        "answer": 3,
+        "explanation": "Settling time (2%) = 4*tau = 4 * 0.5 = 2.0 seconds."
+      },
+      {
+        "question": "A Type 2 system has zero steady-state error for which inputs?",
+        "options": ["Only step", "Step and ramp", "Step, ramp, and parabolic", "Step and parabolic"],
+        "answer": 1,
+        "explanation": "A Type 2 system has zero error for step and ramp inputs. For parabolic input, the error is finite (1/Ka)."
+      },
+      {
+        "question": "The peak time of a second-order underdamped system with omega_n = 4 rad/s and zeta = 0.6 is approximately:",
+        "options": ["0.98 s", "0.78 s", "1.57 s", "0.39 s"],
+        "answer": 0,
+        "explanation": "omega_d = 4*sqrt(1-0.36) = 4*0.8 = 3.2 rad/s. t_p = pi/omega_d = 3.14159/3.2 ≈ 0.98 s."
+      },
+      {
+        "question": "Adding a right-half plane zero to a system causes:",
+        "options": ["Decreased rise time", "Initial undershoot in step response", "Reduced overshoot", "Improved stability"],
+        "answer": 1,
+        "explanation": "A right-half plane (non-minimum phase) zero causes the step response to initially go in the opposite direction (undershoot) before moving toward the final value."
+      },
+      {
+        "question": "For 5% settling time of a second-order system with zeta = 0.4 and omega_n = 5 rad/s:",
+        "options": ["1.5 s", "2.0 s", "3.0 s", "0.6 s"],
+        "answer": 0,
+        "explanation": "t_s (5%) = 3/(zeta*omega_n) = 3/(0.4*5) = 3/2 = 1.5 s."
+      },
+      {
+        "question": "The velocity error constant Kv for G(s) = 50/[s(s+10)] is:",
+        "options": ["5", "50", "0.5", "10"],
+        "answer": 0,
+        "explanation": "Kv = lim(s->0) s*G(s) = lim(s->0) s*50/[s(s+10)] = 50/10 = 5."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

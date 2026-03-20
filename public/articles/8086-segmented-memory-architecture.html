@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8086 Segmented Memory Architecture | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>8086 Microprocessor: Segmented Memory Architecture</h1>
+  <p class="article-section-tag">Microprocessors &amp; Microcontrollers &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>The Intel 8086 is a 16-bit microprocessor that introduced the x86 architecture, which remains dominant in computing. Its segmented memory model, pipelined architecture with BIU/EU split, and rich instruction set make it a frequently examined topic in ESE.</p>
+
+  <h2>1. 8086 Key Specifications</h2>
+  <table>
+    <tr><th>Feature</th><th>Specification</th></tr>
+    <tr><td>Data bus width</td><td>16-bit</td></tr>
+    <tr><td>Address bus width</td><td>20-bit (1 MB addressable memory)</td></tr>
+    <tr><td>Clock frequency</td><td>5 MHz (8086), 8 MHz (8086-2), 10 MHz (8086-4)</td></tr>
+    <tr><td>Number of pins</td><td>40 (DIP package)</td></tr>
+    <tr><td>Instruction queue</td><td>6 bytes (prefetch queue)</td></tr>
+    <tr><td>Power supply</td><td>+5V single supply</td></tr>
+  </table>
+
+  <h2>2. Internal Architecture: BIU and EU</h2>
+
+  <p>The 8086 has two independent functional units that operate in parallel (primitive pipelining):</p>
+
+  <h3>Bus Interface Unit (BIU)</h3>
+  <ul>
+    <li>Handles all external bus operations (memory and I/O access)</li>
+    <li>Contains the <strong>instruction queue</strong> (6-byte FIFO prefetch buffer)</li>
+    <li>Generates 20-bit physical addresses</li>
+    <li>Contains segment registers: CS, DS, ES, SS</li>
+    <li>Contains the Instruction Pointer (IP)</li>
+    <li>Fetches instructions ahead of time while EU is executing (pipelining)</li>
+  </ul>
+
+  <h3>Execution Unit (EU)</h3>
+  <ul>
+    <li>Decodes and executes instructions from the queue</li>
+    <li>Contains the ALU (16-bit)</li>
+    <li>Contains general-purpose registers: AX, BX, CX, DX</li>
+    <li>Contains pointer and index registers: SP, BP, SI, DI</li>
+    <li>Contains the flag register</li>
+    <li>No direct connection to the system bus; communicates through BIU</li>
+  </ul>
+
+  <div class="note">
+    <strong>Pipelining Advantage:</strong> While the EU executes the current instruction, the BIU fetches the next instruction(s). This overlapping of fetch and execute phases improves throughput, but branch instructions can cause the queue to be flushed and refilled.
+  </div>
+
+  <h2>3. Register Set</h2>
+
+  <h3>General-Purpose Registers (16-bit, split into 8-bit halves)</h3>
+  <table>
+    <tr><th>Register</th><th>High/Low</th><th>Special Purpose</th></tr>
+    <tr><td>AX (Accumulator)</td><td>AH, AL</td><td>Multiply, divide, I/O operations</td></tr>
+    <tr><td>BX (Base)</td><td>BH, BL</td><td>Base address for memory access</td></tr>
+    <tr><td>CX (Count)</td><td>CH, CL</td><td>Loop counter, shift count</td></tr>
+    <tr><td>DX (Data)</td><td>DH, DL</td><td>Multiply/divide extension, I/O port address</td></tr>
+  </table>
+
+  <h3>Pointer and Index Registers (16-bit)</h3>
+  <table>
+    <tr><th>Register</th><th>Default Segment</th><th>Purpose</th></tr>
+    <tr><td>SP (Stack Pointer)</td><td>SS</td><td>Points to top of stack</td></tr>
+    <tr><td>BP (Base Pointer)</td><td>SS</td><td>Access stack-based variables</td></tr>
+    <tr><td>SI (Source Index)</td><td>DS</td><td>Source pointer for string operations</td></tr>
+    <tr><td>DI (Destination Index)</td><td>ES</td><td>Destination pointer for string operations</td></tr>
+    <tr><td>IP (Instruction Pointer)</td><td>CS</td><td>Offset of next instruction</td></tr>
+  </table>
+
+  <h3>Flag Register (16-bit, 9 flags used)</h3>
+  <table>
+    <tr><th>Flag</th><th>Type</th><th>Description</th></tr>
+    <tr><td>CF (Carry)</td><td>Status</td><td>Carry/borrow from MSB</td></tr>
+    <tr><td>PF (Parity)</td><td>Status</td><td>Even parity of low byte</td></tr>
+    <tr><td>AF (Auxiliary)</td><td>Status</td><td>Carry from bit 3 to 4 (BCD)</td></tr>
+    <tr><td>ZF (Zero)</td><td>Status</td><td>Result is zero</td></tr>
+    <tr><td>SF (Sign)</td><td>Status</td><td>MSB of result (sign)</td></tr>
+    <tr><td>OF (Overflow)</td><td>Status</td><td>Signed arithmetic overflow</td></tr>
+    <tr><td>TF (Trap)</td><td>Control</td><td>Single-step mode</td></tr>
+    <tr><td>IF (Interrupt)</td><td>Control</td><td>Enable/disable maskable interrupts</td></tr>
+    <tr><td>DF (Direction)</td><td>Control</td><td>String operation direction (0=up, 1=down)</td></tr>
+  </table>
+
+  <h2>4. Segmented Memory Model</h2>
+
+  <p>The 8086 uses segmentation to access 1 MB of memory using 16-bit registers. Memory is divided into segments of up to 64 KB each.</p>
+
+  <h3>Segment Registers</h3>
+  <table>
+    <tr><th>Register</th><th>Purpose</th></tr>
+    <tr><td>CS (Code Segment)</td><td>Base address of code segment</td></tr>
+    <tr><td>DS (Data Segment)</td><td>Base address of data segment</td></tr>
+    <tr><td>SS (Stack Segment)</td><td>Base address of stack segment</td></tr>
+    <tr><td>ES (Extra Segment)</td><td>Base for string destination, extra data</td></tr>
+  </table>
+
+  <h3>Physical Address Calculation</h3>
+  <pre><code>Physical Address = Segment Register &times; 10H + Offset
+                 = (Segment &lt;&lt; 4) + Offset</code></pre>
+
+  <div class="example">
+    <strong>Example 1:</strong> CS = 2000H, IP = 1234H<br>
+    Physical Address = 2000H &times; 10H + 1234H = 20000H + 1234H = 21234H<br><br>
+    <strong>Example 2:</strong> DS = 3000H, BX = 0500H (for MOV AX, [BX])<br>
+    Physical Address = 30000H + 0500H = 30500H<br><br>
+    <strong>Example 3:</strong> SS = 5000H, SP = FFFEH<br>
+    Physical Address = 50000H + FFFEH = 5FFFEH
+  </div>
+
+  <div class="important">
+    <strong>Key Points about Segmentation:</strong>
+    <ul>
+      <li>Each segment starts at an address that is a multiple of 16 (paragraph boundary)</li>
+      <li>Segments can overlap (same physical address can be part of multiple segments)</li>
+      <li>Maximum segment size = 64 KB (16-bit offset)</li>
+      <li>The physical address is 20 bits, giving 2^20 = 1 MB addressable space</li>
+      <li>Multiple segment:offset pairs can map to the same physical address (e.g., 2000:1234 = 2123:0004)</li>
+    </ul>
+  </div>
+
+  <h3>Default Segment Assignments</h3>
+  <table>
+    <tr><th>Operation</th><th>Segment</th><th>Offset</th></tr>
+    <tr><td>Instruction fetch</td><td>CS</td><td>IP</td></tr>
+    <tr><td>Stack operations</td><td>SS</td><td>SP or BP</td></tr>
+    <tr><td>Data access (general)</td><td>DS</td><td>BX, SI, DI, or direct address</td></tr>
+    <tr><td>String destination</td><td>ES</td><td>DI</td></tr>
+    <tr><td>String source</td><td>DS</td><td>SI</td></tr>
+    <tr><td>BP-based access</td><td>SS</td><td>BP + displacement</td></tr>
+  </table>
+
+  <h2>5. Addressing Modes</h2>
+
+  <table>
+    <tr><th>Mode</th><th>Example</th><th>Effective Address</th></tr>
+    <tr><td>Immediate</td><td><code>MOV AX, 1234H</code></td><td>N/A (data in instruction)</td></tr>
+    <tr><td>Register</td><td><code>MOV AX, BX</code></td><td>N/A (register operand)</td></tr>
+    <tr><td>Direct</td><td><code>MOV AX, [2000H]</code></td><td>EA = 2000H</td></tr>
+    <tr><td>Register Indirect</td><td><code>MOV AX, [BX]</code></td><td>EA = BX</td></tr>
+    <tr><td>Based</td><td><code>MOV AX, [BX+10H]</code></td><td>EA = BX + 10H</td></tr>
+    <tr><td>Indexed</td><td><code>MOV AX, [SI+20H]</code></td><td>EA = SI + 20H</td></tr>
+    <tr><td>Based Indexed</td><td><code>MOV AX, [BX+SI]</code></td><td>EA = BX + SI</td></tr>
+    <tr><td>Based Indexed + Disp</td><td><code>MOV AX, [BX+SI+10H]</code></td><td>EA = BX + SI + 10H</td></tr>
+  </table>
+
+  <h2>6. Minimum Mode vs. Maximum Mode</h2>
+
+  <table>
+    <tr><th>Feature</th><th>Minimum Mode (MN/MX=1)</th><th>Maximum Mode (MN/MX=0)</th></tr>
+    <tr><td>System complexity</td><td>Single processor</td><td>Multiprocessor capable</td></tr>
+    <tr><td>Control signals</td><td>Generated directly by 8086</td><td>Generated by 8288 bus controller</td></tr>
+    <tr><td>Bus control</td><td>HOLD/HLDA</td><td>RQ/GT (request/grant)</td></tr>
+    <tr><td>Status output</td><td>IO/M, DT/R, DEN, ALE</td><td>S0, S1, S2 decoded by 8288</td></tr>
+    <tr><td>Coprocessor support</td><td>No</td><td>Yes (8087 math coprocessor)</td></tr>
+    <tr><td>Application</td><td>Small/simple systems</td><td>Large/multiprocessor systems</td></tr>
+  </table>
+
+  <h2>7. Interrupt Structure</h2>
+
+  <p>The 8086 supports 256 interrupt types (0-255), each with a 4-byte vector (CS:IP) stored in the Interrupt Vector Table (IVT) at addresses 00000H-003FFH.</p>
+
+  <table>
+    <tr><th>Interrupt</th><th>Type</th><th>Vector Address</th><th>Description</th></tr>
+    <tr><td>Divide Error</td><td>0</td><td>00000H</td><td>Division by zero or quotient overflow</td></tr>
+    <tr><td>Single Step</td><td>1</td><td>00004H</td><td>After each instruction when TF=1</td></tr>
+    <tr><td>NMI</td><td>2</td><td>00008H</td><td>Non-maskable interrupt (edge triggered)</td></tr>
+    <tr><td>Breakpoint</td><td>3</td><td>0000CH</td><td>INT 3 (one-byte opcode CCH)</td></tr>
+    <tr><td>Overflow</td><td>4</td><td>00010H</td><td>INTO instruction when OF=1</td></tr>
+    <tr><td>INTR</td><td>N</td><td>4*N</td><td>Maskable hardware interrupt</td></tr>
+    <tr><td>INT N</td><td>N</td><td>4*N</td><td>Software interrupt</td></tr>
+  </table>
+
+  <h3>Interrupt Response Sequence</h3>
+  <ol>
+    <li>Complete current instruction</li>
+    <li>Push FLAGS onto stack</li>
+    <li>Clear IF and TF (disable interrupts)</li>
+    <li>Push CS onto stack</li>
+    <li>Push IP onto stack</li>
+    <li>Load CS:IP from interrupt vector table</li>
+    <li>Begin executing ISR</li>
+  </ol>
+
+  <h2>8. Instruction Set Categories</h2>
+
+  <h3>Unique 8086 Instructions (vs. 8085)</h3>
+  <table>
+    <tr><th>Category</th><th>Instructions</th><th>Description</th></tr>
+    <tr><td>Multiply</td><td><code>MUL, IMUL</code></td><td>Unsigned/signed multiplication</td></tr>
+    <tr><td>Divide</td><td><code>DIV, IDIV</code></td><td>Unsigned/signed division</td></tr>
+    <tr><td>String</td><td><code>MOVSB, CMPSB, SCASB, LODSB, STOSB</code></td><td>Block operations with REP prefix</td></tr>
+    <tr><td>Shift/Rotate</td><td><code>SHL, SHR, SAR, ROL, ROR, RCL, RCR</code></td><td>Multi-bit shifts by CL</td></tr>
+    <tr><td>Stack</td><td><code>PUSH, POP, PUSHF, POPF</code></td><td>16-bit stack operations</td></tr>
+    <tr><td>Segment</td><td><code>CS:, DS:, ES:, SS:</code> prefixes</td><td>Segment override</td></tr>
+    <tr><td>Loop</td><td><code>LOOP, LOOPZ, LOOPNZ</code></td><td>Decrement CX and branch</td></tr>
+  </table>
+
+  <h2>9. 8086 vs. 8085 Comparison</h2>
+  <table>
+    <tr><th>Feature</th><th>8085</th><th>8086</th></tr>
+    <tr><td>Data bus</td><td>8-bit</td><td>16-bit</td></tr>
+    <tr><td>Address bus</td><td>16-bit</td><td>20-bit</td></tr>
+    <tr><td>Memory</td><td>64 KB</td><td>1 MB</td></tr>
+    <tr><td>Pipelining</td><td>No</td><td>Yes (BIU/EU)</td></tr>
+    <tr><td>Multiply/Divide</td><td>Not available</td><td>Hardware MUL/DIV</td></tr>
+    <tr><td>Interrupts</td><td>5 hardware + RST</td><td>256 types (NMI + INTR)</td></tr>
+    <tr><td>Segmentation</td><td>No</td><td>Yes (4 segments)</td></tr>
+    <tr><td>String operations</td><td>No</td><td>Yes</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: 8086 Architecture",
+    "questions": [
+      {
+        "question": "The physical address in 8086 is calculated as:",
+        "options": ["Segment + Offset", "Segment * 16 + Offset", "Segment * 10 + Offset", "Segment * 256 + Offset"],
+        "answer": 1,
+        "explanation": "Physical Address = Segment * 16 (shift left by 4 bits, or multiply by 10H) + Offset."
+      },
+      {
+        "question": "The 8086 can address a maximum memory of:",
+        "options": ["64 KB", "256 KB", "1 MB", "16 MB"],
+        "answer": 2,
+        "explanation": "With a 20-bit address bus, the 8086 can address 2^20 = 1,048,576 bytes = 1 MB."
+      },
+      {
+        "question": "The size of the 8086 instruction prefetch queue is:",
+        "options": ["2 bytes", "4 bytes", "6 bytes", "8 bytes"],
+        "answer": 2,
+        "explanation": "The 8086 BIU has a 6-byte instruction prefetch queue (FIFO). The 8088 has a 4-byte queue."
+      },
+      {
+        "question": "In 8086 maximum mode, control signals are generated by:",
+        "options": ["The 8086 directly", "8288 bus controller", "8259 PIC", "8255 PPI"],
+        "answer": 1,
+        "explanation": "In maximum mode, the 8086 outputs status signals S0, S1, S2 which are decoded by the 8288 bus controller to generate control signals."
+      },
+      {
+        "question": "The Interrupt Vector Table in 8086 occupies addresses:",
+        "options": ["00000H to 000FFH", "00000H to 003FFH", "FFFF0H to FFFFFH", "00000H to 007FFH"],
+        "answer": 1,
+        "explanation": "256 interrupt types * 4 bytes each = 1024 bytes = 400H bytes, occupying 00000H to 003FFH."
+      },
+      {
+        "question": "Which 8086 register is used as a counter for LOOP instructions?",
+        "options": ["AX", "BX", "CX", "DX"],
+        "answer": 2,
+        "explanation": "CX (Count register) is automatically used by LOOP, REP, and shift/rotate instructions."
+      },
+      {
+        "question": "String destination operations in 8086 always use which segment:offset?",
+        "options": ["DS:SI", "ES:DI", "SS:SP", "CS:IP"],
+        "answer": 1,
+        "explanation": "String destinations always use ES:DI (cannot be overridden). String sources use DS:SI (can be overridden)."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

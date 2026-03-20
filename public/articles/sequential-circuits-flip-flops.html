@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sequential Circuits &amp; Flip-Flops | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Sequential Circuits &amp; Flip-Flops</h1>
+  <p class="article-section-tag">Digital Electronics &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Sequential circuits are the backbone of digital memory and state-dependent logic. Unlike combinational circuits, their outputs depend on both current inputs and the stored state (previous outputs). Flip-flops are the fundamental storage elements.</p>
+
+  <h2>1. Latches vs. Flip-Flops</h2>
+  <table>
+    <tr><th>Property</th><th>Latch</th><th>Flip-Flop</th></tr>
+    <tr><td>Trigger</td><td>Level-sensitive</td><td>Edge-sensitive</td></tr>
+    <tr><td>Transparency</td><td>Transparent when enabled</td><td>Samples only at clock edge</td></tr>
+    <tr><td>Timing</td><td>Simpler, faster</td><td>More predictable timing</td></tr>
+    <tr><td>Usage</td><td>Static memory, simple control</td><td>Synchronous design, registers</td></tr>
+  </table>
+
+  <h2>2. SR Latch and SR Flip-Flop</h2>
+
+  <h3>SR Latch (NOR implementation)</h3>
+  <p>Built from two cross-coupled NOR gates.</p>
+  <table>
+    <tr><th>S</th><th>R</th><th>Q(next)</th><th>Q'(next)</th><th>State</th></tr>
+    <tr><td>0</td><td>0</td><td>Q</td><td>Q'</td><td>No change (Hold)</td></tr>
+    <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>Reset</td></tr>
+    <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>Set</td></tr>
+    <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>Invalid / Forbidden</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Invalid State (S=R=1):</strong> Both outputs go to 0, violating the constraint Q' = complement of Q. When both inputs return to 0 simultaneously, the final state is unpredictable (metastability). This is the fundamental limitation of the SR latch.
+  </div>
+
+  <h3>SR Latch (NAND implementation)</h3>
+  <p>Uses active-low inputs (S' and R'). The truth table is inverted: S'=R'=0 is the invalid state, and S'=R'=1 is the hold state.</p>
+
+  <h3>Characteristic Equation</h3>
+  <p><code>Q(n+1) = S + R'Q(n)</code>, with constraint <code>SR = 0</code></p>
+
+  <h2>3. JK Flip-Flop</h2>
+  <p>The JK flip-flop resolves the SR forbidden state by defining J=K=1 as the <strong>toggle</strong> state.</p>
+
+  <h3>Truth Table</h3>
+  <table>
+    <tr><th>J</th><th>K</th><th>Q(n+1)</th><th>Operation</th></tr>
+    <tr><td>0</td><td>0</td><td>Q(n)</td><td>No change</td></tr>
+    <tr><td>0</td><td>1</td><td>0</td><td>Reset</td></tr>
+    <tr><td>1</td><td>0</td><td>1</td><td>Set</td></tr>
+    <tr><td>1</td><td>1</td><td>Q'(n)</td><td>Toggle</td></tr>
+  </table>
+
+  <h3>Characteristic Equation</h3>
+  <p><code>Q(n+1) = JQ'(n) + K'Q(n)</code></p>
+
+  <h3>Excitation Table</h3>
+  <table>
+    <tr><th>Q(n)</th><th>Q(n+1)</th><th>J</th><th>K</th></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td>X</td></tr>
+    <tr><td>0</td><td>1</td><td>1</td><td>X</td></tr>
+    <tr><td>1</td><td>0</td><td>X</td><td>1</td></tr>
+    <tr><td>1</td><td>1</td><td>X</td><td>0</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Excitation tables</strong> are used in sequential circuit design. Given the required state transitions, they tell us what inputs to apply to each flip-flop.
+  </div>
+
+  <h2>4. D Flip-Flop</h2>
+  <p>The D (Data/Delay) flip-flop captures the input D at the active clock edge and holds it until the next active edge. It eliminates the invalid state issue entirely.</p>
+
+  <h3>Truth Table</h3>
+  <table>
+    <tr><th>D</th><th>Q(n+1)</th><th>Operation</th></tr>
+    <tr><td>0</td><td>0</td><td>Reset</td></tr>
+    <tr><td>1</td><td>1</td><td>Set</td></tr>
+  </table>
+
+  <h3>Characteristic Equation</h3>
+  <p><code>Q(n+1) = D</code></p>
+
+  <h3>Excitation Table</h3>
+  <table>
+    <tr><th>Q(n)</th><th>Q(n+1)</th><th>D</th></tr>
+    <tr><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>0</td><td>1</td><td>1</td></tr>
+    <tr><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>1</td><td>1</td><td>1</td></tr>
+  </table>
+
+  <p>The D flip-flop is the most widely used in modern synchronous designs. It can be built from a JK flip-flop by connecting D to J and D' to K.</p>
+
+  <h2>5. T Flip-Flop</h2>
+  <p>The T (Toggle) flip-flop toggles its output when T=1 and holds when T=0.</p>
+
+  <h3>Truth Table</h3>
+  <table>
+    <tr><th>T</th><th>Q(n+1)</th><th>Operation</th></tr>
+    <tr><td>0</td><td>Q(n)</td><td>No change</td></tr>
+    <tr><td>1</td><td>Q'(n)</td><td>Toggle</td></tr>
+  </table>
+
+  <h3>Characteristic Equation</h3>
+  <p><code>Q(n+1) = T &oplus; Q(n) = TQ'(n) + T'Q(n)</code></p>
+
+  <h3>Excitation Table</h3>
+  <table>
+    <tr><th>Q(n)</th><th>Q(n+1)</th><th>T</th></tr>
+    <tr><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>0</td><td>1</td><td>1</td></tr>
+    <tr><td>1</td><td>0</td><td>1</td></tr>
+    <tr><td>1</td><td>1</td><td>0</td></tr>
+  </table>
+
+  <p>T flip-flops are ideal for counters. A T flip-flop can be made from a JK flip-flop by connecting J=K=T, or from a D flip-flop using D = T &oplus; Q.</p>
+
+  <h2>6. Flip-Flop Conversion Summary</h2>
+  <table>
+    <tr><th>From \ To</th><th>SR</th><th>JK</th><th>D</th><th>T</th></tr>
+    <tr><td><strong>SR</strong></td><td>&mdash;</td><td>S=JQ', R=KQ</td><td>S=D, R=D'</td><td>S=TQ', R=TQ</td></tr>
+    <tr><td><strong>JK</strong></td><td>J=S, K=R (SR=0)</td><td>&mdash;</td><td>J=D, K=D'</td><td>J=K=T</td></tr>
+    <tr><td><strong>D</strong></td><td>D=S+R'Q</td><td>D=JQ'+K'Q</td><td>&mdash;</td><td>D=T&oplus;Q</td></tr>
+    <tr><td><strong>T</strong></td><td>T=S&oplus;Q (approx)</td><td>T=JQ'+K'Q&oplus;Q</td><td>T=D&oplus;Q</td><td>&mdash;</td></tr>
+  </table>
+
+  <h2>7. Master-Slave Flip-Flop</h2>
+  <p>A master-slave configuration uses two latches in series. The master latch captures data when the clock is high, and the slave latch transfers data when the clock goes low (negative edge).</p>
+  <ul>
+    <li><strong>Clock = 1:</strong> Master is transparent, slave is opaque. Input is captured by master.</li>
+    <li><strong>Clock = 0:</strong> Master is opaque, slave is transparent. Master's value transfers to output.</li>
+  </ul>
+
+  <div class="important">
+    <strong>1s Catching Problem:</strong> In master-slave SR and JK flip-flops, if S momentarily glitches to 1 while the clock is high, the master captures this glitch even if S returns to 0 before the clock edge. This is called "1s catching" and is a significant drawback of master-slave designs.
+  </div>
+
+  <h2>8. Edge-Triggered Flip-Flops</h2>
+  <p>Edge-triggered flip-flops sample the input only during the transition of the clock signal, making them immune to 1s catching. They can be:</p>
+  <ul>
+    <li><strong>Positive edge-triggered:</strong> Samples at the rising edge (0 &rarr; 1)</li>
+    <li><strong>Negative edge-triggered:</strong> Samples at the falling edge (1 &rarr; 0)</li>
+  </ul>
+
+  <h3>Timing Parameters</h3>
+  <table>
+    <tr><th>Parameter</th><th>Symbol</th><th>Description</th></tr>
+    <tr><td>Setup time</td><td>t<sub>su</sub></td><td>Minimum time data must be stable before clock edge</td></tr>
+    <tr><td>Hold time</td><td>t<sub>h</sub></td><td>Minimum time data must be stable after clock edge</td></tr>
+    <tr><td>Clock-to-Q delay</td><td>t<sub>cq</sub></td><td>Time from clock edge to stable output</td></tr>
+    <tr><td>Maximum frequency</td><td>f<sub>max</sub></td><td>1 / (t<sub>cq</sub> + t<sub>comb</sub> + t<sub>su</sub>)</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Setup/Hold Violation:</strong> If data changes within the setup or hold window around the clock edge, the flip-flop may enter a metastable state, producing an unpredictable output that may oscillate before settling.
+  </div>
+
+  <h2>9. Race Condition and Race-Around</h2>
+  <p>In a level-triggered JK flip-flop with J=K=1 (toggle mode), while the clock is high, the output toggles continuously because the output feeds back to the input. This is the <strong>race-around condition</strong>.</p>
+  <p><strong>Solutions:</strong></p>
+  <ul>
+    <li>Use edge-triggered flip-flops (standard solution)</li>
+    <li>Use master-slave configuration</li>
+    <li>Ensure clock pulse width is shorter than propagation delay (impractical)</li>
+  </ul>
+
+  <h2>10. Applications of Flip-Flops</h2>
+  <h3>Registers</h3>
+  <p>A group of D flip-flops sharing a common clock forms a parallel register. Data is loaded on the clock edge and held until the next edge.</p>
+
+  <h3>Shift Registers</h3>
+  <p>Flip-flops connected in cascade (Q of one to D of next) form a shift register. Types include SISO, SIPO, PISO, and PIPO.</p>
+
+  <h3>Counters</h3>
+  <p>T flip-flops or JK flip-flops with J=K=1 form binary counters. Asynchronous (ripple) counters clock each stage from the previous stage's output. Synchronous counters share a common clock.</p>
+
+  <div class="example">
+    <strong>Timing Diagram &mdash; 3-bit Asynchronous Counter (T flip-flops, negative edge triggered):</strong><br>
+    <pre><code>CLK:  |`|_|`|_|`|_|`|_|`|_|`|_|`|_|`|_|
+Q0:   |__|``|__|``|__|``|__|``|__|``|__|
+Q1:   |____|````|____|````|____|````|___
+Q2:   |________|````````|________|``````
+Count: 0  1  2  3  4  5  6  7  0  1  2</code></pre>
+    Each flip-flop toggles on the falling edge of the previous stage's output. Note the ripple delay increases with each stage.
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Sequential Circuits & Flip-Flops",
+    "questions": [
+      {
+        "question": "What is the characteristic equation of a JK flip-flop?",
+        "options": ["Q(n+1) = J + K'Q", "Q(n+1) = JQ' + K'Q", "Q(n+1) = J XOR K", "Q(n+1) = JK + Q"],
+        "answer": 1,
+        "explanation": "The JK flip-flop characteristic equation is Q(n+1) = JQ'(n) + K'Q(n)."
+      },
+      {
+        "question": "Which flip-flop input combination is forbidden in an SR flip-flop?",
+        "options": ["S=0, R=0", "S=0, R=1", "S=1, R=0", "S=1, R=1"],
+        "answer": 3,
+        "explanation": "S=R=1 is the forbidden state because it makes both Q and Q' equal to 0 (NOR) or 1 (NAND), violating the complementarity constraint."
+      },
+      {
+        "question": "To convert a JK flip-flop to a D flip-flop, connect:",
+        "options": ["J=D, K=D", "J=D, K=D'", "J=D', K=D", "J=1, K=D"],
+        "answer": 1,
+        "explanation": "Setting J=D and K=D' gives Q(n+1) = DQ' + DQ = D, which is the D flip-flop behavior."
+      },
+      {
+        "question": "What is the minimum clock period for a synchronous circuit with tcq = 2ns, tcomb = 5ns, tsu = 1ns?",
+        "options": ["5 ns", "7 ns", "8 ns", "3 ns"],
+        "answer": 2,
+        "explanation": "T_min = tcq + tcomb + tsu = 2 + 5 + 1 = 8 ns."
+      },
+      {
+        "question": "The race-around condition occurs in which flip-flop configuration?",
+        "options": ["Edge-triggered D flip-flop", "Level-triggered JK flip-flop with J=K=1", "Master-slave D flip-flop", "Edge-triggered T flip-flop"],
+        "answer": 1,
+        "explanation": "Race-around occurs in a level-triggered JK flip-flop when J=K=1 (toggle mode) because the output continuously feeds back while the clock is high."
+      },
+      {
+        "question": "In the excitation table for a JK flip-flop, if Q changes from 1 to 0, the required inputs are:",
+        "options": ["J=1, K=0", "J=0, K=1", "J=X, K=1", "J=1, K=X"],
+        "answer": 2,
+        "explanation": "For Q: 1->0, we need either Reset (J=0,K=1) or Toggle (J=1,K=1). So J=X (don't care), K=1."
+      },
+      {
+        "question": "What problem does the master-slave JK flip-flop still have that edge-triggered flip-flops solve?",
+        "options": ["Race-around condition", "1s catching", "Metastability", "Clock skew"],
+        "answer": 1,
+        "explanation": "Master-slave JK flip-flops suffer from 1s catching: momentary glitches on J while the clock is high are captured by the master latch."
+      },
+      {
+        "question": "A D flip-flop's excitation table requires D = ?",
+        "options": ["Q(n)", "Q(n+1)", "Q(n) XOR Q(n+1)", "Q'(n)"],
+        "answer": 1,
+        "explanation": "For a D flip-flop, D always equals the desired next state Q(n+1), making the excitation table trivial."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

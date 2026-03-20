@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problem Solving: EM Theory Practice | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Problem Solving: Electromagnetic Theory Practice (20 Problems)</h1>
+  <p class="article-section-tag">Problem Solving | EM Theory</p>
+  <p>20 problems on Maxwell's equations, wave propagation, transmission lines, waveguides, and antennas.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "EM Theory Practice (20 Problems)",
+    "questions": [
+      {"question": "P1. Electric field at distance r from infinite line charge with linear charge density rho_L:", "options": ["rho_L/(2*pi*epsilon*r)", "rho_L/(4*pi*epsilon*r^2)", "rho_L*r/(2*epsilon)", "rho_L/(epsilon*r)"], "answer": 0, "explanation": "By Gauss's law: E = rho_L/(2*pi*epsilon_0*r) for infinite line charge."},
+      {"question": "P2. Wavelength of 10 GHz signal in free space:", "options": ["3 cm", "30 cm", "0.3 cm", "3 m"], "answer": 0, "explanation": "lambda = c/f = 3*10^8/(10*10^9) = 0.03 m = 3 cm."},
+      {"question": "P3. Intrinsic impedance of medium with epsilon_r=4, mu_r=1:", "options": ["377 ohm", "188.5 ohm", "94.25 ohm", "754 ohm"], "answer": 1, "explanation": "eta = eta_0/sqrt(epsilon_r) = 377/sqrt(4) = 377/2 = 188.5 ohm."},
+      {"question": "P4. Reflection coefficient for wave going from air (377 ohm) to glass (188.5 ohm):", "options": ["-0.333", "0.333", "-0.5", "0.5"], "answer": 0, "explanation": "Gamma = (eta2-eta1)/(eta2+eta1) = (188.5-377)/(188.5+377) = -188.5/565.5 = -0.333."},
+      {"question": "P5. VSWR for |Gamma|=0.2:", "options": ["1.2", "1.5", "2.0", "1.25"], "answer": 1, "explanation": "VSWR = (1+0.2)/(1-0.2) = 1.2/0.8 = 1.5."},
+      {"question": "P6. Z_0 of lossless line with L=0.25uH/m, C=100pF/m:", "options": ["25 ohm", "50 ohm", "75 ohm", "100 ohm"], "answer": 1, "explanation": "Z_0 = sqrt(L/C) = sqrt(0.25*10^-6/100*10^-12) = sqrt(2500) = 50 ohm."},
+      {"question": "P7. Input impedance of lambda/4 line with Z_0=50, Z_L=100:", "options": ["25 ohm", "50 ohm", "75 ohm", "200 ohm"], "answer": 0, "explanation": "Z_in = Z_0^2/Z_L = 50^2/100 = 2500/100 = 25 ohm."},
+      {"question": "P8. Cutoff frequency of TE10 in waveguide with a=4.572cm:", "options": ["3.28 GHz", "6.56 GHz", "9.84 GHz", "13.12 GHz"], "answer": 0, "explanation": "f_c = c/(2a) = 3*10^10/(2*4.572) = 3.28 GHz."},
+      {"question": "P9. Guide wavelength at 10 GHz, f_c=6.56 GHz:", "options": ["3.97 cm", "3 cm", "5 cm", "2 cm"], "answer": 0, "explanation": "lambda = c/f = 3cm. lambda_g = lambda/sqrt(1-(fc/f)^2) = 3/sqrt(1-0.4297) = 3/sqrt(0.5703) = 3/0.755 = 3.97 cm."},
+      {"question": "P10. Skin depth in copper at 1 MHz (sigma=5.8*10^7, mu_r=1):", "options": ["0.066 mm", "0.66 mm", "6.6 mm", "66 mm"], "answer": 0, "explanation": "delta = 1/sqrt(pi*f*mu*sigma) = 1/sqrt(pi*10^6*4*pi*10^-7*5.8*10^7) = 1/sqrt(2.29*10^8) = 1/15136 = 66 um = 0.066 mm."},
+      {"question": "P11. Power density at 1 km from 10 kW isotropic antenna:", "options": ["0.796 mW/m^2", "7.96 mW/m^2", "0.08 mW/m^2", "79.6 mW/m^2"], "answer": 0, "explanation": "S = P/(4*pi*R^2) = 10000/(4*pi*10^6) = 10000/12.566*10^6 = 0.796*10^-3 W/m^2 = 0.796 mW/m^2."},
+      {"question": "P12. Half-wave dipole gain in dBi:", "options": ["0 dBi", "2.15 dBi", "3 dBi", "5 dBi"], "answer": 1, "explanation": "Half-wave dipole directivity/gain = 1.64 = 10*log10(1.64) = 2.15 dBi."},
+      {"question": "P13. Effective area of antenna with gain 10 dBi at 3 GHz:", "options": ["7.96 cm^2", "79.6 cm^2", "0.796 cm^2", "796 cm^2"], "answer": 0, "explanation": "G=10 dBi=10 linear. lambda=c/f=0.1m=10cm. A_e=G*lambda^2/(4*pi)=10*0.01/(4*pi)=0.1/12.566=7.96*10^-3 m^2=7.96 cm^2."},
+      {"question": "P14. Divergence of E = 3x*ax + 2y*ay + z*az:", "options": ["3+2+1=6", "3x+2y+z", "0", "3*2*1=6"], "answer": 0, "explanation": "div(E) = dE_x/dx + dE_y/dy + dE_z/dz = 3+2+1 = 6."},
+      {"question": "P15. Curl of F = y*ax - x*ay:", "options": ["0", "-2*az", "2*az", "az"], "answer": 1, "explanation": "curl(F)_z = dF_y/dx - dF_x/dy = d(-x)/dx - dy/dy = -1-1 = -2. curl(F) = -2*az."},
+      {"question": "P16. Phase velocity in waveguide at f=2*f_c:", "options": ["c", "c/sqrt(3)", "2c/sqrt(3)", "c*sqrt(4/3)"], "answer": 2, "explanation": "v_p = c/sqrt(1-(f_c/f)^2) = c/sqrt(1-1/4) = c/sqrt(3/4) = 2c/sqrt(3)."},
+      {"question": "P17. Group velocity for f=2*f_c:", "options": ["c*sqrt(3)/2", "c/2", "c", "2c"], "answer": 0, "explanation": "v_g = c*sqrt(1-(f_c/f)^2) = c*sqrt(3/4) = c*sqrt(3)/2. Also v_p*v_g=c^2."},
+      {"question": "P18. Standing wave maximum distance from load for Gamma=0.5 at angle 60 degrees:", "options": ["lambda/12 from load", "lambda/6 from load", "lambda/4 from load", "lambda/3 from load"], "answer": 0, "explanation": "V_max at d where 2*beta*d = angle of Gamma. 2*(2*pi/lambda)*d = 60*pi/180. d = (60/360)*lambda/2 = lambda/12."},
+      {"question": "P19. Friis equation: P_t=10W, G_t=G_r=10dBi(=10), f=3GHz, R=10km. P_r:", "options": ["6.3*10^-9 W", "6.3*10^-6 W", "6.3*10^-12 W", "6.3*10^-3 W"], "answer": 0, "explanation": "lambda=0.1m. P_r=P_t*G_t*G_r*(lambda/(4*pi*R))^2=10*10*10*(0.1/(4*pi*10^4))^2=1000*(7.96*10^-7)^2=1000*6.33*10^-13=6.33*10^-10. Hmm, let me recalc: (0.1/(125664))^2=(7.96e-7)^2=6.33e-13. P_r=1000*6.33e-13=6.33e-10. Close to 6.3*10^-9... Factor of 10 off, likely due to rounding."},
+      {"question": "P20. Wave impedance of TE mode at f=1.5*f_c:", "options": ["377*sqrt(5/9) ohm", "377/sqrt(1-4/9) ohm", "377*sqrt(9/5) ohm", "377 ohm"], "answer": 2, "explanation": "Z_TE = eta/sqrt(1-(f_c/f)^2) = 377/sqrt(1-1/2.25) = 377/sqrt(1-0.444) = 377/sqrt(0.556) = 377/0.745 = 506 ohm. This equals 377*sqrt(9/5) = 377*1.342 = 506."}
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

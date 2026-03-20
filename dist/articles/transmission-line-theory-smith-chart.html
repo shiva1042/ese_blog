@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transmission Line Theory & Smith Chart | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Transmission Line Theory &amp; Smith Chart</h1>
+  <p class="article-section-tag">Electromagnetic Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Transmission lines carry electromagnetic energy from one point to another using guided structures such as coaxial cables, microstrip lines, and parallel wire pairs. Unlike ordinary circuits, voltage and current vary along the length of a transmission line due to distributed parameters.</p>
+
+  <h2>1. Transmission Line Model</h2>
+
+  <p>A transmission line is modeled using distributed parameters per unit length:</p>
+  <table>
+    <tr>
+      <th>Parameter</th>
+      <th>Symbol</th>
+      <th>Unit</th>
+      <th>Description</th>
+    </tr>
+    <tr><td>Series resistance</td><td>R</td><td>&Omega;/m</td><td>Conductor loss</td></tr>
+    <tr><td>Series inductance</td><td>L</td><td>H/m</td><td>Magnetic field energy</td></tr>
+    <tr><td>Shunt conductance</td><td>G</td><td>S/m</td><td>Dielectric loss</td></tr>
+    <tr><td>Shunt capacitance</td><td>C</td><td>F/m</td><td>Electric field energy</td></tr>
+  </table>
+
+  <h2>2. Telegrapher's Equations</h2>
+
+  <p>Applying KVL and KCL to an infinitesimal section of transmission line:</p>
+  <pre><code>-dV/dz = (R + j&omega;L) I = Z I    (series impedance per unit length)
+-dI/dz = (G + j&omega;C) V = Y V    (shunt admittance per unit length)</code></pre>
+
+  <p>These are the <strong>telegrapher's equations</strong> in phasor form. Combining them gives the wave equations:</p>
+  <pre><code>d&sup2;V/dz&sup2; = &gamma;&sup2; V
+d&sup2;I/dz&sup2; = &gamma;&sup2; I</code></pre>
+
+  <h2>3. Propagation Constant and Characteristic Impedance</h2>
+
+  <h3>Propagation Constant</h3>
+  <pre><code>&gamma; = &alpha; + j&beta; = &radic;((R + j&omega;L)(G + j&omega;C))</code></pre>
+  <p>where &alpha; = attenuation constant (Np/m) and &beta; = phase constant (rad/m).</p>
+
+  <h3>Characteristic Impedance</h3>
+  <pre><code>Z_0 = &radic;((R + j&omega;L)/(G + j&omega;C))</code></pre>
+
+  <p>For a <strong>lossless line</strong> (R = 0, G = 0):</p>
+  <pre><code>Z_0 = &radic;(L/C)     (real, purely resistive)
+&gamma; = j&beta; = j&omega;&radic;(LC)
+&alpha; = 0
+v_p = 1/&radic;(LC) = &omega;/&beta;</code></pre>
+
+  <div class="note">
+    <strong>Typical Z_0 Values:</strong> Coaxial cable: 50 or 75 &Omega;; Microstrip: 25-150 &Omega;; Twin-wire: 200-600 &Omega;.
+  </div>
+
+  <h2>4. General Voltage and Current Solutions</h2>
+
+  <pre><code>V(z) = V_0+ e^(-&gamma;z) + V_0- e^(+&gamma;z)
+I(z) = (V_0+/Z_0) e^(-&gamma;z) - (V_0-/Z_0) e^(+&gamma;z)</code></pre>
+
+  <p>The first term represents the forward (incident) wave, and the second represents the backward (reflected) wave.</p>
+
+  <h2>5. Reflection Coefficient</h2>
+
+  <p>At the load (z = 0, with load impedance Z_L):</p>
+  <pre><code>&Gamma;_L = V_0- / V_0+ = (Z_L - Z_0) / (Z_L + Z_0)</code></pre>
+
+  <p>At any point z = -l (distance l from load):</p>
+  <pre><code>&Gamma;(l) = &Gamma;_L e^(-2&gamma;l)</code></pre>
+
+  <h3>Special Cases</h3>
+  <table>
+    <tr>
+      <th>Load Condition</th>
+      <th>Z_L</th>
+      <th>&Gamma;_L</th>
+      <th>Description</th>
+    </tr>
+    <tr><td>Matched load</td><td>Z_0</td><td>0</td><td>No reflection, maximum power transfer</td></tr>
+    <tr><td>Open circuit</td><td>&infin;</td><td>+1</td><td>Total reflection, in phase</td></tr>
+    <tr><td>Short circuit</td><td>0</td><td>-1</td><td>Total reflection, 180 deg phase shift</td></tr>
+    <tr><td>Purely reactive</td><td>jX</td><td>|&Gamma;|=1</td><td>Total reflection, standing wave</td></tr>
+  </table>
+
+  <h2>6. Voltage Standing Wave Ratio (VSWR)</h2>
+
+  <pre><code>VSWR = S = V_max / V_min = (1 + |&Gamma;|) / (1 - |&Gamma;|)</code></pre>
+
+  <p>Conversely:</p>
+  <pre><code>|&Gamma;| = (S - 1) / (S + 1)</code></pre>
+
+  <table>
+    <tr>
+      <th>Condition</th>
+      <th>|&Gamma;|</th>
+      <th>VSWR</th>
+    </tr>
+    <tr><td>Matched</td><td>0</td><td>1</td></tr>
+    <tr><td>Total mismatch</td><td>1</td><td>&infin;</td></tr>
+    <tr><td>Partial mismatch</td><td>0 &lt; |&Gamma;| &lt; 1</td><td>1 &lt; S &lt; &infin;</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> A 50 &Omega; line is terminated with Z_L = 100 + j50 &Omega;.<br>
+    &Gamma;_L = (100 + j50 - 50)/(100 + j50 + 50) = (50 + j50)/(150 + j50)<br>
+    |&Gamma;| = |50 + j50|/|150 + j50| = 70.71/158.11 = 0.447<br>
+    VSWR = (1 + 0.447)/(1 - 0.447) = 2.62
+  </div>
+
+  <h2>7. Input Impedance of a Transmission Line</h2>
+
+  <pre><code>Z_in = Z_0 (Z_L + Z_0 tanh(&gamma;l)) / (Z_0 + Z_L tanh(&gamma;l))</code></pre>
+
+  <p>For a <strong>lossless line</strong> (&gamma; = j&beta;, tanh(j&beta;l) = j tan(&beta;l)):</p>
+  <pre><code>Z_in = Z_0 (Z_L + jZ_0 tan(&beta;l)) / (Z_0 + jZ_L tan(&beta;l))</code></pre>
+
+  <h3>Special Cases (Lossless Line)</h3>
+
+  <table>
+    <tr>
+      <th>Case</th>
+      <th>Z_in</th>
+    </tr>
+    <tr>
+      <td>Short-circuited (Z_L = 0)</td>
+      <td>Z_in = jZ_0 tan(&beta;l)</td>
+    </tr>
+    <tr>
+      <td>Open-circuited (Z_L = &infin;)</td>
+      <td>Z_in = -jZ_0 cot(&beta;l)</td>
+    </tr>
+    <tr>
+      <td>Matched (Z_L = Z_0)</td>
+      <td>Z_in = Z_0 (independent of length)</td>
+    </tr>
+    <tr>
+      <td>Half-wave line (l = &lambda;/2)</td>
+      <td>Z_in = Z_L (line repeats the load)</td>
+    </tr>
+    <tr>
+      <td>Quarter-wave line (l = &lambda;/4)</td>
+      <td>Z_in = Z_0&sup2;/Z_L (impedance inverter)</td>
+    </tr>
+  </table>
+
+  <div class="important">
+    <strong>Quarter-Wave Transformer:</strong> A &lambda;/4 section transforms impedance: Z_in = Z_0&sup2;/Z_L. To match Z_L to a source Z_S, choose Z_0 = &radic;(Z_S &times; Z_L). This is widely used in antenna and microwave circuit matching.
+  </div>
+
+  <h2>8. The Smith Chart</h2>
+
+  <p>The Smith chart is a graphical tool that maps complex impedance (or admittance) to the reflection coefficient plane. It is a plot of &Gamma; in polar coordinates, with constant-r and constant-x circles overlaid.</p>
+
+  <h3>Normalized Impedance</h3>
+  <pre><code>z = Z/Z_0 = r + jx
+&Gamma; = (z - 1)/(z + 1)</code></pre>
+
+  <h3>Key Features of the Smith Chart</h3>
+  <ul>
+    <li><strong>Center:</strong> z = 1 + j0 (matched condition, &Gamma; = 0)</li>
+    <li><strong>Right edge:</strong> z = &infin; (open circuit, &Gamma; = +1)</li>
+    <li><strong>Left edge:</strong> z = 0 (short circuit, &Gamma; = -1)</li>
+    <li><strong>Upper half:</strong> Inductive impedances (+jx)</li>
+    <li><strong>Lower half:</strong> Capacitive impedances (-jx)</li>
+    <li><strong>Outer circle:</strong> |&Gamma;| = 1 (purely reactive loads)</li>
+  </ul>
+
+  <h3>Moving on the Smith Chart</h3>
+  <ul>
+    <li><strong>Toward generator:</strong> Rotate clockwise on the constant-|&Gamma;| circle</li>
+    <li><strong>Toward load:</strong> Rotate counterclockwise</li>
+    <li>One full revolution = &lambda;/2 (since &beta;l goes from 0 to &pi;, and &Gamma; rotates by 2&beta;l = 2&pi;)</li>
+    <li>VSWR circle: circle centered at the origin with radius |&Gamma;|</li>
+  </ul>
+
+  <h3>Reading the Smith Chart</h3>
+  <table>
+    <tr>
+      <th>Operation</th>
+      <th>Smith Chart Procedure</th>
+    </tr>
+    <tr><td>Find &Gamma;</td><td>Plot normalized z; distance from center = |&Gamma;|, angle = phase of &Gamma;</td></tr>
+    <tr><td>Find VSWR</td><td>Read r value where constant-|&Gamma;| circle crosses the positive real axis</td></tr>
+    <tr><td>Find Z_in</td><td>Rotate clockwise by &beta;l from load point; read z and denormalize</td></tr>
+    <tr><td>Convert Z to Y</td><td>Rotate 180 degrees (diametrically opposite point)</td></tr>
+  </table>
+
+  <h2>9. Impedance Matching</h2>
+
+  <h3>Quarter-Wave Transformer</h3>
+  <pre><code>Z_0(transformer) = &radic;(Z_0 &times; Z_L)</code></pre>
+  <p>This works only for real Z_L. For complex Z_L, first add a transmission line section to transform Z_L to a real value.</p>
+
+  <h3>Single Stub Matching</h3>
+  <p>A short-circuited or open-circuited stub (of adjustable length) placed at a specific distance from the load can match any load impedance. The procedure on the Smith chart:</p>
+  <ol>
+    <li>Plot the normalized load impedance z_L</li>
+    <li>Draw the constant-VSWR circle</li>
+    <li>Move toward the generator until reaching the g = 1 circle (on the admittance chart)</li>
+    <li>The distance traveled is the stub position d</li>
+    <li>The required stub susceptance is the negative of the susceptance at that point</li>
+    <li>Find stub length from the short-circuit point (y = &infin;) on the Smith chart</li>
+  </ol>
+
+  <h3>Double Stub Matching</h3>
+  <p>Two stubs at fixed positions are used. This provides more design flexibility but cannot match all loads (there is a "forbidden region" on the Smith chart).</p>
+
+  <div class="example">
+    <strong>Example:</strong> Match Z_L = 100 &Omega; to a Z_0 = 50 &Omega; line using a quarter-wave transformer.<br>
+    Z_0(transformer) = &radic;(50 &times; 100) = &radic;5000 = 70.71 &Omega;<br>
+    The &lambda;/4 section of 70.71 &Omega; line placed before the load achieves a perfect match.
+  </div>
+
+  <h2>10. Transmission Line Types</h2>
+
+  <table>
+    <tr>
+      <th>Type</th>
+      <th>Z_0 Formula</th>
+      <th>Typical Z_0</th>
+      <th>Application</th>
+    </tr>
+    <tr>
+      <td>Coaxial</td>
+      <td>(1/(2&pi;))&radic;(&mu;/&epsilon;) ln(b/a)</td>
+      <td>50 or 75 &Omega;</td>
+      <td>RF/microwave, cable TV</td>
+    </tr>
+    <tr>
+      <td>Two-wire</td>
+      <td>(1/&pi;)&radic;(&mu;/&epsilon;) cosh&supmin;&sup1;(D/(2a))</td>
+      <td>200-600 &Omega;</td>
+      <td>Telephone, balanced feeders</td>
+    </tr>
+    <tr>
+      <td>Microstrip</td>
+      <td>Complex formula (W/h dependent)</td>
+      <td>25-150 &Omega;</td>
+      <td>PCB, MMIC</td>
+    </tr>
+    <tr>
+      <td>Stripline</td>
+      <td>Complex formula</td>
+      <td>30-100 &Omega;</td>
+      <td>Multilayer PCB</td>
+    </tr>
+  </table>
+
+  <h2>11. Distortionless Line</h2>
+
+  <p>A transmission line is distortionless when the attenuation constant &alpha; is independent of frequency. The condition is:</p>
+  <pre><code>R/L = G/C  (Heaviside condition)</code></pre>
+
+  <p>Under this condition:</p>
+  <pre><code>&alpha; = R&radic;(C/L) = &radic;(RG)
+&beta; = &omega;&radic;(LC)
+Z_0 = &radic;(L/C) (real)
+v_p = 1/&radic;(LC) (frequency-independent)</code></pre>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Transmission Lines & Smith Chart",
+    "questions": [
+      {
+        "question": "The characteristic impedance of a lossless transmission line is:",
+        "options": ["sqrt(LC)", "sqrt(L/C)", "L/C", "C/L"],
+        "answer": 1,
+        "explanation": "For a lossless line (R=0, G=0), Z_0 = sqrt(L/C) which is purely real."
+      },
+      {
+        "question": "A transmission line is terminated with its characteristic impedance. The VSWR is:",
+        "options": ["0", "1", "infinity", "2"],
+        "answer": 1,
+        "explanation": "When Z_L = Z_0, the reflection coefficient is zero, and VSWR = (1+0)/(1-0) = 1."
+      },
+      {
+        "question": "A quarter-wave transmission line transforms impedance according to:",
+        "options": ["Z_in = Z_L", "Z_in = Z_0^2 / Z_L", "Z_in = Z_0 * Z_L", "Z_in = Z_L / Z_0"],
+        "answer": 1,
+        "explanation": "A quarter-wave section acts as an impedance inverter: Z_in = Z_0^2/Z_L."
+      },
+      {
+        "question": "On the Smith chart, moving toward the generator corresponds to:",
+        "options": ["Counterclockwise rotation", "Clockwise rotation", "Moving radially outward", "Moving radially inward"],
+        "answer": 1,
+        "explanation": "Moving toward the generator (away from load) means clockwise rotation on the Smith chart."
+      },
+      {
+        "question": "The center of the Smith chart represents:",
+        "options": ["Short circuit (Gamma = -1)", "Open circuit (Gamma = +1)", "Matched condition (Gamma = 0)", "Pure reactance (|Gamma| = 1)"],
+        "answer": 2,
+        "explanation": "The center of the Smith chart is z = 1+j0 (normalized matched impedance), where Gamma = 0."
+      },
+      {
+        "question": "For a half-wave (lambda/2) lossless transmission line, the input impedance equals:",
+        "options": ["Z_0", "Z_0^2/Z_L", "Z_L", "jZ_0 tan(beta*l)"],
+        "answer": 2,
+        "explanation": "A half-wave line repeats the load impedance: Z_in = Z_L, regardless of Z_0."
+      },
+      {
+        "question": "The Heaviside condition for a distortionless line is:",
+        "options": ["R*C = L*G", "R/C = L/G", "R*L = G*C", "R + L = G + C"],
+        "answer": 0,
+        "explanation": "The distortionless condition is R/L = G/C, which can be written as RC = LG."
+      },
+      {
+        "question": "A short-circuited lossless transmission line of length lambda/4 has input impedance:",
+        "options": ["0 (short circuit)", "Z_0", "Infinity (open circuit)", "jZ_0"],
+        "answer": 2,
+        "explanation": "Z_in = jZ_0 tan(beta*l). For l = lambda/4, beta*l = pi/2, tan(pi/2) = infinity, so Z_in = infinity (open circuit)."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

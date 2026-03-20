@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satellite Link Budget Analysis | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Satellite Link Budget Analysis</h1>
+  <p class="article-section-tag">Satellite Communication &mdash; Link Engineering</p>
+
+  <h2>1. Link Budget Fundamentals</h2>
+  <p>A satellite link budget is an accounting of all gains and losses in a communication link, from the transmitter through the propagation path to the receiver. It determines whether the received signal quality (C/N ratio) meets the required threshold for acceptable performance.</p>
+
+  <h2>2. EIRP (Effective Isotropic Radiated Power)</h2>
+  <p>EIRP is the product of the transmitter power and the transmit antenna gain:</p>
+  <p><code>EIRP = P_T &times; G_T</code> (linear) or <code>EIRP(dBW) = P_T(dBW) + G_T(dBi)</code></p>
+  <p>It represents the power that would be needed from an isotropic antenna to produce the same peak power density as the actual antenna in its direction of maximum radiation.</p>
+
+  <div class="example">
+    <strong>Example:</strong> An earth station transmits 100 W through a 3m dish at 14 GHz.<br>
+    G_T = &eta;(&pi;D/&lambda;)&sup2; = 0.55 &times; (&pi; &times; 3/0.0214)&sup2; = 0.55 &times; 196,100 = 107,855 = 50.3 dBi<br>
+    EIRP = 10 log(100) + 50.3 = 20 + 50.3 = 70.3 dBW
+  </div>
+
+  <h2>3. Free Space Path Loss (FSPL)</h2>
+  <p>The spreading loss due to the inverse square law:</p>
+  <p><code>FSPL = (4&pi;d/&lambda;)&sup2;</code> (linear)</p>
+  <p><code>FSPL(dB) = 32.44 + 20 log f(MHz) + 20 log d(km)</code></p>
+  <p>For a GEO satellite at 36,000 km:</p>
+  <table>
+    <tr><th>Frequency</th><th>FSPL (dB)</th></tr>
+    <tr><td>4 GHz (C-band downlink)</td><td>196.5</td></tr>
+    <tr><td>6 GHz (C-band uplink)</td><td>200.0</td></tr>
+    <tr><td>11 GHz (Ku-band downlink)</td><td>205.3</td></tr>
+    <tr><td>14 GHz (Ku-band uplink)</td><td>207.5</td></tr>
+    <tr><td>20 GHz (Ka-band downlink)</td><td>210.5</td></tr>
+    <tr><td>30 GHz (Ka-band uplink)</td><td>214.0</td></tr>
+  </table>
+
+  <h2>4. G/T Ratio (Figure of Merit)</h2>
+  <p>The G/T ratio of a receiving system characterizes its ability to receive weak signals:</p>
+  <p><code>G/T = G_R &minus; 10 log(T_sys)</code> (dB/K)</p>
+  <p>where G_R is the receive antenna gain (dBi) and T_sys is the system noise temperature (K).</p>
+
+  <h3>System Noise Temperature</h3>
+  <p><code>T_sys = T_A + T_LNA + T_2/G_LNA + T_3/(G_LNA &times; G_2) + ...</code></p>
+  <p>where T_A = antenna noise temperature, T_LNA = LNA noise temperature, G = gains of preceding stages.</p>
+
+  <p>Antenna noise temperature includes contributions from:</p>
+  <ul>
+    <li>Sky noise (cosmic background: 3 K, atmosphere: 10&ndash;50 K depending on frequency and elevation)</li>
+    <li>Ground noise (290 K for earth-pointing side lobes)</li>
+    <li>Antenna ohmic losses</li>
+  </ul>
+
+  <div class="note">
+    <strong>Typical G/T values:</strong> Large earth station (C-band): 35&ndash;41 dB/K. VSAT (Ku-band): 15&ndash;25 dB/K. Satellite (C-band): &minus;3 to +3 dB/K. Mobile terminal: 5&ndash;15 dB/K.
+  </div>
+
+  <h2>5. C/N Ratio (Carrier-to-Noise Ratio)</h2>
+  <p>The received C/N ratio determines the link quality:</p>
+  <p><code>C/N = EIRP &minus; FSPL &minus; other_losses + G/T &minus; 10 log(k B)</code></p>
+  <p>where k = &minus;228.6 dBW/K/Hz (Boltzmann constant in dB) and B is the noise bandwidth (Hz).</p>
+
+  <p>Expanding: <code>C/N = EIRP + G/T &minus; FSPL &minus; L_atm &minus; L_misc + 228.6 &minus; 10 log B</code></p>
+
+  <h3>Alternative form using C/N0 (carrier to noise power density)</h3>
+  <p><code>C/N_0 = EIRP + G/T &minus; FSPL &minus; Losses + 228.6</code> (dB-Hz)</p>
+  <p><code>C/N = C/N_0 &minus; 10 log B</code></p>
+
+  <h2>6. Uplink Budget</h2>
+  <p>Transmitter: Earth station. Receiver: Satellite.</p>
+  <p><code>(C/N)_up = EIRP_ES + (G/T)_sat &minus; FSPL_up &minus; L_up + 228.6 &minus; 10 log B</code></p>
+
+  <h3>Uplink Considerations</h3>
+  <ul>
+    <li>Earth station can use high-power amplifiers (HPA) and large antennas</li>
+    <li>Rain attenuation is higher on the uplink (higher frequency in paired bands)</li>
+    <li>Satellite G/T is relatively low (limited by antenna size and LNA temperature)</li>
+    <li>Uplink power control can compensate for rain fading</li>
+  </ul>
+
+  <h2>7. Downlink Budget</h2>
+  <p>Transmitter: Satellite. Receiver: Earth station.</p>
+  <p><code>(C/N)_down = EIRP_sat + (G/T)_ES &minus; FSPL_down &minus; L_down + 228.6 &minus; 10 log B</code></p>
+
+  <h3>Downlink Considerations</h3>
+  <ul>
+    <li>Satellite transmit power is limited by spacecraft power budget</li>
+    <li>Earth station G/T can be made very high (large antenna, cooled LNA)</li>
+    <li>For broadcast services (DTH), small receive antennas need high satellite EIRP</li>
+  </ul>
+
+  <h2>8. Overall Link C/N</h2>
+  <p>The overall C/N for an uplink-downlink cascade (bent-pipe transponder):</p>
+  <p><code>1/(C/N)_total = 1/(C/N)_up + 1/(C/N)_down + 1/(C/N)_intermod + ...</code></p>
+  <p>In dB (approximate): The total C/N is dominated by the weakest link (lowest C/N).</p>
+
+  <div class="important">
+    <strong>Design Practice:</strong> The uplink C/N is typically designed 5&ndash;10 dB higher than the downlink C/N so that the downlink dominates. This ensures the overall C/N is close to the downlink C/N alone.
+  </div>
+
+  <h2>9. Atmospheric Losses</h2>
+
+  <h3>Rain Attenuation</h3>
+  <p>Rain is the most significant atmospheric impairment, especially above 10 GHz:</p>
+  <table>
+    <tr><th>Frequency Band</th><th>Rain Attenuation (0.01% availability)</th></tr>
+    <tr><td>C-band (4/6 GHz)</td><td>0.5&ndash;2 dB</td></tr>
+    <tr><td>Ku-band (11/14 GHz)</td><td>3&ndash;15 dB</td></tr>
+    <tr><td>Ka-band (20/30 GHz)</td><td>10&ndash;40 dB</td></tr>
+  </table>
+
+  <p>ITU-R P.618 model is used for rain attenuation prediction based on rainfall rate statistics.</p>
+  <p>Effective path length: <code>L_eff = L_s &times; r</code> where L_s = slant path through rain and r = reduction factor.</p>
+
+  <h3>Other Atmospheric Effects</h3>
+  <ul>
+    <li><strong>Gaseous absorption:</strong> O2 and H2O absorption. Significant at Ka-band and above. Typically 0.5&ndash;2 dB.</li>
+    <li><strong>Cloud attenuation:</strong> 0.1&ndash;1 dB at Ku-band, more at Ka-band.</li>
+    <li><strong>Scintillation:</strong> Rapid amplitude fluctuations due to turbulence. 0.5&ndash;2 dB at low elevation angles.</li>
+    <li><strong>Faraday rotation:</strong> Rotation of polarization plane by ionosphere. Significant at C-band, negligible at Ku/Ka.</li>
+    <li><strong>Depolarization:</strong> Rain and ice cause cross-polarization, affecting frequency reuse.</li>
+  </ul>
+
+  <h2>10. Link Margin</h2>
+  <p><code>Margin = (C/N)_achieved &minus; (C/N)_required</code></p>
+  <p>The margin must be positive and sufficient to account for:</p>
+  <ul>
+    <li>Equipment aging and degradation</li>
+    <li>Atmospheric fading (rain, scintillation)</li>
+    <li>Antenna pointing errors</li>
+    <li>Satellite attitude variations</li>
+  </ul>
+  <p>Typical design margin: 3&ndash;6 dB for clear sky, plus rain fade margin based on required availability.</p>
+
+  <div class="example">
+    <strong>Complete Downlink Budget Example (Ku-band DTH):</strong><br>
+    Satellite EIRP: 52 dBW<br>
+    FSPL at 12 GHz, 37,500 km: &minus;205.9 dB<br>
+    Atmospheric loss: &minus;0.5 dB<br>
+    Receive antenna gain (60 cm dish): 33.5 dBi<br>
+    System noise temperature: 150 K (21.8 dB-K)<br>
+    G/T: 33.5 &minus; 21.8 = 11.7 dB/K<br>
+    C/N_0 = 52 &minus; 205.9 &minus; 0.5 + 11.7 + 228.6 = 85.9 dB-Hz<br>
+    For B = 27 MHz (10 log 27e6 = 74.3 dB-Hz): C/N = 85.9 &minus; 74.3 = 11.6 dB<br>
+    Required C/N for QPSK + FEC: ~9 dB. Margin = 2.6 dB (clear sky)
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Satellite Link Budget",
+    "questions": [
+      {
+        "question": "EIRP is defined as:",
+        "options": ["P_T / G_T", "P_T * G_T", "P_T + G_T (linear)", "P_T - G_T"],
+        "answer": 1
+      },
+      {
+        "question": "Free space path loss increases with frequency by:",
+        "options": ["6 dB per octave", "20 dB per decade", "3 dB per octave", "10 dB per decade"],
+        "answer": 1
+      },
+      {
+        "question": "G/T ratio is a measure of:",
+        "options": ["Transmit quality", "Receive quality (figure of merit)", "Bandwidth", "Modulation efficiency"],
+        "answer": 1
+      },
+      {
+        "question": "Rain attenuation is most severe at:",
+        "options": ["C-band", "L-band", "Ka-band", "VHF"],
+        "answer": 2
+      },
+      {
+        "question": "For overall C/N of cascaded up and downlinks:",
+        "options": ["Add them (dB)", "Multiply them", "Reciprocal sum (1/C/N = 1/C/N_up + 1/C/N_dn)", "Take the average"],
+        "answer": 2
+      },
+      {
+        "question": "Boltzmann's constant in dBW/K/Hz is:",
+        "options": ["-198.6", "-218.6", "-228.6", "-238.6"],
+        "answer": 2
+      },
+      {
+        "question": "The uplink C/N is typically designed to be _____ the downlink C/N.",
+        "options": ["Equal to", "Lower than", "5-10 dB higher than", "Much lower than"],
+        "answer": 2
+      },
+      {
+        "question": "FSPL at 4 GHz for GEO distance (~36,000 km) is approximately:",
+        "options": ["150 dB", "170 dB", "196 dB", "220 dB"],
+        "answer": 2
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

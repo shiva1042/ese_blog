@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Sectional Test: Analog & Digital Electronics | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ESE Sectional Test: Analog &amp; Digital Electronics (60 MCQs)</h1>
+  <p class="article-section-tag">Test Series | Sectional Test</p>
+
+  <div class="important">
+    <strong>Instructions:</strong> 30 MCQs on Analog Circuits + 30 MCQs on Digital Electronics. Duration: 90 minutes. Marking: +3 correct, -1 wrong.
+  </div>
+
+  <h2>Section A: Analog Circuits (Q1-Q30)</h2>
+  <h2>Section B: Digital Electronics (Q31-Q60)</h2>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Sectional Test: Analog & Digital Electronics",
+    "questions": [
+      {"question": "A1. For a silicon diode, the forward voltage drop is approximately:", "options": ["0.3 V", "0.7 V", "1.1 V", "0.2 V"], "answer": 1, "explanation": "Silicon diode forward voltage is approximately 0.7V. Germanium is 0.3V."},
+      {"question": "A2. In a common-emitter BJT amplifier, the voltage gain is:", "options": ["Positive and high", "Negative and high", "Positive and low", "Always unity"], "answer": 1, "explanation": "CE amplifier provides high voltage gain with 180-degree phase inversion (negative gain)."},
+      {"question": "A3. The input impedance of a common-collector (emitter follower) is:", "options": ["Very low", "Moderate", "Very high", "Zero"], "answer": 2, "explanation": "Emitter follower has very high input impedance (approx beta * R_E)."},
+      {"question": "A4. An ideal op-amp in inverting configuration with Rf=200k, Ri=20k has gain:", "options": ["+10", "-10", "+20", "-20"], "answer": 1, "explanation": "Gain = -Rf/Ri = -200k/20k = -10."},
+      {"question": "A5. Op-amp integrator output for a constant DC input V is:", "options": ["Constant", "Ramp (linearly increasing/decreasing)", "Sinusoidal", "Exponential"], "answer": 1, "explanation": "Integration of a constant gives a ramp: Vout = -(1/RC)*integral(V)dt = -(V/RC)*t."},
+      {"question": "A6. Slew rate of an op-amp is 1 V/us. Maximum undistorted output frequency for 5V peak sine wave:", "options": ["31.8 kHz", "63.6 kHz", "100 kHz", "15.9 kHz"], "answer": 0, "explanation": "f_max = SR/(2*pi*V_peak) = 10^6/(2*pi*5) = 31,831 Hz = 31.8 kHz."},
+      {"question": "A7. In a Wein bridge oscillator, the frequency of oscillation is:", "options": ["1/(RC)", "1/(2*pi*RC)", "1/(2*pi*sqrt(LC))", "RC"], "answer": 1, "explanation": "f = 1/(2*pi*RC) for Wein bridge oscillator."},
+      {"question": "A8. Negative feedback reduces distortion by factor:", "options": ["(1+A*beta)", "A*beta", "1/A", "beta"], "answer": 0, "explanation": "Distortion is reduced by the factor (1+A*beta) with negative feedback."},
+      {"question": "A9. A MOSFET in saturation has drain current proportional to:", "options": ["V_DS", "(V_GS - V_th)", "(V_GS - V_th)^2", "V_DS^2"], "answer": 2, "explanation": "In saturation: I_D = (1/2)*mu*Cox*(W/L)*(V_GS - V_th)^2."},
+      {"question": "A10. Class B push-pull amplifier maximum efficiency:", "options": ["25%", "50%", "78.5%", "100%"], "answer": 2, "explanation": "Class B maximum theoretical efficiency = pi/4 = 78.5%."},
+      {"question": "A11. CMRR of 80 dB means the differential gain is ____ times the common-mode gain:", "options": ["80", "8000", "10000", "100"], "answer": 2, "explanation": "CMRR(dB) = 20*log10(Ad/Acm). 80 = 20*log10(ratio). ratio = 10^4 = 10000."},
+      {"question": "A12. Current mirror provides:", "options": ["Voltage amplification", "Constant current source", "Voltage regulation", "Impedance matching"], "answer": 1, "explanation": "Current mirror copies the current from one branch to another, acting as a constant current source."},
+      {"question": "A13. The h-parameter h_fe of a BJT represents:", "options": ["Input impedance", "Reverse voltage gain", "Forward current gain (beta)", "Output admittance"], "answer": 2, "explanation": "h_fe = forward current gain = I_C/I_B = beta."},
+      {"question": "A14. In a differential amplifier, if V1=5.01V and V2=4.99V, the differential input is:", "options": ["10V", "0.02V", "5V", "0.01V"], "answer": 1, "explanation": "V_diff = V1 - V2 = 5.01 - 4.99 = 0.02V."},
+      {"question": "A15. Voltage regulator 7812 provides output of:", "options": ["+5V", "+12V", "-12V", "+15V"], "answer": 1, "explanation": "78xx series: positive voltage regulator. 7812 = +12V output."},
+      {"question": "A16. Colpitts oscillator uses:", "options": ["Two inductors and one capacitor", "Two capacitors and one inductor", "RC network", "Crystal"], "answer": 1, "explanation": "Colpitts uses two capacitors and one inductor in the feedback network."},
+      {"question": "A17. Bandwidth of a single-stage CE amplifier with gain 100 and GBP 10 MHz:", "options": ["100 kHz", "10 kHz", "1 MHz", "10 MHz"], "answer": 0, "explanation": "BW = GBP/Gain = 10 MHz/100 = 100 kHz."},
+      {"question": "A18. Clipping circuit uses:", "options": ["Transistors only", "Diodes and DC source", "Inductors", "Transformers"], "answer": 1, "explanation": "Clipping circuits use diodes with reference DC voltages to clip signal above/below thresholds."},
+      {"question": "A19. For a BJT in active mode:", "options": ["BE forward, BC forward", "BE forward, BC reverse", "BE reverse, BC forward", "BE reverse, BC reverse"], "answer": 1, "explanation": "Active mode: Base-Emitter junction forward biased, Base-Collector junction reverse biased."},
+      {"question": "A20. Phase shift oscillator requires minimum phase shift per RC section of:", "options": ["90 degrees", "60 degrees", "45 degrees", "30 degrees"], "answer": 1, "explanation": "Three RC sections provide 180 degrees total (60 degrees each), plus transistor provides 180 degrees = 360 degrees."},
+      {"question": "A21. The Early effect in BJT causes:", "options": ["Decrease in I_C with V_CE", "Increase in I_C with V_CE in active region", "Constant I_C", "Decrease in beta"], "answer": 1, "explanation": "Early effect: as V_CE increases, base width decreases, I_C slightly increases (finite output impedance)."},
+      {"question": "A22. An astable multivibrator produces:", "options": ["Single pulse", "Continuous square wave", "Triangular wave", "Sine wave"], "answer": 1, "explanation": "Astable multivibrator has no stable state -- it continuously oscillates producing square waves."},
+      {"question": "A23. Cascode amplifier provides:", "options": ["Low gain", "High gain with high bandwidth (reduced Miller effect)", "Low input impedance", "High output impedance only"], "answer": 1, "explanation": "Cascode (CE+CB) reduces Miller effect, providing high gain AND high bandwidth."},
+      {"question": "A24. The transconductance of a MOSFET with I_D=1mA and V_GS-V_th=0.5V:", "options": ["1 mS", "2 mS", "4 mS", "0.5 mS"], "answer": 2, "explanation": "g_m = 2*I_D/(V_GS-V_th) = 2*1mA/0.5V = 4 mS."},
+      {"question": "A25. In a summing amplifier with Rf=10k, R1=2k, R2=5k: Vout for V1=1V, V2=2V:", "options": ["-5V", "-9V", "-7V", "+9V"], "answer": 2, "explanation": "Vout = -Rf*(V1/R1 + V2/R2) = -10k*(1/2k + 2/5k) = -10k*(0.5m + 0.4m) = -10k*0.7m = -7V."},
+      {"question": "A26. Clamper circuit shifts:", "options": ["Frequency of signal", "DC level of signal", "Amplitude of signal", "Phase of signal"], "answer": 1, "explanation": "Clamper (DC restorer) adds a DC level to the signal without changing its shape."},
+      {"question": "A27. A Schmitt trigger is used for:", "options": ["Amplification", "Noise elimination from digital signals (hysteresis)", "Frequency doubling", "Integration"], "answer": 1, "explanation": "Schmitt trigger uses hysteresis to clean up noisy signals, providing clean digital transitions."},
+      {"question": "A28. The 3-dB frequency of an RC low-pass filter with R=1k, C=0.1uF:", "options": ["1.59 kHz", "15.9 kHz", "159 Hz", "1.59 MHz"], "answer": 0, "explanation": "f_3dB = 1/(2*pi*RC) = 1/(2*pi*1000*0.1e-6) = 1591 Hz = 1.59 kHz."},
+      {"question": "A29. In an instrumentation amplifier, the main advantage is:", "options": ["Low cost", "Very high CMRR and adjustable gain", "Simple circuit", "High power output"], "answer": 1, "explanation": "Instrumentation amplifier provides very high CMRR, high input impedance, and gain adjustable by single resistor."},
+      {"question": "A30. A sample-and-hold circuit uses:", "options": ["Inductor", "Capacitor to store analog value", "Resistor network", "Transformer"], "answer": 1, "explanation": "S/H circuit charges a capacitor to the input voltage during 'sample' and holds it during 'hold' phase."},
+      {"question": "D31. F = A'B + AB' is the expression for:", "options": ["AND", "OR", "XOR", "XNOR"], "answer": 2, "explanation": "A'B + AB' is the XOR (exclusive OR) function: output is 1 when inputs differ."},
+      {"question": "D32. Minimum number of 2-input NAND gates to implement NOT:", "options": ["1", "2", "3", "4"], "answer": 0, "explanation": "Connect both inputs of a NAND gate together: NAND(A,A) = (A*A)' = A' = NOT A."},
+      {"question": "D33. K-map minimized expression of SOP(0,1,2,3,5,7) with 3 variables:", "options": ["A' + C", "A' + B", "B + C", "A' + BC"], "answer": 0, "explanation": "Minterms 0,1,2,3 cover A'=0 (all of A'). Minterms 1,3,5,7 cover C=1. Combined: A' + C."},
+      {"question": "D34. SR latch with S=1, R=1 gives:", "options": ["Set", "Reset", "No change", "Invalid/forbidden"], "answer": 3, "explanation": "S=R=1 is the invalid/forbidden state in SR latch as both outputs try to go to 0 (for NOR latch)."},
+      {"question": "D35. D flip-flop with D=1 at clock edge: Q becomes:", "options": ["0", "1", "Previous Q", "Toggle"], "answer": 1, "explanation": "D flip-flop: Q follows D at clock edge. D=1, so Q=1."},
+      {"question": "D36. A 4-bit binary counter counts from:", "options": ["0 to 4", "0 to 15", "1 to 16", "0 to 9"], "answer": 1, "explanation": "4-bit binary counter: 2^4 = 16 states, counting from 0000 to 1111 (0 to 15)."},
+      {"question": "D37. A 2-to-4 decoder with enable has total output lines:", "options": ["2", "4", "6", "8"], "answer": 1, "explanation": "2-to-4 decoder has 2 input lines and 4 output lines (plus enable)."},
+      {"question": "D38. In BCD, decimal 9 is represented as:", "options": ["1001", "1010", "1011", "1111"], "answer": 0, "explanation": "BCD represents each decimal digit separately. 9 = 1001 in binary."},
+      {"question": "D39. The number of comparators needed for a 3-bit flash ADC:", "options": ["3", "7", "8", "15"], "answer": 1, "explanation": "Flash ADC needs 2^n - 1 comparators. For 3-bit: 2^3 - 1 = 7."},
+      {"question": "D40. Propagation delay of a ripple counter with 4 flip-flops, each with 10ns delay:", "options": ["10 ns", "20 ns", "40 ns", "80 ns"], "answer": 2, "explanation": "Ripple counter delay = n * t_pd = 4 * 10 = 40 ns (delays accumulate)."},
+      {"question": "D41. A Johnson counter with n flip-flops has:", "options": ["2^n states", "2n states", "n states", "n^2 states"], "answer": 1, "explanation": "Johnson (twisted ring) counter has 2n states for n flip-flops."},
+      {"question": "D42. Priority encoder with inputs I0-I3 (I3 highest priority), if I1=I3=1:", "options": ["Outputs code for I1", "Outputs code for I3", "Invalid output", "Outputs code for I0"], "answer": 1, "explanation": "Priority encoder outputs the code for the highest priority active input. I3 has highest priority."},
+      {"question": "D43. SRAM stores data using:", "options": ["Capacitors", "Flip-flops (cross-coupled inverters)", "Magnetic domains", "Floating gates"], "answer": 1, "explanation": "SRAM uses cross-coupled inverters (flip-flops) to store each bit. DRAM uses capacitors."},
+      {"question": "D44. A PAL (Programmable Array Logic) has:", "options": ["Programmable AND, Fixed OR", "Fixed AND, Programmable OR", "Both programmable", "Both fixed"], "answer": 0, "explanation": "PAL: Programmable AND array + Fixed OR array. PLA has both programmable."},
+      {"question": "D45. The hexadecimal equivalent of binary 11011010 is:", "options": ["DA", "DB", "DC", "D9"], "answer": 0, "explanation": "Split: 1101 = D, 1010 = A. So 11011010 = 0xDA."},
+      {"question": "D46. A Mealy machine output depends on:", "options": ["Current state only", "Current state and input", "Previous state only", "Input only"], "answer": 1, "explanation": "Mealy: output depends on current state AND current input. Moore: output depends on state only."},
+      {"question": "D47. Glitch in digital circuits is caused by:", "options": ["Power supply fluctuation", "Unequal propagation delays in different paths", "Clock skew only", "Temperature variation"], "answer": 1, "explanation": "Glitches occur due to unequal propagation delays causing momentary incorrect output (hazards)."},
+      {"question": "D48. A shift register with parallel load capability is called:", "options": ["SISO", "PISO", "Universal shift register", "Ring counter"], "answer": 2, "explanation": "Universal shift register supports serial/parallel input/output and bidirectional shifting."},
+      {"question": "D49. De Morgan's theorem: (A+B)' equals:", "options": ["A' + B'", "A'B'", "AB", "A' + B"], "answer": 1, "explanation": "De Morgan: (A+B)' = A'*B'. Also: (AB)' = A' + B'."},
+      {"question": "D50. Excess-3 code for decimal 5 is:", "options": ["0101", "1000", "0110", "1001"], "answer": 1, "explanation": "Excess-3: add 3 to decimal, convert to binary. 5 + 3 = 8 = 1000."},
+      {"question": "D51. Tri-state buffer output states are:", "options": ["0 and 1", "0, 1, and high impedance", "0 and high impedance", "1 and high impedance"], "answer": 1, "explanation": "Tri-state buffer has three output states: logic 0, logic 1, and high impedance (Z)."},
+      {"question": "D52. A 4-bit magnitude comparator compares:", "options": ["1-bit numbers", "4-bit numbers", "8-bit numbers", "16-bit numbers"], "answer": 1, "explanation": "4-bit magnitude comparator compares two 4-bit binary numbers and outputs A>B, A=B, or A<B."},
+      {"question": "D53. The resolution of a 12-bit DAC with 5V reference:", "options": ["1.22 mV", "2.44 mV", "4.88 mV", "19.5 mV"], "answer": 0, "explanation": "Resolution = V_ref/2^n = 5/4096 = 1.22 mV."},
+      {"question": "D54. Multiplexer can implement any Boolean function because:", "options": ["It has many inputs", "It is a universal function generator", "It uses flip-flops", "It has an enable pin"], "answer": 1, "explanation": "A 2^n-to-1 MUX can implement any n-variable Boolean function by setting data inputs appropriately."},
+      {"question": "D55. CMOS logic compared to TTL has:", "options": ["Higher power consumption", "Lower power consumption at low frequencies", "Same power", "Higher speed always"], "answer": 1, "explanation": "CMOS has very low static power consumption. Power increases with frequency (dynamic power)."},
+      {"question": "D56. Number of 1s in the binary representation of 255:", "options": ["6", "7", "8", "4"], "answer": 2, "explanation": "255 = 11111111 in binary = eight 1s."},
+      {"question": "D57. A synchronous counter compared to asynchronous:", "options": ["Is slower", "Has less propagation delay", "Uses more power", "Cannot be reset"], "answer": 1, "explanation": "Synchronous counter: all flip-flops triggered simultaneously, so total delay = single flip-flop delay."},
+      {"question": "D58. The Quine-McCluskey method is used for:", "options": ["Circuit simulation", "Boolean function minimization", "Timing analysis", "Power estimation"], "answer": 1, "explanation": "Quine-McCluskey is a tabular method for Boolean function minimization, equivalent to K-map for many variables."},
+      {"question": "D59. Schmitt trigger CMOS inverter has:", "options": ["Single threshold", "Two thresholds (hysteresis)", "Three thresholds", "No threshold"], "answer": 1, "explanation": "Schmitt trigger has two different thresholds for rising and falling input transitions (hysteresis)."},
+      {"question": "D60. A ROM with 10 address lines and 8 data lines stores:", "options": ["1024 bytes", "8192 bits", "Both A and B", "512 bytes"], "answer": 2, "explanation": "2^10 = 1024 locations, each 8 bits = 1024 bytes = 8192 bits."}
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

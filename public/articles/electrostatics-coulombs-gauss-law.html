@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electrostatics: Coulomb's Law & Gauss's Law | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Electrostatics: Coulomb's Law &amp; Gauss's Law</h1>
+  <p class="article-section-tag">Electromagnetic Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Electrostatics deals with electric charges at rest and the fields, potentials, and forces they produce. This is a foundational topic for ESE, covering everything from basic force calculations to boundary value problems.</p>
+
+  <h2>1. Coulomb's Law</h2>
+
+  <p>The force between two point charges Q_1 and Q_2 separated by distance R:</p>
+  <pre><code>F = (Q_1 Q_2) / (4&pi;&epsilon;_0 R&sup2;) a_R   (in free space)
+F = (Q_1 Q_2) / (4&pi;&epsilon; R&sup2;) a_R     (in a medium with permittivity &epsilon;)</code></pre>
+
+  <p>where &epsilon;_0 = 8.854 &times; 10&supmin;&sup1;&sup2; F/m and a_R is the unit vector from Q_1 to Q_2.</p>
+
+  <h3>Key Properties</h3>
+  <ul>
+    <li>Force is along the line joining the two charges</li>
+    <li>Like charges repel, unlike charges attract</li>
+    <li>Obeys Newton's third law (equal and opposite forces)</li>
+    <li>Superposition principle applies: total force = vector sum of individual forces</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> Two charges Q_1 = 2 &mu;C at (0, 0, 0) and Q_2 = -3 &mu;C at (1, 2, 0) m.<br>
+    R = &radic;(1&sup2; + 2&sup2;) = &radic;5 m<br>
+    |F| = (9 &times; 10&sup9; &times; 2 &times; 10&supmin;&sup6; &times; 3 &times; 10&supmin;&sup6;) / 5 = 10.8 mN (attractive)
+  </div>
+
+  <h2>2. Electric Field Intensity</h2>
+
+  <p>The electric field E at a point is the force per unit positive test charge:</p>
+  <pre><code>E = F/q = Q / (4&pi;&epsilon; R&sup2;) a_R   (V/m or N/C)</code></pre>
+
+  <h3>Electric Field Due to Common Charge Distributions</h3>
+  <table>
+    <tr>
+      <th>Distribution</th>
+      <th>Electric Field</th>
+    </tr>
+    <tr>
+      <td>Point charge Q</td>
+      <td>E = Q/(4&pi;&epsilon;r&sup2;) a_r</td>
+    </tr>
+    <tr>
+      <td>Infinite line charge &rho;_L</td>
+      <td>E = &rho;_L/(2&pi;&epsilon;&rho;) a_&rho;</td>
+    </tr>
+    <tr>
+      <td>Infinite sheet charge &rho;_S</td>
+      <td>E = &rho;_S/(2&epsilon;) a_n</td>
+    </tr>
+    <tr>
+      <td>Uniformly charged sphere (outside)</td>
+      <td>E = Q/(4&pi;&epsilon;r&sup2;) a_r (same as point charge)</td>
+    </tr>
+    <tr>
+      <td>Uniformly charged sphere (inside)</td>
+      <td>E = (&rho;_v r)/(3&epsilon;) a_r</td>
+    </tr>
+  </table>
+
+  <h2>3. Gauss's Law</h2>
+
+  <p>The total electric flux through a closed surface equals the total charge enclosed:</p>
+  <pre><code>&oint; D &middot; dS = Q_enclosed</code></pre>
+
+  <p>In differential form: <code>&nabla; &middot; D = &rho;_v</code></p>
+
+  <h3>Applying Gauss's Law</h3>
+  <p>Gauss's law is most useful when there is sufficient symmetry to make D constant over the Gaussian surface:</p>
+  <ul>
+    <li><strong>Spherical symmetry:</strong> Use a spherical Gaussian surface (point charge, charged sphere)</li>
+    <li><strong>Cylindrical symmetry:</strong> Use a cylindrical Gaussian surface (infinite line charge, coaxial cable)</li>
+    <li><strong>Planar symmetry:</strong> Use a pill-box Gaussian surface (infinite plane of charge)</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> Find E inside and outside a uniformly charged sphere of radius a and total charge Q using Gauss's law.<br><br>
+    <strong>Outside (r > a):</strong> Gaussian sphere of radius r encloses all charge Q.<br>
+    D(4&pi;r&sup2;) = Q &rArr; D = Q/(4&pi;r&sup2;) &rArr; E = Q/(4&pi;&epsilon;r&sup2;)<br><br>
+    <strong>Inside (r < a):</strong> Gaussian sphere encloses charge Q' = Q(r/a)&sup3;<br>
+    D(4&pi;r&sup2;) = Q(r/a)&sup3; &rArr; E = Qr/(4&pi;&epsilon;a&sup3;) = (&rho;_v r)/(3&epsilon;)
+  </div>
+
+  <h2>4. Electric Potential</h2>
+
+  <p>The electric potential V at a point is the work done per unit charge in bringing a test charge from infinity to that point:</p>
+  <pre><code>V = -&int; E &middot; dl   (from reference to point)
+E = -&nabla;V          (gradient relationship)</code></pre>
+
+  <h3>Potential Due to Common Distributions</h3>
+  <table>
+    <tr>
+      <th>Source</th>
+      <th>Potential V</th>
+    </tr>
+    <tr><td>Point charge Q at origin</td><td>V = Q/(4&pi;&epsilon;r)</td></tr>
+    <tr><td>N point charges</td><td>V = &sum; Q_i/(4&pi;&epsilon;R_i)</td></tr>
+    <tr><td>Line charge</td><td>V = -(&rho;_L/(2&pi;&epsilon;)) ln(&rho;) + C</td></tr>
+    <tr><td>Electric dipole</td><td>V = (p cos&theta;)/(4&pi;&epsilon;r&sup2;)</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Key Properties of Potential:</strong>
+    <ul>
+      <li>Potential is a scalar quantity (easier to work with than vector E)</li>
+      <li>Equipotential surfaces are perpendicular to electric field lines</li>
+      <li>No work is done in moving a charge along an equipotential surface</li>
+      <li>The potential difference is path-independent (for static fields)</li>
+    </ul>
+  </div>
+
+  <h2>5. Electric Dipole</h2>
+
+  <p>An electric dipole consists of two equal and opposite charges +Q and -Q separated by distance d. The dipole moment is:</p>
+  <pre><code>p = Qd  (C&middot;m), directed from -Q to +Q</code></pre>
+
+  <p>Far-field expressions (r >> d):</p>
+  <pre><code>V = (p cos&theta;) / (4&pi;&epsilon;r&sup2;)
+E_r = (2p cos&theta;) / (4&pi;&epsilon;r&sup3;)
+E_&theta; = (p sin&theta;) / (4&pi;&epsilon;r&sup3;)</code></pre>
+
+  <h2>6. Poisson's and Laplace's Equations</h2>
+
+  <p>From E = -&nabla;V and &nabla; &middot; D = &rho;_v:</p>
+
+  <h3>Poisson's Equation</h3>
+  <pre><code>&nabla;&sup2;V = -&rho;_v/&epsilon;</code></pre>
+
+  <h3>Laplace's Equation</h3>
+  <p>In a charge-free region (&rho;_v = 0):</p>
+  <pre><code>&nabla;&sup2;V = 0</code></pre>
+
+  <p>Laplace's equation is solved in various coordinate systems using separation of variables. Solutions must satisfy boundary conditions.</p>
+
+  <div class="example">
+    <strong>Example:</strong> Solve Laplace's equation for the potential between two parallel plates at V = 0 (x = 0) and V = V_0 (x = d).<br><br>
+    d&sup2;V/dx&sup2; = 0 &rArr; V = Ax + B<br>
+    BC1: V(0) = 0 &rArr; B = 0<br>
+    BC2: V(d) = V_0 &rArr; A = V_0/d<br>
+    V = V_0 x/d, E = -dV/dx = -V_0/d (uniform field)
+  </div>
+
+  <h2>7. Capacitance</h2>
+
+  <p>Capacitance is defined as the charge stored per unit voltage:</p>
+  <pre><code>C = Q/V = &epsilon;A/d   (parallel plate capacitor)</code></pre>
+
+  <h3>Capacitance of Common Geometries</h3>
+  <table>
+    <tr>
+      <th>Configuration</th>
+      <th>Capacitance</th>
+    </tr>
+    <tr><td>Parallel plates (area A, separation d)</td><td>C = &epsilon;A/d</td></tr>
+    <tr><td>Coaxial cable (inner a, outer b, length L)</td><td>C = 2&pi;&epsilon;L/ln(b/a)</td></tr>
+    <tr><td>Concentric spheres (inner a, outer b)</td><td>C = 4&pi;&epsilon;ab/(b-a)</td></tr>
+    <tr><td>Isolated sphere (radius a)</td><td>C = 4&pi;&epsilon;a</td></tr>
+  </table>
+
+  <h2>8. Boundary Conditions</h2>
+
+  <p>At the interface between two dielectric media:</p>
+  <table>
+    <tr>
+      <th>Component</th>
+      <th>Condition</th>
+      <th>Derivation</th>
+    </tr>
+    <tr><td>Tangential E</td><td>E_t1 = E_t2</td><td>From &oint; E &middot; dl = 0</td></tr>
+    <tr><td>Normal D</td><td>D_n1 - D_n2 = &rho;_s</td><td>From &oint; D &middot; dS = Q</td></tr>
+    <tr><td>If no surface charge</td><td>&epsilon;_1 E_n1 = &epsilon;_2 E_n2</td><td>D_n1 = D_n2</td></tr>
+  </table>
+
+  <h3>Refraction of Field Lines</h3>
+  <pre><code>tan&theta;_1 / tan&theta;_2 = &epsilon;_1 / &epsilon;_2</code></pre>
+  <p>where &theta;_1 and &theta;_2 are the angles the field lines make with the normal in media 1 and 2.</p>
+
+  <h2>9. Energy Stored in Electric Fields</h2>
+
+  <pre><code>W_E = &frac12; &int;&int;&int; D &middot; E dv = &frac12; &int;&int;&int; &epsilon; E&sup2; dv
+
+For a capacitor: W_E = &frac12;CV&sup2; = &frac12;QV = Q&sup2;/(2C)</code></pre>
+
+  <h2>10. Uniqueness Theorem</h2>
+
+  <p>If a solution to Laplace's (or Poisson's) equation satisfies the boundary conditions, it is the <strong>only</strong> solution. This theorem justifies using any valid method (direct integration, separation of variables, image method, etc.) to find the solution.</p>
+
+  <h2>11. Method of Images</h2>
+
+  <p>The method of images replaces conductors with image charges to simplify field calculations:</p>
+  <ul>
+    <li><strong>Point charge above a grounded plane:</strong> Place an image charge of opposite sign at the mirror position</li>
+    <li><strong>Line charge near a grounded cylinder:</strong> Use an image line charge inside the cylinder</li>
+    <li>The boundary conditions on the conductor surface must be satisfied by the original charge + image charge system</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> A charge Q is at height h above an infinite grounded conducting plane.<br>
+    Image charge: -Q at distance h below the plane.<br>
+    Force on Q: F = Q&sup2;/(4&pi;&epsilon;_0(2h)&sup2;) = Q&sup2;/(16&pi;&epsilon;_0 h&sup2;) (attractive, toward the plane)
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Electrostatics",
+    "questions": [
+      {
+        "question": "The electric field due to an infinite line charge varies as:",
+        "options": ["1/r", "1/r^2", "1/rho (cylindrical)", "1/rho^2"],
+        "answer": 2,
+        "explanation": "For an infinite line charge, E = rho_L/(2*pi*epsilon*rho), which varies as 1/rho in cylindrical coordinates."
+      },
+      {
+        "question": "The electric field inside a uniformly charged conducting sphere is:",
+        "options": ["Uniform and nonzero", "Proportional to r", "Inversely proportional to r^2", "Zero"],
+        "answer": 3,
+        "explanation": "Inside a conducting sphere, all charge resides on the surface. By Gauss's law, E = 0 inside."
+      },
+      {
+        "question": "Laplace's equation is applicable in a region where:",
+        "options": ["E = 0", "V = 0", "rho_v = 0", "J = 0"],
+        "answer": 2,
+        "explanation": "Laplace's equation (nabla^2 V = 0) applies in charge-free regions where rho_v = 0."
+      },
+      {
+        "question": "The capacitance of a parallel plate capacitor with area A, separation d, and dielectric epsilon is:",
+        "options": ["epsilon*d/A", "epsilon*A/d", "A/(epsilon*d)", "d/(epsilon*A)"],
+        "answer": 1,
+        "explanation": "C = epsilon*A/d is the standard formula for parallel plate capacitance."
+      },
+      {
+        "question": "At the boundary between two dielectrics (no surface charge), the tangential component of E is:",
+        "options": ["Discontinuous", "Continuous", "Zero", "Infinite"],
+        "answer": 1,
+        "explanation": "The tangential component of E is always continuous across a dielectric boundary: E_t1 = E_t2."
+      },
+      {
+        "question": "The energy stored in a capacitor of 10 microF charged to 100 V is:",
+        "options": ["0.05 J", "0.5 J", "5 J", "50 J"],
+        "answer": 0,
+        "explanation": "W = (1/2)CV^2 = 0.5 * 10e-6 * 100^2 = 0.05 J."
+      },
+      {
+        "question": "In the method of images, a point charge Q at height h above a grounded plane experiences a force proportional to:",
+        "options": ["Q^2/h", "Q^2/h^2", "Q/h^2", "Q^2/h^3"],
+        "answer": 1,
+        "explanation": "The image charge -Q is at distance 2h from Q, so F = Q^2/(4*pi*epsilon_0*(2h)^2), proportional to Q^2/h^2."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

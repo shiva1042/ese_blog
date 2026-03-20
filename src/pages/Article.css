@@ -1,0 +1,423 @@
+.article-page-wrapper {
+  display: flex;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeIn 0.4s ease;
+}
+
+.article-page {
+  min-width: 0;
+  flex: 1;
+}
+
+.article-progress-row {
+  margin-bottom: 1rem;
+}
+
+.article-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.edit-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #666;
+  padding: 5px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+
+.edit-link:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2563eb;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.back-link:hover {
+  color: #1d4ed8;
+  transform: translateX(-3px);
+}
+
+.article-status {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.article-status h2 {
+  font-size: 1.5rem;
+  color: #000;
+  margin-bottom: 0.5rem;
+}
+
+/* ══════════════════════════════════════
+   ARTICLE CONTENT — WHITE BG, BLACK TEXT
+   Everything black on white.
+   Bold + black for headings/strong.
+   ══════════════════════════════════════ */
+
+.article-content {
+  background: #ffffff;
+}
+
+/* Force all text black */
+.article-content,
+.article-content *,
+.article-content p,
+.article-content li,
+.article-content td,
+.article-content span,
+.article-content div {
+  color: #111111 !important;
+}
+
+/* Headings / strong / bold: black + bold */
+.article-content h1 {
+  font-size: 2.2rem;
+  font-weight: 800 !important;
+  color: #000000 !important;
+  margin-bottom: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+.article-content h2 {
+  font-size: 1.5rem;
+  font-weight: 700 !important;
+  color: #000000 !important;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #e0e0e0;
+  scroll-margin-top: 80px;
+}
+
+.article-content h3 {
+  font-size: 1.2rem;
+  font-weight: 700 !important;
+  color: #000000 !important;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  font-weight: 700 !important;
+  color: #000000 !important;
+}
+
+.article-content strong,
+.article-content b {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+.article-content p {
+  margin-bottom: 1.2rem;
+  line-height: 1.8;
+}
+
+.article-content ul,
+.article-content ol {
+  margin-bottom: 1.2rem;
+  padding-left: 1.5rem;
+}
+
+.article-content li {
+  margin-bottom: 0.4rem;
+  line-height: 1.7;
+}
+
+/* ── Inline code ── */
+.article-content code {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: #f0f0f0 !important;
+  color: #000000 !important;
+  font-weight: 600 !important;
+}
+
+/* ── Section tag ── */
+.article-content .article-section-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: #eef2ff !important;
+  color: #2563eb !important;
+  font-size: 0.82rem;
+  font-weight: 700 !important;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+/* ── Tables ── */
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.9rem;
+}
+
+.article-content th,
+.article-content td {
+  border: 1px solid #ddd !important;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.article-content th {
+  background: #f0f0f0 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+.article-content tr:nth-child(even) {
+  background: #fafafa !important;
+}
+
+.article-content tr:hover {
+  background: #f0f4ff !important;
+}
+
+.article-content tr {
+  transition: background-color 0.15s ease;
+}
+
+/* ── Formula / example boxes ── */
+.article-content .formula,
+.article-content .example {
+  border-radius: 8px;
+  transition: box-shadow 0.3s ease;
+}
+
+.article-content .formula:hover,
+.article-content .example:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Note / Important boxes ── */
+.article-content .note {
+  background: #fffde7 !important;
+  border-left: 4px solid #f1c40f !important;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.article-content .important {
+  background: #fff5f5 !important;
+  border-left: 4px solid #e74c3c !important;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 4px 4px 0;
+}
+
+/* ── Links: blue + bold ── */
+.article-content a {
+  color: #2563eb !important;
+  font-weight: 600 !important;
+  text-decoration: none;
+  background-image: linear-gradient(#2563eb, #2563eb);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  transition: background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: 1px;
+}
+
+.article-content a:hover {
+  background-size: 100% 1.5px;
+}
+
+/* ── Code blocks ── */
+.article-content pre {
+  background: #f5f5f5 !important;
+  border: 1px solid #ddd !important;
+  border-radius: 10px;
+  padding: 1.25rem;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.article-content pre code {
+  padding: 0;
+  background: none !important;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #111111 !important;
+  font-weight: 500 !important;
+}
+
+.article-content pre code * {
+  color: #111111 !important;
+}
+
+/* ── Images ── */
+.article-content img.article-hero {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+}
+
+.article-content img {
+  border-radius: 10px;
+  margin: 1rem 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.article-content img:hover {
+  transform: scale(1.01);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Mermaid Diagrams ── */
+.article-content .mermaid {
+  margin: 1.5rem 0;
+  text-align: center;
+  overflow: auto;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 0.75rem;
+  background: #fafafa;
+  /* Hide raw mermaid code text — SVG will override this */
+  color: transparent !important;
+  font-size: 0;
+  line-height: 0;
+}
+
+/* Once processed, restore for hint text */
+.article-content .mermaid[data-processed] {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.article-content .mermaid svg {
+  max-width: 100%;
+  font-size: 14px !important;
+}
+
+/* Zoom hint below diagram */
+.article-content .mermaid[data-processed]::after {
+  content: 'Scroll on diagram to zoom  |  Double-click to reset';
+  display: block;
+  font-size: 0.7rem;
+  color: #aaa !important;
+  text-align: center;
+  margin-top: 0.4rem;
+  font-style: italic;
+}
+
+.article-top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* ── Reading Time ── */
+.reading-time {
+  font-size: 0.875rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #f8f8f8;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #e0e0e0;
+}
+
+.scroll-pct {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+/* ── Article Navigation (prev/next) ── */
+.article-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.article-nav a {
+  font-size: 0.875rem;
+  color: #2563eb !important;
+  font-weight: 600 !important;
+  text-decoration: none;
+  max-width: 45%;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  background: #f8f8f8;
+}
+
+.article-nav a:hover {
+  color: #1d4ed8 !important;
+  border-color: #2563eb;
+  transform: translateX(0);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.nav-prev:hover {
+  transform: translateX(-4px) !important;
+}
+
+.nav-next:hover {
+  transform: translateX(4px) !important;
+}
+
+.article-nav .nav-prev {
+  text-align: left;
+}
+
+.article-nav .nav-next {
+  text-align: right;
+  margin-left: auto;
+}
+
+.article-nav .nav-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #666 !important;
+  font-weight: 500 !important;
+  margin-bottom: 2px;
+}
+
+@media (max-width: 640px) {
+  .article-content h1 {
+    font-size: 1.6rem;
+  }
+
+  .article-content h2 {
+    font-size: 1.25rem;
+  }
+}
+
+/* ── Print-Friendly View ── */
+@media print {
+  .navbar, .site-footer, .back-link, .edit-link, .article-top-bar, .toc-sidebar, .reading-progress, .article-nav { display: none !important; }
+  .article-content { max-width: 100%; }
+  .article-content .mermaid { break-inside: avoid; }
+}

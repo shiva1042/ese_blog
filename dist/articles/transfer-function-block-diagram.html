@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transfer Function & Block Diagram Algebra | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Transfer Function &amp; Block Diagram Algebra</h1>
+  <p class="article-section-tag">Control Systems &mdash; ESE Electronics &amp; Telecommunication</p>
+
+  <h2>1. Introduction to Transfer Functions</h2>
+  <p>The <strong>transfer function</strong> of a linear time-invariant (LTI) system is defined as the ratio of the Laplace transform of the output to the Laplace transform of the input, with all initial conditions assumed to be zero.</p>
+
+  <div class="note">
+    <strong>Definition:</strong> For a system with input <code>R(s)</code> and output <code>C(s)</code>, the transfer function is:
+    <br><br>
+    <code>G(s) = C(s) / R(s)</code>
+  </div>
+
+  <h3>1.1 Obtaining Transfer Function from Differential Equations</h3>
+  <p>Given a general nth-order linear differential equation:</p>
+  <pre><code>a_n * d^n(c)/dt^n + a_(n-1) * d^(n-1)(c)/dt^(n-1) + ... + a_1 * dc/dt + a_0 * c(t)
+= b_m * d^m(r)/dt^m + b_(m-1) * d^(m-1)(r)/dt^(m-1) + ... + b_1 * dr/dt + b_0 * r(t)</code></pre>
+
+  <p>Taking the Laplace transform (with zero initial conditions):</p>
+  <pre><code>G(s) = C(s)/R(s) = (b_m * s^m + b_(m-1) * s^(m-1) + ... + b_1 * s + b_0)
+                     / (a_n * s^n + a_(n-1) * s^(n-1) + ... + a_1 * s + a_0)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Find the transfer function for the system described by:
+    <br><code>d^2y/dt^2 + 5 * dy/dt + 6y = 2 * dx/dt + x</code>
+    <br><br>
+    Taking Laplace transform: <code>(s^2 + 5s + 6)Y(s) = (2s + 1)X(s)</code>
+    <br><br>
+    Transfer function: <code>G(s) = Y(s)/X(s) = (2s + 1) / (s^2 + 5s + 6) = (2s + 1) / ((s + 2)(s + 3))</code>
+    <br><br>
+    Poles: s = -2, s = -3 (both in left half plane, system is stable)
+    <br>Zeros: s = -0.5
+  </div>
+
+  <h3>1.2 Key Terminology</h3>
+  <table>
+    <tr><th>Term</th><th>Definition</th><th>Significance</th></tr>
+    <tr><td>Poles</td><td>Values of s where G(s) approaches infinity (roots of denominator)</td><td>Determine stability and transient response</td></tr>
+    <tr><td>Zeros</td><td>Values of s where G(s) = 0 (roots of numerator)</td><td>Affect the amplitude of the response</td></tr>
+    <tr><td>Order</td><td>Highest power of s in the denominator</td><td>Number of energy storage elements</td></tr>
+    <tr><td>Type</td><td>Number of poles at the origin (s = 0)</td><td>Determines steady-state error</td></tr>
+    <tr><td>Characteristic Equation</td><td>Denominator of the closed-loop TF set to zero</td><td>Roots determine closed-loop stability</td></tr>
+  </table>
+
+  <h3>1.3 Properties of Transfer Function</h3>
+  <ul>
+    <li>Defined only for LTI systems</li>
+    <li>Independent of the input signal</li>
+    <li>The degree of the numerator must be less than or equal to the degree of the denominator for the system to be proper (physically realizable)</li>
+    <li>All coefficients in the denominator must be positive for a stable system (necessary but not sufficient for higher-order systems)</li>
+    <li>It does not provide information about the internal structure of the system</li>
+  </ul>
+
+  <h2>2. Block Diagram Representation</h2>
+  <p>A block diagram is a graphical representation of a system showing the functional relationships among its components. The basic elements are:</p>
+
+  <h3>2.1 Basic Elements</h3>
+  <table>
+    <tr><th>Element</th><th>Symbol</th><th>Function</th></tr>
+    <tr><td>Block</td><td>[G(s)]</td><td>Represents the transfer function of a component</td></tr>
+    <tr><td>Summing Junction</td><td>Circle with +/- signs</td><td>Adds or subtracts signals algebraically</td></tr>
+    <tr><td>Take-off Point</td><td>Branching dot</td><td>Distributes the same signal to multiple paths</td></tr>
+    <tr><td>Arrow</td><td>Directional line</td><td>Indicates signal flow direction</td></tr>
+  </table>
+
+  <h3>2.2 Standard Feedback Configuration</h3>
+  <p>The most common closed-loop control system configuration:</p>
+  <pre><code>        R(s) -->(+)----> [G(s)] ----> C(s)
+                 ^(-)                    |
+                 |                       |
+                 +------ [H(s)] <-------+</code></pre>
+
+  <p>For this standard negative feedback configuration:</p>
+  <div class="important">
+    <strong>Closed-Loop Transfer Function:</strong>
+    <br><code>C(s)/R(s) = G(s) / (1 + G(s)H(s))</code> &mdash; for negative feedback
+    <br><code>C(s)/R(s) = G(s) / (1 - G(s)H(s))</code> &mdash; for positive feedback
+    <br><br>
+    Where <code>G(s)H(s)</code> is the <strong>open-loop transfer function</strong> (loop gain).
+  </div>
+
+  <h2>3. Block Diagram Algebra (Reduction Rules)</h2>
+  <p>Complex block diagrams can be reduced to a single equivalent transfer function using these rules:</p>
+
+  <h3>3.1 Series (Cascade) Connection</h3>
+  <pre><code>R(s) ---> [G1(s)] ---> [G2(s)] ---> C(s)
+
+Equivalent: R(s) ---> [G1(s) * G2(s)] ---> C(s)</code></pre>
+  <p><strong>Rule:</strong> Multiply the transfer functions.</p>
+
+  <h3>3.2 Parallel Connection</h3>
+  <pre><code>          +---> [G1(s)] ---+
+R(s) ---->|                 |(+)---> C(s)
+          +---> [G2(s)] ---+
+
+Equivalent: R(s) ---> [G1(s) + G2(s)] ---> C(s)</code></pre>
+  <p><strong>Rule:</strong> Add (or subtract) the transfer functions.</p>
+
+  <h3>3.3 Feedback Loop Reduction</h3>
+  <pre><code>R(s) -->(+)---> [G(s)] ----> C(s)
+         ^(-)               |
+         +---- [H(s)] <----+
+
+Equivalent: R(s) ---> [G(s) / (1 + G(s)H(s))] ---> C(s)</code></pre>
+
+  <h3>3.4 Moving a Summing Junction</h3>
+  <table>
+    <tr><th>Operation</th><th>Before</th><th>After</th></tr>
+    <tr><td>Move summing junction before a block</td><td>G(s) is before the junction</td><td>Insert 1/G(s) in the other path</td></tr>
+    <tr><td>Move summing junction after a block</td><td>G(s) is after the junction</td><td>Insert G(s) in the other path</td></tr>
+  </table>
+
+  <h3>3.5 Moving a Take-off Point</h3>
+  <table>
+    <tr><th>Operation</th><th>Before</th><th>After</th></tr>
+    <tr><td>Move take-off point before a block</td><td>Take-off after G(s)</td><td>Insert G(s) in the branch</td></tr>
+    <tr><td>Move take-off point after a block</td><td>Take-off before G(s)</td><td>Insert 1/G(s) in the branch</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example &mdash; Block Diagram Reduction:</strong>
+    <br>Consider a system with forward path G1(s)G2(s), feedback path H1(s), and a minor loop around G2(s) with feedback H2(s).
+    <br><br>
+    Step 1: Reduce the minor loop: <code>G2_eq(s) = G2(s) / (1 + G2(s)H2(s))</code>
+    <br>Step 2: Series connection: <code>G_forward = G1(s) * G2_eq(s)</code>
+    <br>Step 3: Reduce the major loop: <code>T(s) = G_forward / (1 + G_forward * H1(s))</code>
+    <br><br>
+    <code>T(s) = G1(s)G2(s) / [(1 + G2(s)H2(s)) + G1(s)G2(s)H1(s)]</code>
+  </div>
+
+  <h2>4. Signal Flow Graphs (SFG)</h2>
+  <p>A signal flow graph is an alternative representation of a system using <strong>nodes</strong> (representing signals) and <strong>branches</strong> (representing transfer functions/gains).</p>
+
+  <h3>4.1 SFG Terminology</h3>
+  <table>
+    <tr><th>Term</th><th>Definition</th></tr>
+    <tr><td>Node</td><td>A point representing a signal or variable</td></tr>
+    <tr><td>Branch</td><td>A directed line segment connecting two nodes with an associated gain</td></tr>
+    <tr><td>Input Node (Source)</td><td>Node with only outgoing branches</td></tr>
+    <tr><td>Output Node (Sink)</td><td>Node with only incoming branches</td></tr>
+    <tr><td>Path</td><td>A continuous traversal of branches in the direction of arrows</td></tr>
+    <tr><td>Forward Path</td><td>A path from source to sink that does not cross any node more than once</td></tr>
+    <tr><td>Loop</td><td>A closed path that originates and terminates at the same node</td></tr>
+    <tr><td>Loop Gain</td><td>Product of all branch gains in a loop</td></tr>
+    <tr><td>Non-touching Loops</td><td>Loops that do not share any common node</td></tr>
+  </table>
+
+  <h3>4.2 Constructing SFG from Block Diagram</h3>
+  <ol>
+    <li>Identify all signals in the block diagram and assign a node to each</li>
+    <li>Connect nodes with directed branches, labeling each with the corresponding gain</li>
+    <li>Summing junctions become nodes where multiple branches converge</li>
+    <li>Take-off points become nodes with multiple outgoing branches</li>
+  </ol>
+
+  <h2>5. Mason's Gain Formula</h2>
+  <p>Mason's gain formula provides the overall transfer function directly from the signal flow graph without requiring reduction.</p>
+
+  <div class="important">
+    <strong>Mason's Gain Formula:</strong>
+    <br><br>
+    <code>T(s) = (1/Delta) * SUM[k=1 to N] { P_k * Delta_k }</code>
+    <br><br>
+    Where:
+    <ul>
+      <li><code>P_k</code> = Gain of the kth forward path</li>
+      <li><code>Delta</code> = Graph determinant = <code>1 - (sum of all individual loop gains) + (sum of gain products of all pairs of non-touching loops) - (sum of gain products of all triplets of non-touching loops) + ...</code></li>
+      <li><code>Delta_k</code> = Cofactor of the kth forward path = value of Delta with all loops touching the kth forward path removed</li>
+      <li><code>N</code> = Total number of forward paths</li>
+    </ul>
+  </div>
+
+  <h3>5.1 Step-by-Step Procedure</h3>
+  <ol>
+    <li><strong>Identify all forward paths</strong> from input to output and calculate their gains P_k</li>
+    <li><strong>Identify all individual loops</strong> and calculate their loop gains L_i</li>
+    <li><strong>Find non-touching loop pairs</strong> and compute products of their gains</li>
+    <li><strong>Find non-touching loop triplets</strong> (and higher if they exist)</li>
+    <li><strong>Calculate Delta:</strong> <code>Delta = 1 - (L1 + L2 + ...) + (L1*L3 + L2*L5 + ...) - ...</code></li>
+    <li><strong>Calculate Delta_k</strong> for each forward path by removing all loops that touch path k</li>
+    <li><strong>Apply Mason's formula</strong></li>
+  </ol>
+
+  <div class="example">
+    <strong>Detailed Example &mdash; Mason's Gain Formula:</strong>
+    <br><br>
+    Consider a signal flow graph with nodes: x1 (input), x2, x3, x4, x5 (output).
+    <br>Branch gains: a = x1 to x2, b = x2 to x3, c = x3 to x4, d = x4 to x5, e = x2 to x4, f = x3 to x2 (loop), g = x4 to x3 (loop), h = x4 to x2 (loop).
+    <br><br>
+    <strong>Forward paths:</strong>
+    <br>P1: x1 -> x2 -> x3 -> x4 -> x5, gain = a*b*c*d
+    <br>P2: x1 -> x2 -> x4 -> x5, gain = a*e*d
+    <br><br>
+    <strong>Loops:</strong>
+    <br>L1: x2 -> x3 -> x2, gain = b*f
+    <br>L2: x3 -> x4 -> x3, gain = c*g
+    <br>L3: x2 -> x3 -> x4 -> x2, gain = b*c*h
+    <br>L4: x2 -> x4 -> x2, gain = e*h (via x2->x4 and x4->x2)
+    <br><br>
+    <strong>Non-touching loop pairs:</strong> L1 and L2 (they share no common nodes? x2->x3->x2 and x3->x4->x3 share node x3, so they ARE touching). Check each pair carefully.
+    <br><br>
+    Suppose L1 and L2 are touching (share x3). No non-touching pairs.
+    <br><br>
+    <code>Delta = 1 - (b*f + c*g + b*c*h + e*h)</code>
+    <br><br>
+    Delta_1: Remove loops touching P1 (all loops touch P1) => Delta_1 = 1
+    <br>Delta_2: Remove loops touching P2. L1 (touches x2, which is on P2? P2 goes through x2, so L1 touches P2). All loops touch P2 => Delta_2 = 1
+    <br><br>
+    <code>T(s) = (P1 * Delta_1 + P2 * Delta_2) / Delta</code>
+    <br><code>T(s) = (abcd + aed) / (1 - bf - cg - bch - eh)</code>
+  </div>
+
+  <h2>6. Conversion Between Representations</h2>
+
+  <h3>6.1 Block Diagram to Signal Flow Graph</h3>
+  <p>Every block diagram can be converted to an equivalent SFG:</p>
+  <ul>
+    <li>Each signal in the block diagram becomes a node in the SFG</li>
+    <li>Each block G(s) becomes a branch with gain G(s)</li>
+    <li>Negative feedback introduces a branch with gain -H(s) from output to the error signal node</li>
+    <li>Unity feedback uses a branch with gain -1</li>
+  </ul>
+
+  <h3>6.2 Transfer Function to Block Diagram</h3>
+  <p>Given <code>G(s) = (s + 3) / (s^2 + 4s + 7)</code>, this can be realized as a block diagram using various canonical forms (controllable, observable, diagonal).</p>
+
+  <h2>7. Standard Closed-Loop Transfer Functions</h2>
+
+  <h3>7.1 Multiple Input Systems</h3>
+  <p>When a system has multiple inputs (reference R(s) and disturbance D(s)), apply superposition:</p>
+  <pre><code>C(s) = [G1*G2 / (1 + G1*G2*H)] * R(s) + [G2 / (1 + G1*G2*H)] * D(s)</code></pre>
+  <p>Here G1 is the controller, G2 is the plant, H is the feedback element, and D(s) enters between G1 and G2.</p>
+
+  <h3>7.2 Sensitivity Analysis</h3>
+  <p>The sensitivity of the transfer function T to a parameter G is defined as:</p>
+  <pre><code>S_G^T = (dT/T) / (dG/G) = (G/T) * (dT/dG)</code></pre>
+
+  <div class="note">
+    <strong>Key Result:</strong> For a closed-loop system with forward gain G and feedback H:
+    <br><code>S_G^T = 1 / (1 + GH)</code>
+    <br>High loop gain GH reduces sensitivity to variations in G, which is a major advantage of feedback systems.
+  </div>
+
+  <h2>8. Practical Considerations for ESE</h2>
+
+  <h3>8.1 Common Mistakes to Avoid</h3>
+  <ul>
+    <li>Forgetting to change the sign when moving a summing junction across a block</li>
+    <li>Not identifying all loops and forward paths in Mason's formula</li>
+    <li>Confusing positive and negative feedback (denominator sign changes)</li>
+    <li>Missing non-touching loop combinations in the graph determinant</li>
+    <li>Assuming a system is causal when the numerator degree exceeds denominator degree</li>
+  </ul>
+
+  <h3>8.2 Quick Reference: Standard Results</h3>
+  <table>
+    <tr><th>Configuration</th><th>Overall Transfer Function</th></tr>
+    <tr><td>Unity Feedback</td><td><code>G / (1 + G)</code></td></tr>
+    <tr><td>Non-unity Negative Feedback</td><td><code>G / (1 + GH)</code></td></tr>
+    <tr><td>Positive Feedback</td><td><code>G / (1 - GH)</code></td></tr>
+    <tr><td>Two blocks in series</td><td><code>G1 * G2</code></td></tr>
+    <tr><td>Two blocks in parallel</td><td><code>G1 + G2</code> or <code>G1 - G2</code></td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Transfer Function & Block Diagram",
+    "questions": [
+      {
+        "question": "The transfer function of a system described by d^2y/dt^2 + 3dy/dt + 2y = dx/dt is:",
+        "options": ["s / (s^2 + 3s + 2)", "(s + 1) / (s^2 + 3s + 2)", "1 / (s^2 + 3s + 2)", "s^2 / (s^2 + 3s + 2)"],
+        "answer": 0,
+        "explanation": "Taking Laplace transform with zero ICs: (s^2 + 3s + 2)Y(s) = sX(s), so G(s) = s / (s^2 + 3s + 2)."
+      },
+      {
+        "question": "For a negative feedback system with G(s) = 10/(s+1) and H(s) = 2, the closed-loop transfer function is:",
+        "options": ["10/(s+1)", "10/(s+21)", "5/(s+1)", "20/(s+21)"],
+        "answer": 1,
+        "explanation": "T(s) = G/(1+GH) = [10/(s+1)] / [1 + 20/(s+1)] = 10 / (s + 1 + 20) = 10/(s+21)."
+      },
+      {
+        "question": "When a take-off point is moved from after a block G(s) to before it, what must be added in the branch?",
+        "options": ["1/G(s)", "G(s)", "-G(s)", "G^2(s)"],
+        "answer": 1,
+        "explanation": "Moving a take-off point from after to before a block requires inserting G(s) in the take-off branch to maintain the same signal level."
+      },
+      {
+        "question": "In Mason's gain formula, Delta (graph determinant) equals 1 minus sum of all individual loop gains plus sum of products of all non-touching loop pairs minus... What is the pattern?",
+        "options": ["Sum of products of all non-touching loop triplets", "Sum of all forward path gains", "Sum of all branch gains", "Product of all loop gains"],
+        "answer": 0,
+        "explanation": "Delta follows the pattern: 1 - (sum of individual loop gains) + (sum of products of non-touching loop pairs) - (sum of products of non-touching loop triplets) + ..."
+      },
+      {
+        "question": "The type of a system with G(s) = K(s+2) / [s^2(s+5)(s+10)] is:",
+        "options": ["Type 0", "Type 1", "Type 2", "Type 3"],
+        "answer": 2,
+        "explanation": "The type is determined by the number of poles at the origin. There are 2 poles at s=0 (s^2 in the denominator), so it is a Type 2 system."
+      },
+      {
+        "question": "For a system with open-loop transfer function G(s)H(s) = 50, the sensitivity of the closed-loop gain to G is approximately:",
+        "options": ["1", "0.5", "0.02", "50"],
+        "answer": 2,
+        "explanation": "Sensitivity S = 1/(1+GH) = 1/(1+50) = 1/51 ≈ 0.02. High loop gain greatly reduces sensitivity."
+      },
+      {
+        "question": "Which of the following is NOT a property of a transfer function?",
+        "options": ["It is defined for LTI systems only", "It depends on the input signal", "It assumes zero initial conditions", "The denominator roots determine stability"],
+        "answer": 1,
+        "explanation": "The transfer function is a property of the system itself and is independent of the input signal applied to it."
+      },
+      {
+        "question": "In a signal flow graph, a forward path is defined as a path from source to sink that:",
+        "options": ["Passes through every node", "Does not cross any node more than once", "Has the maximum gain", "Contains at least one loop"],
+        "answer": 1,
+        "explanation": "A forward path goes from input (source) to output (sink) without crossing any node more than once."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

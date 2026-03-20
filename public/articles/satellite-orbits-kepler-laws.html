@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satellite Orbits &amp; Kepler's Laws | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Satellite Orbits &amp; Kepler's Laws</h1>
+  <p class="article-section-tag">Satellite Communication &mdash; Orbital Mechanics</p>
+
+  <h2>1. Kepler's Laws of Planetary Motion</h2>
+
+  <h3>First Law (Law of Ellipses)</h3>
+  <p>Every satellite orbits the earth in an elliptical path with the center of the earth at one focus. The orbit equation in polar coordinates:</p>
+  <p><code>r = a(1 &minus; e&sup2;) / (1 + e cos &theta;)</code></p>
+  <p>where a = semi-major axis, e = eccentricity, &theta; = true anomaly (angle from perigee).</p>
+  <ul>
+    <li>e = 0: Circular orbit (special case)</li>
+    <li>0 &lt; e &lt; 1: Elliptical orbit</li>
+    <li>e = 1: Parabolic trajectory (escape)</li>
+    <li>e &gt; 1: Hyperbolic trajectory</li>
+  </ul>
+
+  <h3>Perigee and Apogee</h3>
+  <p><code>r_perigee = a(1 &minus; e)</code> (closest point to earth)</p>
+  <p><code>r_apogee = a(1 + e)</code> (farthest point from earth)</p>
+  <p>Note: These are measured from earth's center. Height above surface = r &minus; R_E (R_E = 6378 km).</p>
+
+  <h3>Second Law (Law of Equal Areas)</h3>
+  <p>The line joining the satellite and earth's center sweeps equal areas in equal time intervals. This means the satellite moves faster at perigee and slower at apogee.</p>
+  <p><code>dA/dt = h/2 = constant</code></p>
+  <p>where h is the specific angular momentum.</p>
+
+  <h3>Third Law (Harmonic Law)</h3>
+  <p>The square of the orbital period is proportional to the cube of the semi-major axis:</p>
+  <p><code>T&sup2; = (4&pi;&sup2; / &mu;) a&sup3;</code></p>
+  <p>where &mu; = GM_E = 3.986 &times; 10^14 m&sup3;/s&sup2; (standard gravitational parameter of earth).</p>
+  <p><code>T = 2&pi; &radic;(a&sup3;/&mu;)</code></p>
+
+  <div class="example">
+    <strong>Example &mdash; GEO:</strong> For geostationary orbit, T = 23 hours 56 minutes 4 seconds = 86164 s.<br>
+    a&sup3; = &mu;T&sup2;/(4&pi;&sup2;) = 3.986&times;10^14 &times; (86164)&sup2; / (4&pi;&sup2;)<br>
+    a = 42,164 km (from earth's center)<br>
+    Height above surface: h = 42,164 &minus; 6,378 = 35,786 km &asymp; 35,786 km
+  </div>
+
+  <h2>2. Orbital Elements</h2>
+  <p>Six classical orbital elements (Keplerian elements) uniquely define an orbit:</p>
+  <table>
+    <tr><th>Element</th><th>Symbol</th><th>Description</th></tr>
+    <tr><td>Semi-major axis</td><td>a</td><td>Size of the orbit</td></tr>
+    <tr><td>Eccentricity</td><td>e</td><td>Shape of the orbit (0 = circular)</td></tr>
+    <tr><td>Inclination</td><td>i</td><td>Tilt of orbital plane w.r.t. equatorial plane</td></tr>
+    <tr><td>RAAN</td><td>&Omega;</td><td>Right Ascension of Ascending Node &mdash; where orbit crosses equator (going north)</td></tr>
+    <tr><td>Argument of perigee</td><td>&omega;</td><td>Angle from ascending node to perigee, measured in orbital plane</td></tr>
+    <tr><td>True anomaly</td><td>&nu; (&theta;)</td><td>Current position angle from perigee</td></tr>
+  </table>
+
+  <h2>3. Types of Orbits</h2>
+  <table>
+    <tr><th>Orbit</th><th>Altitude</th><th>Period</th><th>Inclination</th><th>Applications</th></tr>
+    <tr><td>LEO</td><td>200&ndash;2000 km</td><td>88&ndash;127 min</td><td>Any</td><td>Earth observation, Starlink/OneWeb, ISS</td></tr>
+    <tr><td>MEO</td><td>2000&ndash;35786 km</td><td>2&ndash;12 hours</td><td>Various</td><td>GPS (20,200 km), Galileo, O3b</td></tr>
+    <tr><td>GEO</td><td>35,786 km</td><td>23h 56m 4s</td><td>0&deg;</td><td>Broadcasting, meteorology, telecom</td></tr>
+    <tr><td>HEO (Molniya)</td><td>500&ndash;39,000 km</td><td>12 hours</td><td>63.4&deg;</td><td>High-latitude coverage (Russia)</td></tr>
+    <tr><td>Sun-synchronous</td><td>600&ndash;800 km</td><td>~98 min</td><td>96&ndash;99&deg;</td><td>Remote sensing, weather</td></tr>
+    <tr><td>Polar</td><td>700&ndash;1000 km</td><td>~100 min</td><td>~90&deg;</td><td>Earth observation</td></tr>
+  </table>
+
+  <h3>GEO Properties</h3>
+  <ul>
+    <li>Orbital period = Earth's sidereal rotation period</li>
+    <li>Inclination = 0&deg; (equatorial plane)</li>
+    <li>Eccentricity = 0 (circular)</li>
+    <li>Satellite appears stationary from Earth &mdash; no tracking needed</li>
+    <li>Coverage: approximately 42% of earth surface per satellite; three GEO satellites provide near-global coverage (excluding polar regions above ~76&deg; latitude)</li>
+    <li>Propagation delay: ~240 ms (round trip ~480 ms)</li>
+  </ul>
+
+  <h2>4. Look Angles</h2>
+  <p>Look angles determine how to point an earth station antenna toward a geostationary satellite.</p>
+
+  <h3>Elevation Angle (El)</h3>
+  <p><code>cos(El) = cos(&phi;) cos(&Delta;&lambda;) &minus; 0.1512) / &radic;(1 &minus; cos&sup2;(&phi;) cos&sup2;(&Delta;&lambda;))</code></p>
+  <p>Simplified approach:</p>
+  <p>Central angle: <code>&gamma; = arccos(cos &phi; cos &Delta;&lambda;)</code></p>
+  <p>where &phi; = earth station latitude, &Delta;&lambda; = |longitude difference between earth station and sub-satellite point|.</p>
+  <p><code>El = arctan((cos &gamma; &minus; R_E/r_s) / sin &gamma;)</code></p>
+  <p>where r_s = 42,164 km, R_E = 6,378 km.</p>
+
+  <h3>Azimuth Angle (Az)</h3>
+  <p>Depends on the relative positions of the earth station and sub-satellite point. Computed from:</p>
+  <p><code>Az = 180&deg; + arctan(tan(&Delta;&lambda;) / sin(&phi;))</code> (for northern hemisphere, satellite to the south)</p>
+
+  <div class="example">
+    <strong>Example:</strong> Earth station at 30&deg;N, 80&deg;E. Satellite at 83&deg;E.<br>
+    &Delta;&lambda; = 3&deg;<br>
+    &gamma; = arccos(cos 30&deg; cos 3&deg;) = arccos(0.8660 &times; 0.9986) = arccos(0.8648) = 30.15&deg;<br>
+    El = arctan((cos 30.15&deg; &minus; 6378/42164) / sin 30.15&deg;) = arctan((0.8647 &minus; 0.1513) / 0.5025) = arctan(1.420) = 54.8&deg;
+  </div>
+
+  <h3>Minimum Elevation Angle</h3>
+  <p>Practical minimum: 5&ndash;10&deg;. Below this, atmospheric losses, multipath, and obstructions degrade the link. At the equator directly below the satellite: El = 90&deg; (zenith). At the coverage edge (76&deg; latitude): El &asymp; 0&deg;.</p>
+
+  <h2>5. Eclipse</h2>
+  <p>A satellite eclipse occurs when the earth blocks sunlight to the satellite. For GEO satellites:</p>
+  <ul>
+    <li>Eclipses occur around the spring and autumn equinoxes (March 21 and September 23)</li>
+    <li>Maximum eclipse duration: ~72 minutes (at equinox)</li>
+    <li>Eclipse season: ~45 days around each equinox</li>
+    <li>During eclipse, the satellite must operate on battery power</li>
+  </ul>
+
+  <h2>6. Orbital Perturbations</h2>
+  <p>Real orbits deviate from ideal Keplerian orbits due to perturbation forces:</p>
+  <table>
+    <tr><th>Perturbation</th><th>Cause</th><th>Effect on GEO</th></tr>
+    <tr><td>Earth's oblateness (J2)</td><td>Earth bulge at equator</td><td>Nodal regression, apsidal rotation</td></tr>
+    <tr><td>Sun/Moon gravity</td><td>Third-body gravitational pull</td><td>Inclination drift (~0.85&deg;/year)</td></tr>
+    <tr><td>Solar radiation pressure</td><td>Photon momentum transfer</td><td>Eccentricity changes</td></tr>
+    <tr><td>Longitude drift</td><td>Tesseral harmonics (non-circular equator)</td><td>East-west station keeping needed</td></tr>
+  </table>
+
+  <h3>Station Keeping</h3>
+  <p>GEO satellites require regular thruster firings to maintain their orbital position:</p>
+  <ul>
+    <li><strong>North-South station keeping:</strong> Corrects inclination drift (90% of fuel budget). &Delta;V &asymp; 46 m/s per year.</li>
+    <li><strong>East-West station keeping:</strong> Corrects longitude drift. &Delta;V &asymp; 2 m/s per year.</li>
+  </ul>
+  <p>Inclined-orbit operation: Some satellites at end-of-life stop N-S station keeping to save fuel, allowing inclination to drift (requires tracking antenna).</p>
+
+  <h2>7. Orbital Velocity and Energy</h2>
+  <p>Circular orbit velocity: <code>v = &radic;(&mu;/r)</code></p>
+  <p>For LEO (200 km): v &asymp; 7.79 km/s. For GEO: v &asymp; 3.07 km/s.</p>
+  <p>Specific orbital energy: <code>&epsilon; = &minus;&mu;/(2a)</code></p>
+  <p>Escape velocity: <code>v_esc = &radic;(2&mu;/r) = &radic;2 &times; v_circular</code></p>
+
+  <h2>8. Launch and Transfer Orbits</h2>
+  <p>GEO satellites are typically launched into a Geostationary Transfer Orbit (GTO) &mdash; an elliptical orbit with perigee at LEO altitude and apogee at GEO altitude. At apogee, the satellite fires its apogee kick motor (AKM) to circularize into GEO.</p>
+  <p>Hohmann transfer &Delta;V: <code>&Delta;V_total = &Delta;V_1 + &Delta;V_2</code></p>
+  <p><code>&Delta;V_1 = &radic;(&mu;/r_1)(&radic;(2r_2/(r_1+r_2)) &minus; 1)</code> (LEO to GTO)</p>
+  <p><code>&Delta;V_2 = &radic;(&mu;/r_2)(1 &minus; &radic;(2r_1/(r_1+r_2)))</code> (GTO to GEO)</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Satellite Orbits",
+    "questions": [
+      {
+        "question": "The altitude of a geostationary orbit is approximately:",
+        "options": ["200 km", "2,000 km", "20,200 km", "35,786 km"],
+        "answer": 3
+      },
+      {
+        "question": "Kepler's third law states that T^2 is proportional to:",
+        "options": ["a", "a^2", "a^3", "a^4"],
+        "answer": 2
+      },
+      {
+        "question": "The inclination of a GEO satellite is:",
+        "options": ["90 degrees", "63.4 degrees", "0 degrees", "45 degrees"],
+        "answer": 2
+      },
+      {
+        "question": "The Molniya orbit has inclination 63.4 degrees because:",
+        "options": ["It provides maximum coverage", "The argument of perigee does not rotate at this angle", "It matches the equator tilt", "It is the minimum energy orbit"],
+        "answer": 1
+      },
+      {
+        "question": "GEO eclipse maximum duration is approximately:",
+        "options": ["10 minutes", "30 minutes", "72 minutes", "6 hours"],
+        "answer": 2
+      },
+      {
+        "question": "North-South station keeping corrects:",
+        "options": ["Longitude drift", "Inclination drift", "Eccentricity changes", "Altitude decay"],
+        "answer": 1
+      },
+      {
+        "question": "The round-trip propagation delay for a GEO satellite link is approximately:",
+        "options": ["10 ms", "120 ms", "480 ms", "2 seconds"],
+        "answer": 2
+      },
+      {
+        "question": "Three GEO satellites can provide coverage to latitudes up to approximately:",
+        "options": ["45 degrees", "60 degrees", "76 degrees", "90 degrees"],
+        "answer": 2
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

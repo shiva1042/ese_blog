@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optical Sources: LED &amp; Laser | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Optical Sources: LED &amp; Semiconductor Laser</h1>
+  <p class="article-section-tag">Optical Communication &mdash; Light Sources</p>
+
+  <h2>1. Emission Mechanisms</h2>
+  <h3>Spontaneous Emission</h3>
+  <p>An electron in an excited state spontaneously drops to a lower energy state, emitting a photon with energy <code>E = hf = h c/&lambda;</code>. The emitted photons have random phase, direction, and polarization. This is the basis of LED operation.</p>
+
+  <h3>Stimulated Emission</h3>
+  <p>An incoming photon triggers an excited electron to drop to a lower state, emitting a second photon identical to the first (same frequency, phase, direction, and polarization). This is the basis of LASER (Light Amplification by Stimulated Emission of Radiation) operation.</p>
+
+  <h3>Population Inversion</h3>
+  <p>For net optical gain (stimulated emission &gt; absorption), the population of the upper energy level must exceed the lower level. This non-equilibrium condition is achieved by electrical pumping (forward-biased p-n junction).</p>
+
+  <h2>2. LED (Light Emitting Diode)</h2>
+  <p>An LED is a forward-biased p-n junction diode (usually a direct bandgap semiconductor) that emits light through spontaneous emission.</p>
+
+  <h3>Material Systems</h3>
+  <table>
+    <tr><th>Material</th><th>Wavelength</th><th>Application</th></tr>
+    <tr><td>GaAs</td><td>870 nm</td><td>Short-range links</td></tr>
+    <tr><td>AlGaAs</td><td>780&ndash;870 nm</td><td>First window (850 nm)</td></tr>
+    <tr><td>InGaAsP</td><td>1100&ndash;1600 nm</td><td>Second (1310 nm) and third (1550 nm) windows</td></tr>
+    <tr><td>GaN</td><td>370&ndash;530 nm</td><td>Visible (display, lighting)</td></tr>
+  </table>
+
+  <p>Emission wavelength: <code>&lambda;(&mu;m) = 1.24 / E_g(eV)</code></p>
+
+  <h3>2.1 Surface-Emitting LED (SLED)</h3>
+  <p>Light is emitted from the top surface of the device (perpendicular to the junction plane). Has a Lambertian emission pattern (intensity &prop; cos &theta;). Wider beam, moderate coupling efficiency to fiber.</p>
+
+  <h3>2.2 Edge-Emitting LED (ELED)</h3>
+  <p>Light is emitted from the edge of the active layer (parallel to the junction plane). Narrower beam, better coupling to fiber, higher radiance. The active layer acts as a waveguide, producing a more directional output.</p>
+
+  <h3>LED Characteristics</h3>
+  <table>
+    <tr><th>Parameter</th><th>SLED</th><th>ELED</th></tr>
+    <tr><td>Output power</td><td>1&ndash;10 mW</td><td>5&ndash;50 mW</td></tr>
+    <tr><td>Spectral width (FWHM)</td><td>30&ndash;60 nm</td><td>25&ndash;40 nm</td></tr>
+    <tr><td>Modulation bandwidth</td><td>50&ndash;150 MHz</td><td>100&ndash;300 MHz</td></tr>
+    <tr><td>Emission pattern</td><td>Lambertian</td><td>Elliptical (narrower)</td></tr>
+    <tr><td>Coupling to MMF</td><td>Moderate</td><td>Good</td></tr>
+    <tr><td>Coupling to SMF</td><td>Poor</td><td>Poor</td></tr>
+  </table>
+
+  <h3>Quantum Efficiency</h3>
+  <p><strong>Internal quantum efficiency:</strong> <code>&eta;_int = R_rad / (R_rad + R_nonrad) = &tau;_nr / (&tau;_r + &tau;_nr)</code></p>
+  <p>where &tau;_r is the radiative recombination lifetime and &tau;_nr is the non-radiative lifetime.</p>
+  <p>For direct bandgap materials: &eta;_int = 50&ndash;90%. For indirect bandgap (Si, Ge): &eta;_int &lt; 1%.</p>
+
+  <p><strong>External quantum efficiency:</strong> <code>&eta;_ext = &eta;_int / (n_s(n_s + 1)&sup2; / 4)</code></p>
+  <p>Much lower than internal efficiency due to total internal reflection at the semiconductor-air interface.</p>
+
+  <h3>Modulation Bandwidth</h3>
+  <p>The 3 dB electrical bandwidth of an LED:</p>
+  <p><code>f_3dB = &radic;3 / (2&pi;&tau;)</code></p>
+  <p>where &tau; is the minority carrier lifetime. Typical &tau; = 1&ndash;10 ns, giving f_3dB = 30&ndash;300 MHz.</p>
+
+  <h2>3. Semiconductor Laser</h2>
+  <p>Semiconductor lasers use stimulated emission in a forward-biased p-n junction with an optical cavity formed by cleaved facets (mirrors).</p>
+
+  <h3>Threshold Condition</h3>
+  <p>Lasing occurs when the round-trip gain equals the round-trip loss:</p>
+  <p><code>&Gamma; g_th = &alpha;_i + (1/2L) ln(1/(R_1 R_2))</code></p>
+  <p>where &Gamma; = confinement factor, g_th = threshold gain, &alpha;_i = internal loss, L = cavity length, R_1, R_2 = mirror reflectivities.</p>
+
+  <h3>Output Power</h3>
+  <p>Below threshold: LED-like output (spontaneous emission). Above threshold: output increases linearly with current.</p>
+  <p><code>P_out = &eta;_d (h&nu;/q) (I &minus; I_th)</code></p>
+  <p>where &eta;_d is the differential quantum efficiency and I_th is the threshold current.</p>
+  <p>Slope efficiency: <code>SE = dP/dI = &eta;_d (h&nu;/q)</code> (typically 0.2&ndash;0.5 W/A)</p>
+
+  <h3>3.1 Fabry-Perot Laser</h3>
+  <p>The simplest laser structure. Uses cleaved facets as mirrors (R &asymp; 30% for GaAs-air interface). Produces multiple longitudinal modes separated by:</p>
+  <p><code>&Delta;&lambda; = &lambda;&sup2; / (2 n_g L)</code></p>
+  <p>where n_g is the group refractive index. Spectral width: 2&ndash;5 nm (multiple modes).</p>
+
+  <h3>3.2 Distributed Feedback (DFB) Laser</h3>
+  <p>Uses a built-in diffraction grating along the active region. The Bragg grating selects a single longitudinal mode:</p>
+  <p><code>&lambda;_B = 2 n_eff &Lambda;</code></p>
+  <p>where &Lambda; is the grating period. Produces single-mode output with spectral width &lt; 0.1 nm (under direct modulation) or &lt; 1 MHz (with external modulation). Essential for long-haul, high-bit-rate, and DWDM systems.</p>
+
+  <h3>3.3 VCSEL (Vertical Cavity Surface Emitting Laser)</h3>
+  <p>Light emits vertically from the surface. Uses distributed Bragg reflector (DBR) mirrors above and below the active region. Very short cavity (1&ndash;3 &lambda;) gives single longitudinal mode.</p>
+  <table>
+    <tr><th>Parameter</th><th>FP Laser</th><th>DFB Laser</th><th>VCSEL</th></tr>
+    <tr><td>Output direction</td><td>Edge</td><td>Edge</td><td>Surface</td></tr>
+    <tr><td>Spectral width</td><td>2&ndash;5 nm</td><td>&lt;0.1 nm</td><td>&lt;1 nm</td></tr>
+    <tr><td>Output power</td><td>1&ndash;20 mW</td><td>1&ndash;100 mW</td><td>1&ndash;10 mW</td></tr>
+    <tr><td>Threshold current</td><td>5&ndash;50 mA</td><td>10&ndash;30 mA</td><td>1&ndash;5 mA</td></tr>
+    <tr><td>Modulation bandwidth</td><td>2&ndash;5 GHz</td><td>10&ndash;25 GHz</td><td>10&ndash;30 GHz</td></tr>
+    <tr><td>Beam shape</td><td>Elliptical</td><td>Elliptical</td><td>Circular</td></tr>
+    <tr><td>Cost</td><td>Low</td><td>High</td><td>Low</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>DFB vs FP:</strong> DFB lasers are essential for wavelength-division multiplexing (WDM) because each channel requires a precisely controlled single wavelength. FP lasers are adequate only for short-reach or single-channel applications.
+  </div>
+
+  <h2>4. Laser Characteristics</h2>
+
+  <h3>Temperature Effects</h3>
+  <p>Threshold current increases with temperature:</p>
+  <p><code>I_th(T) = I_0 exp(T/T_0)</code></p>
+  <p>where T_0 is the characteristic temperature (45&ndash;70 K for InGaAsP, 120&ndash;200 K for AlGaAs). Higher T_0 means less temperature sensitivity.</p>
+  <p>Wavelength also shifts with temperature: ~0.1 nm/&deg;C for FP, ~0.08 nm/&deg;C for DFB.</p>
+
+  <h3>Linewidth</h3>
+  <p>The spectral linewidth of a single-mode laser is given by the modified Schawlow-Townes formula:</p>
+  <p><code>&Delta;&nu; = (R_sp h&nu; &alpha;_m (1 + &alpha;_H&sup2;)) / (4&pi; P_out)</code></p>
+  <p>where &alpha;_H is the linewidth enhancement factor (Henry factor, typically 3&ndash;7 for semiconductor lasers). Typical linewidth: 1&ndash;10 MHz for DFB, &lt;100 kHz for external cavity lasers.</p>
+
+  <h3>Chirp</h3>
+  <p>Direct modulation of semiconductor lasers causes frequency chirp (dynamic wavelength shift) due to carrier-induced refractive index changes. This broadens the signal spectrum and limits transmission distance over dispersive fiber.</p>
+  <p>Solution: External modulation (Mach-Zehnder modulator or electro-absorption modulator) for high-bit-rate long-haul systems.</p>
+
+  <h2>5. Eye Safety</h2>
+  <p>Laser safety classes (IEC 60825):</p>
+  <table>
+    <tr><th>Class</th><th>Description</th><th>Typical Application</th></tr>
+    <tr><td>1</td><td>Safe under all conditions</td><td>CD/DVD players</td></tr>
+    <tr><td>1M</td><td>Safe except with optical instruments</td><td>Fiber optic systems</td></tr>
+    <tr><td>2</td><td>Safe for brief exposure (blink reflex)</td><td>Laser pointers (&lt;1 mW)</td></tr>
+    <tr><td>3R</td><td>Low risk, avoid direct viewing</td><td>Some fiber systems</td></tr>
+    <tr><td>3B</td><td>Hazardous for direct viewing</td><td>Industrial lasers</td></tr>
+    <tr><td>4</td><td>Hazardous, burns skin, fire risk</td><td>Surgical, cutting lasers</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Optical Sources",
+    "questions": [
+      {
+        "question": "An LED operates on the principle of:",
+        "options": ["Stimulated emission", "Spontaneous emission", "Absorption", "Raman scattering"],
+        "answer": 1
+      },
+      {
+        "question": "Population inversion is required for:",
+        "options": ["LED operation", "Laser operation", "Photodiode operation", "All optical devices"],
+        "answer": 1
+      },
+      {
+        "question": "A DFB laser achieves single-mode operation using:",
+        "options": ["Cleaved facets", "Built-in diffraction grating", "Very short cavity", "External mirror"],
+        "answer": 1
+      },
+      {
+        "question": "The emission wavelength of a semiconductor source is related to bandgap by:",
+        "options": ["lambda = E_g / 1.24", "lambda = 1.24 / E_g (in um and eV)", "lambda = E_g * 1.24", "lambda = 1 / E_g"],
+        "answer": 1
+      },
+      {
+        "question": "The spectral width of a DFB laser is typically:",
+        "options": ["30-60 nm", "2-5 nm", "Less than 0.1 nm", "Exactly 0 nm"],
+        "answer": 2
+      },
+      {
+        "question": "Chirp in directly modulated lasers is caused by:",
+        "options": ["Temperature change", "Carrier-induced refractive index change", "Facet damage", "External vibrations"],
+        "answer": 1
+      },
+      {
+        "question": "VCSELs emit light from:",
+        "options": ["The edge of the chip", "The top surface of the chip", "Both surfaces", "The substrate"],
+        "answer": 1
+      },
+      {
+        "question": "The characteristic temperature T_0 of InGaAsP lasers is typically:",
+        "options": ["10-20 K", "45-70 K", "200-300 K", "500 K"],
+        "answer": 1
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

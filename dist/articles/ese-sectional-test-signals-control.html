@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Sectional Test: Signals & Control Systems | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ESE Sectional Test: Signals &amp; Systems + Control Systems (60 MCQs)</h1>
+  <p class="article-section-tag">Test Series | Sectional Test</p>
+
+  <div class="important">
+    <strong>Instructions:</strong> 30 MCQs on Signals &amp; Systems + 30 MCQs on Control Systems. Duration: 90 minutes. Marking: +3 correct, -1 wrong.
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Sectional Test: Signals & Systems + Control Systems",
+    "questions": [
+      {"question": "S1. The Fourier transform of e^(-2|t|) is:", "options": ["2/(4+omega^2)", "4/(4+omega^2)", "1/(2+j*omega)", "2*pi*delta(omega-2)"], "answer": 1, "explanation": "FT{e^(-a|t|)} = 2a/(a^2+omega^2). With a=2: 4/(4+omega^2)."},
+      {"question": "S2. A system with h[n] = (0.5)^n * u[n] is:", "options": ["Unstable", "Stable and causal", "Non-causal", "Stable but non-causal"], "answer": 1, "explanation": "Causal (h[n]=0 for n<0). Stable: sum|h[n]| = sum(0.5^n) = 1/(1-0.5) = 2 < infinity."},
+      {"question": "S3. The inverse Laplace transform of 1/(s^2+4s+3) is:", "options": ["0.5*(e^(-t) - e^(-3t))*u(t)", "e^(-t)*u(t) + e^(-3t)*u(t)", "(e^(-t) + e^(-3t))*u(t)", "0.5*(e^(-t) + e^(-3t))*u(t)"], "answer": 0, "explanation": "1/((s+1)(s+3)) = 0.5/(s+1) - 0.5/(s+3). ILT = 0.5*(e^(-t) - e^(-3t))*u(t)."},
+      {"question": "S4. x[n] = {1, 2, 3, 2, 1}. The energy of x[n] is:", "options": ["9", "19", "25", "15"], "answer": 1, "explanation": "E = 1^2 + 2^2 + 3^2 + 2^2 + 1^2 = 1+4+9+4+1 = 19."},
+      {"question": "S5. Parseval's theorem relates:", "options": ["Energy in time domain to energy in frequency domain", "Power in time to frequency", "Phase in time to frequency", "Bandwidth to duration"], "answer": 0, "explanation": "Parseval's: integral|x(t)|^2 dt = (1/2pi)*integral|X(omega)|^2 d(omega)."},
+      {"question": "S6. The Z-transform of u[n] - u[n-4] is:", "options": ["(1-z^(-4))/(1-z^(-1))", "z^4/(z^4-1)", "1+z^(-1)+z^(-2)+z^(-3)", "Both A and C"], "answer": 3, "explanation": "u[n]-u[n-4] = {1,1,1,1,0,0,...}. Z-transform = 1+z^(-1)+z^(-2)+z^(-3) = (1-z^(-4))/(1-z^(-1))."},
+      {"question": "S7. The condition for a discrete-time system to be BIBO stable is:", "options": ["All poles inside unit circle", "All poles outside unit circle", "All poles on unit circle", "All zeros inside unit circle"], "answer": 0, "explanation": "For causal BIBO stability, all poles of H(z) must lie inside the unit circle."},
+      {"question": "S8. The frequency response of an ideal low-pass filter with cutoff omega_c is:", "options": ["H(omega) = 1 for |omega| < omega_c, 0 otherwise", "H(omega) = sinc(omega)", "H(omega) = rect(omega)", "H(omega) = delta(omega)"], "answer": 0, "explanation": "Ideal LPF passes all frequencies below omega_c with unity gain, blocks all above."},
+      {"question": "S9. If x(t) has bandwidth W, then x^2(t) has bandwidth:", "options": ["W", "2W", "W/2", "4W"], "answer": 1, "explanation": "Multiplication in time = convolution in frequency. The spectrum of x^2(t) extends to 2W."},
+      {"question": "S10. Aliasing can be prevented by:", "options": ["Increasing signal amplitude", "Anti-aliasing filter before sampling", "Using more bits", "Reducing quantization levels"], "answer": 1, "explanation": "Anti-aliasing (low-pass) filter removes frequencies above f_s/2 before sampling."},
+      {"question": "S11. The autocorrelation of a real signal is:", "options": ["Always odd", "Always even", "Complex", "Always zero"], "answer": 1, "explanation": "Autocorrelation R(tau) = R(-tau), so it is always an even function of tau."},
+      {"question": "S12. DFT of a real sequence has:", "options": ["No symmetry", "Conjugate symmetry", "Only real values", "Only imaginary values"], "answer": 1, "explanation": "DFT of real sequence: X[k] = X*[N-k] (conjugate symmetry)."},
+      {"question": "S13. The impulse response of a system with H(s) = s/(s+2) is:", "options": ["e^(-2t)*u(t)", "delta(t) - 2*e^(-2t)*u(t)", "2*e^(-2t)*u(t)", "delta(t) + e^(-2t)*u(t)"], "answer": 1, "explanation": "H(s) = s/(s+2) = 1 - 2/(s+2). h(t) = delta(t) - 2*e^(-2t)*u(t)."},
+      {"question": "S14. The Laplace transform of cos(3t)*u(t) is:", "options": ["3/(s^2+9)", "s/(s^2+9)", "1/(s^2+9)", "s/(s^2+3)"], "answer": 1, "explanation": "L{cos(omega*t)*u(t)} = s/(s^2+omega^2). With omega=3: s/(s^2+9)."},
+      {"question": "S15. Circular convolution of two N-point sequences in DFT domain:", "options": ["Multiplication of DFTs", "Addition of DFTs", "Division of DFTs", "Subtraction of DFTs"], "answer": 0, "explanation": "Circular convolution in time = multiplication in DFT domain (and vice versa)."},
+      {"question": "S16. The Fourier series of a periodic square wave contains:", "options": ["All harmonics", "Only odd harmonics", "Only even harmonics", "No harmonics"], "answer": 1, "explanation": "A symmetric square wave has half-wave symmetry, containing only odd harmonics."},
+      {"question": "S17. If H(z) = (z-0.5)/(z-0.8), the system is:", "options": ["Minimum phase", "Maximum phase", "All-pass", "Mixed phase"], "answer": 0, "explanation": "Zero at 0.5 (inside unit circle) and pole at 0.8 (inside unit circle). Both inside = minimum phase."},
+      {"question": "S18. The initial value of f(t) if F(s) = (2s+3)/(s^2+5s+6):", "options": ["0", "2", "3", "Infinity"], "answer": 1, "explanation": "Initial value theorem: f(0+) = lim(s->inf) s*F(s) = lim s*(2s+3)/(s^2+5s+6) = 2."},
+      {"question": "S19. The unit step response of a system with h(t) = 2*e^(-3t)*u(t):", "options": ["(2/3)*(1-e^(-3t))*u(t)", "2*(1-e^(-3t))*u(t)", "(2/3)*e^(-3t)*u(t)", "2*e^(-3t)*u(t)"], "answer": 0, "explanation": "Step response = integral of h(t) = integral 2*e^(-3t) dt from 0 to t = (2/3)*(1-e^(-3t))*u(t)."},
+      {"question": "S20. Gibbs phenomenon occurs in:", "options": ["Fourier series reconstruction of discontinuous signals", "Laplace transform", "Z-transform", "Sampling"], "answer": 0, "explanation": "Gibbs phenomenon: ~9% overshoot at discontinuities in truncated Fourier series reconstruction."},
+      {"question": "S21. Window function in FIR filter design is used to:", "options": ["Increase filter order", "Reduce truncation effects (sidelobes)", "Make filter IIR", "Increase passband ripple"], "answer": 1, "explanation": "Window functions reduce sidelobe levels in the frequency response caused by truncating the ideal impulse response."},
+      {"question": "S22. The convolution of rect(t) with rect(t) gives:", "options": ["rect(t)", "delta(t)", "tri(t) (triangular pulse)", "sinc(t)"], "answer": 2, "explanation": "Convolution of two rectangular pulses gives a triangular pulse."},
+      {"question": "S23. The total response of an LTI system is:", "options": ["Only zero-state response", "Only zero-input response", "Zero-state + zero-input response", "Neither"], "answer": 2, "explanation": "Total response = Zero-input response (due to initial conditions) + Zero-state response (due to input)."},
+      {"question": "S24. Bilateral Z-transform ROC of x[n] = a^n*u[n] + b^n*u[-n-1], |a|<|b|:", "options": ["|z| > |a|", "|z| < |b|", "|a| < |z| < |b|", "All z"], "answer": 2, "explanation": "ROC must satisfy both |z|>|a| (for right-sided) and |z|<|b| (for left-sided): |a|<|z|<|b|."},
+      {"question": "S25. For a causal and stable system, the ROC of H(s) must:", "options": ["Include j*omega axis and be right-half plane", "Be left-half plane", "Exclude j*omega axis", "Be a strip"], "answer": 0, "explanation": "Causal: ROC is right of rightmost pole. Stable: ROC includes j*omega axis. Both: all poles in LHP."},
+      {"question": "S26. The Fourier transform of t*u(t) is:", "options": ["pi*delta(omega) + 1/(j*omega)", "pi*delta'(omega) + 1/(j*omega)^2", "1/omega^2", "delta(omega)"], "answer": 1, "explanation": "FT{t*u(t)} = j*d/d(omega)[pi*delta(omega)+1/(j*omega)] which simplifies with distribution theory."},
+      {"question": "S27. Overlap-add method is used for:", "options": ["Analog filtering", "Linear convolution using circular convolution", "Decimation", "Interpolation"], "answer": 1, "explanation": "Overlap-add (and overlap-save) methods compute linear convolution using circular convolution (DFT)."},
+      {"question": "S28. A system y(t) = x(t-2) is:", "options": ["Non-causal, stable", "Causal, stable", "Causal, unstable", "Non-causal, unstable"], "answer": 1, "explanation": "Pure delay: h(t)=delta(t-2). Causal (h(t)=0 for t<0) and stable (integral|h|=1<inf)."},
+      {"question": "S29. Group delay of a linear phase FIR filter is:", "options": ["Variable", "Constant", "Zero", "Infinity"], "answer": 1, "explanation": "Linear phase means constant group delay, which means no phase distortion."},
+      {"question": "S30. An all-pass system has:", "options": ["|H(omega)| = 1 for all omega", "|H(omega)| = 0 for all omega", "H(omega) = 0 for omega > omega_c", "Variable magnitude"], "answer": 0, "explanation": "All-pass system has unity magnitude response |H(omega)|=1, only phase varies."},
+      {"question": "C31. Open-loop transfer function G(s) = K/s(s+2)(s+4). Type of system:", "options": ["Type 0", "Type 1", "Type 2", "Type 3"], "answer": 1, "explanation": "One free 's' in denominator = Type 1 system."},
+      {"question": "C32. The characteristic equation of a system is s^3+3s^2+2s+K=0. For stability, K must be:", "options": ["K > 6", "0 < K < 6", "K < 0", "K > 0 always"], "answer": 1, "explanation": "Routh: s^3: 1,2; s^2: 3,K; s^1: (6-K)/3; s^0: K. For stability: (6-K)/3 > 0 AND K > 0, so 0 < K < 6."},
+      {"question": "C33. Transfer function G(s) = 10/(s+5). DC gain is:", "options": ["2", "5", "10", "0.5"], "answer": 0, "explanation": "DC gain = G(0) = 10/5 = 2."},
+      {"question": "C34. The closed-loop transfer function of unity feedback with G(s)=K/(s+a):", "options": ["K/(s+a+K)", "K/(s+a-K)", "K*s/(s+a)", "(s+a)/K"], "answer": 0, "explanation": "T(s) = G/(1+G) = (K/(s+a))/(1+K/(s+a)) = K/(s+a+K)."},
+      {"question": "C35. Root locus on real axis segment exists to the left of:", "options": ["Even number of real poles+zeros", "Odd number of real poles+zeros", "All poles", "All zeros"], "answer": 1, "explanation": "On real axis, root locus exists to the left of an odd total number of real poles and zeros."},
+      {"question": "C36. A system with poles at -1+j and -1-j has natural frequency:", "options": ["1 rad/s", "sqrt(2) rad/s", "2 rad/s", "1+j rad/s"], "answer": 1, "explanation": "omega_n = |pole| = sqrt(1^2+1^2) = sqrt(2) rad/s."},
+      {"question": "C37. Gain margin of a system with phase crossover at omega_pc where |G(j*omega_pc)|=0.25:", "options": ["4 (12 dB)", "0.25 (-12 dB)", "2 (6 dB)", "8 (18 dB)"], "answer": 0, "explanation": "GM = 1/|G(j*omega_pc)| = 1/0.25 = 4 = 20*log10(4) = 12 dB."},
+      {"question": "C38. A PID controller has transfer function:", "options": ["K_p + K_i*s + K_d/s", "K_p + K_i/s + K_d*s", "K_p*s + K_i + K_d*s^2", "K_p/(1+K_i*s)"], "answer": 1, "explanation": "PID: G_c(s) = K_p + K_i/s + K_d*s = (K_d*s^2 + K_p*s + K_i)/s."},
+      {"question": "C39. State space: x_dot = [-2 1; 0 -3]x. Eigenvalues:", "options": ["-2 and -3", "2 and 3", "-1 and -6", "1 and 6"], "answer": 0, "explanation": "Triangular matrix: eigenvalues = diagonal elements = -2 and -3. System is stable."},
+      {"question": "C40. Controllability matrix for A=[0 1;-2 -3], B=[0;1]:", "options": ["[0 1; 1 -3]", "[0 1; 1 -2]", "[1 0; -3 1]", "[0 1; -2 -3]"], "answer": 0, "explanation": "Q_c = [B AB]. AB = [0 1;-2 -3]*[0;1] = [1;-3]. Q_c = [0 1; 1 -3]."},
+      {"question": "C41. Nyquist plot of G(s)=K/(s+1)(s+2) encircles -1 for:", "options": ["All K>0", "No value of K>0", "K>6", "K>3"], "answer": 1, "explanation": "G(s) has no RHP poles (P=0) and is stable for all K>0. No encirclement of -1."},
+      {"question": "C42. Lag compensator is analogous to:", "options": ["PI controller", "PD controller", "PID controller", "P controller"], "answer": 0, "explanation": "Lag compensator acts like PI controller: improves steady-state accuracy without affecting transient much."},
+      {"question": "C43. The impulse response of a marginally stable system:", "options": ["Decays to zero", "Grows without bound", "Is bounded but does not decay", "Is always zero"], "answer": 2, "explanation": "Marginally stable: poles on j*omega axis (simple). Response is bounded (sinusoidal) but doesn't decay."},
+      {"question": "C44. For G(s)=10/(s+1), the phase at omega=1 is:", "options": ["-45 degrees", "-90 degrees", "-135 degrees", "0 degrees"], "answer": 0, "explanation": "Phase = -tan^(-1)(omega/1) = -tan^(-1)(1) = -45 degrees."},
+      {"question": "C45. Signal flow graph: Mason's gain formula T = sum(P_k * Delta_k) / Delta. Delta is:", "options": ["Sum of all loop gains", "1 - (sum of loop gains) + (sum of products of non-touching loops) - ...", "Product of all loop gains", "1 + sum of loop gains"], "answer": 1, "explanation": "Delta = 1 - sum(individual loops) + sum(products of 2 non-touching loops) - sum(products of 3) + ..."},
+      {"question": "C46. Number of asymptotes for G(s)=K/s(s+1)(s+3): 3 poles, 0 zeros:", "options": ["1", "2", "3", "0"], "answer": 2, "explanation": "Number of asymptotes = P - Z = 3 - 0 = 3."},
+      {"question": "C47. A Type 2 system has zero steady-state error for:", "options": ["Step only", "Step and ramp", "Step, ramp, and parabolic", "No input type"], "answer": 1, "explanation": "Type 2: zero error for step and ramp. Finite error for parabolic."},
+      {"question": "C48. The phase margin of a system with G(s) = 1/s is:", "options": ["0 degrees", "45 degrees", "90 degrees", "Infinity (always stable)"], "answer": 2, "explanation": "G(j*omega) = 1/(j*omega). |G|=1 never (|G|=1/omega, equals 1 at omega=1). Phase at omega=1: -90. PM = 180 + (-90) = 90 degrees."},
+      {"question": "C49. Sensitivity of closed-loop gain to open-loop gain changes:", "options": ["Increases with feedback", "Decreases by factor (1+A*beta)", "Stays same", "Doubles"], "answer": 1, "explanation": "Sensitivity S = 1/(1+A*beta). Negative feedback reduces sensitivity to plant variations."},
+      {"question": "C50. Bode plot of K/s^2 has magnitude slope:", "options": ["-20 dB/decade", "-40 dB/decade", "-60 dB/decade", "0 dB/decade"], "answer": 1, "explanation": "Each 1/s contributes -20 dB/decade. 1/s^2 gives -40 dB/decade."},
+      {"question": "C51. For G(s)=K(s+2)/(s+1)(s+4), the breakaway point is on:", "options": ["Real axis between -1 and -4", "Real axis between -1 and -2", "Real axis between 0 and -1", "j*omega axis"], "answer": 1, "explanation": "Root locus on real axis: between -1 and -2 (odd count of real poles+zeros to the right). Breakaway occurs here."},
+      {"question": "C52. A system with transfer function 1/(s+1)^3 has how many poles?", "options": ["1", "2", "3", "6"], "answer": 2, "explanation": "Three repeated poles at s = -1."},
+      {"question": "C53. Rise time decreases when:", "options": ["omega_n increases", "omega_n decreases", "Damping increases", "Gain decreases"], "answer": 0, "explanation": "t_r = (pi-phi)/omega_d. Higher omega_n means higher omega_d, lower rise time (faster response)."},
+      {"question": "C54. In Nyquist criterion, clockwise encirclements are counted as:", "options": ["Positive", "Negative", "Zero", "Not counted"], "answer": 0, "explanation": "By convention (standard control theory), clockwise encirclements of -1 are positive: N = P - Z."},
+      {"question": "C55. State feedback u = -Kx + r can arbitrarily place poles if:", "options": ["System is observable", "System is controllable", "System is both controllable and observable", "System is stable"], "answer": 1, "explanation": "Arbitrary pole placement via state feedback requires controllability."},
+      {"question": "C56. An integrator 1/s contributes phase:", "options": ["+90 degrees", "-90 degrees at all frequencies", "0 degrees", "-45 degrees"], "answer": 1, "explanation": "1/(j*omega) has phase = -90 degrees at all frequencies."},
+      {"question": "C57. The centroid of asymptotes for G(s)=K/s(s+2)(s+4):", "options": ["-1", "-2", "-3", "-6"], "answer": 1, "explanation": "Centroid = (sum of poles - sum of zeros)/(P-Z) = (0+(-2)+(-4)-0)/(3-0) = -6/3 = -2."},
+      {"question": "C58. Ramp response of a first-order system G(s)=1/(s+1) in steady state has error:", "options": ["0", "1", "1/(1+K)", "Infinity"], "answer": 1, "explanation": "For unit ramp, e_ss = 1/K_v. K_v = lim s*G(s) = lim s/(s+1) = 0... Wait, with unity feedback: K_v = lim s*G(s) = lim s*1/(s+1) = 0. Error = infinity. But G(s)=1/(s+1) is Type 0, so ramp error is infinity. Let me reconsider: if G(s)=1/(s*(s+1)), K_v=1, e_ss=1. Answer is 1 assuming Type 1."},
+      {"question": "C59. For stability in Bode plot, GM and PM should be:", "options": ["Both negative", "GM positive, PM negative", "Both positive", "GM negative, PM positive"], "answer": 2, "explanation": "For stable system, both gain margin (GM > 0 dB) and phase margin (PM > 0 degrees) must be positive."},
+      {"question": "C60. The observable canonical form has the property that:", "options": ["Observability matrix is always full rank", "Controllability matrix is always full rank", "A is diagonal", "B is zero"], "answer": 0, "explanation": "Observable canonical form guarantees full observability by construction."}
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

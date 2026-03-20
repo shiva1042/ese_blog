@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z-Transform &amp; Discrete Systems | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Z-Transform &amp; Discrete Systems</h1>
+  <p class="article-section-tag">Signals &amp; Systems &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>The Z-transform is the discrete-time counterpart of the Laplace transform. It converts difference equations into algebraic equations, enabling analysis and design of digital filters, control systems, and signal processing algorithms. It is the fundamental tool for discrete-time LTI system analysis.</p>
+
+  <h2>1. Definition</h2>
+  <p><strong>Bilateral Z-Transform:</strong></p>
+  <p><code>X(z) = &Sigma;<sub>n=-&infin;</sub><sup>&infin;</sup> x[n] z<sup>-n</sup></code></p>
+  <p><strong>Unilateral Z-Transform:</strong></p>
+  <p><code>X(z) = &Sigma;<sub>n=0</sub><sup>&infin;</sup> x[n] z<sup>-n</sup></code></p>
+  <p>where z = re<sup>j&omega;</sup> is a complex variable. The Z-transform evaluated on the unit circle (r=1) gives the DTFT: X(e<sup>j&omega;</sup>) = X(z)|<sub>z=e<sup>j&omega;</sup></sub>.</p>
+
+  <h2>2. Relationship to Laplace Transform</h2>
+  <p>The substitution <code>z = e<sup>sT</sup></code> (where T is the sampling period) maps the s-plane to the z-plane:</p>
+  <ul>
+    <li>Left half of s-plane (Re{s} &lt; 0) maps to inside the unit circle (|z| &lt; 1)</li>
+    <li>j&omega; axis maps to the unit circle (|z| = 1)</li>
+    <li>Right half of s-plane (Re{s} &gt; 0) maps to outside the unit circle (|z| &gt; 1)</li>
+  </ul>
+
+  <h2>3. Common Z-Transform Pairs</h2>
+  <table>
+    <tr><th>x[n]</th><th>X(z)</th><th>ROC</th></tr>
+    <tr><td>&delta;[n]</td><td>1</td><td>All z</td></tr>
+    <tr><td>u[n]</td><td>z/(z-1) = 1/(1-z<sup>-1</sup>)</td><td>|z| &gt; 1</td></tr>
+    <tr><td>a<sup>n</sup>u[n]</td><td>z/(z-a) = 1/(1-az<sup>-1</sup>)</td><td>|z| &gt; |a|</td></tr>
+    <tr><td>nu[n]</td><td>z/(z-1)<sup>2</sup></td><td>|z| &gt; 1</td></tr>
+    <tr><td>na<sup>n</sup>u[n]</td><td>az/(z-a)<sup>2</sup></td><td>|z| &gt; |a|</td></tr>
+    <tr><td>-a<sup>n</sup>u[-n-1]</td><td>z/(z-a)</td><td>|z| &lt; |a|</td></tr>
+    <tr><td>cos(&omega;<sub>0</sub>n)u[n]</td><td>z(z-cos&omega;<sub>0</sub>)/(z<sup>2</sup>-2z cos&omega;<sub>0</sub>+1)</td><td>|z| &gt; 1</td></tr>
+    <tr><td>sin(&omega;<sub>0</sub>n)u[n]</td><td>z sin&omega;<sub>0</sub>/(z<sup>2</sup>-2z cos&omega;<sub>0</sub>+1)</td><td>|z| &gt; 1</td></tr>
+    <tr><td>r<sup>n</sup>cos(&omega;<sub>0</sub>n)u[n]</td><td>z(z-r cos&omega;<sub>0</sub>)/(z<sup>2</sup>-2rz cos&omega;<sub>0</sub>+r<sup>2</sup>)</td><td>|z| &gt; r</td></tr>
+    <tr><td>&delta;[n-k]</td><td>z<sup>-k</sup></td><td>All z (except 0 if k&gt;0)</td></tr>
+  </table>
+
+  <h2>4. Region of Convergence (ROC)</h2>
+  <p>The ROC of the Z-transform is an annular region in the z-plane defined by |z| values where the sum converges.</p>
+
+  <h3>ROC Rules</h3>
+  <table>
+    <tr><th>Signal Type</th><th>ROC Shape</th><th>Boundary</th></tr>
+    <tr><td>Causal (right-sided)</td><td>Exterior of a circle</td><td>|z| &gt; r<sub>max</sub> (outermost pole)</td></tr>
+    <tr><td>Anti-causal (left-sided)</td><td>Interior of a circle</td><td>|z| &lt; r<sub>min</sub> (innermost pole)</td></tr>
+    <tr><td>Two-sided</td><td>Annular ring</td><td>r<sub>1</sub> &lt; |z| &lt; r<sub>2</sub></td></tr>
+    <tr><td>Finite-length</td><td>Entire z-plane</td><td>Possibly excluding z=0 or z=&infin;</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Stability Condition:</strong> A causal discrete-time LTI system is BIBO stable if and only if all poles of H(z) lie strictly inside the unit circle (|z| &lt; 1), meaning the ROC includes the unit circle.
+  </div>
+
+  <h2>5. Properties of the Z-Transform</h2>
+  <table>
+    <tr><th>Property</th><th>Time Domain</th><th>Z-Domain</th></tr>
+    <tr><td>Linearity</td><td>ax[n] + by[n]</td><td>aX(z) + bY(z)</td></tr>
+    <tr><td>Time Shift (delay)</td><td>x[n-k]</td><td>z<sup>-k</sup>X(z)</td></tr>
+    <tr><td>Time Advance</td><td>x[n+k]</td><td>z<sup>k</sup>X(z) (bilateral)</td></tr>
+    <tr><td>Scaling (z-domain)</td><td>a<sup>n</sup>x[n]</td><td>X(z/a)</td></tr>
+    <tr><td>Time Reversal</td><td>x[-n]</td><td>X(1/z)</td></tr>
+    <tr><td>Convolution</td><td>x[n] * h[n]</td><td>X(z)H(z)</td></tr>
+    <tr><td>Multiplication by n</td><td>nx[n]</td><td>-z dX(z)/dz</td></tr>
+    <tr><td>Accumulation</td><td>&Sigma;<sub>k=-&infin;</sub><sup>n</sup> x[k]</td><td>X(z)/(1-z<sup>-1</sup>)</td></tr>
+    <tr><td>Initial Value</td><td>x[0]</td><td>lim<sub>z&rarr;&infin;</sub> X(z)</td></tr>
+  </table>
+
+  <h2>6. Inverse Z-Transform Methods</h2>
+
+  <h3>Method 1: Partial Fraction Expansion</h3>
+  <p>Express X(z)/z in partial fractions, multiply back by z, then use the table of transform pairs.</p>
+
+  <div class="example">
+    <strong>Worked Example:</strong> Find x[n] for X(z) = z(2z - 1)/[(z - 0.5)(z - 0.25)], causal signal.<br><br>
+    X(z)/z = (2z - 1)/[(z - 0.5)(z - 0.25)]<br><br>
+    Partial fractions: (2z-1)/[(z-0.5)(z-0.25)]<br>
+    A = (2(0.5)-1)/(0.5-0.25) = 0/0.25 = 0<br>
+    B = (2(0.25)-1)/(0.25-0.5) = -0.5/(-0.25) = 2<br><br>
+    X(z)/z = 0/(z-0.5) + 2/(z-0.25)<br>
+    X(z) = 2z/(z - 0.25)<br>
+    <strong>x[n] = 2(0.25)<sup>n</sup>u[n]</strong>
+  </div>
+
+  <h3>Method 2: Long Division (Power Series)</h3>
+  <p>Divide the numerator by the denominator to obtain a power series in z<sup>-1</sup>. The coefficients are the sample values x[n].</p>
+
+  <div class="example">
+    <strong>Example:</strong> X(z) = 1/(1 - 0.5z<sup>-1</sup>), |z| &gt; 0.5<br>
+    Long division: 1 + 0.5z<sup>-1</sup> + 0.25z<sup>-2</sup> + 0.125z<sup>-3</sup> + ...<br>
+    <strong>x[n] = (0.5)<sup>n</sup>u[n]</strong>
+  </div>
+
+  <h3>Method 3: Residue Method</h3>
+  <p><code>x[n] = &Sigma; Res[X(z)z<sup>n-1</sup>] at all poles inside the ROC contour</code></p>
+
+  <h2>7. Difference Equations and System Function</h2>
+  <p>A linear constant-coefficient difference equation:</p>
+  <p><code>y[n] + a<sub>1</sub>y[n-1] + ... + a<sub>N</sub>y[n-N] = b<sub>0</sub>x[n] + b<sub>1</sub>x[n-1] + ... + b<sub>M</sub>x[n-M]</code></p>
+  <p>Taking the Z-transform (zero initial conditions):</p>
+  <p><code>H(z) = Y(z)/X(z) = (b<sub>0</sub> + b<sub>1</sub>z<sup>-1</sup> + ... + b<sub>M</sub>z<sup>-M</sup>) / (1 + a<sub>1</sub>z<sup>-1</sup> + ... + a<sub>N</sub>z<sup>-N</sup>)</code></p>
+
+  <div class="example">
+    <strong>Worked Example:</strong> y[n] - 0.8y[n-1] = x[n]<br><br>
+    Z-transform: Y(z)(1 - 0.8z<sup>-1</sup>) = X(z)<br>
+    H(z) = 1/(1 - 0.8z<sup>-1</sup>) = z/(z - 0.8)<br><br>
+    Pole at z = 0.8 (inside unit circle &rarr; stable, causal)<br>
+    h[n] = (0.8)<sup>n</sup>u[n]<br><br>
+    For input x[n] = u[n]:<br>
+    Y(z) = X(z)H(z) = z/[(z-1)(z-0.8)]<br>
+    Partial fractions: Y(z)/z = 1/[(z-1)(z-0.8)] = 5/(z-1) - 5/(z-0.8) (after computing residues corrected)<br>
+    Actually: A = 1/(1-0.8) = 5, B = 1/(0.8-1) = -5<br>
+    Y(z) = 5z/(z-1) - 5z/(z-0.8)<br>
+    <strong>y[n] = 5[1 - (0.8)<sup>n</sup>]u[n]</strong>
+  </div>
+
+  <h2>8. System Classification from H(z)</h2>
+
+  <h3>FIR vs. IIR Systems</h3>
+  <table>
+    <tr><th>Property</th><th>FIR</th><th>IIR</th></tr>
+    <tr><td>Impulse response</td><td>Finite duration</td><td>Infinite duration</td></tr>
+    <tr><td>H(z) poles</td><td>Only at z = 0</td><td>Non-trivial poles</td></tr>
+    <tr><td>Stability</td><td>Always stable</td><td>Depends on pole locations</td></tr>
+    <tr><td>Linear phase</td><td>Easily achievable</td><td>Not possible (causal)</td></tr>
+    <tr><td>Implementation</td><td>Needs more coefficients</td><td>More efficient (fewer coefficients)</td></tr>
+    <tr><td>Feedback</td><td>No recursion</td><td>Uses recursion (feedback)</td></tr>
+  </table>
+
+  <h2>9. Pole-Zero Plot and Frequency Response</h2>
+  <p>The frequency response H(e<sup>j&omega;</sup>) is obtained by evaluating H(z) on the unit circle. The magnitude at any frequency &omega; is:</p>
+  <p><code>|H(e<sup>j&omega;</sup>)| = K &middot; &Pi;|e<sup>j&omega;</sup> - z<sub>i</sub>| / &Pi;|e<sup>j&omega;</sup> - p<sub>i</sub>|</code></p>
+  <p>where z<sub>i</sub> are zeros and p<sub>i</sub> are poles. Intuitively:</p>
+  <ul>
+    <li>Poles near the unit circle cause peaks in the frequency response (near resonance)</li>
+    <li>Zeros near the unit circle cause notches (near nulls)</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Z-Transform & Discrete Systems",
+    "questions": [
+      {
+        "question": "The Z-transform of a^n u[n] is:",
+        "options": ["z/(z+a)", "z/(z-a)", "a/(z-a)", "1/(z-a)"],
+        "answer": 1,
+        "explanation": "Z{a^n u[n]} = sum(a^n z^(-n)) = sum((a/z)^n) = z/(z-a) for |z| > |a|."
+      },
+      {
+        "question": "A causal discrete-time system is stable when all poles of H(z) are:",
+        "options": ["Outside the unit circle", "On the unit circle", "Inside the unit circle", "At the origin"],
+        "answer": 2,
+        "explanation": "For a causal system, BIBO stability requires all poles inside the unit circle |z| < 1."
+      },
+      {
+        "question": "The time-delay property states that Z{x[n-k]} equals:",
+        "options": ["z^k X(z)", "z^(-k) X(z)", "X(z-k)", "X(z)/k"],
+        "answer": 1,
+        "explanation": "A delay of k samples in time corresponds to multiplication by z^(-k) in the Z-domain."
+      },
+      {
+        "question": "An FIR system has poles only at:",
+        "options": ["z = 1", "z = -1", "z = 0", "Inside the unit circle"],
+        "answer": 2,
+        "explanation": "FIR systems have H(z) as a polynomial in z^(-1), so all poles are at z = 0 (trivial poles), ensuring inherent stability."
+      },
+      {
+        "question": "The Z-transform of delta[n-3] is:",
+        "options": ["z^3", "z^(-3)", "3z^(-1)", "1/(z-3)"],
+        "answer": 1,
+        "explanation": "Z{delta[n-k]} = z^(-k). For k=3, we get z^(-3)."
+      },
+      {
+        "question": "The relationship between Z-transform and Laplace transform is:",
+        "options": ["z = sT", "z = e^(sT)", "s = z/T", "z = 1/s"],
+        "answer": 1,
+        "explanation": "The Z-transform variable z relates to the Laplace variable s by z = e^(sT), where T is the sampling period."
+      },
+      {
+        "question": "If H(z) = 1/(1 - 1.5z^(-1)), the system is:",
+        "options": ["Stable and causal", "Unstable if causal", "FIR", "Marginally stable"],
+        "answer": 1,
+        "explanation": "The pole is at z = 1.5, which is outside the unit circle. If the system is causal (ROC: |z| > 1.5), it is unstable."
+      },
+      {
+        "question": "Long division of X(z) is useful for:",
+        "options": [
+          "Finding the ROC",
+          "Computing individual sample values of x[n]",
+          "Determining stability",
+          "Finding poles and zeros"
+        ],
+        "answer": 1,
+        "explanation": "Long division produces a power series in z^(-1) whose coefficients are the individual sample values x[0], x[1], x[2], etc."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

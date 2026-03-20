@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amplifier Configurations: CE, CB, CC | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>BJT Amplifier Configurations: Common Emitter, Common Base &amp; Common Collector</h1>
+  <div class="article-section-tag">Analog Circuits &mdash; ESE Electronics &amp; Telecom</div>
+
+  <h2>1. Introduction to BJT Amplifier Configurations</h2>
+  <p>A BJT has three terminals (B, C, E) and requires two ports (input and output). One terminal must be common to both ports, leading to three possible configurations:</p>
+  <ul>
+    <li><strong>Common Emitter (CE):</strong> Emitter is common &mdash; most widely used.</li>
+    <li><strong>Common Base (CB):</strong> Base is common &mdash; best for high-frequency applications.</li>
+    <li><strong>Common Collector (CC):</strong> Collector is common &mdash; also called <em>emitter follower</em>.</li>
+  </ul>
+  <p>Each configuration is analyzed using the small-signal hybrid-pi model with key parameters: <code>g_m = I_C/V_T</code>, <code>r_pi = beta/g_m = V_T/I_B</code>, and <code>r_o = V_A/I_C</code>.</p>
+
+  <h2>2. Common Emitter (CE) Amplifier</h2>
+  <h3>2.1 Circuit Description</h3>
+  <p>The input signal is applied between Base and Emitter; the output is taken between Collector and Emitter. The emitter terminal is the common (grounded) terminal for AC signals.</p>
+
+  <h3>2.2 Small-Signal Analysis (with R_E bypassed)</h3>
+  <pre><code>Voltage gain:    A_v = -g_m * (R_C || R_L) = -beta * (R_C || R_L) / r_pi
+                 (Negative sign indicates 180-degree phase inversion)
+
+Current gain:    A_i = -beta (short-circuit) or -beta * R_C / (R_C + R_L)
+
+Input impedance: Z_in = r_pi || R_B = r_pi  (if R_B >> r_pi)
+                 where r_pi = beta * V_T / I_C
+
+Output impedance: Z_out = R_C || r_o ≈ R_C  (since r_o >> R_C typically)</code></pre>
+
+  <h3>2.3 Effect of Unbypassed R_E</h3>
+  <p>If R_E is not bypassed by a capacitor, it introduces negative feedback:</p>
+  <pre><code>A_v = -g_m * (R_C || R_L) / (1 + g_m * R_E) ≈ -(R_C || R_L) / R_E   (if g_m*R_E >> 1)
+
+Z_in = r_pi + (1 + beta) * R_E    (significantly increased)
+
+The gain is stabilized but reduced. Bandwidth increases.</code></pre>
+
+  <div class="note">
+    <strong>Key Point:</strong> The unbypassed R_E provides series-series (current-series) negative feedback. It stabilizes the gain at the cost of reducing it, while simultaneously increasing input impedance and bandwidth.
+  </div>
+
+  <h3>2.4 CE Amplifier Characteristics Summary</h3>
+  <table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Voltage gain (|A_v|)</td><td>Medium to high (10-500)</td></tr>
+    <tr><td>Current gain (|A_i|)</td><td>Medium to high (beta, 50-300)</td></tr>
+    <tr><td>Power gain</td><td>Highest among all three configurations</td></tr>
+    <tr><td>Input impedance</td><td>Medium (~1-10 kohms)</td></tr>
+    <tr><td>Output impedance</td><td>Medium to high (~kohms)</td></tr>
+    <tr><td>Phase relationship</td><td>180-degree inversion</td></tr>
+    <tr><td>Applications</td><td>General-purpose voltage/power amplifier</td></tr>
+  </table>
+
+  <h2>3. Common Base (CB) Amplifier</h2>
+  <h3>3.1 Circuit Description</h3>
+  <p>The input signal is applied between Emitter and Base; the output is taken between Collector and Base. The base terminal is grounded for AC signals (typically via a bypass capacitor).</p>
+
+  <h3>3.2 Small-Signal Analysis</h3>
+  <pre><code>Voltage gain:    A_v = g_m * (R_C || R_L) = alpha * (R_C || R_L) / r_e
+                 where r_e = V_T / I_E ≈ V_T / I_C
+                 (No phase inversion &mdash; positive gain)
+
+Current gain:    A_i = alpha ≈ 1  (always less than 1)
+
+Input impedance: Z_in = r_e || (r_pi / (1+beta)) = r_e = V_T / I_E
+                 (Very low, typically 10-50 ohms)
+
+Output impedance: Z_out = R_C || r_o
+                  (r_o in CB is much higher than in CE: r_o(CB) ≈ r_o * (1 + g_m*r_pi))</code></pre>
+
+  <h3>3.3 CB Amplifier Characteristics Summary</h3>
+  <table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Voltage gain (|A_v|)</td><td>High (similar magnitude to CE)</td></tr>
+    <tr><td>Current gain (|A_i|)</td><td>Less than 1 (alpha ~ 0.98-0.99)</td></tr>
+    <tr><td>Power gain</td><td>Medium</td></tr>
+    <tr><td>Input impedance</td><td>Very low (~tens of ohms)</td></tr>
+    <tr><td>Output impedance</td><td>Very high</td></tr>
+    <tr><td>Phase relationship</td><td>No inversion (0 degrees)</td></tr>
+    <tr><td>Bandwidth</td><td>Widest (no Miller effect)</td></tr>
+    <tr><td>Applications</td><td>High-frequency amplifiers, current buffer</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>ESE Important:</strong> The CB configuration has the <em>widest bandwidth</em> because there is no Miller multiplication of C_bc. In CE, the Miller effect multiplies C_bc by (1 + |A_v|), severely limiting the bandwidth at high frequencies. This makes CB the preferred configuration for RF and microwave amplifiers.
+  </div>
+
+  <h2>4. Common Collector (CC) / Emitter Follower</h2>
+  <h3>4.1 Circuit Description</h3>
+  <p>The input signal is applied between Base and Collector (ground); the output is taken from the Emitter through R_E. The collector is at AC ground (connected to V_CC).</p>
+
+  <h3>4.2 Small-Signal Analysis</h3>
+  <pre><code>Voltage gain:    A_v = g_m * R_E / (1 + g_m * R_E) ≈ 1  (slightly less than 1)
+                 More precisely: A_v = (1+beta)*R_E / (r_pi + (1+beta)*R_E)
+                 (No phase inversion, gain just below unity)
+
+Current gain:    A_i = (1 + beta) = (1 + h_fe)  (very high)
+
+Input impedance: Z_in = r_pi + (1 + beta) * (R_E || R_L)
+                 (Very high, typically 100 kohms to several Mohms)
+
+Output impedance: Z_out = (r_pi + R_S) / (1 + beta) || R_E
+                  ≈ r_e + R_S/(1+beta)  (very low, tens of ohms)</code></pre>
+
+  <h3>4.3 CC Amplifier Characteristics Summary</h3>
+  <table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Voltage gain (|A_v|)</td><td>Just below 1 (~0.95-0.99)</td></tr>
+    <tr><td>Current gain (|A_i|)</td><td>Very high (1 + beta)</td></tr>
+    <tr><td>Power gain</td><td>Medium</td></tr>
+    <tr><td>Input impedance</td><td>Very high</td></tr>
+    <tr><td>Output impedance</td><td>Very low (~tens of ohms)</td></tr>
+    <tr><td>Phase relationship</td><td>No inversion (0 degrees, output follows input)</td></tr>
+    <tr><td>Applications</td><td>Buffer / impedance transformer, output stage</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Why "Emitter Follower"?</strong> The output voltage at the emitter closely follows the input at the base (A_v ~ 1, no inversion). It acts as a voltage buffer: high input impedance (does not load the source) and low output impedance (can drive low-impedance loads).
+  </div>
+
+  <h2>5. Comprehensive Comparison Table</h2>
+  <table>
+    <tr><th>Parameter</th><th>CE</th><th>CB</th><th>CC</th></tr>
+    <tr><td>Voltage gain</td><td>High, inverted</td><td>High, non-inverted</td><td>~1, non-inverted</td></tr>
+    <tr><td>Current gain</td><td>High (beta)</td><td>&lt;1 (alpha)</td><td>Very high (1+beta)</td></tr>
+    <tr><td>Power gain</td><td>Highest</td><td>Medium</td><td>Medium</td></tr>
+    <tr><td>Input impedance</td><td>Medium (r_pi)</td><td>Very low (r_e)</td><td>Very high</td></tr>
+    <tr><td>Output impedance</td><td>High (R_C)</td><td>Very high</td><td>Very low (r_e)</td></tr>
+    <tr><td>Phase shift</td><td>180 degrees</td><td>0 degrees</td><td>0 degrees</td></tr>
+    <tr><td>Bandwidth</td><td>Moderate</td><td>Widest</td><td>Wide</td></tr>
+    <tr><td>Miller effect</td><td>Significant</td><td>Absent</td><td>Minor</td></tr>
+    <tr><td>Main use</td><td>General amplifier</td><td>RF amplifier</td><td>Buffer stage</td></tr>
+  </table>
+
+  <h2>6. Frequency Response of CE Amplifier</h2>
+  <h3>6.1 Low-Frequency Response</h3>
+  <p>At low frequencies, coupling and bypass capacitors have high impedance, reducing the gain:</p>
+  <pre><code>f_L1 = 1 / (2*pi * (R_S + Z_in) * C_C1)     (input coupling capacitor)
+f_L2 = 1 / (2*pi * (R_C + R_L) * C_C2)      (output coupling capacitor)
+f_L3 = 1 / (2*pi * R_E_eff * C_E)            (emitter bypass capacitor)
+
+where R_E_eff = R_E || (r_e + R_TH/(1+beta))
+
+The dominant low-frequency cutoff: f_L = max(f_L1, f_L2, f_L3)</code></pre>
+
+  <h3>6.2 High-Frequency Response</h3>
+  <p>At high frequencies, the transistor's internal capacitances (C_pi and C_mu) limit the gain:</p>
+  <pre><code>Miller capacitance (CE): C_M = C_mu * (1 + |A_v|)    (Miller effect)
+
+Input capacitance: C_in = C_pi + C_M = C_pi + C_mu*(1+g_m*R_C')
+
+f_H = 1 / (2*pi * R_S' * C_in)    (where R_S' = R_S || R_B || r_pi)
+
+Gain-Bandwidth Product (GBW) = |A_v(mid)| * BW ≈ f_T (transition frequency)</code></pre>
+
+  <h3>6.3 Transition Frequency (f_T)</h3>
+  <pre><code>f_T = g_m / (2*pi * (C_pi + C_mu))
+
+At f = f_T, the short-circuit current gain |h_fe| drops to unity.
+f_beta = f_T / beta   (3-dB frequency of current gain)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> A CE amplifier has g_m = 40 mA/V, C_pi = 10 pF, C_mu = 1 pF, R_C = 5 kohms.<br>
+    f_T = g_m / (2*pi*(C_pi + C_mu)) = 40x10^-3 / (2*pi*11x10^-12) = <strong>579 MHz</strong><br>
+    Miller capacitance: C_M = 1 pF * (1 + 40x10^-3 * 5x10^3) = 1 * 201 = <strong>201 pF</strong><br>
+    Note how Miller effect multiplies C_mu by 201, severely limiting bandwidth in CE.
+  </div>
+
+  <h2>7. Cascading Configurations</h2>
+  <p>Different configurations are often cascaded to optimize overall performance:</p>
+  <table>
+    <tr><th>Cascade</th><th>Purpose</th></tr>
+    <tr><td>CE-CE</td><td>Very high voltage gain (product of individual gains)</td></tr>
+    <tr><td>CC-CE</td><td>High input impedance (CC) followed by high gain (CE)</td></tr>
+    <tr><td>CE-CC</td><td>High gain (CE) with low output impedance buffer (CC)</td></tr>
+    <tr><td>CC-CB (Cascode)</td><td>Actually CE-CB: High gain, wide bandwidth (eliminates Miller effect)</td></tr>
+    <tr><td>CC-CC (Darlington)</td><td>Very high input impedance, current gain = beta1 * beta2</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Cascode Amplifier (CE-CB):</strong> The CE stage provides current gain and the CB stage provides voltage gain without Miller effect. Result: high gain AND wide bandwidth. The voltage gain is approximately g_m * R_C, same as CE, but bandwidth is much wider.
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Amplifier Configurations CE, CB, CC",
+    "questions": [
+      {
+        "question": "Which BJT amplifier configuration provides the highest power gain?",
+        "options": ["Common Base", "Common Emitter", "Common Collector", "All are equal"],
+        "answer": 1,
+        "explanation": "The CE configuration provides both high voltage gain and high current gain (beta), resulting in the highest power gain among all three configurations."
+      },
+      {
+        "question": "The Common Collector (Emitter Follower) amplifier has a voltage gain of approximately:",
+        "options": ["beta", "-g_m * R_C", "1 (unity)", "alpha"],
+        "answer": 2,
+        "explanation": "The CC amplifier has a voltage gain slightly less than 1 (typically 0.95-0.99). The output voltage at the emitter 'follows' the input at the base."
+      },
+      {
+        "question": "Which configuration has the widest bandwidth?",
+        "options": ["Common Emitter", "Common Base", "Common Collector", "CE with R_E bypassed"],
+        "answer": 1,
+        "explanation": "The CB configuration has the widest bandwidth because there is no Miller effect. In CE, the Miller effect multiplies C_bc by (1+|A_v|), drastically reducing the high-frequency cutoff."
+      },
+      {
+        "question": "The input impedance of a Common Base amplifier is approximately:",
+        "options": ["r_pi (medium)", "Very high (hundreds of kohms)", "r_e = V_T/I_E (very low)", "R_C"],
+        "answer": 2,
+        "explanation": "The input impedance of the CB configuration looking into the emitter is r_e = V_T/I_E, which is typically only tens of ohms (e.g., 26 ohms at I_E = 1 mA)."
+      },
+      {
+        "question": "In a CE amplifier, the Miller capacitance is given by:",
+        "options": ["C_mu / A_v", "C_mu * (1 + |A_v|)", "C_pi + C_mu", "C_mu / (1 + |A_v|)"],
+        "answer": 1,
+        "explanation": "The Miller effect multiplies the feedback capacitance C_mu by (1 + |A_v|), creating a much larger effective input capacitance that limits bandwidth."
+      },
+      {
+        "question": "An unbypassed emitter resistance R_E in a CE amplifier causes:",
+        "options": ["Increased gain and decreased bandwidth", "Decreased gain and increased bandwidth", "No change in gain or bandwidth", "Oscillation"],
+        "answer": 1,
+        "explanation": "The unbypassed R_E introduces series-series negative feedback, which reduces voltage gain (A_v ≈ -R_C/R_E) but increases bandwidth and improves gain stability."
+      },
+      {
+        "question": "A Darlington pair (CC-CC cascade) provides:",
+        "options": ["Very high voltage gain", "Very high current gain (beta1 * beta2)", "Very low input impedance", "Very wide bandwidth"],
+        "answer": 1,
+        "explanation": "The Darlington pair cascades two CC stages, giving an overall current gain of beta1 * beta2 (typically thousands) and very high input impedance."
+      },
+      {
+        "question": "The phase relationship between input and output in a Common Emitter amplifier is:",
+        "options": ["0 degrees (in phase)", "90 degrees", "180 degrees (inverted)", "270 degrees"],
+        "answer": 2,
+        "explanation": "The CE amplifier inverts the signal, producing a 180-degree phase shift between input and output. This is because an increase in V_BE increases I_C, which increases the voltage drop across R_C, decreasing V_CE."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

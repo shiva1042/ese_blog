@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microstrip Lines &amp; Planar Circuits | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Microstrip Lines &amp; Planar Circuits</h1>
+  <p class="article-section-tag">Microwave Engineering &mdash; Planar Transmission Lines</p>
+
+  <h2>1. Introduction to Microstrip</h2>
+  <p>A microstrip line consists of a conducting strip of width W on top of a dielectric substrate of height h and relative permittivity &epsilon;_r, with a ground plane on the bottom. It is the most widely used planar transmission line for microwave integrated circuits (MICs) and MMICs.</p>
+
+  <h3>Advantages</h3>
+  <ul>
+    <li>Easy fabrication using PCB techniques or thin-film technology</li>
+    <li>Compact size at microwave frequencies</li>
+    <li>Easy integration with active and passive components</li>
+    <li>Low cost for mass production</li>
+  </ul>
+
+  <h3>Limitations</h3>
+  <ul>
+    <li>Higher losses than waveguide</li>
+    <li>Lower power handling</li>
+    <li>Radiation at discontinuities</li>
+    <li>Quasi-TEM mode (not pure TEM due to inhomogeneous dielectric)</li>
+  </ul>
+
+  <h2>2. Effective Dielectric Constant</h2>
+  <p>Because the fields exist partly in the substrate and partly in air, the microstrip does not support a pure TEM mode. The propagation is quasi-TEM, characterized by an effective dielectric constant &epsilon;_eff that lies between 1 and &epsilon;_r.</p>
+
+  <p>For W/h &ge; 1:</p>
+  <p><code>&epsilon;_eff = (&epsilon;_r + 1)/2 + (&epsilon;_r &minus; 1)/2 &times; [1 + 12h/W]^(&minus;1/2)</code></p>
+
+  <p>For W/h &le; 1:</p>
+  <p><code>&epsilon;_eff = (&epsilon;_r + 1)/2 + (&epsilon;_r &minus; 1)/2 &times; {[1 + 12h/W]^(&minus;1/2) + 0.04(1 &minus; W/h)&sup2;}</code></p>
+
+  <p>The wavelength in microstrip: <code>&lambda;_m = &lambda;_0 / &radic;&epsilon;_eff</code></p>
+  <p>Phase velocity: <code>v_p = c / &radic;&epsilon;_eff</code></p>
+
+  <div class="note">
+    <strong>Note:</strong> &epsilon;_eff increases with frequency (dispersion). The quasi-static formulas above are accurate up to about 8&ndash;10 GHz for typical substrates. For higher frequencies, dispersion formulas (Kirschning, Hammerstad) must be used.
+  </div>
+
+  <h2>3. Characteristic Impedance</h2>
+
+  <p>For W/h &le; 1 (narrow strip):</p>
+  <p><code>Z_0 = (60 / &radic;&epsilon;_eff) &times; ln(8h/W + W/(4h))</code></p>
+
+  <p>For W/h &ge; 1 (wide strip):</p>
+  <p><code>Z_0 = (120&pi;) / (&radic;&epsilon;_eff &times; [W/h + 1.393 + 0.667 ln(W/h + 1.444)])</code></p>
+
+  <p>Practical range: 20&ndash;120 &Omega; (limited by fabrication tolerance for very narrow/wide strips)</p>
+
+  <h3>Common Substrate Materials</h3>
+  <table>
+    <tr><th>Substrate</th><th>&epsilon;_r</th><th>tan &delta;</th><th>Application</th></tr>
+    <tr><td>FR-4</td><td>4.4</td><td>0.02</td><td>Low-cost RF (&lt;3 GHz)</td></tr>
+    <tr><td>Rogers 4003C</td><td>3.55</td><td>0.0027</td><td>Mid-range microwave</td></tr>
+    <tr><td>RT/Duroid 5880</td><td>2.2</td><td>0.0009</td><td>High-performance microwave</td></tr>
+    <tr><td>Alumina (Al2O3)</td><td>9.8</td><td>0.0003</td><td>MMIC, hybrid MIC</td></tr>
+    <tr><td>GaAs</td><td>12.9</td><td>0.0006</td><td>MMIC</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Design Example:</strong> Design a 50&Omega; microstrip on RT/Duroid 5880 (&epsilon;_r = 2.2, h = 0.787 mm).<br>
+    Using the synthesis formula for W/h &ge; 1:<br>
+    Iterative solution gives W/h &asymp; 3.08, so W = 3.08 &times; 0.787 = 2.42 mm<br>
+    &epsilon;_eff = (2.2+1)/2 + (2.2-1)/2 &times; [1 + 12/3.08]^(-0.5) = 1.6 + 0.6 &times; 0.422 = 1.853<br>
+    &lambda;_m at 10 GHz = 30mm / &radic;1.853 = 22.0 mm
+  </div>
+
+  <h2>4. Losses in Microstrip</h2>
+
+  <h3>Conductor Loss</h3>
+  <p><code>&alpha;_c = R_s / (Z_0 W)</code> (simplified, for wide strips)</p>
+  <p>where R_s = &radic;(&omega;&mu;_0 / (2&sigma;)) is the surface resistance. Increases as &radic;f.</p>
+
+  <h3>Dielectric Loss</h3>
+  <p><code>&alpha;_d = (k_0 &epsilon;_r (&epsilon;_eff &minus; 1) tan &delta;) / (2 &radic;&epsilon;_eff (&epsilon;_r &minus; 1))</code></p>
+  <p>Proportional to frequency and tan &delta; of the substrate.</p>
+
+  <h3>Radiation Loss</h3>
+  <p>Occurs at discontinuities (bends, junctions, open ends). Increases with substrate thickness and frequency. Can be reduced by using thin substrates or cover layers.</p>
+
+  <p>Total loss: <code>&alpha;_total = &alpha;_c + &alpha;_d + &alpha;_r</code></p>
+  <p>At frequencies below 10 GHz, conductor loss usually dominates. Above 10 GHz, dielectric loss becomes significant.</p>
+
+  <h2>5. Microstrip Discontinuities</h2>
+  <p>Any change in the geometry of a microstrip line creates a discontinuity that produces parasitic reactances and radiation.</p>
+
+  <table>
+    <tr><th>Discontinuity</th><th>Equivalent Circuit</th><th>Compensation</th></tr>
+    <tr><td>Open end</td><td>Capacitance (effective length extension &Delta;l)</td><td>Shorten line by &Delta;l</td></tr>
+    <tr><td>Step in width</td><td>Shunt capacitance + series inductance</td><td>Tapered transition</td></tr>
+    <tr><td>Right-angle bend</td><td>Series inductance + shunt capacitance</td><td>Miter the corner (chamfer)</td></tr>
+    <tr><td>T-junction</td><td>Reference plane shifts + junction capacitance</td><td>Notch compensation</td></tr>
+    <tr><td>Gap</td><td>Pi-network of capacitances</td><td>Used for coupling</td></tr>
+  </table>
+
+  <h3>Open-End Extension</h3>
+  <p><code>&Delta;l / h &asymp; 0.412 (&epsilon;_eff + 0.3)(W/h + 0.264) / [(&epsilon;_eff &minus; 0.258)(W/h + 0.8)]</code></p>
+
+  <h2>6. Coupled Microstrip Lines</h2>
+  <p>Two parallel microstrip lines in close proximity couple electromagnetically. The coupling is characterized by even and odd mode impedances.</p>
+
+  <h3>Even and Odd Modes</h3>
+  <ul>
+    <li><strong>Even mode:</strong> Both strips at the same potential. Electric wall (symmetry plane) between strips. Impedance Z_0e.</li>
+    <li><strong>Odd mode:</strong> Strips at equal and opposite potentials. Magnetic wall between strips. Impedance Z_0o.</li>
+  </ul>
+
+  <p>Coupling coefficient: <code>k = (Z_0e &minus; Z_0o) / (Z_0e + Z_0o)</code></p>
+  <p>Impedance of isolated line: <code>Z_0 = &radic;(Z_0e &times; Z_0o)</code></p>
+
+  <h2>7. Planar Filters</h2>
+  <p>Microstrip is widely used for implementing microwave filters. Common types:</p>
+
+  <h3>Coupled-Line Filter</h3>
+  <p>Uses &lambda;/4 coupled-line sections as resonators. Each section acts as a bandpass element. The coupling (gap between lines) determines the bandwidth.</p>
+
+  <h3>Hairpin Filter</h3>
+  <p>Compact version of coupled-line filter where the resonators are folded back (U-shaped). Saves space while maintaining similar performance.</p>
+
+  <h3>Stepped Impedance Filter</h3>
+  <p>Alternating high-impedance (narrow) and low-impedance (wide) sections approximate series inductors and shunt capacitors. Used for lowpass filters.</p>
+
+  <h3>Ring Resonator</h3>
+  <p>A closed loop of microstrip with circumference = n&lambda;_g. Used for measuring &epsilon;_eff and substrate properties. Resonant frequency: <code>f_n = nc / (&pi;D &radic;&epsilon;_eff)</code></p>
+
+  <h2>8. Patch Antenna Basics</h2>
+  <p>A rectangular microstrip patch antenna consists of a conducting patch on a grounded substrate. It can be modeled as a lossy resonant cavity.</p>
+
+  <h3>Resonant Frequency</h3>
+  <p>For the dominant TM_010 mode:</p>
+  <p><code>f_r = c / (2L_eff &radic;&epsilon;_eff)</code></p>
+  <p>where L_eff = L + 2&Delta;l (accounting for fringing fields)</p>
+
+  <h3>Key Properties</h3>
+  <table>
+    <tr><th>Parameter</th><th>Typical Value</th></tr>
+    <tr><td>Bandwidth</td><td>1&ndash;5% (thin substrate), up to 10% (thick substrate)</td></tr>
+    <tr><td>Gain</td><td>5&ndash;8 dBi</td></tr>
+    <tr><td>Radiation efficiency</td><td>70&ndash;95%</td></tr>
+    <tr><td>Polarization</td><td>Linear (single feed), circular (dual feed or perturbation)</td></tr>
+    <tr><td>Input impedance</td><td>100&ndash;400 &Omega; (edge feed), 50 &Omega; achievable with inset feed</td></tr>
+  </table>
+
+  <h3>Feed Methods</h3>
+  <ul>
+    <li><strong>Edge feed (microstrip line):</strong> Simple, direct connection. Inset feed for impedance matching.</li>
+    <li><strong>Coaxial probe:</strong> Feed from below through the substrate. Position controls impedance.</li>
+    <li><strong>Aperture coupling:</strong> Slot in ground plane couples a feedline (below) to patch (above). Wide bandwidth, low spurious radiation.</li>
+    <li><strong>Proximity coupling:</strong> Feedline on intermediate layer couples to patch above. Good bandwidth.</li>
+  </ul>
+
+  <h2>9. Other Planar Transmission Lines</h2>
+  <table>
+    <tr><th>Type</th><th>Structure</th><th>Key Advantage</th></tr>
+    <tr><td>Stripline</td><td>Strip between two ground planes</td><td>Pure TEM mode, no radiation</td></tr>
+    <tr><td>Coplanar Waveguide (CPW)</td><td>Strip with gaps on same surface</td><td>Easy shunt connections, no vias needed</td></tr>
+    <tr><td>Slotline</td><td>Slot in ground plane</td><td>Complementary to microstrip</td></tr>
+    <tr><td>Coplanar Strips (CPS)</td><td>Two strips on same surface</td><td>Balanced transmission line</td></tr>
+    <tr><td>Substrate Integrated Waveguide (SIW)</td><td>Via-wall waveguide in PCB</td><td>Waveguide performance in planar form</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Microstrip Lines",
+    "questions": [
+      {
+        "question": "The mode of propagation in microstrip is:",
+        "options": ["Pure TEM", "TE", "TM", "Quasi-TEM"],
+        "answer": 3
+      },
+      {
+        "question": "The effective dielectric constant of a microstrip lies between:",
+        "options": ["0 and 1", "1 and epsilon_r", "epsilon_r and 2*epsilon_r", "It equals epsilon_r exactly"],
+        "answer": 1
+      },
+      {
+        "question": "A right-angle bend in microstrip is compensated by:",
+        "options": ["Adding a capacitor", "Mitering (chamfering) the corner", "Widening the line", "Adding a via"],
+        "answer": 1
+      },
+      {
+        "question": "In coupled microstrip lines, the coupling coefficient k equals:",
+        "options": ["(Z_0e + Z_0o) / (Z_0e - Z_0o)", "(Z_0e - Z_0o) / (Z_0e + Z_0o)", "Z_0e / Z_0o", "Z_0o / Z_0e"],
+        "answer": 1
+      },
+      {
+        "question": "A microstrip patch antenna has typical bandwidth of:",
+        "options": ["1-5%", "20-30%", "50-80%", "Over 100%"],
+        "answer": 0
+      },
+      {
+        "question": "Which substrate has the lowest dielectric loss tangent?",
+        "options": ["FR-4", "Rogers 4003C", "Alumina", "RT/Duroid 5880"],
+        "answer": 2
+      },
+      {
+        "question": "Stripline supports _____ mode compared to microstrip's quasi-TEM.",
+        "options": ["TE only", "TM only", "Pure TEM", "Hybrid"],
+        "answer": 2
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

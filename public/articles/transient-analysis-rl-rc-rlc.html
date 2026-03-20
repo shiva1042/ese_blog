@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transient Analysis: RL, RC &amp; RLC Circuits | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true});</script>
+</head>
+<body>
+<article>
+  <h1>Transient Analysis: RL, RC &amp; RLC Circuits</h1>
+  <p class="article-section-tag">Network Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Transient analysis deals with the behavior of circuits during the transition from one steady state to another, typically caused by switching events. Understanding transient responses is critical for circuit design, power systems, and control systems &mdash; and is a high-weightage topic in the ESE exam.</p>
+
+  <h2>1. Fundamental Concepts</h2>
+
+  <h3>Initial and Final Conditions</h3>
+  <table>
+    <tr><th>Element</th><th>Cannot Change Instantaneously</th><th>At t = 0<sup>+</sup></th><th>At t = &infin; (DC steady state)</th></tr>
+    <tr><td>Inductor L</td><td>Current i<sub>L</sub></td><td>i<sub>L</sub>(0<sup>+</sup>) = i<sub>L</sub>(0<sup>&minus;</sup>)</td><td>Acts as short circuit (wire)</td></tr>
+    <tr><td>Capacitor C</td><td>Voltage v<sub>C</sub></td><td>v<sub>C</sub>(0<sup>+</sup>) = v<sub>C</sub>(0<sup>&minus;</sup>)</td><td>Acts as open circuit</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Physical Reasoning:</strong> Inductor current cannot change instantly because that would require infinite voltage (v = L di/dt). Capacitor voltage cannot change instantly because that would require infinite current (i = C dv/dt).
+  </div>
+
+  <h3>General Solution Form</h3>
+  <pre><code>x(t) = x_forced(t) + x_natural(t)
+
+     = x(&infin;) + [x(0+) &minus; x(&infin;)] &times; e^(&minus;t/&tau;)   (for first-order)
+
+     = Final value + (Initial value &minus; Final value) &times; e^(&minus;t/&tau;)
+
+This is the "universal" first-order transient formula.</code></pre>
+
+  <!-- RL Circuit -->
+  <h2>2. First-Order RL Circuits</h2>
+
+  <h3>Time Constant</h3>
+  <pre><code>&tau; = L/R  (seconds)
+
+where R is the Thevenin resistance seen by the inductor.</code></pre>
+
+  <h3>RL Circuit: Energizing (Source Suddenly Applied)</h3>
+  <p>Switch closes at t = 0, connecting a DC voltage V to a series R-L circuit. Initial condition: i<sub>L</sub>(0) = 0.</p>
+  <pre><code>i(t) = (V/R)(1 &minus; e^(&minus;Rt/L)) = (V/R)(1 &minus; e^(&minus;t/&tau;))
+
+v_R(t) = V(1 &minus; e^(&minus;t/&tau;))  ... wait, actually:
+v_R(t) = iR = V(1 &minus; e^(&minus;t/&tau;))
+
+v_L(t) = V e^(&minus;t/&tau;)
+
+At t = 0:   i = 0,   v_L = V,   v_R = 0
+At t = &tau;:  i = 0.632(V/R), v_L = 0.368V
+At t = 5&tau;: i &asymp; V/R (99.3%, considered steady state)</code></pre>
+
+  <h3>RL Circuit: De-energizing (Source Removed)</h3>
+  <p>Inductor initially carrying current I<sub>0</sub> is suddenly disconnected from source and connected across R.</p>
+  <pre><code>i(t) = I_0 e^(&minus;t/&tau;)
+v_R(t) = I_0 R e^(&minus;t/&tau;)
+v_L(t) = &minus;I_0 R e^(&minus;t/&tau;)</code></pre>
+
+  <div class="example">
+    <strong>Example 1:</strong> A 10 V DC source is connected to a series RL circuit with R = 5 &Omega;, L = 2 H at t = 0. Find i(t), &tau;, and the time to reach 2 A.<br><br>
+    <code>&tau; = L/R = 2/5 = 0.4 s</code><br>
+    <code>i(t) = (10/5)(1 &minus; e<sup>&minus;t/0.4</sup>) = 2(1 &minus; e<sup>&minus;2.5t</sup>) A</code><br><br>
+    Time to reach 2 A (steady-state value):<br>
+    Theoretically infinite, but practically at t = 5&tau; = 2 s, current = 0.993 &times; 2 = 1.986 A &asymp; 2 A.<br><br>
+    Time to reach 1.5 A:<br>
+    <code>1.5 = 2(1 &minus; e<sup>&minus;2.5t</sup>)</code><br>
+    <code>e<sup>&minus;2.5t</sup> = 0.25</code><br>
+    <code>t = &minus;ln(0.25)/2.5 = 1.386/2.5 = 0.554 s</code>
+  </div>
+
+  <!-- RC Circuit -->
+  <h2>3. First-Order RC Circuits</h2>
+
+  <h3>Time Constant</h3>
+  <pre><code>&tau; = RC  (seconds)
+
+where R is the Thevenin resistance seen by the capacitor.</code></pre>
+
+  <h3>RC Circuit: Charging</h3>
+  <p>Switch closes at t = 0, connecting DC voltage V to series R-C. Initial condition: v<sub>C</sub>(0) = 0.</p>
+  <pre><code>v_C(t) = V(1 &minus; e^(&minus;t/&tau;))  (voltage rises exponentially)
+i(t) = (V/R) e^(&minus;t/&tau;)          (current decays exponentially)
+v_R(t) = V e^(&minus;t/&tau;)
+
+At t = 0:   v_C = 0,   i = V/R
+At t = &tau;:  v_C = 0.632V, i = 0.368(V/R)
+At t = 5&tau;: v_C &asymp; V (99.3%)</code></pre>
+
+  <h3>RC Circuit: Discharging</h3>
+  <p>Capacitor initially charged to V<sub>0</sub> is connected across R at t = 0.</p>
+  <pre><code>v_C(t) = V_0 e^(&minus;t/&tau;)
+i(t) = &minus;(V_0/R) e^(&minus;t/&tau;)  (negative: discharging direction)</code></pre>
+
+  <div class="example">
+    <strong>Example 2:</strong> A capacitor C = 100 &mu;F, initially uncharged, is connected in series with R = 10 k&Omega; to a 50 V supply at t = 0. Find v<sub>C</sub>(t) and the time to reach 40 V.<br><br>
+    <code>&tau; = RC = 10000 &times; 100 &times; 10<sup>&minus;6</sup> = 1 s</code><br>
+    <code>v<sub>C</sub>(t) = 50(1 &minus; e<sup>&minus;t</sup>) V</code><br><br>
+    Time to reach 40 V:<br>
+    <code>40 = 50(1 &minus; e<sup>&minus;t</sup>)</code><br>
+    <code>e<sup>&minus;t</sup> = 0.2</code><br>
+    <code>t = &minus;ln(0.2) = 1.609 s</code>
+  </div>
+
+  <h3>Time Constant Summary</h3>
+  <table>
+    <tr><th>Time</th><th>e<sup>&minus;t/&tau;</sup></th><th>1 &minus; e<sup>&minus;t/&tau;</sup></th><th>Significance</th></tr>
+    <tr><td>0</td><td>1.000</td><td>0.000</td><td>Initial instant</td></tr>
+    <tr><td>&tau;</td><td>0.368</td><td>0.632</td><td>63.2% of final value</td></tr>
+    <tr><td>2&tau;</td><td>0.135</td><td>0.865</td><td>86.5%</td></tr>
+    <tr><td>3&tau;</td><td>0.050</td><td>0.950</td><td>95.0%</td></tr>
+    <tr><td>4&tau;</td><td>0.018</td><td>0.982</td><td>98.2%</td></tr>
+    <tr><td>5&tau;</td><td>0.007</td><td>0.993</td><td>99.3% (&asymp; steady state)</td></tr>
+  </table>
+
+  <!-- RLC Circuit -->
+  <h2>4. Second-Order RLC Circuits</h2>
+  <p>Circuits containing both L and C produce second-order differential equations.</p>
+
+  <h3>Series RLC Circuit</h3>
+  <pre><code>Characteristic equation:  s&sup2; + (R/L)s + 1/(LC) = 0
+                         s&sup2; + 2&alpha;s + &omega;_0&sup2; = 0
+
+where:
+  &alpha; = R/(2L)           (damping coefficient, Neper frequency)
+  &omega;_0 = 1/&radic;(LC)      (undamped natural frequency)
+  &zeta; = &alpha;/&omega;_0 = R/(2) &radic;(C/L)  (damping ratio)
+
+Roots:  s_1, s_2 = &minus;&alpha; &plusmn; &radic;(&alpha;&sup2; &minus; &omega;_0&sup2;)</code></pre>
+
+  <h3>Parallel RLC Circuit</h3>
+  <pre><code>Characteristic equation:  s&sup2; + s/(RC) + 1/(LC) = 0
+                         s&sup2; + 2&alpha;s + &omega;_0&sup2; = 0
+
+where:
+  &alpha; = 1/(2RC)          (damping coefficient)
+  &omega;_0 = 1/&radic;(LC)      (same as series)</code></pre>
+
+  <h3>Three Cases of Damping</h3>
+  <table>
+    <tr><th>Case</th><th>Condition</th><th>&zeta; Value</th><th>Roots</th><th>Response Form</th></tr>
+    <tr>
+      <td><strong>Overdamped</strong></td>
+      <td>&alpha; &gt; &omega;<sub>0</sub></td>
+      <td>&zeta; &gt; 1</td>
+      <td>Two distinct real negative roots: s<sub>1</sub>, s<sub>2</sub></td>
+      <td>x(t) = A<sub>1</sub>e<sup>s<sub>1</sub>t</sup> + A<sub>2</sub>e<sup>s<sub>2</sub>t</sup></td>
+    </tr>
+    <tr>
+      <td><strong>Critically Damped</strong></td>
+      <td>&alpha; = &omega;<sub>0</sub></td>
+      <td>&zeta; = 1</td>
+      <td>Repeated real root: s = &minus;&alpha;</td>
+      <td>x(t) = (A<sub>1</sub> + A<sub>2</sub>t)e<sup>&minus;&alpha;t</sup></td>
+    </tr>
+    <tr>
+      <td><strong>Underdamped</strong></td>
+      <td>&alpha; &lt; &omega;<sub>0</sub></td>
+      <td>&zeta; &lt; 1</td>
+      <td>Complex conjugate: s = &minus;&alpha; &plusmn; j&omega;<sub>d</sub></td>
+      <td>x(t) = e<sup>&minus;&alpha;t</sup>(A<sub>1</sub>cos&omega;<sub>d</sub>t + A<sub>2</sub>sin&omega;<sub>d</sub>t)</td>
+    </tr>
+  </table>
+
+  <pre><code>Damped natural frequency:  &omega;_d = &radic;(&omega;_0&sup2; &minus; &alpha;&sup2;)  (for underdamped case)
+
+Critical resistance (series RLC):  R_cr = 2&radic;(L/C)</code></pre>
+
+  <div class="mermaid">
+    flowchart TD
+      A["Compute α and ω₀"] --> B{"Compare α with ω₀"}
+      B -->|"α > ω₀"| C["Overdamped: Two real roots"]
+      B -->|"α = ω₀"| D["Critically Damped: Repeated root"]
+      B -->|"α < ω₀"| E["Underdamped: Complex roots, oscillatory"]
+  </div>
+
+  <div class="example">
+    <strong>Example 3:</strong> A series RLC circuit has R = 40 &Omega;, L = 1 H, C = 1/400 F. Determine the type of damping and find the natural response.<br><br>
+    <code>&alpha; = R/(2L) = 40/(2 &times; 1) = 20 Np/s</code><br>
+    <code>&omega;<sub>0</sub> = 1/&radic;(LC) = 1/&radic;(1 &times; 1/400) = 1/&radic;(0.0025) = 20 rad/s</code><br><br>
+    Since &alpha; = &omega;<sub>0</sub> = 20: <strong>Critically damped</strong><br><br>
+    <code>s<sub>1</sub> = s<sub>2</sub> = &minus;20</code><br>
+    Natural response: <code>x(t) = (A<sub>1</sub> + A<sub>2</sub>t)e<sup>&minus;20t</sup></code><br><br>
+    <code>R<sub>cr</sub> = 2&radic;(L/C) = 2&radic;(400) = 40 &Omega;</code> &#10003; (confirms critical damping)
+  </div>
+
+  <div class="example">
+    <strong>Example 4:</strong> Same circuit but with R = 10 &Omega;. Find the response type and &omega;<sub>d</sub>.<br><br>
+    <code>&alpha; = 10/(2 &times; 1) = 5 Np/s</code><br>
+    <code>&omega;<sub>0</sub> = 20 rad/s</code><br><br>
+    Since &alpha; = 5 &lt; &omega;<sub>0</sub> = 20: <strong>Underdamped</strong><br><br>
+    <code>&omega;<sub>d</sub> = &radic;(&omega;<sub>0</sub>&sup2; &minus; &alpha;&sup2;) = &radic;(400 &minus; 25) = &radic;375 = 19.36 rad/s</code><br><br>
+    <code>x(t) = e<sup>&minus;5t</sup>(A<sub>1</sub>cos(19.36t) + A<sub>2</sub>sin(19.36t))</code>
+  </div>
+
+  <h2>5. Step Response of RLC Circuits</h2>
+  <pre><code>Complete response = Natural response + Forced response (steady-state)
+
+For a series RLC with DC input V:
+  v_C(t) = V + [natural response terms]
+
+  Overdamped:   v_C(t) = V + A_1 e^(s_1 t) + A_2 e^(s_2 t)
+  Critically:   v_C(t) = V + (A_1 + A_2 t) e^(&minus;&alpha;t)
+  Underdamped:  v_C(t) = V + e^(&minus;&alpha;t)[A_1 cos(&omega;_d t) + A_2 sin(&omega;_d t)]
+
+Constants A_1 and A_2 are determined from initial conditions:
+  v_C(0+) and dv_C/dt|_(t=0+)</code></pre>
+
+  <h2>6. Energy Considerations</h2>
+  <pre><code>Energy stored in inductor:   W_L = (1/2)Li&sup2;
+Energy stored in capacitor:  W_C = (1/2)Cv&sup2;
+Energy dissipated in R:      W_R = &int; i&sup2;R dt  (from 0 to &infin;)
+
+In a source-free RLC circuit, all initially stored energy is eventually
+dissipated as heat in R:  W_R = W_L(0) + W_C(0)</code></pre>
+
+  <div class="important">
+    <strong>ESE Exam Tips:</strong>
+    <ul>
+      <li>Always identify initial conditions first: i<sub>L</sub>(0<sup>&minus;</sup>) = i<sub>L</sub>(0<sup>+</sup>) and v<sub>C</sub>(0<sup>&minus;</sup>) = v<sub>C</sub>(0<sup>+</sup>).</li>
+      <li>For first-order circuits, use the universal formula: x(t) = x(&infin;) + [x(0<sup>+</sup>) &minus; x(&infin;)]e<sup>&minus;t/&tau;</sup>.</li>
+      <li>Determine &tau; by finding R<sub>Th</sub> seen by the energy storage element.</li>
+      <li>For second-order circuits, always compute &alpha; and &omega;<sub>0</sub> first, then classify the damping.</li>
+      <li>Critically damped response reaches steady state fastest without oscillation.</li>
+      <li>At t = 5&tau; (first-order) or ~5/&alpha; (second-order), transient is essentially over.</li>
+    </ul>
+  </div>
+
+  <!-- Quiz -->
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Transient Analysis - RL, RC & RLC",
+    "questions": [
+      {
+        "question": "The time constant of an RL circuit is:",
+        "options": ["RL", "R/L", "L/R", "1/(RL)"],
+        "answer": 2,
+        "explanation": "τ = L/R for an RL circuit. A larger inductance or smaller resistance means a longer time constant."
+      },
+      {
+        "question": "In an RC charging circuit, the capacitor voltage reaches approximately what percentage of final value at t = τ?",
+        "options": ["50%", "63.2%", "86.5%", "99.3%"],
+        "answer": 1,
+        "explanation": "At t = τ, v_C = V(1 - e^(-1)) = V × 0.632 = 63.2% of the final value."
+      },
+      {
+        "question": "A capacitor acts as what at t = 0+ if initially uncharged?",
+        "options": ["Open circuit", "Short circuit", "Resistance", "Inductance"],
+        "answer": 1,
+        "explanation": "An uncharged capacitor has v_C = 0 at t = 0+. Since voltage is zero, it acts like a short circuit at the initial instant."
+      },
+      {
+        "question": "An inductor in DC steady state (t → ∞) acts as:",
+        "options": ["Open circuit", "Short circuit", "Capacitor", "Current source"],
+        "answer": 1,
+        "explanation": "At DC steady state, di/dt = 0, so v_L = L(di/dt) = 0. An element with zero voltage across it acts as a short circuit (wire)."
+      },
+      {
+        "question": "For a series RLC circuit, the critically damped condition is:",
+        "options": ["R > 2√(L/C)", "R < 2√(L/C)", "R = 2√(L/C)", "R = √(L/C)"],
+        "answer": 2,
+        "explanation": "Critical damping occurs when α = ω₀, i.e., R/(2L) = 1/√(LC), which gives R = 2√(L/C)."
+      },
+      {
+        "question": "The damped natural frequency ω_d is given by:",
+        "options": ["√(α² - ω₀²)", "√(ω₀² - α²)", "α + ω₀", "ω₀ - α"],
+        "answer": 1,
+        "explanation": "ω_d = √(ω₀² - α²), valid only for the underdamped case where ω₀ > α."
+      },
+      {
+        "question": "Which type of damping reaches steady state fastest without oscillation?",
+        "options": ["Overdamped", "Underdamped", "Critically damped", "Undamped"],
+        "answer": 2,
+        "explanation": "Critically damped response is the fastest non-oscillatory response. Overdamped is slower, and underdamped oscillates."
+      },
+      {
+        "question": "In a source-free RL circuit with initial current I₀, the current at t = 3τ is approximately:",
+        "options": ["0.368 I₀", "0.050 I₀", "0.135 I₀", "0.632 I₀"],
+        "answer": 1,
+        "explanation": "i(3τ) = I₀ × e^(-3) = I₀ × 0.0498 ≈ 0.050 I₀ (about 5% of initial value)."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

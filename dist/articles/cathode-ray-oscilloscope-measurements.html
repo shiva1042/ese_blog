@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cathode Ray Oscilloscope & Measurements | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Cathode Ray Oscilloscope &amp; Measurements</h1>
+  <p class="article-section-tag">Measurements &amp; Instrumentation &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>The Cathode Ray Oscilloscope (CRO) is the most versatile electronic measuring instrument. It displays voltage waveforms as a function of time and can measure voltage, frequency, phase, rise time, and many other parameters. Both analog (CRT-based) and digital storage oscilloscopes (DSO) are covered in this article.</p>
+
+  <h2>1. CRT Construction</h2>
+
+  <p>The Cathode Ray Tube is the heart of an analog oscilloscope. Its main components:</p>
+
+  <h3>Electron Gun</h3>
+  <ul>
+    <li><strong>Cathode:</strong> Heated indirectly; emits electrons by thermionic emission</li>
+    <li><strong>Control grid (Wehnelt cylinder):</strong> Controls beam intensity (brightness); negative voltage reduces current</li>
+    <li><strong>Pre-accelerating anode:</strong> Focuses the beam</li>
+    <li><strong>Focusing anode:</strong> Electrostatic focusing (variable voltage for sharp focus)</li>
+    <li><strong>Accelerating anode:</strong> High positive voltage (2-20 kV) accelerates electrons to screen</li>
+  </ul>
+
+  <h3>Deflection System</h3>
+  <ul>
+    <li><strong>Vertical deflection plates (Y-plates):</strong> Deflect beam vertically; connected to signal under test</li>
+    <li><strong>Horizontal deflection plates (X-plates):</strong> Deflect beam horizontally; connected to timebase (sweep generator)</li>
+  </ul>
+
+  <h3>Phosphor Screen</h3>
+  <ul>
+    <li>Coated with phosphorescent material (P1, P7, P11, P31 phosphors)</li>
+    <li>Emits light when struck by electrons</li>
+    <li>Persistence: time for trace to decay to 10% brightness</li>
+  </ul>
+
+  <h2>2. Deflection Sensitivity</h2>
+
+  <pre><code>Electrostatic Deflection:
+D = (V_d &times; l &times; L) / (2 &times; V_a &times; d)
+
+Deflection Sensitivity:
+S = D/V_d = (l &times; L) / (2 &times; V_a &times; d)
+
+where:
+D = deflection on screen (m)
+V_d = deflection voltage (V)
+l = length of deflection plates (m)
+L = distance from plate center to screen (m)
+V_a = accelerating voltage (V)
+d = separation between plates (m)</code></pre>
+
+  <div class="note">
+    <strong>Trade-off:</strong> Higher accelerating voltage V_a gives a brighter, more focused beam but reduces deflection sensitivity. Practical CROs use post-deflection acceleration (PDA) to achieve both good sensitivity and brightness.
+  </div>
+
+  <h2>3. Timebase and Triggering</h2>
+
+  <h3>Timebase (Sweep Generator)</h3>
+  <p>Generates a sawtooth waveform that sweeps the beam horizontally at a constant rate, creating the time axis:</p>
+  <ul>
+    <li><strong>Sweep time:</strong> Time for beam to traverse the screen (adjustable by TIME/DIV control)</li>
+    <li><strong>Flyback (retrace):</strong> Rapid return of beam to left side (blanked out)</li>
+    <li><strong>Holdoff:</strong> Time after retrace before next trigger is accepted</li>
+  </ul>
+
+  <h3>Triggering</h3>
+  <p>Triggering synchronizes the sweep with the input signal to produce a stable display:</p>
+  <table>
+    <tr><th>Trigger Source</th><th>Description</th></tr>
+    <tr><td>Internal</td><td>Trigger from the displayed signal itself</td></tr>
+    <tr><td>External</td><td>Trigger from a separate external signal</td></tr>
+    <tr><td>Line</td><td>Trigger from AC mains (50/60 Hz)</td></tr>
+  </table>
+
+  <table>
+    <tr><th>Trigger Mode</th><th>Description</th></tr>
+    <tr><td>Auto</td><td>Sweeps automatically even without trigger; displays baseline</td></tr>
+    <tr><td>Normal</td><td>Sweeps only when triggered; no display without signal</td></tr>
+    <tr><td>Single</td><td>One sweep per trigger; for capturing transients</td></tr>
+  </table>
+
+  <h3>Trigger Controls</h3>
+  <ul>
+    <li><strong>Level:</strong> Voltage threshold at which trigger occurs</li>
+    <li><strong>Slope:</strong> Trigger on rising (+) or falling (-) edge</li>
+    <li><strong>Coupling:</strong> AC (removes DC), DC (full signal), HF reject, LF reject</li>
+  </ul>
+
+  <h2>4. Oscilloscope Probes</h2>
+
+  <h3>Passive Probes (10:1 Attenuator Probe)</h3>
+  <pre><code>Attenuation ratio: 10:1 (divides signal by 10)
+Input impedance: ~10 M&Omega; (compared to 1 M&Omega; for 1:1)
+Bandwidth: Higher than 1:1 probe
+Compensation: Adjustable capacitor for flat frequency response
+
+Compensation condition: R_probe &times; C_probe = R_scope &times; C_scope</code></pre>
+
+  <div class="important">
+    <strong>Probe Compensation:</strong> An uncompensated probe will distort square waves. Over-compensated: overshoot on edges. Under-compensated: rounded edges. Correctly compensated: clean square corners. Always calibrate the probe using the scope's calibration output.
+  </div>
+
+  <h2>5. Dual-Trace Oscilloscope</h2>
+
+  <p>Displays two signals simultaneously using a single CRT beam:</p>
+
+  <h3>Display Methods</h3>
+  <table>
+    <tr><th>Method</th><th>Operation</th><th>Best For</th></tr>
+    <tr><td>Alternate</td><td>Switches between CH1 and CH2 after each sweep</td><td>High-frequency signals</td></tr>
+    <tr><td>Chop</td><td>Rapidly switches (100-500 kHz) between channels during sweep</td><td>Low-frequency signals</td></tr>
+  </table>
+
+  <p>A <strong>dual-beam</strong> oscilloscope uses two separate electron guns and can display two truly simultaneous traces, but is more expensive.</p>
+
+  <h2>6. Digital Storage Oscilloscope (DSO)</h2>
+
+  <h3>Block Diagram</h3>
+  <pre><code>Input &rarr; Attenuator &rarr; Amplifier &rarr; ADC &rarr; Memory &rarr; DAC &rarr; Display
+                                        &uarr;
+                                  Sample Clock (Timebase)
+                                        &uarr;
+                                  Trigger Circuit</code></pre>
+
+  <h3>Key Specifications</h3>
+  <table>
+    <tr><th>Parameter</th><th>Description</th><th>Typical Values</th></tr>
+    <tr><td>Bandwidth</td><td>Maximum frequency with &le;3 dB attenuation</td><td>100 MHz to 20+ GHz</td></tr>
+    <tr><td>Sample rate</td><td>Samples per second (per channel)</td><td>1 GSa/s to 100+ GSa/s</td></tr>
+    <tr><td>Record length</td><td>Number of samples stored per acquisition</td><td>1K to 100M+ points</td></tr>
+    <tr><td>Vertical resolution</td><td>ADC bits</td><td>8-bit (256 levels) typical, 12-16 bit for high-res</td></tr>
+    <tr><td>Rise time</td><td>0.35/Bandwidth</td><td>Determines fastest edge measurable</td></tr>
+  </table>
+
+  <h3>Nyquist Criterion</h3>
+  <pre><code>f_sample &ge; 2 &times; f_max (minimum)
+Practical: f_sample &ge; 5 &times; f_max for accurate waveform reconstruction</code></pre>
+
+  <div class="note">
+    <strong>DSO Advantages over Analog:</strong> Can capture single-shot events, store waveforms, pre-trigger viewing, automated measurements, math functions (FFT, averaging), remote control, data export.
+  </div>
+
+  <h2>7. Lissajous Patterns</h2>
+
+  <p>When sinusoidal signals are applied to both X and Y inputs (external timebase mode), the resulting patterns are called Lissajous figures. They are used to measure <strong>frequency ratio</strong> and <strong>phase difference</strong>.</p>
+
+  <h3>Frequency Measurement</h3>
+  <pre><code>f_y/f_x = (Number of tangencies to horizontal line) / (Number of tangencies to vertical line)
+
+or equivalently:
+f_y/f_x = n_x/n_y (number of loops touching each axis)</code></pre>
+
+  <h3>Common Lissajous Patterns</h3>
+  <table>
+    <tr><th>f_y:f_x</th><th>Phase Diff</th><th>Pattern</th></tr>
+    <tr><td>1:1</td><td>0 deg</td><td>Straight line (positive slope)</td></tr>
+    <tr><td>1:1</td><td>45 deg</td><td>Tilted ellipse</td></tr>
+    <tr><td>1:1</td><td>90 deg</td><td>Circle (if equal amplitudes) or axis-aligned ellipse</td></tr>
+    <tr><td>1:1</td><td>180 deg</td><td>Straight line (negative slope)</td></tr>
+    <tr><td>2:1</td><td>Varies</td><td>Figure-8 pattern</td></tr>
+    <tr><td>3:1</td><td>Varies</td><td>Three-lobed pattern</td></tr>
+  </table>
+
+  <h3>Phase Measurement from Lissajous</h3>
+  <p>For 1:1 frequency ratio with equal amplitudes:</p>
+  <pre><code>sin(&phi;) = Y_intercept / Y_max = X_intercept / X_max
+
+where Y_intercept = vertical intercept of the ellipse
+      Y_max = maximum vertical extent</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> A Lissajous pattern shows an ellipse with Y_intercept = 3 divisions and Y_max = 5 divisions.<br>
+    sin(&phi;) = 3/5 = 0.6<br>
+    &phi; = arcsin(0.6) = 36.87 degrees (or 180 - 36.87 = 143.13 degrees)<br>
+    The tilt direction of the ellipse resolves the ambiguity.
+  </div>
+
+  <h2>8. Oscilloscope Measurements</h2>
+
+  <h3>Voltage Measurement</h3>
+  <pre><code>V = (Number of vertical divisions) &times; (VOLTS/DIV setting)
+For 10:1 probe: multiply by 10</code></pre>
+
+  <h3>Time and Frequency</h3>
+  <pre><code>Period T = (Number of horizontal divisions for one cycle) &times; (TIME/DIV)
+Frequency f = 1/T</code></pre>
+
+  <h3>Rise Time</h3>
+  <pre><code>Rise time = time from 10% to 90% of final value
+Measured rise time: t_measured = &radic;(t_signal&sup2; + t_scope&sup2;)
+True rise time: t_signal = &radic;(t_measured&sup2; - t_scope&sup2;)
+where t_scope = 0.35/BW_scope</code></pre>
+
+  <h3>Duty Cycle</h3>
+  <pre><code>Duty Cycle = (Pulse width / Period) &times; 100%</code></pre>
+
+  <h2>9. Special Oscilloscope Features</h2>
+
+  <table>
+    <tr><th>Feature</th><th>Description</th></tr>
+    <tr><td>Delayed timebase</td><td>Magnifies a portion of the waveform for detailed examination</td></tr>
+    <tr><td>X-Y mode</td><td>Channel 1 on X, Channel 2 on Y (for Lissajous, V-I curves)</td></tr>
+    <tr><td>FFT</td><td>Frequency spectrum display (DSO only)</td></tr>
+    <tr><td>Cursors</td><td>Manual measurement markers for precise readings</td></tr>
+    <tr><td>Averaging</td><td>Reduces noise by averaging multiple acquisitions</td></tr>
+    <tr><td>Math channels</td><td>Add, subtract, multiply, integrate, differentiate waveforms</td></tr>
+    <tr><td>Protocol decode</td><td>Decode serial protocols (I2C, SPI, UART) on modern DSOs</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Oscilloscope & Measurements",
+    "questions": [
+      {
+        "question": "The deflection sensitivity of a CRT increases when:",
+        "options": ["Accelerating voltage is increased", "Accelerating voltage is decreased", "Screen distance is decreased", "Plate length is decreased"],
+        "answer": 1,
+        "explanation": "Sensitivity S = lL/(2*Va*d). Decreasing Va increases sensitivity, but reduces brightness. This is the brightness-sensitivity trade-off."
+      },
+      {
+        "question": "For a stable display on an oscilloscope, the trigger frequency should be:",
+        "options": ["Higher than signal frequency", "Equal to or a submultiple of signal frequency", "Lower than signal frequency", "Exactly double the signal frequency"],
+        "answer": 1,
+        "explanation": "The trigger must synchronize with the signal. The sweep rate should equal the signal period (or a multiple) for a stable display."
+      },
+      {
+        "question": "The Lissajous pattern for two signals of equal frequency and 90-degree phase difference (equal amplitudes) is:",
+        "options": ["A straight line", "An ellipse", "A circle", "A figure-8"],
+        "answer": 2,
+        "explanation": "With equal amplitudes and 90 degrees phase difference, the Lissajous pattern is a perfect circle."
+      },
+      {
+        "question": "A 10:1 oscilloscope probe increases the effective input impedance to:",
+        "options": ["1 megohm", "10 megohms", "100 megohms", "Infinity"],
+        "answer": 1,
+        "explanation": "A 10:1 probe adds 9 megohms in series with the scope's 1 megohm input, giving 10 megohms total impedance seen by the circuit."
+      },
+      {
+        "question": "In a dual-trace oscilloscope, 'chop' mode is preferred for:",
+        "options": ["High-frequency signals", "Low-frequency signals", "Equal frequency signals", "Very fast transients"],
+        "answer": 1,
+        "explanation": "Chop mode rapidly switches between channels during a single sweep. For low frequencies, the chopping is fast enough to be invisible. For high frequencies, 'alternate' mode is better."
+      },
+      {
+        "question": "According to the Nyquist criterion, to accurately digitize a 100 MHz signal, the minimum sample rate should be:",
+        "options": ["100 MSa/s", "200 MSa/s", "50 MSa/s", "500 MSa/s (practical)"],
+        "answer": 3,
+        "explanation": "While Nyquist says minimum 200 MSa/s (2x), practical accurate reconstruction needs at least 5x, so 500 MSa/s."
+      },
+      {
+        "question": "The rise time of an oscilloscope with 100 MHz bandwidth is approximately:",
+        "options": ["0.35 ns", "3.5 ns", "35 ns", "350 ns"],
+        "answer": 1,
+        "explanation": "Rise time = 0.35/BW = 0.35/100e6 = 3.5 ns."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

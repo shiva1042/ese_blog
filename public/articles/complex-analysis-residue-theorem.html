@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complex Analysis & Residue Theorem for ESE | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Complex Analysis &amp; Residue Theorem</h1>
+  <p class="article-section-tag">Engineering Mathematics | Complex Analysis</p>
+
+  <p>Complex analysis is essential for signal processing, control theory, and electromagnetic analysis in ECE. This article covers analytic functions, Cauchy's theorems, Laurent series, and residue calculus with worked examples.</p>
+
+  <h2>1. Complex Numbers Review</h2>
+  <ul>
+    <li>z = x + jy (rectangular), z = r*e<sup>j*theta</sup> (polar), where r = |z| = sqrt(x<sup>2</sup>+y<sup>2</sup>), theta = arg(z) = tan<sup>-1</sup>(y/x)</li>
+    <li>Conjugate: z* = x - jy</li>
+    <li>|z<sub>1</sub>*z<sub>2</sub>| = |z<sub>1</sub>|*|z<sub>2</sub>|, arg(z<sub>1</sub>*z<sub>2</sub>) = arg(z<sub>1</sub>) + arg(z<sub>2</sub>)</li>
+    <li>Euler's formula: e<sup>j*theta</sup> = cos(theta) + j*sin(theta)</li>
+  </ul>
+
+  <h2>2. Analytic Functions</h2>
+  <h3>Definition</h3>
+  <p>A function f(z) = u(x,y) + j*v(x,y) is analytic at a point if f'(z) exists at that point and in its neighborhood.</p>
+
+  <h3>Cauchy-Riemann Equations</h3>
+  <div class="note">
+    f(z) is analytic if and only if the Cauchy-Riemann equations are satisfied and partial derivatives are continuous:<br>
+    <code>du/dx = dv/dy</code> and <code>du/dy = -dv/dx</code><br><br>
+    In polar form:<br>
+    <code>du/dr = (1/r)*dv/d(theta)</code> and <code>dv/dr = -(1/r)*du/d(theta)</code>
+  </div>
+
+  <h3>Properties of Analytic Functions</h3>
+  <ul>
+    <li>Both u and v satisfy Laplace's equation: nabla<sup>2</sup>u = 0, nabla<sup>2</sup>v = 0 (harmonic functions)</li>
+    <li>u and v are called conjugate harmonic functions</li>
+    <li>Given u, find v (or vice versa) using C-R equations</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> Verify that f(z) = z<sup>2</sup> = (x+jy)<sup>2</sup> = x<sup>2</sup>-y<sup>2</sup> + j*2xy is analytic.<br>
+    u = x<sup>2</sup> - y<sup>2</sup>, v = 2xy<br>
+    du/dx = 2x, dv/dy = 2x (Equal)<br>
+    du/dy = -2y, -dv/dx = -2y (Equal)<br>
+    <strong>C-R equations satisfied. f(z) = z<sup>2</sup> is analytic everywhere (entire function).</strong>
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Given u = x<sup>2</sup> - y<sup>2</sup>, find v and f(z).<br>
+    From C-R: dv/dy = du/dx = 2x, so v = 2xy + g(x)<br>
+    dv/dx = 2y + g'(x) = -du/dy = 2y, so g'(x) = 0, g(x) = constant<br>
+    v = 2xy + C. Taking C = 0: <strong>f(z) = (x<sup>2</sup>-y<sup>2</sup>) + j*2xy = z<sup>2</sup></strong>
+  </div>
+
+  <h2>3. Complex Integration</h2>
+
+  <h3>Cauchy's Integral Theorem</h3>
+  <div class="note">
+    If f(z) is analytic inside and on a simple closed contour C, then:<br>
+    <code>contour_integral(C) f(z) dz = 0</code>
+  </div>
+
+  <h3>Cauchy's Integral Formula</h3>
+  <div class="important">
+    If f(z) is analytic inside and on C, and z<sub>0</sub> is inside C:<br>
+    <code>f(z<sub>0</sub>) = (1/2*pi*j) * contour_integral(C) f(z)/(z - z<sub>0</sub>) dz</code><br><br>
+    For nth derivative:<br>
+    <code>f<sup>(n)</sup>(z<sub>0</sub>) = (n!/2*pi*j) * contour_integral(C) f(z)/(z - z<sub>0</sub>)<sup>n+1</sup> dz</code>
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Evaluate contour_integral of e<sup>z</sup>/(z-1) dz, where C is |z| = 2.<br>
+    z<sub>0</sub> = 1 is inside |z| = 2. f(z) = e<sup>z</sup> is analytic.<br>
+    By Cauchy's integral formula: = 2*pi*j * f(1) = 2*pi*j * e<sup>1</sup> = <strong>2*pi*j*e</strong>
+  </div>
+
+  <h2>4. Singularities &amp; Poles</h2>
+  <table>
+    <tr><th>Type</th><th>Definition</th><th>Example</th></tr>
+    <tr><td>Removable Singularity</td><td>lim(z-&gt;z<sub>0</sub>) f(z) exists and is finite</td><td>sin(z)/z at z=0</td></tr>
+    <tr><td>Pole of order n</td><td>lim(z-&gt;z<sub>0</sub>) (z-z<sub>0</sub>)<sup>n</sup>*f(z) exists, finite, non-zero</td><td>1/(z-1)<sup>2</sup> has pole of order 2 at z=1</td></tr>
+    <tr><td>Simple Pole</td><td>Pole of order 1</td><td>1/(z-1) at z=1</td></tr>
+    <tr><td>Essential Singularity</td><td>Not a pole of any finite order</td><td>e<sup>1/z</sup> at z=0</td></tr>
+  </table>
+
+  <h2>5. Laurent Series</h2>
+  <p>A function f(z) can be expanded around a singularity z<sub>0</sub>:</p>
+  <pre><code>f(z) = sum(n=-inf to inf) a_n * (z - z_0)^n
+
+     = ... + a_{-2}/(z-z_0)^2 + a_{-1}/(z-z_0) + a_0 + a_1*(z-z_0) + ...
+
+Principal part: negative powers (n < 0)
+Analytic part: non-negative powers (n >= 0)</code></pre>
+
+  <div class="note">
+    <strong>Key Point:</strong> The coefficient a<sub>-1</sub> is called the <strong>residue</strong> of f(z) at z<sub>0</sub>.
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Find Laurent series of f(z) = 1/(z(z-1)) around z = 0.<br>
+    Partial fractions: f(z) = -1/z + 1/(z-1) = -1/z - 1/(1-z)<br>
+    For |z| &lt; 1: -1/(1-z) = -(1 + z + z<sup>2</sup> + ...)<br>
+    f(z) = <strong>-1/z - 1 - z - z<sup>2</sup> - ...</strong><br>
+    Residue at z = 0: a<sub>-1</sub> = -1
+  </div>
+
+  <h2>6. Residue Theorem</h2>
+
+  <h3>Statement</h3>
+  <div class="important">
+    If f(z) has isolated singularities z<sub>1</sub>, z<sub>2</sub>, ..., z<sub>n</sub> inside a closed contour C:<br>
+    <code>contour_integral(C) f(z) dz = 2*pi*j * sum of Res(f, z_k)</code><br>
+    where the sum is over all singularities inside C.
+  </div>
+
+  <h3>Methods for Computing Residues</h3>
+  <table>
+    <tr><th>Type of Singularity</th><th>Formula</th></tr>
+    <tr><td>Simple pole at z<sub>0</sub></td><td>Res = lim(z-&gt;z<sub>0</sub>) (z-z<sub>0</sub>)*f(z)</td></tr>
+    <tr><td>Simple pole (ratio p(z)/q(z))</td><td>Res = p(z<sub>0</sub>)/q'(z<sub>0</sub>)</td></tr>
+    <tr><td>Pole of order n at z<sub>0</sub></td><td>Res = (1/(n-1)!) * lim d<sup>n-1</sup>/dz<sup>n-1</sup> [(z-z<sub>0</sub>)<sup>n</sup>*f(z)]</td></tr>
+    <tr><td>From Laurent series</td><td>Res = coefficient of (z-z<sub>0</sub>)<sup>-1</sup></td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> Evaluate contour_integral of z/(z<sup>2</sup>+1) dz, where C is |z| = 2.<br>
+    Poles: z<sup>2</sup>+1 = 0, z = j and z = -j (both inside |z|=2)<br>
+    f(z) = z/(z<sup>2</sup>+1) = z/((z-j)(z+j))<br><br>
+    Res(f, j) = j/(j+j) = j/(2j) = 1/2<br>
+    Res(f, -j) = -j/(-j-j) = -j/(-2j) = 1/2<br><br>
+    Integral = 2*pi*j * (1/2 + 1/2) = <strong>2*pi*j</strong>
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Find residue of e<sup>z</sup>/z<sup>3</sup> at z = 0.<br>
+    Pole of order 3. Res = (1/2!) * lim(z-&gt;0) d<sup>2</sup>/dz<sup>2</sup> [z<sup>3</sup> * e<sup>z</sup>/z<sup>3</sup>]<br>
+    = (1/2) * d<sup>2</sup>/dz<sup>2</sup>[e<sup>z</sup>] at z=0 = (1/2) * e<sup>0</sup> = <strong>1/2</strong>
+  </div>
+
+  <h2>7. Applications to Real Integrals</h2>
+  <h3>Type 1: Integrals of the form integral(0 to 2*pi) f(cos(theta), sin(theta)) d(theta)</h3>
+  <p>Substitute z = e<sup>j*theta</sup>, cos(theta) = (z+1/z)/2, sin(theta) = (z-1/z)/(2j), d(theta) = dz/(jz)</p>
+
+  <h3>Type 2: Integrals of rational functions on (-inf, inf)</h3>
+  <p>Use semicircular contour in upper half-plane and sum residues of poles with positive imaginary part.</p>
+
+  <h2>8. Conformal Mapping</h2>
+  <h3>Common Mappings</h3>
+  <table>
+    <tr><th>Mapping</th><th>Effect</th></tr>
+    <tr><td>w = z + a</td><td>Translation</td></tr>
+    <tr><td>w = az (|a|=1)</td><td>Rotation by arg(a)</td></tr>
+    <tr><td>w = az (a real)</td><td>Scaling by factor a</td></tr>
+    <tr><td>w = 1/z</td><td>Inversion + reflection</td></tr>
+    <tr><td>w = z<sup>2</sup></td><td>Squares angles at origin</td></tr>
+    <tr><td>w = (az+b)/(cz+d)</td><td>Mobius (bilinear) transformation</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Complex Analysis",
+    "questions": [
+      {
+        "question": "The Cauchy-Riemann equations in Cartesian form are:",
+        "options": ["du/dx = dv/dx, du/dy = dv/dy", "du/dx = dv/dy, du/dy = -dv/dx", "du/dx = -dv/dy, du/dy = dv/dx", "du/dx + dv/dy = 0"],
+        "answer": 1,
+        "explanation": "The C-R equations are: du/dx = dv/dy and du/dy = -dv/dx."
+      },
+      {
+        "question": "The residue of f(z) = 1/(z-2) at z = 2 is:",
+        "options": ["0", "1", "2", "-1"],
+        "answer": 1,
+        "explanation": "Simple pole at z=2. Res = lim(z->2) (z-2)*1/(z-2) = 1."
+      },
+      {
+        "question": "If f(z) is analytic inside and on a closed contour C, then the contour integral of f(z) is:",
+        "options": ["2*pi*j", "pi*j", "0", "1"],
+        "answer": 2,
+        "explanation": "By Cauchy's integral theorem, the contour integral of an analytic function over a closed contour is 0."
+      },
+      {
+        "question": "The function e^(1/z) has what type of singularity at z = 0?",
+        "options": ["Removable", "Simple pole", "Pole of order 2", "Essential singularity"],
+        "answer": 3,
+        "explanation": "The Laurent series of e^(1/z) has infinitely many negative power terms, making z=0 an essential singularity."
+      },
+      {
+        "question": "By Cauchy's integral formula, (1/2*pi*j) * contour_integral of f(z)/(z-a) dz equals:",
+        "options": ["f'(a)", "f(a)", "0", "2*pi*j*f(a)"],
+        "answer": 1,
+        "explanation": "Cauchy's integral formula states (1/2*pi*j) * contour_integral f(z)/(z-a) dz = f(a)."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

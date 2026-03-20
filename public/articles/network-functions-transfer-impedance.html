@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Functions, Transfer Functions &amp; Stability | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true});</script>
+</head>
+<body>
+<article>
+  <h1>Network Functions, Transfer Functions &amp; Stability</h1>
+  <p class="article-section-tag">Network Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Network functions provide a powerful frequency-domain characterization of linear circuits. Understanding driving point functions, transfer functions, poles, zeros, and their relationship to stability is essential for both network theory and control systems in the ESE exam.</p>
+
+  <!-- Network Functions -->
+  <h2>1. Network Functions: Definitions</h2>
+  <p>A network function is the ratio of the Laplace transform of the response (output) to the Laplace transform of the excitation (input), assuming zero initial conditions.</p>
+
+  <pre><code>H(s) = Response(s) / Excitation(s)  (with zero initial conditions)
+
+H(s) = N(s) / D(s) = (a_m s^m + a_(m-1) s^(m-1) + ... + a_0) /
+                      (b_n s^n + b_(n-1) s^(n-1) + ... + b_0)</code></pre>
+
+  <h3>Types of Network Functions</h3>
+  <table>
+    <tr><th>Type</th><th>Definition</th><th>Example</th></tr>
+    <tr>
+      <td><strong>Driving Point Impedance</strong></td>
+      <td>Z(s) = V(s)/I(s) at the same port</td>
+      <td>Z<sub>in</sub>(s) = V<sub>1</sub>(s)/I<sub>1</sub>(s)</td>
+    </tr>
+    <tr>
+      <td><strong>Driving Point Admittance</strong></td>
+      <td>Y(s) = I(s)/V(s) at the same port</td>
+      <td>Y<sub>in</sub>(s) = I<sub>1</sub>(s)/V<sub>1</sub>(s)</td>
+    </tr>
+    <tr>
+      <td><strong>Transfer Impedance</strong></td>
+      <td>Z<sub>21</sub>(s) = V<sub>2</sub>(s)/I<sub>1</sub>(s)</td>
+      <td>Output voltage per input current</td>
+    </tr>
+    <tr>
+      <td><strong>Transfer Admittance</strong></td>
+      <td>Y<sub>21</sub>(s) = I<sub>2</sub>(s)/V<sub>1</sub>(s)</td>
+      <td>Output current per input voltage</td>
+    </tr>
+    <tr>
+      <td><strong>Voltage Transfer Function</strong></td>
+      <td>G<sub>v</sub>(s) = V<sub>2</sub>(s)/V<sub>1</sub>(s)</td>
+      <td>Voltage gain</td>
+    </tr>
+    <tr>
+      <td><strong>Current Transfer Function</strong></td>
+      <td>G<sub>i</sub>(s) = I<sub>2</sub>(s)/I<sub>1</sub>(s)</td>
+      <td>Current gain</td>
+    </tr>
+  </table>
+
+  <!-- Poles and Zeros -->
+  <h2>2. Poles and Zeros</h2>
+  <pre><code>H(s) = K (s &minus; z_1)(s &minus; z_2)...(s &minus; z_m)
+         -----------------------------------
+         (s &minus; p_1)(s &minus; p_2)...(s &minus; p_n)
+
+Zeros: z_1, z_2, ..., z_m  (roots of numerator N(s) = 0)
+  &rarr; H(s) = 0 at these values of s
+  &rarr; Frequencies where response vanishes
+
+Poles: p_1, p_2, ..., p_n  (roots of denominator D(s) = 0)
+  &rarr; H(s) &rarr; &infin; at these values of s
+  &rarr; Natural frequencies of the circuit
+  &rarr; Determine the natural (transient) response</code></pre>
+
+  <div class="note">
+    <strong>Pole-Zero Plot:</strong> A graphical representation in the s-plane (complex plane) where poles are marked with '&times;' and zeros with 'o'. The horizontal axis is &sigma; (real part) and vertical axis is j&omega; (imaginary part).
+  </div>
+
+  <h3>Significance of Pole Locations</h3>
+  <table>
+    <tr><th>Pole Location</th><th>Natural Response Term</th><th>Behavior</th></tr>
+    <tr><td>Real, negative: s = &minus;a</td><td>e<sup>&minus;at</sup></td><td>Decaying exponential (stable)</td></tr>
+    <tr><td>Real, positive: s = +a</td><td>e<sup>at</sup></td><td>Growing exponential (unstable)</td></tr>
+    <tr><td>Origin: s = 0</td><td>Constant</td><td>Marginally stable</td></tr>
+    <tr><td>Complex: s = &minus;a &plusmn; jb</td><td>e<sup>&minus;at</sup>(cos bt, sin bt)</td><td>Damped oscillation (stable)</td></tr>
+    <tr><td>Complex: s = +a &plusmn; jb</td><td>e<sup>at</sup>(cos bt, sin bt)</td><td>Growing oscillation (unstable)</td></tr>
+    <tr><td>Imaginary: s = &plusmn;jb</td><td>cos bt, sin bt</td><td>Sustained oscillation (marginally stable)</td></tr>
+    <tr><td>Repeated on j&omega;-axis</td><td>t cos bt, t sin bt</td><td>Growing oscillation (unstable)</td></tr>
+  </table>
+
+  <!-- Driving Point Functions -->
+  <h2>3. Properties of Driving Point Functions</h2>
+  <p>For passive RLC networks, driving point impedance Z(s) and admittance Y(s) have specific properties:</p>
+
+  <h3>Necessary Conditions for Z(s) or Y(s) of Passive Networks</h3>
+  <ol>
+    <li>Z(s) is a <strong>rational function</strong> of s with <strong>real coefficients</strong>.</li>
+    <li>All <strong>poles and zeros</strong> are in the <strong>left half-plane (LHP) or on the j&omega;-axis</strong>.</li>
+    <li>Poles and zeros on the <strong>j&omega;-axis must be simple</strong> (not repeated).</li>
+    <li>The residues at j&omega;-axis poles must be <strong>real and positive</strong>.</li>
+    <li>The <strong>degree of numerator and denominator can differ by at most 1</strong>: |m &minus; n| &le; 1.</li>
+    <li>The <strong>lowest powers</strong> of s in N(s) and D(s) can differ by at most 1.</li>
+    <li>All coefficients in N(s) and D(s) must be <strong>positive</strong> (no missing terms unless all even or all odd powers are absent).</li>
+  </ol>
+
+  <div class="important">
+    <strong>Key Property:</strong> A driving point function Z(s) of a passive network is a <strong>Positive Real (PR) function</strong>. This means:
+    <ul>
+      <li>Z(s) is real when s is real</li>
+      <li>Re[Z(s)] &ge; 0 when Re[s] &ge; 0 (positive real part in the right half-plane)</li>
+    </ul>
+  </div>
+
+  <!-- Transfer Functions -->
+  <h2>4. Properties of Transfer Functions</h2>
+  <p>Transfer functions have fewer restrictions than driving point functions:</p>
+  <ol>
+    <li>Coefficients are real.</li>
+    <li><strong>Poles</strong> must be in the LHP or simple on the j&omega;-axis (same as driving point).</li>
+    <li><strong>Zeros</strong> can be anywhere in the s-plane (including the right half-plane).</li>
+    <li>The degree of the numerator cannot exceed the degree of the denominator for physical realizability: m &le; n.</li>
+    <li>Coefficients of the denominator must all be positive and present (no missing terms).</li>
+  </ol>
+
+  <div class="note">
+    <strong>Transfer Function vs. Driving Point Function:</strong> The key difference is that transfer function zeros can be in the RHP (leading to non-minimum phase behavior), while driving point function zeros must be in the LHP or on the j&omega;-axis.
+  </div>
+
+  <!-- Stability -->
+  <h2>5. Stability from Network Functions</h2>
+
+  <h3>Stability Definitions</h3>
+  <table>
+    <tr><th>Stability Type</th><th>Condition</th><th>Pole Location</th></tr>
+    <tr><td><strong>BIBO Stable</strong></td><td>Bounded input produces bounded output</td><td>All poles strictly in LHP (Re[s] &lt; 0)</td></tr>
+    <tr><td><strong>Marginally Stable</strong></td><td>Some bounded inputs produce unbounded output</td><td>Simple poles on j&omega;-axis, rest in LHP</td></tr>
+    <tr><td><strong>Unstable</strong></td><td>Some bounded inputs produce unbounded output</td><td>Any pole in RHP, or repeated poles on j&omega;-axis</td></tr>
+  </table>
+
+  <h3>Necessary Conditions for Stability (from characteristic polynomial)</h3>
+  <pre><code>Characteristic polynomial:  D(s) = b_n s^n + b_(n-1) s^(n-1) + ... + b_0
+
+Necessary (but not sufficient) conditions for all roots in LHP:
+  1. All coefficients b_k must be present (no missing terms)
+  2. All coefficients must have the same sign (all positive or all negative)
+
+Note: For polynomials of degree 1 or 2, these conditions are also sufficient.</code></pre>
+
+  <h3>Routh-Hurwitz Stability Criterion</h3>
+  <pre><code>For polynomial:  a_n s^n + a_(n-1) s^(n-1) + ... + a_1 s + a_0
+
+Routh Array:
+  s^n  |  a_n    a_(n-2)    a_(n-4)  ...
+  s^(n-1) | a_(n-1)  a_(n-3)    a_(n-5)  ...
+  s^(n-2) | b_1      b_2        b_3      ...
+  s^(n-3) | c_1      c_2        c_3      ...
+   ...
+  s^0  |  ...
+
+where:
+  b_1 = (a_(n-1) &times; a_(n-2) &minus; a_n &times; a_(n-3)) / a_(n-1)
+  b_2 = (a_(n-1) &times; a_(n-4) &minus; a_n &times; a_(n-5)) / a_(n-1)
+  etc.
+
+Criterion: The number of sign changes in the first column of the
+Routh array equals the number of roots in the right half-plane.</code></pre>
+
+  <div class="example">
+    <strong>Example 1:</strong> Determine the stability of a system with characteristic equation: s<sup>3</sup> + 6s<sup>2</sup> + 11s + 6 = 0<br><br>
+    Routh Array:<br>
+    <code>s<sup>3</sup> | 1    11</code><br>
+    <code>s<sup>2</sup> | 6     6</code><br>
+    <code>s<sup>1</sup> | (6&times;11 &minus; 1&times;6)/6 = 60/6 = 10</code><br>
+    <code>s<sup>0</sup> | 6</code><br><br>
+    First column: 1, 6, 10, 6 &mdash; <strong>No sign changes</strong>.<br>
+    Therefore, all roots are in the LHP and the system is <strong>stable</strong>.<br><br>
+    (Verification: s<sup>3</sup> + 6s<sup>2</sup> + 11s + 6 = (s+1)(s+2)(s+3), roots at s = &minus;1, &minus;2, &minus;3)
+  </div>
+
+  <div class="example">
+    <strong>Example 2:</strong> Determine the stability: s<sup>3</sup> + 2s<sup>2</sup> + s + 2 = 0<br><br>
+    Routh Array:<br>
+    <code>s<sup>3</sup> | 1    1</code><br>
+    <code>s<sup>2</sup> | 2    2</code><br>
+    <code>s<sup>1</sup> | (2&times;1 &minus; 1&times;2)/2 = 0/2 = 0</code><br><br>
+    Zero in the first column! This indicates the presence of roots on the j&omega;-axis or symmetrically placed roots.<br>
+    Auxiliary polynomial from s<sup>2</sup> row: 2s<sup>2</sup> + 2 = 0 &rArr; s = &plusmn;j1<br>
+    The system has poles on the j&omega;-axis &mdash; <strong>marginally stable</strong>.
+  </div>
+
+  <!-- Impedance of Common Circuits -->
+  <h2>6. Driving Point Impedance of Common Circuits</h2>
+  <table>
+    <tr><th>Circuit</th><th>Z(s)</th><th>Poles</th><th>Zeros</th></tr>
+    <tr>
+      <td>Series RL</td>
+      <td>R + sL</td>
+      <td>None (at &infin;)</td>
+      <td>s = &minus;R/L</td>
+    </tr>
+    <tr>
+      <td>Series RC</td>
+      <td>R + 1/(sC)</td>
+      <td>s = 0</td>
+      <td>s = &minus;1/(RC)</td>
+    </tr>
+    <tr>
+      <td>Parallel RL</td>
+      <td>sLR/(R + sL)</td>
+      <td>s = &minus;R/L</td>
+      <td>s = 0</td>
+    </tr>
+    <tr>
+      <td>Parallel RC</td>
+      <td>R/(1 + sRC)</td>
+      <td>s = &minus;1/(RC)</td>
+      <td>None (at &infin;)</td>
+    </tr>
+    <tr>
+      <td>Series RLC</td>
+      <td>(s<sup>2</sup>LC + sRC + 1)/(sC)</td>
+      <td>s = 0</td>
+      <td>s = (&minus;R &plusmn; &radic;(R<sup>2</sup>&minus;4L/C))/(2L)</td>
+    </tr>
+    <tr>
+      <td>Parallel RLC</td>
+      <td>sL/(s<sup>2</sup>LC + sL/R + 1)</td>
+      <td>Two complex or real poles</td>
+      <td>s = 0</td>
+    </tr>
+  </table>
+
+  <h2>7. LC Immittance Functions (Foster and Cauer Forms)</h2>
+  <p>For lossless (purely reactive) LC networks:</p>
+  <pre><code>Properties of LC driving point impedance Z_LC(s):
+  1. Z_LC(s) is a ratio of even to odd (or odd to even) polynomials
+  2. Poles and zeros are simple and lie on the j&omega;-axis only
+  3. Poles and zeros alternate (interlace) on the j&omega;-axis
+  4. The highest and lowest powers of s differ by 1 between N(s) and D(s)
+  5. Z_LC(j&omega;) is purely imaginary (reactive)
+
+Foster Form I:  Partial fraction expansion of Z(s)
+  &rarr; Series connection of parallel LC sections
+
+Foster Form II: Partial fraction expansion of Y(s)
+  &rarr; Parallel connection of series LC sections
+
+Cauer Form I:   Continued fraction expansion removing highest powers
+  &rarr; Ladder network (L in series, C in shunt)
+
+Cauer Form II:  Continued fraction expansion removing lowest powers
+  &rarr; Ladder network (C in series, L in shunt)</code></pre>
+
+  <div class="important">
+    <strong>ESE Exam Tips:</strong>
+    <ul>
+      <li>For stability, check the first column of the Routh array for sign changes.</li>
+      <li>A necessary condition for stability: all coefficients of the characteristic polynomial must be positive and no coefficient must be missing.</li>
+      <li>Driving point functions are always PR (Positive Real) for passive networks.</li>
+      <li>Transfer function zeros can be in the RHP &mdash; these are called non-minimum phase zeros.</li>
+      <li>The poles of a network function determine the natural response modes.</li>
+      <li>For LC networks, poles and zeros must alternate on the j&omega;-axis.</li>
+      <li>Know the four synthesis forms: Foster I, Foster II, Cauer I, Cauer II.</li>
+    </ul>
+  </div>
+
+  <div class="example">
+    <strong>Example 3:</strong> Find the driving point impedance Z(s) of a series RL circuit (R = 3 &Omega;, L = 1 H) and identify poles and zeros.<br><br>
+    <code>Z(s) = R + sL = 3 + s = s + 3</code><br><br>
+    <strong>Zeros:</strong> s = &minus;3 (Z = 0 at s = &minus;3)<br>
+    <strong>Poles:</strong> None in finite plane (pole at s = &infin;)<br><br>
+    This is a simple polynomial (no denominator), so it is always stable and the function is positive real since the zero is in the LHP.
+  </div>
+
+  <!-- Quiz -->
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Network Functions & Stability",
+    "questions": [
+      {
+        "question": "The poles of a network function determine:",
+        "options": ["Steady-state response", "Natural (transient) response", "Forced response", "DC gain"],
+        "answer": 1,
+        "explanation": "The poles of H(s) are the natural frequencies. Each pole contributes a natural response term (exponential, oscillatory, etc.) to the transient response."
+      },
+      {
+        "question": "For a BIBO stable system, all poles must be in:",
+        "options": ["Right half-plane", "On the jω-axis", "Left half-plane (strictly)", "Origin"],
+        "answer": 2,
+        "explanation": "BIBO stability requires all poles to have strictly negative real parts, placing them in the open left half-plane."
+      },
+      {
+        "question": "A driving point impedance of a passive network is a:",
+        "options": ["Negative real function", "Positive real function", "Minimum phase function", "All-pass function"],
+        "answer": 1,
+        "explanation": "The driving point impedance of any passive RLC network is a positive real (PR) function: real for real s, and Re[Z(s)] ≥ 0 when Re[s] ≥ 0."
+      },
+      {
+        "question": "In the Routh array, the number of sign changes in the first column indicates:",
+        "options": ["Number of zeros in RHP", "Number of poles in LHP", "Number of roots in the right half-plane", "Gain margin"],
+        "answer": 2,
+        "explanation": "The Routh-Hurwitz criterion states that the number of sign changes in the first column of the Routh array equals the number of characteristic roots in the RHP."
+      },
+      {
+        "question": "For a transfer function of a passive network, zeros:",
+        "options": ["Must be in LHP", "Must be on jω-axis", "Can be anywhere in the s-plane", "Must be at the origin"],
+        "answer": 2,
+        "explanation": "Unlike driving point functions, transfer function zeros can be anywhere including the RHP. Only poles are restricted to be in the LHP or simple on the jω-axis."
+      },
+      {
+        "question": "For an LC driving point impedance, poles and zeros:",
+        "options": ["Are all real", "Are all in the LHP", "Alternate on the jω-axis", "Can be anywhere"],
+        "answer": 2,
+        "explanation": "LC immittance functions have poles and zeros that are simple, lie on the jω-axis, and strictly alternate (interlace)."
+      },
+      {
+        "question": "A system with characteristic equation s³ + 2s + 3 = 0 is:",
+        "options": ["Stable", "Unstable", "Marginally stable", "Cannot be determined"],
+        "answer": 1,
+        "explanation": "The s² coefficient is missing (0), which violates the necessary condition for stability (all coefficients must be positive and present). The system is unstable."
+      },
+      {
+        "question": "The degree of the numerator of a realizable transfer function:",
+        "options": ["Must equal denominator degree", "Must exceed denominator degree", "Cannot exceed denominator degree", "Must be zero"],
+        "answer": 2,
+        "explanation": "For physical realizability, the degree of the numerator m must satisfy m ≤ n (degree of denominator). Otherwise, the system would require differentiation of the input, which is physically unrealizable."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

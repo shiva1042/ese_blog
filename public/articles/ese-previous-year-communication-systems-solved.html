@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Previous Year: Communication Systems Solved | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ESE Previous Year: Communication Systems Solved (15 Questions)</h1>
+  <p class="article-section-tag">Previous Years | Communication Systems</p>
+  <p>15 ESE-style questions on AM/FM modulation, digital modulation, information theory, noise, and channel capacity with detailed solutions.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "ESE Previous Year: Communication Systems",
+    "questions": [
+      {"question": "PY1. An AM signal has carrier power 10W and modulation index 0.8. Total power:", "options": ["13.2 W", "11.6 W", "14.0 W", "10.8 W"], "answer": 0, "explanation": "P_total = P_c*(1+m^2/2) = 10*(1+0.64/2) = 10*1.32 = 13.2W."},
+      {"question": "PY2. FM signal with delta_f = 75 kHz, f_m = 15 kHz. Modulation index:", "options": ["3", "5", "7.5", "10"], "answer": 1, "explanation": "beta = delta_f/f_m = 75/15 = 5."},
+      {"question": "PY3. Carson's bandwidth for above FM signal:", "options": ["90 kHz", "150 kHz", "180 kHz", "225 kHz"], "answer": 2, "explanation": "BW = 2*(delta_f + f_m) = 2*(75+15) = 180 kHz."},
+      {"question": "PY4. BPSK BER at E_b/N_0 = 10 dB:", "options": ["Q(sqrt(20)) ~ 3.9*10^-6", "Q(sqrt(10)) ~ 7.8*10^-4", "Q(10) ~ 0", "0.5"], "answer": 0, "explanation": "E_b/N_0 = 10 dB = 10 linear. BER = Q(sqrt(2*10)) = Q(sqrt(20)) = Q(4.47) ~ 3.9*10^-6."},
+      {"question": "PY5. Shannon capacity: B=10 MHz, SNR=31 (linear):", "options": ["50 Mbps", "40 Mbps", "30 Mbps", "20 Mbps"], "answer": 0, "explanation": "C = B*log2(1+SNR) = 10*10^6 * log2(32) = 10*5 = 50 Mbps."},
+      {"question": "PY6. Entropy of source with symbols P(A)=0.25, P(B)=0.25, P(C)=0.5:", "options": ["1.5 bits/symbol", "2.0 bits/symbol", "1.0 bits/symbol", "0.5 bits/symbol"], "answer": 0, "explanation": "H = -0.25*log2(0.25) - 0.25*log2(0.25) - 0.5*log2(0.5) = 0.5+0.5+0.5 = 1.5 bits/symbol."},
+      {"question": "PY7. In DSB-SC demodulation, a synchronous detector requires:", "options": ["No carrier", "Local oscillator at carrier frequency and phase", "Envelope detector", "PLL only"], "answer": 1, "explanation": "DSB-SC needs coherent detection with local oscillator synchronized in frequency and phase."},
+      {"question": "PY8. Noise figure of 3 dB means:", "options": ["SNR is halved", "SNR is doubled", "SNR is unchanged", "Noise power is tripled"], "answer": 0, "explanation": "F=3dB means F=2 (linear). SNR_out = SNR_in/F. So SNR is halved (degraded by factor 2)."},
+      {"question": "PY9. PCM system with 8 kHz sampling, 8-bit quantization. Bit rate:", "options": ["32 kbps", "64 kbps", "128 kbps", "16 kbps"], "answer": 1, "explanation": "Bit rate = f_s * n = 8000 * 8 = 64,000 bps = 64 kbps."},
+      {"question": "PY10. SSB bandwidth compared to AM:", "options": ["Same", "Half", "Double", "Quarter"], "answer": 1, "explanation": "SSB = Single Sideband. BW = f_m (half of AM bandwidth which is 2*f_m)."},
+      {"question": "PY11. QPSK bandwidth efficiency:", "options": ["1 bit/Hz", "2 bits/Hz", "4 bits/Hz", "0.5 bits/Hz"], "answer": 1, "explanation": "QPSK: 2 bits per symbol with bandwidth ~ symbol rate. Bandwidth efficiency = 2 bits/Hz."},
+      {"question": "PY12. Cascade noise figure: F1=2(3dB), G1=10(10dB), F2=4(6dB):", "options": ["2.3 (3.6 dB)", "6 (7.8 dB)", "8 (9 dB)", "4 (6 dB)"], "answer": 0, "explanation": "F_total = F1 + (F2-1)/G1 = 2 + (4-1)/10 = 2 + 0.3 = 2.3 = 3.6 dB."},
+      {"question": "PY13. Delta modulation step size to avoid slope overload for signal 2*sin(2*pi*1000*t), f_s=32kHz:", "options": ["delta >= 0.393", "delta >= 0.196", "delta >= 0.785", "delta >= 1.0"], "answer": 0, "explanation": "delta*f_s >= 2*pi*f_m*A_m. delta >= 2*pi*1000*2/32000 = 12566.4/32000 = 0.393."},
+      {"question": "PY14. Matched filter output SNR depends on:", "options": ["Signal shape only", "Signal energy / noise PSD", "Signal bandwidth", "Filter order"], "answer": 1, "explanation": "Matched filter maximizes output SNR = 2*E_s/N_0, depending on signal energy and noise PSD."},
+      {"question": "PY15. AM efficiency at 100% modulation:", "options": ["50%", "33.3%", "25%", "100%"], "answer": 1, "explanation": "eta = m^2/(2+m^2). At m=1: 1/(2+1) = 1/3 = 33.3%."}
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

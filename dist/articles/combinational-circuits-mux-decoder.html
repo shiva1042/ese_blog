@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Combinational Circuits: MUX, Decoder &amp; Adders | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Combinational Circuits: MUX, Decoder &amp; Adders</h1>
+  <p class="article-section-tag">Digital Electronics &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Combinational circuits produce outputs that depend solely on the current inputs, with no memory or feedback. This article covers the most important combinational building blocks used in digital system design.</p>
+
+  <h2>1. Multiplexer (MUX)</h2>
+  <p>A multiplexer is a data selector that routes one of 2<sup>n</sup> data inputs to a single output, controlled by n select lines. It acts as a digitally-controlled switch.</p>
+
+  <h3>2:1 Multiplexer</h3>
+  <p><strong>Equation:</strong> <code>Y = S'&middot;I<sub>0</sub> + S&middot;I<sub>1</sub></code></p>
+  <table>
+    <tr><th>S</th><th>Y</th></tr>
+    <tr><td>0</td><td>I<sub>0</sub></td></tr>
+    <tr><td>1</td><td>I<sub>1</sub></td></tr>
+  </table>
+
+  <h3>4:1 Multiplexer</h3>
+  <p><strong>Equation:</strong> <code>Y = S1'S0'I<sub>0</sub> + S1'S0&middot;I<sub>1</sub> + S1&middot;S0'I<sub>2</sub> + S1&middot;S0&middot;I<sub>3</sub></code></p>
+  <table>
+    <tr><th>S1</th><th>S0</th><th>Y</th></tr>
+    <tr><td>0</td><td>0</td><td>I<sub>0</sub></td></tr>
+    <tr><td>0</td><td>1</td><td>I<sub>1</sub></td></tr>
+    <tr><td>1</td><td>0</td><td>I<sub>2</sub></td></tr>
+    <tr><td>1</td><td>1</td><td>I<sub>3</sub></td></tr>
+  </table>
+
+  <h3>8:1 Multiplexer</h3>
+  <p>An 8:1 MUX has 8 data inputs (I<sub>0</sub>-I<sub>7</sub>), 3 select lines (S2, S1, S0), and 1 output Y.</p>
+  <p><strong>Equation:</strong> <code>Y = &Sigma; (S2<sup>a</sup> S1<sup>b</sup> S0<sup>c</sup> &middot; I<sub>i</sub>)</code> for i = 0 to 7</p>
+
+  <h3>Implementing Boolean Functions with MUX</h3>
+  <div class="example">
+    <strong>Example:</strong> Implement F(A,B,C) = &Sigma;m(1,2,6,7) using an 8:1 MUX:<br>
+    Connect A, B, C to S2, S1, S0 respectively. Set data inputs:<br>
+    I<sub>0</sub>=0, I<sub>1</sub>=1, I<sub>2</sub>=1, I<sub>3</sub>=0, I<sub>4</sub>=0, I<sub>5</sub>=0, I<sub>6</sub>=1, I<sub>7</sub>=1
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Implement F(A,B,C) = &Sigma;m(1,2,6,7) using a 4:1 MUX (one fewer select line):<br>
+    Use A, B as select lines S1, S0. Express each minterm group in terms of C:<br>
+    <table>
+      <tr><th>A</th><th>B</th><th>F</th><th>Input</th></tr>
+      <tr><td>0</td><td>0</td><td>m0=0, m1=1</td><td>I<sub>0</sub> = C</td></tr>
+      <tr><td>0</td><td>1</td><td>m2=1, m3=0</td><td>I<sub>1</sub> = C'</td></tr>
+      <tr><td>1</td><td>0</td><td>m4=0, m5=0</td><td>I<sub>2</sub> = 0</td></tr>
+      <tr><td>1</td><td>1</td><td>m6=1, m7=1</td><td>I<sub>3</sub> = 1</td></tr>
+    </table>
+  </div>
+
+  <h2>2. Demultiplexer (DEMUX)</h2>
+  <p>A DEMUX routes a single input to one of 2<sup>n</sup> outputs based on n select lines. A 1:4 DEMUX has outputs:</p>
+  <p><code>Y0 = S1'S0'D, Y1 = S1'S0&middot;D, Y2 = S1&middot;S0'D, Y3 = S1&middot;S0&middot;D</code></p>
+
+  <h2>3. Decoder</h2>
+  <p>A decoder converts an n-bit binary code into 2<sup>n</sup> unique output lines, where exactly one output is active at a time. A decoder with an enable input functions as a DEMUX.</p>
+
+  <h3>2-to-4 Line Decoder</h3>
+  <table>
+    <tr><th>EN</th><th>A1</th><th>A0</th><th>D3</th><th>D2</th><th>D1</th><th>D0</th></tr>
+    <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>0</td><td>X</td><td>X</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  </table>
+  <p><strong>Equations:</strong> D0 = EN&middot;A1'A0', D1 = EN&middot;A1'A0, D2 = EN&middot;A1&middot;A0', D3 = EN&middot;A1&middot;A0</p>
+
+  <div class="note">
+    <strong>Decoder as Minterm Generator:</strong> Each output of an n-to-2<sup>n</sup> decoder represents one minterm. Any Boolean function can be implemented by ORing the appropriate decoder outputs.
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> Implement F(A,B,C) = &Sigma;m(1,2,6,7) using a 3-to-8 decoder:<br>
+    F = D1 + D2 + D6 + D7 (OR gate connecting outputs 1, 2, 6, 7)
+  </div>
+
+  <h3>Building Larger Decoders</h3>
+  <p>A 4-to-16 decoder can be constructed from two 3-to-8 decoders. The MSB controls which decoder is enabled, while the lower 3 bits are common address inputs.</p>
+
+  <h2>4. Encoder</h2>
+  <p>An encoder performs the inverse of a decoder: it converts 2<sup>n</sup> input lines to an n-bit binary code. Only one input should be active at a time.</p>
+
+  <h3>8-to-3 Encoder</h3>
+  <p><strong>Equations:</strong></p>
+  <p><code>A2 = I4 + I5 + I6 + I7</code></p>
+  <p><code>A1 = I2 + I3 + I6 + I7</code></p>
+  <p><code>A0 = I1 + I3 + I5 + I7</code></p>
+
+  <h3>Priority Encoder</h3>
+  <p>A priority encoder handles the case where multiple inputs are active simultaneously by encoding the highest-priority (usually highest-numbered) active input.</p>
+  <table>
+    <tr><th>I3</th><th>I2</th><th>I1</th><th>I0</th><th>A1</th><th>A0</th><th>V</th></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>X</td><td>X</td><td>0</td></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><td>0</td><td>0</td><td>1</td><td>X</td><td>0</td><td>1</td><td>1</td></tr>
+    <tr><td>0</td><td>1</td><td>X</td><td>X</td><td>1</td><td>0</td><td>1</td></tr>
+    <tr><td>1</td><td>X</td><td>X</td><td>X</td><td>1</td><td>1</td><td>1</td></tr>
+  </table>
+  <p>V is the valid output (1 when any input is active). Priority encoders are used in interrupt controllers and bus arbitration.</p>
+
+  <h2>5. Parity Generator and Checker</h2>
+  <p>Parity bits provide single-bit error detection. XOR gates are the fundamental building block.</p>
+  <p><strong>Even parity generator (3-bit data):</strong> <code>P = A &oplus; B &oplus; C</code></p>
+  <p><strong>Even parity checker (3-bit data + parity):</strong> <code>Error = A &oplus; B &oplus; C &oplus; P</code></p>
+  <p>If the checker output is 1, an odd number of bits have been corrupted.</p>
+
+  <h2>6. Adder Circuits</h2>
+
+  <h3>Half Adder</h3>
+  <p>Adds two single bits with no carry input.</p>
+  <table>
+    <tr><th>A</th><th>B</th><th>Sum</th><th>Carry</th></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+  </table>
+  <p><code>Sum = A &oplus; B</code>, <code>Carry = A &middot; B</code></p>
+
+  <h3>Full Adder</h3>
+  <p>Adds two bits plus a carry-in.</p>
+  <table>
+    <tr><th>A</th><th>B</th><th>C<sub>in</sub></th><th>Sum</th><th>C<sub>out</sub></th></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+    <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+    <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+  </table>
+  <p><code>Sum = A &oplus; B &oplus; C<sub>in</sub></code></p>
+  <p><code>C<sub>out</sub> = AB + BC<sub>in</sub> + AC<sub>in</sub> = AB + C<sub>in</sub>(A &oplus; B)</code></p>
+
+  <h3>Ripple Carry Adder (RCA)</h3>
+  <p>An n-bit RCA chains n full adders. The carry output of each stage feeds the carry input of the next stage.</p>
+  <div class="important">
+    <strong>Propagation Delay:</strong> The worst-case delay of an n-bit RCA is <code>t = 2n &middot; t<sub>gate</sub></code> (assuming 2 gate delays per full adder for carry). This linear growth makes RCA slow for large n.
+  </div>
+
+  <h3>Carry Lookahead Adder (CLA)</h3>
+  <p>The CLA reduces carry computation from O(n) to O(log n) by precomputing carries using <strong>generate (G)</strong> and <strong>propagate (P)</strong> signals:</p>
+  <p><code>G<sub>i</sub> = A<sub>i</sub> &middot; B<sub>i</sub></code> (carry is generated when both inputs are 1)</p>
+  <p><code>P<sub>i</sub> = A<sub>i</sub> &oplus; B<sub>i</sub></code> (carry is propagated when exactly one input is 1)</p>
+  <p><strong>Carry equations:</strong></p>
+  <p><code>C<sub>1</sub> = G<sub>0</sub> + P<sub>0</sub>C<sub>0</sub></code></p>
+  <p><code>C<sub>2</sub> = G<sub>1</sub> + P<sub>1</sub>G<sub>0</sub> + P<sub>1</sub>P<sub>0</sub>C<sub>0</sub></code></p>
+  <p><code>C<sub>3</sub> = G<sub>2</sub> + P<sub>2</sub>G<sub>1</sub> + P<sub>2</sub>P<sub>1</sub>G<sub>0</sub> + P<sub>2</sub>P<sub>1</sub>P<sub>0</sub>C<sub>0</sub></code></p>
+  <p><code>C<sub>4</sub> = G<sub>3</sub> + P<sub>3</sub>G<sub>2</sub> + P<sub>3</sub>P<sub>2</sub>G<sub>1</sub> + P<sub>3</sub>P<sub>2</sub>P<sub>1</sub>G<sub>0</sub> + P<sub>3</sub>P<sub>2</sub>P<sub>1</sub>P<sub>0</sub>C<sub>0</sub></code></p>
+
+  <div class="note">
+    <strong>CLA Tradeoff:</strong> The CLA achieves O(1) carry delay for 4-bit blocks but requires more hardware (wider gates). For 16-bit addition, two levels of CLA logic are used, giving O(log n) overall delay.
+  </div>
+
+  <h2>7. Comparators</h2>
+  <p>A 1-bit comparator produces three outputs: A&gt;B, A=B, A&lt;B.</p>
+  <p><code>A &gt; B: AB'</code>, <code>A = B: A &oplus; B (inverted) = (A&oplus;B)'</code>, <code>A &lt; B: A'B</code></p>
+  <p>Multi-bit comparators (like 74HC85) cascade using cascade inputs for the less-significant stage.</p>
+
+  <h2>8. Code Converters</h2>
+  <p>Common conversions: BCD to 7-segment, BCD to excess-3, binary to Gray code.</p>
+  <p><strong>Binary to Gray code:</strong> G<sub>n</sub> = B<sub>n</sub>, G<sub>i</sub> = B<sub>i+1</sub> &oplus; B<sub>i</sub></p>
+  <p><strong>Gray to Binary:</strong> B<sub>n</sub> = G<sub>n</sub>, B<sub>i</sub> = B<sub>i+1</sub> &oplus; G<sub>i</sub></p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Combinational Circuits",
+    "questions": [
+      {
+        "question": "How many select lines does a 16:1 MUX require?",
+        "options": ["2", "3", "4", "5"],
+        "answer": 2,
+        "explanation": "A 16:1 MUX needs log2(16) = 4 select lines."
+      },
+      {
+        "question": "What is the Boolean expression for the carry output of a full adder?",
+        "options": ["A XOR B XOR Cin", "AB + Cin(A XOR B)", "A + B + Cin", "AB + ACin"],
+        "answer": 1,
+        "explanation": "Cout = AB + Cin(A XOR B), which is equivalent to AB + BCin + ACin (majority function)."
+      },
+      {
+        "question": "A 3-to-8 decoder can implement any Boolean function of 3 variables by connecting appropriate outputs to:",
+        "options": ["AND gate", "OR gate", "XOR gate", "NAND gate"],
+        "answer": 1,
+        "explanation": "Since each decoder output represents a minterm, ORing selected outputs implements any SOP expression."
+      },
+      {
+        "question": "What is the worst-case carry propagation delay of an 8-bit ripple carry adder if each full adder has 2 gate delays for carry?",
+        "options": ["8 gate delays", "16 gate delays", "32 gate delays", "4 gate delays"],
+        "answer": 1,
+        "explanation": "Worst case is 2n = 2 x 8 = 16 gate delays for carry to ripple through all 8 stages."
+      },
+      {
+        "question": "In a priority encoder, if both I2 and I3 are active, which input is encoded?",
+        "options": ["I2", "I3", "Both", "Neither"],
+        "answer": 1,
+        "explanation": "Priority encoders encode the highest-priority (highest-numbered) active input, so I3 is encoded."
+      },
+      {
+        "question": "The generate signal Gi in a carry lookahead adder equals:",
+        "options": ["Ai XOR Bi", "Ai AND Bi", "Ai OR Bi", "Ai XNOR Bi"],
+        "answer": 1,
+        "explanation": "Gi = Ai AND Bi. A carry is 'generated' when both inputs are 1."
+      },
+      {
+        "question": "How many half adders and OR gates are needed to build a full adder?",
+        "options": ["1 half adder, 1 OR gate", "2 half adders, 1 OR gate", "2 half adders, 2 OR gates", "3 half adders, 0 OR gates"],
+        "answer": 1,
+        "explanation": "A full adder can be built from 2 half adders and 1 OR gate to combine the carry outputs."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

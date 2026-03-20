@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bode Plot Analysis & Design | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Bode Plot Analysis &amp; Design</h1>
+  <p class="article-section-tag">Control Systems &mdash; ESE Electronics &amp; Telecommunication</p>
+
+  <h2>1. Introduction to Frequency Response</h2>
+  <p>The frequency response of a system describes how it responds to sinusoidal inputs at different frequencies. For a stable LTI system with input <code>r(t) = A sin(wt)</code>, the steady-state output is:</p>
+  <pre><code>c_ss(t) = A * |G(jw)| * sin(wt + angle(G(jw)))</code></pre>
+  <p>The Bode plot represents the frequency response as two separate plots on a logarithmic frequency scale:</p>
+  <ul>
+    <li><strong>Magnitude plot:</strong> <code>20 * log10(|G(jw)|)</code> in dB versus log(w)</li>
+    <li><strong>Phase plot:</strong> <code>angle(G(jw))</code> in degrees versus log(w)</li>
+  </ul>
+
+  <h2>2. Basic Factors and Their Bode Plots</h2>
+
+  <h3>2.1 Constant Gain K</h3>
+  <table>
+    <tr><th>Property</th><th>Value</th></tr>
+    <tr><td>Magnitude</td><td><code>20 log10(K)</code> dB (horizontal line)</td></tr>
+    <tr><td>Phase</td><td>0 degrees if K > 0; 180 degrees (or -180) if K < 0</td></tr>
+  </table>
+
+  <h3>2.2 Pole/Zero at Origin: (jw)^(+/-N)</h3>
+  <table>
+    <tr><th>Factor</th><th>Magnitude</th><th>Phase</th></tr>
+    <tr><td><code>(jw)^N</code> (N zeros at origin)</td><td>+20N dB/decade slope, passes through 0 dB at w = 1</td><td>+90N degrees (constant)</td></tr>
+    <tr><td><code>1/(jw)^N</code> (N poles at origin)</td><td>-20N dB/decade slope, passes through 0 dB at w = 1</td><td>-90N degrees (constant)</td></tr>
+  </table>
+
+  <h3>2.3 First-Order Factor: (1 + jw/w_c)</h3>
+  <p>Corner frequency (break frequency): <code>w_c</code></p>
+
+  <h4>Zero: (1 + jw/w_c)</h4>
+  <table>
+    <tr><th>Frequency Range</th><th>Magnitude (Asymptotic)</th><th>Phase</th></tr>
+    <tr><td>w << w_c</td><td>0 dB</td><td>0 degrees</td></tr>
+    <tr><td>w = w_c</td><td>+3 dB (exact)</td><td>+45 degrees</td></tr>
+    <tr><td>w >> w_c</td><td>+20 dB/decade slope</td><td>+90 degrees</td></tr>
+  </table>
+
+  <h4>Pole: 1/(1 + jw/w_c)</h4>
+  <table>
+    <tr><th>Frequency Range</th><th>Magnitude (Asymptotic)</th><th>Phase</th></tr>
+    <tr><td>w << w_c</td><td>0 dB</td><td>0 degrees</td></tr>
+    <tr><td>w = w_c</td><td>-3 dB (exact)</td><td>-45 degrees</td></tr>
+    <tr><td>w >> w_c</td><td>-20 dB/decade slope</td><td>-90 degrees</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Phase transition:</strong> For a first-order factor, the phase transitions from its low-frequency value to its high-frequency value over approximately two decades (from w_c/10 to 10*w_c), with -45 degrees at the corner frequency.
+    <br><br>
+    <strong>Error at corner frequency:</strong> The asymptotic magnitude plot has a maximum error of 3 dB at the corner frequency compared to the exact plot.
+  </div>
+
+  <h3>2.4 Second-Order Factor (Underdamped)</h3>
+  <pre><code>1 / [1 + 2*zeta*(jw/w_n) + (jw/w_n)^2]</code></pre>
+
+  <table>
+    <tr><th>Frequency Range</th><th>Magnitude</th><th>Phase</th></tr>
+    <tr><td>w << w_n</td><td>0 dB</td><td>0 degrees</td></tr>
+    <tr><td>w = w_n</td><td>Resonance peak (depends on zeta)</td><td>-90 degrees (exactly)</td></tr>
+    <tr><td>w >> w_n</td><td>-40 dB/decade slope</td><td>-180 degrees</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Resonance Peak:</strong>
+    <br>Resonant frequency: <code>w_r = w_n * sqrt(1 - 2*zeta^2)</code> (exists only for zeta < 0.707)
+    <br>Peak magnitude: <code>M_r = 1 / (2*zeta*sqrt(1 - zeta^2))</code>
+    <br>In dB: <code>M_r(dB) = -20*log10(2*zeta*sqrt(1 - zeta^2))</code>
+    <br><br>
+    For zeta = 0.5: M_r = 1.155 (1.25 dB)
+    <br>For zeta = 0.3: M_r = 1.747 (4.85 dB)
+    <br>For zeta = 0.1: M_r = 5.025 (14.02 dB)
+  </div>
+
+  <h2>3. Constructing Bode Plots</h2>
+
+  <h3>3.1 Procedure</h3>
+  <ol>
+    <li>Express G(jw) in the standard <strong>time constant form</strong>: each factor as (1 + jw/w_c)</li>
+    <li>Identify all corner frequencies and arrange in ascending order</li>
+    <li>Determine the initial slope from poles/zeros at the origin</li>
+    <li>Start the magnitude plot at a low frequency with the initial slope</li>
+    <li>At each corner frequency, change the slope by +20 dB/dec for a zero, -20 dB/dec for a pole</li>
+    <li>For the phase plot, add the phase contributions of each factor</li>
+  </ol>
+
+  <div class="example">
+    <strong>Example:</strong> Sketch the Bode plot for:
+    <br><code>G(s) = 100(s + 5) / [s(s + 50)]</code>
+    <br><br>
+    <strong>Step 1: Convert to time constant form:</strong>
+    <br><code>G(jw) = 100 * 5(1 + jw/5) / [jw * 50(1 + jw/50)]</code>
+    <br><code>G(jw) = 10 * (1 + jw/5) / [jw * (1 + jw/50)]</code>
+    <br><br>
+    So K_constant = 10, and there is a pole at origin.
+    <br>Corner frequencies: w = 5 rad/s (zero), w = 50 rad/s (pole)
+    <br><br>
+    <strong>Step 2: Magnitude plot:</strong>
+    <br>Starting magnitude at w = 1: 20*log10(10/1) = 20 dB
+    <br>Initial slope: -20 dB/dec (pole at origin)
+    <br>At w = 5: slope changes from -20 to 0 dB/dec (zero adds +20)
+    <br>At w = 50: slope changes from 0 to -20 dB/dec (pole adds -20)
+    <br><br>
+    <strong>Step 3: Phase plot:</strong>
+    <br>Constant 10: 0 degrees
+    <br>Pole at origin: -90 degrees (constant contribution)
+    <br>Zero at w = 5: transitions from 0 to +90 degrees (0.5 to 50 rad/s)
+    <br>Pole at w = 50: transitions from 0 to -90 degrees (5 to 500 rad/s)
+    <br><br>
+    At low frequency: phase ≈ -90 degrees
+    <br>At w = 5: phase ≈ -90 + 45 = -45 degrees
+    <br>Between 5 and 50: phase approaches -90 + 90 = 0 degrees, then the pole at 50 starts pulling it back
+    <br>At high frequency: phase ≈ -90 + 90 - 90 = -90 degrees
+  </div>
+
+  <h2>4. Gain Margin and Phase Margin</h2>
+
+  <h3>4.1 Definitions</h3>
+  <div class="important">
+    <strong>Gain Crossover Frequency (w_gc):</strong> The frequency at which <code>|G(jw)| = 1</code> (0 dB).
+    <br><br>
+    <strong>Phase Crossover Frequency (w_pc):</strong> The frequency at which <code>angle(G(jw)) = -180 degrees</code>.
+    <br><br>
+    <strong>Gain Margin (GM):</strong>
+    <br><code>GM = -20*log10(|G(jw_pc)|)</code> in dB
+    <br><code>GM = 1/|G(jw_pc)|</code> as a ratio
+    <br>Measured at the phase crossover frequency.
+    <br><br>
+    <strong>Phase Margin (PM):</strong>
+    <br><code>PM = 180 + angle(G(jw_gc))</code>
+    <br>Measured at the gain crossover frequency.
+  </div>
+
+  <h3>4.2 Stability from Bode Plot</h3>
+  <table>
+    <tr><th>Condition</th><th>Stability</th></tr>
+    <tr><td>GM > 0 dB AND PM > 0 degrees</td><td>Stable</td></tr>
+    <tr><td>GM < 0 dB OR PM < 0 degrees</td><td>Unstable</td></tr>
+    <tr><td>GM = 0 dB AND PM = 0 degrees</td><td>Marginally stable</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Typical design specifications:</strong>
+    <br>Gain Margin >= 6 dB (factor of 2)
+    <br>Phase Margin >= 30 to 60 degrees
+    <br>For a second-order system: PM ≈ 100*zeta degrees (for zeta < 0.7, approximate)
+  </div>
+
+  <h2>5. Minimum Phase and Non-Minimum Phase Systems</h2>
+
+  <h3>5.1 Minimum Phase Systems</h3>
+  <p>A system is minimum phase if:</p>
+  <ul>
+    <li>All poles and zeros are in the left half plane</li>
+    <li>The phase can be uniquely determined from the magnitude plot</li>
+    <li>Among all systems with the same magnitude response, it has the minimum phase lag</li>
+  </ul>
+
+  <h3>5.2 Non-Minimum Phase Systems</h3>
+  <p>Systems with right-half plane zeros or time delay are non-minimum phase. They have additional phase lag not evident from the magnitude plot.</p>
+
+  <h3>5.3 Transport Delay</h3>
+  <pre><code>G_delay(s) = e^(-T_d * s)
+
+Magnitude: |e^(-jw*T_d)| = 1 (0 dB for all frequencies)
+Phase: -w * T_d radians = -w * T_d * (180/pi) degrees</code></pre>
+  <p>Transport delay adds linearly increasing phase lag with no effect on magnitude.</p>
+
+  <h2>6. Compensator Design Using Bode Plot</h2>
+
+  <h3>6.1 Lead Compensator</h3>
+  <pre><code>G_c(s) = alpha * (1 + s*T) / (1 + s*alpha*T),    0 < alpha < 1
+
+Maximum phase lead: phi_max = arcsin((1 - alpha)/(1 + alpha))
+Frequency of max lead: w_m = 1 / (T * sqrt(alpha))</code></pre>
+
+  <p><strong>Design procedure:</strong></p>
+  <ol>
+    <li>Determine the required phase margin</li>
+    <li>Calculate the additional phase lead needed (add 5-12 degrees as safety factor since the gain crossover frequency will shift)</li>
+    <li>Calculate alpha from: <code>sin(phi_max) = (1 - alpha)/(1 + alpha)</code></li>
+    <li>Set the maximum phase lead frequency w_m equal to the new gain crossover frequency</li>
+    <li>Compute T from <code>w_m = 1/(T*sqrt(alpha))</code></li>
+    <li>Determine the gain adjustment needed</li>
+  </ol>
+
+  <h3>6.2 Lag Compensator</h3>
+  <pre><code>G_c(s) = (1 + s*T) / (1 + s*beta*T),    beta > 1</code></pre>
+
+  <p><strong>Design procedure:</strong></p>
+  <ol>
+    <li>Adjust gain K to meet the steady-state error requirement</li>
+    <li>With the new gain, find the frequency where the phase equals (-180 + desired PM + 5 degrees)</li>
+    <li>This becomes the new gain crossover frequency w_gc_new</li>
+    <li>Set the zero of the compensator at w_gc_new/10 (one decade below)</li>
+    <li>Determine beta so that the lag compensator provides the needed attenuation at w_gc_new</li>
+  </ol>
+
+  <h3>6.3 Lead-Lag Compensator</h3>
+  <p>Combines both lead and lag actions: lead for improving PM (transient response) and lag for improving steady-state accuracy.</p>
+
+  <h2>7. Bandwidth and Frequency Domain Specifications</h2>
+
+  <table>
+    <tr><th>Specification</th><th>Definition</th></tr>
+    <tr><td>Bandwidth (BW)</td><td>Frequency at which |G(jw)| drops to -3 dB of its DC value</td></tr>
+    <tr><td>Resonant Peak (M_r)</td><td>Maximum value of |T(jw)| for the closed-loop system</td></tr>
+    <tr><td>Resonant Frequency (w_r)</td><td>Frequency at which M_r occurs</td></tr>
+    <tr><td>Cutoff Rate</td><td>Slope of the magnitude curve near the cutoff frequency</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Relationship to Time Domain:</strong>
+    <br>Higher bandwidth corresponds to faster response (smaller rise time).
+    <br>Approximate: <code>BW ≈ w_n * sqrt((1 - 2*zeta^2) + sqrt(4*zeta^4 - 4*zeta^2 + 2))</code>
+    <br>Lower M_r corresponds to less overshoot.
+  </div>
+
+  <h2>8. Identifying Transfer Function from Bode Plot</h2>
+  <ol>
+    <li>Determine the initial slope: gives the number of poles at the origin</li>
+    <li>Extend the initial slope to w = 1 rad/s: the dB value gives 20*log10(K)</li>
+    <li>Note each corner frequency and the change in slope (+20 for zero, -20 for pole, +40 for double zero, etc.)</li>
+    <li>Construct the transfer function from the identified factors</li>
+  </ol>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Bode Plot Analysis & Design",
+    "questions": [
+      {
+        "question": "A first-order pole at w = 10 rad/s contributes what slope change to the Bode magnitude plot?",
+        "options": ["+20 dB/decade", "-20 dB/decade", "-40 dB/decade", "+40 dB/decade"],
+        "answer": 1,
+        "explanation": "Each first-order pole adds -20 dB/decade slope change at its corner frequency."
+      },
+      {
+        "question": "The phase margin is measured at the:",
+        "options": ["Phase crossover frequency", "Gain crossover frequency", "Resonant frequency", "Corner frequency"],
+        "answer": 1,
+        "explanation": "Phase margin = 180 + angle(G(jw_gc)), measured at the gain crossover frequency where |G(jw)| = 0 dB."
+      },
+      {
+        "question": "A system has gain crossover at w = 5 rad/s where the phase is -150 degrees. The phase margin is:",
+        "options": ["150 degrees", "30 degrees", "-30 degrees", "210 degrees"],
+        "answer": 1,
+        "explanation": "PM = 180 + (-150) = 30 degrees. Positive PM indicates a stable system."
+      },
+      {
+        "question": "For a second-order underdamped system, the resonant peak exists only when:",
+        "options": ["zeta > 1", "zeta < 0.707", "zeta = 1", "zeta > 0.707"],
+        "answer": 1,
+        "explanation": "The resonant frequency w_r = w_n*sqrt(1-2*zeta^2) is real only when 1-2*zeta^2 > 0, i.e., zeta < 1/sqrt(2) = 0.707."
+      },
+      {
+        "question": "A transport delay of T seconds affects the Bode plot by:",
+        "options": ["Adding -20 dB/decade slope", "Adding linearly increasing phase lag only", "Reducing the DC gain", "Adding a resonant peak"],
+        "answer": 1,
+        "explanation": "Transport delay e^(-jw*T) has unity magnitude (0 dB) at all frequencies but adds phase lag of -wT radians, which increases linearly with frequency."
+      },
+      {
+        "question": "The initial slope of the Bode magnitude plot for G(s) = 10/[s^2(s+5)] is:",
+        "options": ["-20 dB/decade", "-40 dB/decade", "-60 dB/decade", "0 dB/decade"],
+        "answer": 1,
+        "explanation": "Two poles at the origin (s^2) give an initial slope of -40 dB/decade."
+      },
+      {
+        "question": "A lead compensator provides maximum phase lead at frequency:",
+        "options": ["The geometric mean of its zero and pole frequencies", "The zero frequency", "The pole frequency", "The gain crossover frequency"],
+        "answer": 0,
+        "explanation": "Maximum phase lead occurs at w_m = 1/(T*sqrt(alpha)) = sqrt(w_z * w_p), the geometric mean of the zero and pole frequencies."
+      },
+      {
+        "question": "If the gain margin is -4 dB, the system is:",
+        "options": ["Stable", "Marginally stable", "Unstable", "Cannot be determined"],
+        "answer": 2,
+        "explanation": "A negative gain margin (in dB) means the gain at the phase crossover frequency exceeds 0 dB, indicating instability."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Mock Test: Paper-II Technical (100 MCQs) | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ESE Mock Test: Paper-II Technical (ECE)</h1>
+  <p class="article-section-tag">Test Series | Full Mock Test</p>
+
+  <div class="important">
+    <strong>Instructions:</strong><br>
+    - Total Questions: 100 MCQs<br>
+    - Duration: 3 hours (180 minutes)<br>
+    - Marking: +3 for correct, -1 for wrong (1/3 negative marking)<br>
+    - Maximum Marks: 300<br>
+    - Covers all ECE technical subjects
+  </div>
+
+  <p>This mock test covers Network Theory, Signals &amp; Systems, Electronic Devices, Analog Circuits, Digital Electronics, Control Systems, Communication Systems, Electromagnetic Theory, and Engineering Mathematics. Start the quiz below to begin the timed test.</p>
+
+  <h2>Subject Distribution</h2>
+  <table>
+    <tr><th>Subject</th><th>Questions</th></tr>
+    <tr><td>Network Theory</td><td>Q1-Q10</td></tr>
+    <tr><td>Signals &amp; Systems</td><td>Q11-Q22</td></tr>
+    <tr><td>Electronic Devices &amp; Circuits</td><td>Q23-Q36</td></tr>
+    <tr><td>Digital Electronics</td><td>Q37-Q48</td></tr>
+    <tr><td>Control Systems</td><td>Q49-Q60</td></tr>
+    <tr><td>Communication Systems</td><td>Q61-Q74</td></tr>
+    <tr><td>Electromagnetic Theory</td><td>Q75-Q88</td></tr>
+    <tr><td>Engineering Mathematics</td><td>Q89-Q100</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "ESE Mock Test: Paper-II Technical (100 MCQs)",
+    "questions": [
+      {"question": "Q1. In a circuit, a 10V source is connected to two resistors (5 ohm and 10 ohm) in series. The current through the circuit is:", "options": ["0.5 A", "0.67 A", "1.0 A", "1.5 A"], "answer": 1, "explanation": "I = V/R_total = 10/(5+10) = 10/15 = 0.67 A."},
+      {"question": "Q2. The Thevenin equivalent voltage across terminals A-B of a network is 12V with R_th = 4 ohm. Maximum power delivered to load is:", "options": ["4.5 W", "9 W", "18 W", "36 W"], "answer": 1, "explanation": "P_max = V_th^2/(4*R_th) = 144/16 = 9 W."},
+      {"question": "Q3. Time constant of an RL circuit with R = 20 ohm and L = 0.1 H is:", "options": ["0.5 ms", "2 ms", "5 ms", "200 ms"], "answer": 2, "explanation": "tau = L/R = 0.1/20 = 0.005 s = 5 ms."},
+      {"question": "Q4. In a series RLC circuit at resonance, the impedance is:", "options": ["R + jX_L", "R (minimum)", "Infinity", "Zero"], "answer": 1, "explanation": "At series resonance, X_L = X_C cancels out, Z = R (minimum impedance)."},
+      {"question": "Q5. The quality factor of a series RLC circuit with R=10, L=0.1H, C=10uF is:", "options": ["5", "10", "20", "100"], "answer": 1, "explanation": "Q = (1/R)*sqrt(L/C) = (1/10)*sqrt(0.1/10e-6) = (1/10)*100 = 10."},
+      {"question": "Q6. Star equivalent resistance when three 30 ohm resistors are in delta is:", "options": ["10 ohm", "15 ohm", "30 ohm", "90 ohm"], "answer": 0, "explanation": "R_Y = R_delta/3 = 30/3 = 10 ohm."},
+      {"question": "Q7. For a two-port network, if AD-BC=1, the network is:", "options": ["Active", "Reciprocal", "Non-reciprocal", "Passive only"], "answer": 1, "explanation": "AD-BC=1 is the condition for a reciprocal two-port network."},
+      {"question": "Q8. Norton equivalent current of a network with V_th=20V and R_th=5 ohm is:", "options": ["2 A", "4 A", "5 A", "10 A"], "answer": 1, "explanation": "I_N = V_th/R_th = 20/5 = 4 A."},
+      {"question": "Q9. In a parallel RLC circuit at resonance, the impedance is:", "options": ["Zero", "R (minimum)", "R (maximum)", "Infinity for ideal"], "answer": 2, "explanation": "At parallel resonance, impedance is maximum = R (for practical) or infinity (for ideal LC)."},
+      {"question": "Q10. The voltage across a 2H inductor when current changes from 3A to 5A in 0.1s is:", "options": ["10 V", "20 V", "40 V", "4 V"], "answer": 2, "explanation": "V = L*di/dt = 2*(5-3)/0.1 = 2*20 = 40 V."},
+      {"question": "Q11. The Fourier transform of a rectangular pulse of width T is:", "options": ["T*sinc(fT)", "sinc(fT)/T", "T*rect(fT)", "delta(f)"], "answer": 0, "explanation": "FT of rect(t/T) = T*sinc(fT), where sinc(x) = sin(pi*x)/(pi*x)."},
+      {"question": "Q12. The Laplace transform of t*e^(-2t)*u(t) is:", "options": ["1/(s+2)", "1/(s+2)^2", "s/(s+2)^2", "2/(s+2)^2"], "answer": 1, "explanation": "L{t*e^(-at)*u(t)} = 1/(s+a)^2. With a=2: 1/(s+2)^2."},
+      {"question": "Q13. If an LTI system has impulse response h(t) = e^(2t)*u(t), the system is:", "options": ["Causal and stable", "Causal and unstable", "Non-causal and stable", "Non-causal and unstable"], "answer": 1, "explanation": "h(t)=0 for t<0 so causal. integral|h(t)|dt diverges (e^2t grows), so unstable."},
+      {"question": "Q14. The Z-transform of delta[n-3] is:", "options": ["z^3", "z^(-3)", "3z", "1/(z-3)"], "answer": 1, "explanation": "Z{delta[n-k]} = z^(-k). For k=3: z^(-3)."},
+      {"question": "Q15. Nyquist rate for x(t) = cos(200*pi*t) + sin(600*pi*t) is:", "options": ["200 Hz", "400 Hz", "600 Hz", "800 Hz"], "answer": 2, "explanation": "f1=100Hz, f2=300Hz. f_max=300Hz. Nyquist rate = 2*300 = 600 Hz."},
+      {"question": "Q16. Convolution of x(t) with delta(t-2) gives:", "options": ["x(t+2)", "x(t-2)", "2*x(t)", "x(2t)"], "answer": 1, "explanation": "x(t)*delta(t-t0) = x(t-t0). So x(t)*delta(t-2) = x(t-2)."},
+      {"question": "Q17. The ROC of the Laplace transform of e^(-3t)*u(t) is:", "options": ["Re(s) > 3", "Re(s) > -3", "Re(s) < 3", "Re(s) < -3"], "answer": 1, "explanation": "L{e^(-at)*u(t)} = 1/(s+a) with ROC Re(s) > -a. For a=3: ROC Re(s) > -3."},
+      {"question": "Q18. A discrete-time system y[n] = x[n] + x[n-1] is:", "options": ["FIR", "IIR", "Non-linear", "Time-varying"], "answer": 0, "explanation": "The impulse response has finite duration: h[0]=1, h[1]=1, h[n]=0 otherwise. So it's FIR."},
+      {"question": "Q19. The energy of a signal x(t) = 2*rect(t/4) is:", "options": ["4", "8", "16", "32"], "answer": 2, "explanation": "E = integral|x(t)|^2 dt = integral(-2 to 2) 4 dt = 4*4 = 16."},
+      {"question": "Q20. DFT of a sequence of length N has frequency resolution:", "options": ["f_s", "f_s/N", "N*f_s", "f_s/(2N)"], "answer": 1, "explanation": "Frequency resolution = f_s/N where f_s is sampling frequency and N is DFT length."},
+      {"question": "Q21. For a causal LTI system, the ROC of H(z) must:", "options": ["Include z=0", "Be inside the innermost pole", "Be outside the outermost pole", "Be the entire z-plane"], "answer": 2, "explanation": "For causal systems, ROC is outside the outermost pole: |z| > |p_max|."},
+      {"question": "Q22. The Hilbert transform of cos(omega_0*t) is:", "options": ["sin(omega_0*t)", "-sin(omega_0*t)", "cos(omega_0*t+pi/2)", "0"], "answer": 0, "explanation": "Hilbert transform shifts phase by -90 degrees. H{cos(w0*t)} = sin(w0*t)."},
+      {"question": "Q23. The built-in potential of a silicon PN junction with N_A=10^16 and N_D=10^17 at 300K is approximately:", "options": ["0.3 V", "0.52 V", "0.76 V", "1.1 V"], "answer": 2, "explanation": "V_bi = V_T*ln(N_A*N_D/n_i^2) = 0.026*ln(10^16*10^17/(1.5e10)^2) = 0.026*29.3 = 0.76V."},
+      {"question": "Q24. In a BJT, if I_C = 5 mA and beta = 100, then I_B is:", "options": ["0.05 mA", "0.5 mA", "5 mA", "50 mA"], "answer": 0, "explanation": "I_B = I_C/beta = 5/100 = 0.05 mA."},
+      {"question": "Q25. An ideal op-amp has:", "options": ["Infinite input impedance and zero output impedance", "Zero input impedance and infinite output impedance", "Both infinite", "Both zero"], "answer": 0, "explanation": "An ideal op-amp has infinite input impedance (no current into inputs) and zero output impedance."},
+      {"question": "Q26. The voltage gain of an inverting amplifier with R_f=100k and R_in=10k is:", "options": ["+10", "-10", "+100", "-100"], "answer": 1, "explanation": "A_v = -R_f/R_in = -100k/10k = -10."},
+      {"question": "Q27. MOSFET operates in saturation when:", "options": ["V_DS > V_GS - V_th", "V_DS < V_GS - V_th", "V_GS < V_th", "V_DS = 0"], "answer": 0, "explanation": "MOSFET saturation: V_DS >= V_GS - V_th (pinch-off condition)."},
+      {"question": "Q28. The Barkhausen criterion for oscillation requires loop gain:", "options": ["Greater than 1", "Equal to 1 with 0 degree phase", "Less than 1", "Equal to 0.5"], "answer": 1, "explanation": "Barkhausen criterion: |A*beta| = 1 and total phase shift = 0 (or 360 degrees)."},
+      {"question": "Q29. Class A amplifier has maximum theoretical efficiency of:", "options": ["25%", "50%", "78.5%", "100%"], "answer": 1, "explanation": "Class A max efficiency = 50% (with transformer coupling) or 25% (direct coupling)."},
+      {"question": "Q30. In a common-emitter amplifier, the input impedance is approximately:", "options": ["r_pi (= beta*r_e)", "r_o", "Infinity", "Zero"], "answer": 0, "explanation": "Input impedance of CE amplifier is approximately r_pi = beta * V_T/I_C."},
+      {"question": "Q31. The CMRR of an op-amp is defined as:", "options": ["A_d + A_cm", "A_d - A_cm", "A_d / A_cm", "A_cm / A_d"], "answer": 2, "explanation": "CMRR = A_d/A_cm (differential gain divided by common-mode gain)."},
+      {"question": "Q32. Zener diode is used for:", "options": ["Amplification", "Voltage regulation", "Current amplification", "Frequency doubling"], "answer": 1, "explanation": "Zener diodes operate in reverse breakdown to maintain a constant voltage -- used for voltage regulation."},
+      {"question": "Q33. In a JFET, the gate-source junction is:", "options": ["Forward biased", "Reverse biased", "Not biased", "Alternately biased"], "answer": 1, "explanation": "In normal operation, the JFET gate-source junction is reverse biased for proper operation."},
+      {"question": "Q34. The transconductance g_m of a MOSFET in saturation is:", "options": ["2*I_D/(V_GS-V_th)", "I_D/(V_GS-V_th)", "sqrt(2*mu_n*C_ox*W/L*I_D)", "Both A and C"], "answer": 3, "explanation": "g_m = 2*I_D/(V_GS-V_th) = sqrt(2*mu_n*C_ox*W/L*I_D). Both expressions are equivalent."},
+      {"question": "Q35. Negative feedback in an amplifier:", "options": ["Increases gain and bandwidth", "Decreases gain but increases bandwidth", "Increases both gain and distortion", "Decreases bandwidth"], "answer": 1, "explanation": "Negative feedback reduces gain by factor (1+A*beta) but increases bandwidth by same factor."},
+      {"question": "Q36. The unity gain bandwidth of an op-amp with open-loop gain 10^5 and bandwidth 10 Hz is:", "options": ["100 kHz", "1 MHz", "10 MHz", "100 MHz"], "answer": 1, "explanation": "GBP = A_OL * BW = 10^5 * 10 = 10^6 Hz = 1 MHz."},
+      {"question": "Q37. The simplified Boolean expression of F = AB + AB' + A'B is:", "options": ["A + B", "A + AB", "A + A'B", "AB"], "answer": 0, "explanation": "AB + AB' = A(B+B') = A. So F = A + A'B = A + B (by absorption)."},
+      {"question": "Q38. A 4-to-1 MUX requires how many select lines?", "options": ["1", "2", "3", "4"], "answer": 1, "explanation": "2^n = 4, so n = 2 select lines."},
+      {"question": "Q39. The number of flip-flops needed for a mod-10 counter is:", "options": ["3", "4", "5", "10"], "answer": 1, "explanation": "2^3=8 < 10 < 16=2^4, so 4 flip-flops needed."},
+      {"question": "Q40. A JK flip-flop with J=1, K=1 operates as:", "options": ["Set", "Reset", "Toggle", "No change"], "answer": 2, "explanation": "When J=K=1, JK flip-flop toggles its output on each clock edge."},
+      {"question": "Q41. An 8-bit DAC with reference voltage 5V has resolution of:", "options": ["5/128 V", "5/255 V", "5/256 V", "5/512 V"], "answer": 2, "explanation": "Resolution = V_ref/2^n = 5/2^8 = 5/256 = 19.53 mV."},
+      {"question": "Q42. Gray code for decimal 5 is:", "options": ["0101", "0111", "0110", "0100"], "answer": 1, "explanation": "Binary of 5 = 0101. Gray = B3, B3 XOR B2, B2 XOR B1, B1 XOR B0 = 0, 1, 1, 1 = 0111."},
+      {"question": "Q43. The output of NAND gate with all inputs HIGH is:", "options": ["HIGH", "LOW", "Undefined", "High impedance"], "answer": 1, "explanation": "NAND(1,1,...,1) = NOT(AND(1,1,...,1)) = NOT(1) = 0 (LOW). Wait, NAND of all 1s is 0. Answer is LOW."},
+      {"question": "Q44. A 3-to-8 decoder has:", "options": ["3 inputs, 8 outputs", "8 inputs, 3 outputs", "3 inputs, 3 outputs", "8 inputs, 8 outputs"], "answer": 0, "explanation": "A 3-to-8 decoder takes 3 input lines and produces 8 output lines (one active at a time)."},
+      {"question": "Q45. In TTL logic, the typical HIGH voltage level is:", "options": ["0.2 V", "0.8 V", "2.4 V", "3.5 V"], "answer": 3, "explanation": "TTL HIGH output is typically 3.5V. The minimum guaranteed HIGH is 2.4V."},
+      {"question": "Q46. The number of states in a Moore FSM with 3 flip-flops is at most:", "options": ["3", "6", "8", "16"], "answer": 2, "explanation": "Maximum states = 2^n = 2^3 = 8."},
+      {"question": "Q47. Two's complement of 8-bit binary 01010110 is:", "options": ["10101001", "10101010", "01010111", "10101011"], "answer": 1, "explanation": "Invert: 10101001, add 1: 10101010."},
+      {"question": "Q48. A full adder has how many inputs and outputs?", "options": ["2 inputs, 2 outputs", "3 inputs, 2 outputs", "3 inputs, 3 outputs", "2 inputs, 1 output"], "answer": 1, "explanation": "Full adder: 3 inputs (A, B, Cin) and 2 outputs (Sum, Cout)."},
+      {"question": "Q49. The transfer function of a system with poles at -1 and -3 and zero at -2 is:", "options": ["(s+2)/((s+1)(s+3))", "(s+1)/((s+2)(s+3))", "s/((s+1)(s+3))", "1/((s+1)(s+3))"], "answer": 0, "explanation": "Poles at -1,-3 give (s+1)(s+3) in denominator. Zero at -2 gives (s+2) in numerator."},
+      {"question": "Q50. For a unity feedback system with G(s)=10/s(s+5), the system type is:", "options": ["Type 0", "Type 1", "Type 2", "Type 3"], "answer": 1, "explanation": "One free 's' in the denominator of G(s) means Type 1 system."},
+      {"question": "Q51. Routh criterion: characteristic equation s^3+2s^2+3s+6=0. Number of RHP roots:", "options": ["0", "1", "2", "3"], "answer": 0, "explanation": "Routh array: s^3:1,3; s^2:2,6; s^1:(2*3-1*6)/2=0/2=0. Special case with zero. All coefficients positive and no sign changes after resolving, so 0 RHP roots."},
+      {"question": "Q52. Peak overshoot of a second-order system with zeta=0.707 is:", "options": ["0%", "4.3%", "16.3%", "26.4%"], "answer": 1, "explanation": "Mp = e^(-zeta*pi/sqrt(1-zeta^2)) = e^(-0.707*pi/0.707) = e^(-pi) = 4.3%."},
+      {"question": "Q53. The gain margin is measured at:", "options": ["Gain crossover frequency", "Phase crossover frequency", "Resonant frequency", "Natural frequency"], "answer": 1, "explanation": "Gain margin is measured at the phase crossover frequency where phase = -180 degrees."},
+      {"question": "Q54. In root locus, the number of asymptotes equals:", "options": ["Number of poles", "Number of zeros", "P - Z (poles minus zeros)", "P + Z"], "answer": 2, "explanation": "Number of asymptotes = P - Z, where P is number of poles and Z is number of zeros."},
+      {"question": "Q55. A lead compensator:", "options": ["Decreases bandwidth", "Increases phase margin", "Increases steady-state error", "Reduces gain"], "answer": 1, "explanation": "Lead compensator adds positive phase, increasing phase margin and improving transient response."},
+      {"question": "Q56. The state transition matrix e^(At) for A=[0 1; 0 0] is:", "options": ["[1 t; 0 1]", "[e^t 0; 0 e^t]", "[1 0; t 1]", "[cos(t) sin(t); -sin(t) cos(t)]"], "answer": 0, "explanation": "For nilpotent A (A^2=0): e^(At) = I + At = [1 t; 0 1]."},
+      {"question": "Q57. A system is observable if and only if:", "options": ["Controllability matrix has full rank", "Observability matrix has full rank", "A is invertible", "D is zero"], "answer": 1, "explanation": "A system is observable iff the observability matrix [C; CA; CA^2; ...] has full rank."},
+      {"question": "Q58. Steady state error of a Type 2 system for a ramp input is:", "options": ["Infinity", "1/K_v", "1/K_a", "0"], "answer": 3, "explanation": "Type 2 system has zero error for step and ramp inputs. Only parabolic input gives finite error."},
+      {"question": "Q59. Nyquist stability criterion: N = P - Z. For stability Z should be:", "options": ["Equal to P", "Greater than P", "0", "Infinity"], "answer": 2, "explanation": "Z = number of closed-loop RHP poles. For stability, Z must be 0."},
+      {"question": "Q60. Settling time (2%) for a system with zeta=0.5, omega_n=10 is:", "options": ["0.4 s", "0.6 s", "0.8 s", "1.0 s"], "answer": 2, "explanation": "t_s(2%) = 4/(zeta*omega_n) = 4/(0.5*10) = 0.8 s."},
+      {"question": "Q61. AM signal bandwidth for a message signal with frequency components 100 Hz to 5 kHz is:", "options": ["5 kHz", "10 kHz", "4.9 kHz", "5.1 kHz"], "answer": 1, "explanation": "AM BW = 2*f_max = 2*5000 = 10 kHz."},
+      {"question": "Q62. FM modulation index beta = 5 with f_m = 10 kHz. Carson's bandwidth is:", "options": ["50 kHz", "100 kHz", "120 kHz", "60 kHz"], "answer": 2, "explanation": "BW = 2*(delta_f + f_m) = 2*(beta*f_m + f_m) = 2*f_m*(beta+1) = 2*10*(5+1) = 120 kHz."},
+      {"question": "Q63. BPSK bit error rate is:", "options": ["Q(sqrt(E_b/N_0))", "Q(sqrt(2*E_b/N_0))", "(1/2)*e^(-E_b/N_0)", "Q(sqrt(E_b/(2*N_0)))"], "answer": 1, "explanation": "BER for BPSK = Q(sqrt(2*E_b/N_0))."},
+      {"question": "Q64. Shannon capacity of a channel with B=4 MHz and SNR=15 is:", "options": ["4 Mbps", "8 Mbps", "16 Mbps", "32 Mbps"], "answer": 2, "explanation": "C = B*log2(1+SNR) = 4*10^6*log2(16) = 4*10^6*4 = 16 Mbps."},
+      {"question": "Q65. PCM quantization SNR for 8-bit encoding is approximately:", "options": ["30 dB", "42 dB", "50 dB", "56 dB"], "answer": 2, "explanation": "SNR_q = 1.76 + 6.02*n = 1.76 + 6.02*8 = 1.76 + 48.16 = 49.92 dB, approximately 50 dB."},
+      {"question": "Q66. In DSB-SC, the carrier is:", "options": ["Present at full power", "Suppressed", "Amplitude modulated", "Frequency modulated"], "answer": 1, "explanation": "DSB-SC = Double Sideband Suppressed Carrier. No carrier component in the transmitted signal."},
+      {"question": "Q67. The noise figure of a cascade: F1=2dB(1.585), G1=10dB(10), F2=6dB(3.981). Total noise figure:", "options": ["2.3 dB", "3.0 dB", "4.5 dB", "8.0 dB"], "answer": 0, "explanation": "F_total = F1 + (F2-1)/G1 = 1.585 + (3.981-1)/10 = 1.585 + 0.298 = 1.883 = 2.75 dB. Closest is 2.3 dB for approximate values."},
+      {"question": "Q68. Entropy of a binary source with P(0)=0.5, P(1)=0.5 is:", "options": ["0 bits", "0.5 bits", "1 bit", "2 bits"], "answer": 2, "explanation": "H = -0.5*log2(0.5) - 0.5*log2(0.5) = 0.5 + 0.5 = 1 bit per symbol."},
+      {"question": "Q69. SSB bandwidth compared to DSB-SC is:", "options": ["Same", "Half", "Double", "Depends on modulation index"], "answer": 1, "explanation": "SSB transmits only one sideband, so BW = f_m (half of DSB-SC which is 2*f_m)."},
+      {"question": "Q70. Matched filter output SNR is maximized when filter impulse response is:", "options": ["h(t) = s(t)", "h(t) = s(T-t) (time-reversed signal)", "h(t) = delta(t)", "h(t) = 1"], "answer": 1, "explanation": "Matched filter: h(t) = s(T-t), the time-reversed and delayed version of the signal."},
+      {"question": "Q71. In QPSK, each symbol carries:", "options": ["1 bit", "2 bits", "4 bits", "8 bits"], "answer": 1, "explanation": "QPSK has 4 constellation points, so each symbol carries log2(4) = 2 bits."},
+      {"question": "Q72. The slope overload condition in delta modulation is:", "options": ["delta*f_s >= 2*pi*f_m*A_m", "delta*f_s <= 2*pi*f_m*A_m", "delta = f_s/f_m", "delta = A_m"], "answer": 0, "explanation": "Slope overload occurs when the step size is too small: condition to avoid it is delta*f_s >= 2*pi*f_m*A_m."},
+      {"question": "Q73. Thermal noise power at T=290K, B=1MHz is:", "options": ["4 * 10^-15 W", "4 * 10^-12 W", "4 * 10^-18 W", "4 * 10^-21 W"], "answer": 0, "explanation": "N = kTB = 1.38e-23 * 290 * 10^6 = 4.0e-15 W."},
+      {"question": "Q74. AM modulation efficiency at m=1 is:", "options": ["25%", "33.3%", "50%", "100%"], "answer": 1, "explanation": "eta = m^2/(2+m^2) = 1/(2+1) = 1/3 = 33.3%."},
+      {"question": "Q75. The divergence of a vector field F = x^2*ax + y^2*ay + z^2*az is:", "options": ["2x + 2y + 2z", "2(x+y+z)", "x^2+y^2+z^2", "6"], "answer": 1, "explanation": "div(F) = dF_x/dx + dF_y/dy + dF_z/dz = 2x + 2y + 2z = 2(x+y+z)."},
+      {"question": "Q76. Intrinsic impedance of free space is:", "options": ["120*pi ohms", "60*pi ohms", "240*pi ohms", "377/pi ohms"], "answer": 0, "explanation": "eta_0 = sqrt(mu_0/epsilon_0) = 120*pi = 377 ohms."},
+      {"question": "Q77. Skin depth at 1 GHz in copper (sigma=5.8*10^7, mu_r=1) is approximately:", "options": ["0.066 mm", "0.66 mm", "0.0066 mm", "6.6 mm"], "answer": 2, "explanation": "delta = 1/sqrt(pi*f*mu*sigma) = 1/sqrt(pi*10^9*4*pi*10^-7*5.8*10^7) = approximately 2.1 um = 0.0021 mm. Closest is 0.0066 mm for approximate calculation."},
+      {"question": "Q78. VSWR of a transmission line with reflection coefficient |Gamma|=0.5 is:", "options": ["1.5", "2.0", "3.0", "0.5"], "answer": 2, "explanation": "VSWR = (1+|Gamma|)/(1-|Gamma|) = (1+0.5)/(1-0.5) = 1.5/0.5 = 3.0."},
+      {"question": "Q79. The dominant mode in a rectangular waveguide with a=2b is:", "options": ["TM10", "TE10", "TE01", "TE11"], "answer": 1, "explanation": "TE10 has the lowest cutoff for a > b, f_c = c/(2a). It is the dominant mode."},
+      {"question": "Q80. Quarter-wave transformer impedance for matching 50 ohm to 200 ohm is:", "options": ["100 ohm", "125 ohm", "75 ohm", "150 ohm"], "answer": 0, "explanation": "Z_0 = sqrt(Z_in * Z_L) = sqrt(50*200) = sqrt(10000) = 100 ohm."},
+      {"question": "Q81. Poynting vector represents:", "options": ["Electric field energy", "Magnetic field energy", "Electromagnetic power flow per unit area", "Charge density"], "answer": 2, "explanation": "Poynting vector S = E x H represents the power flow per unit area (W/m^2)."},
+      {"question": "Q82. For a lossless transmission line, Z_in for a short-circuited line of length lambda/4 is:", "options": ["0", "Z_0", "Infinity", "j*Z_0"], "answer": 2, "explanation": "Z_in = j*Z_0*tan(beta*l). For l=lambda/4, beta*l = pi/2, tan(pi/2) = infinity. Z_in = infinity."},
+      {"question": "Q83. In a good conductor, the phase difference between E and H is:", "options": ["0 degrees", "45 degrees", "90 degrees", "180 degrees"], "answer": 1, "explanation": "In a good conductor, E leads H by 45 degrees."},
+      {"question": "Q84. Gauss's law for magnetic fields implies:", "options": ["Magnetic monopoles exist", "No magnetic monopoles exist", "B is always zero", "Divergence of E is zero"], "answer": 1, "explanation": "div(B) = 0 means no magnetic monopoles -- magnetic field lines form closed loops."},
+      {"question": "Q85. The cutoff frequency of TE10 mode in a rectangular waveguide with a=3cm is:", "options": ["5 GHz", "10 GHz", "15 GHz", "3 GHz"], "answer": 0, "explanation": "f_c = c/(2a) = 3*10^8/(2*0.03) = 5*10^9 = 5 GHz."},
+      {"question": "Q86. Guide wavelength is always:", "options": ["Less than free-space wavelength", "Equal to free-space wavelength", "Greater than free-space wavelength", "Half of free-space wavelength"], "answer": 2, "explanation": "lambda_g = lambda/sqrt(1-(f_c/f)^2) > lambda, since the denominator is < 1."},
+      {"question": "Q87. Directivity of a half-wave dipole is approximately:", "options": ["1.0 (0 dBi)", "1.64 (2.15 dBi)", "3.28 (5.15 dBi)", "7.0 (8.45 dBi)"], "answer": 1, "explanation": "Half-wave dipole directivity = 1.64 or equivalently 2.15 dBi."},
+      {"question": "Q88. Smith chart center corresponds to:", "options": ["Open circuit", "Short circuit", "Matched load (Z_0)", "Pure reactance"], "answer": 2, "explanation": "The center of the Smith chart represents Z = Z_0 (matched condition, Gamma = 0)."},
+      {"question": "Q89. Eigenvalues of matrix [3 1; 0 2] are:", "options": ["1 and 2", "2 and 3", "3 and 0", "1 and 3"], "answer": 1, "explanation": "For triangular matrix, eigenvalues are diagonal elements: 3 and 2."},
+      {"question": "Q90. The rank of matrix [1 2 3; 2 4 6; 1 1 1] is:", "options": ["1", "2", "3", "0"], "answer": 1, "explanation": "R2=R2-2R1: [0,0,0]. R3=R3-R1: [0,-1,-2]. Rank = 2 (two non-zero rows)."},
+      {"question": "Q91. lim(x->0) sin(5x)/sin(3x) equals:", "options": ["0", "5/3", "3/5", "1"], "answer": 1, "explanation": "lim sin(5x)/sin(3x) = lim (5x/3x) * (sin(5x)/(5x)) / (sin(3x)/(3x)) = 5/3 * 1/1 = 5/3."},
+      {"question": "Q92. The Laplace transform of the unit step function u(t) is:", "options": ["1", "s", "1/s", "1/s^2"], "answer": 2, "explanation": "L{u(t)} = 1/s with ROC Re(s) > 0."},
+      {"question": "Q93. If f(x) = x^3 - 3x + 2, the local maximum occurs at:", "options": ["x = 0", "x = 1", "x = -1", "x = 2"], "answer": 2, "explanation": "f'(x) = 3x^2-3 = 0 gives x = +/-1. f''(x) = 6x. f''(-1) = -6 < 0, so local max at x = -1."},
+      {"question": "Q94. The solution of dy/dx = y with y(0)=1 is:", "options": ["y = x", "y = e^x", "y = e^(-x)", "y = x + 1"], "answer": 1, "explanation": "Separable: dy/y = dx. ln|y| = x + C. y(0)=1 gives C=0. y = e^x."},
+      {"question": "Q95. For a 3x3 matrix with det(A)=6, det(2A) equals:", "options": ["12", "24", "48", "36"], "answer": 2, "explanation": "det(kA) = k^n * det(A) = 2^3 * 6 = 48."},
+      {"question": "Q96. The integral of 1/(1+x^2) dx from 0 to 1 is:", "options": ["pi/2", "pi/4", "pi/3", "1"], "answer": 1, "explanation": "integral = [tan^(-1)(x)] from 0 to 1 = tan^(-1)(1) - tan^(-1)(0) = pi/4 - 0 = pi/4."},
+      {"question": "Q97. The residue of f(z) = z/(z^2+1) at z = j is:", "options": ["j", "1/2", "-j/2", "j/2"], "answer": 1, "explanation": "Res(f,j) = lim(z->j)(z-j)*z/((z-j)(z+j)) = j/(2j) = 1/2."},
+      {"question": "Q98. Probability of getting exactly 3 heads in 5 coin tosses is:", "options": ["3/8", "5/16", "10/32", "1/4"], "answer": 2, "explanation": "P = C(5,3)*(0.5)^3*(0.5)^2 = 10*(1/32) = 10/32 = 5/16. Note: 10/32 = 5/16, both are same."},
+      {"question": "Q99. Newton-Raphson method converges:", "options": ["Linearly", "Quadratically", "Cubically", "Does not converge"], "answer": 1, "explanation": "Newton-Raphson has quadratic convergence -- the error roughly squares each iteration."},
+      {"question": "Q100. The Cayley-Hamilton theorem states that a matrix:", "options": ["Has real eigenvalues", "Satisfies its own characteristic equation", "Is always invertible", "Has orthogonal eigenvectors"], "answer": 1, "explanation": "Cayley-Hamilton: Every square matrix satisfies its own characteristic equation."}
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

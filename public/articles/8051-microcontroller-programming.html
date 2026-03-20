@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8051 Microcontroller & Programming | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>8051 Microcontroller &amp; Programming</h1>
+  <p class="article-section-tag">Microprocessors &amp; Microcontrollers &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>The 8051 (MCS-51 family) by Intel is one of the most widely used microcontroller architectures. It integrates CPU, memory, I/O ports, timers, and serial communication on a single chip, making it ideal for embedded applications and a staple of ESE examinations.</p>
+
+  <h2>1. 8051 Key Features</h2>
+  <table>
+    <tr><th>Feature</th><th>Specification</th></tr>
+    <tr><td>CPU</td><td>8-bit</td></tr>
+    <tr><td>On-chip ROM</td><td>4 KB (8051) / 0 KB (8031, uses external)</td></tr>
+    <tr><td>On-chip RAM</td><td>128 bytes (8051) / 256 bytes (8052)</td></tr>
+    <tr><td>I/O Ports</td><td>4 bidirectional 8-bit ports (P0-P3)</td></tr>
+    <tr><td>Timers</td><td>2 (Timer 0, Timer 1) / 3 in 8052</td></tr>
+    <tr><td>Serial port</td><td>1 full-duplex UART</td></tr>
+    <tr><td>Interrupts</td><td>5 sources (2 external, 2 timer, 1 serial)</td></tr>
+    <tr><td>Clock</td><td>12 MHz typical (1 machine cycle = 12 clock cycles)</td></tr>
+    <tr><td>Addressing</td><td>64 KB program memory, 64 KB data memory (external)</td></tr>
+  </table>
+
+  <h2>2. Architecture Overview</h2>
+
+  <h3>Memory Organization</h3>
+  <p>The 8051 uses a Harvard architecture with separate program and data memory spaces.</p>
+
+  <h3>Internal RAM (128 bytes: 00H-7FH)</h3>
+  <table>
+    <tr><th>Address Range</th><th>Description</th></tr>
+    <tr><td>00H-07H</td><td>Register Bank 0 (R0-R7) &mdash; default</td></tr>
+    <tr><td>08H-0FH</td><td>Register Bank 1 (R0-R7)</td></tr>
+    <tr><td>10H-17H</td><td>Register Bank 2 (R0-R7)</td></tr>
+    <tr><td>18H-1FH</td><td>Register Bank 3 (R0-R7)</td></tr>
+    <tr><td>20H-2FH</td><td>Bit-addressable area (128 bits: bit 00-7F)</td></tr>
+    <tr><td>30H-7FH</td><td>General-purpose RAM (scratch pad)</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Register Bank Selection:</strong> The active register bank is selected by bits RS1:RS0 in the PSW (Program Status Word). Only one bank is active at a time, but all four banks share the same physical RAM.
+  </div>
+
+  <h3>Special Function Registers (SFRs)</h3>
+  <p>SFRs occupy internal RAM addresses 80H-FFH but are not general-purpose RAM. Key SFRs:</p>
+  <table>
+    <tr><th>SFR</th><th>Address</th><th>Purpose</th></tr>
+    <tr><td>ACC (A)</td><td>E0H</td><td>Accumulator</td></tr>
+    <tr><td>B</td><td>F0H</td><td>Used in MUL and DIV</td></tr>
+    <tr><td>PSW</td><td>D0H</td><td>Program Status Word (flags)</td></tr>
+    <tr><td>SP</td><td>81H</td><td>Stack Pointer (default: 07H)</td></tr>
+    <tr><td>DPTR (DPH:DPL)</td><td>83H:82H</td><td>16-bit Data Pointer</td></tr>
+    <tr><td>P0, P1, P2, P3</td><td>80H, 90H, A0H, B0H</td><td>Port latches</td></tr>
+    <tr><td>TMOD</td><td>89H</td><td>Timer mode register</td></tr>
+    <tr><td>TCON</td><td>88H</td><td>Timer control register</td></tr>
+    <tr><td>TH0/TL0, TH1/TL1</td><td>8CH/8AH, 8DH/8BH</td><td>Timer count registers</td></tr>
+    <tr><td>SCON</td><td>98H</td><td>Serial control register</td></tr>
+    <tr><td>SBUF</td><td>99H</td><td>Serial data buffer</td></tr>
+    <tr><td>IE</td><td>A8H</td><td>Interrupt enable</td></tr>
+    <tr><td>IP</td><td>B8H</td><td>Interrupt priority</td></tr>
+    <tr><td>PCON</td><td>87H</td><td>Power control (SMOD bit)</td></tr>
+  </table>
+
+  <h3>PSW (Program Status Word)</h3>
+  <table>
+    <tr><th>Bit</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr>
+    <tr><td>Flag</td><td>CY</td><td>AC</td><td>F0</td><td>RS1</td><td>RS0</td><td>OV</td><td>-</td><td>P</td></tr>
+  </table>
+  <p>CY = Carry, AC = Auxiliary Carry, F0 = User flag, RS1:RS0 = Register bank select, OV = Overflow, P = Parity (even parity of accumulator).</p>
+
+  <h2>3. I/O Ports</h2>
+
+  <table>
+    <tr><th>Port</th><th>Alternate Functions</th><th>Notes</th></tr>
+    <tr><td>P0 (80H)</td><td>AD0-AD7 (multiplexed address/data bus)</td><td>Open drain; needs pull-ups for I/O; used with external memory</td></tr>
+    <tr><td>P1 (90H)</td><td>None (dedicated I/O)</td><td>Internal pull-ups; quasi-bidirectional</td></tr>
+    <tr><td>P2 (A0H)</td><td>A8-A15 (upper address bus)</td><td>Used with external memory; internal pull-ups</td></tr>
+    <tr><td>P3 (B0H)</td><td>RXD, TXD, INT0, INT1, T0, T1, WR, RD</td><td>Most pins have dual functions</td></tr>
+  </table>
+
+  <h3>P3 Alternate Functions</h3>
+  <table>
+    <tr><th>Pin</th><th>Alternate Function</th></tr>
+    <tr><td>P3.0</td><td>RXD (serial receive)</td></tr>
+    <tr><td>P3.1</td><td>TXD (serial transmit)</td></tr>
+    <tr><td>P3.2</td><td>INT0 (external interrupt 0)</td></tr>
+    <tr><td>P3.3</td><td>INT1 (external interrupt 1)</td></tr>
+    <tr><td>P3.4</td><td>T0 (Timer 0 external input)</td></tr>
+    <tr><td>P3.5</td><td>T1 (Timer 1 external input)</td></tr>
+    <tr><td>P3.6</td><td>WR' (external data memory write)</td></tr>
+    <tr><td>P3.7</td><td>RD' (external data memory read)</td></tr>
+  </table>
+
+  <h2>4. Timers/Counters</h2>
+
+  <h3>TMOD Register</h3>
+  <pre><code>Bits 7-4: Timer 1 configuration
+Bits 3-0: Timer 0 configuration
+Each group: GATE | C/T' | M1 | M0
+  GATE: 1 = external gating (INTx pin), 0 = software control only
+  C/T': 0 = Timer mode (internal clock), 1 = Counter mode (external pin)
+  M1:M0 = Mode select</code></pre>
+
+  <h3>Timer Modes</h3>
+  <table>
+    <tr><th>Mode</th><th>M1:M0</th><th>Description</th></tr>
+    <tr><td>0</td><td>00</td><td>13-bit timer (TH = 8 bits, TL = 5 bits)</td></tr>
+    <tr><td>1</td><td>01</td><td>16-bit timer (TH:TL = full 16-bit count)</td></tr>
+    <tr><td>2</td><td>10</td><td>8-bit auto-reload (TL counts, TH holds reload value)</td></tr>
+    <tr><td>3</td><td>11</td><td>Split timer: Timer 0 becomes two 8-bit timers; Timer 1 stops</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> Generate a 50 ms delay using Timer 0 in Mode 1 with 12 MHz crystal.<br>
+    Machine cycle = 12/12 MHz = 1 &mu;s<br>
+    Counts needed = 50,000 &mu;s / 1 &mu;s = 50,000<br>
+    Initial count = 65,536 - 50,000 = 15,536 = 3CB0H<br>
+    TH0 = 3CH, TL0 = B0H<br>
+    <pre><code>MOV TMOD, #01H     ; Timer 0, Mode 1
+MOV TH0, #3CH      ; Load high byte
+MOV TL0, #0B0H     ; Load low byte
+SETB TR0            ; Start Timer 0
+WAIT: JNB TF0, WAIT ; Wait for overflow
+CLR TR0             ; Stop timer
+CLR TF0             ; Clear overflow flag</code></pre>
+  </div>
+
+  <h2>5. Serial Communication</h2>
+
+  <h3>SCON Register</h3>
+  <pre><code>Bit 7-6: SM0, SM1 (Serial mode select)
+  00 = Mode 0: Shift register, fixed baud = f_osc/12
+  01 = Mode 1: 8-bit UART, variable baud
+  10 = Mode 2: 9-bit UART, fixed baud = f_osc/32 or /64
+  11 = Mode 3: 9-bit UART, variable baud
+Bit 5: SM2 (Multiprocessor communication enable)
+Bit 4: REN (Receive enable)
+Bit 3: TB8 (9th transmit bit in Mode 2/3)
+Bit 2: RB8 (9th received bit in Mode 2/3)
+Bit 1: TI (Transmit interrupt flag, set by hardware, cleared by software)
+Bit 0: RI (Receive interrupt flag, set by hardware, cleared by software)</code></pre>
+
+  <h3>Baud Rate in Mode 1</h3>
+  <pre><code>Baud Rate = (2^SMOD / 32) &times; (Timer 1 Overflow Rate)
+
+For Timer 1 in Mode 2 (auto-reload):
+Timer 1 Overflow Rate = f_osc / (12 &times; (256 - TH1))
+Baud Rate = (2^SMOD / 32) &times; f_osc / (12 &times; (256 - TH1))</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Set 9600 baud with 11.0592 MHz crystal, SMOD = 0.<br>
+    TH1 = 256 - (f_osc / (384 &times; baud)) = 256 - (11059200 / (384 &times; 9600)) = 256 - 3 = 253 = FDH<br>
+    <pre><code>MOV TMOD, #20H    ; Timer 1, Mode 2 (auto-reload)
+MOV TH1, #0FDH    ; Reload value for 9600 baud
+MOV SCON, #50H    ; Mode 1, REN enabled
+SETB TR1           ; Start Timer 1</code></pre>
+  </div>
+
+  <h2>6. Interrupt System</h2>
+
+  <table>
+    <tr><th>Interrupt Source</th><th>Vector Address</th><th>IE Bit</th><th>Default Priority</th></tr>
+    <tr><td>External 0 (INT0)</td><td>0003H</td><td>EX0 (IE.0)</td><td>Highest</td></tr>
+    <tr><td>Timer 0</td><td>000BH</td><td>ET0 (IE.1)</td><td>2</td></tr>
+    <tr><td>External 1 (INT1)</td><td>0013H</td><td>EX1 (IE.2)</td><td>3</td></tr>
+    <tr><td>Timer 1</td><td>001BH</td><td>ET1 (IE.3)</td><td>4</td></tr>
+    <tr><td>Serial port</td><td>0023H</td><td>ES (IE.4)</td><td>Lowest</td></tr>
+  </table>
+
+  <h3>IE Register (Interrupt Enable)</h3>
+  <pre><code>Bit 7: EA (Global enable/disable)
+Bit 4: ES (Serial port)
+Bit 3: ET1 (Timer 1)
+Bit 2: EX1 (External 1)
+Bit 1: ET0 (Timer 0)
+Bit 0: EX0 (External 0)</code></pre>
+
+  <h3>IP Register (Interrupt Priority)</h3>
+  <p>Each interrupt can be set to high or low priority level using the IP register. High-priority interrupts can preempt low-priority ISRs.</p>
+
+  <h2>7. Instruction Set Overview</h2>
+
+  <h3>Addressing Modes</h3>
+  <table>
+    <tr><th>Mode</th><th>Example</th><th>Description</th></tr>
+    <tr><td>Immediate</td><td><code>MOV A, #55H</code></td><td>Data in instruction</td></tr>
+    <tr><td>Register</td><td><code>MOV A, R0</code></td><td>Register operand</td></tr>
+    <tr><td>Direct</td><td><code>MOV A, 30H</code></td><td>Internal RAM/SFR address</td></tr>
+    <tr><td>Register Indirect</td><td><code>MOV A, @R0</code></td><td>R0 or R1 holds address</td></tr>
+    <tr><td>Indexed</td><td><code>MOVC A, @A+DPTR</code></td><td>Code memory lookup table access</td></tr>
+  </table>
+
+  <h3>Key Instruction Groups</h3>
+  <pre><code>; Data Transfer
+MOV A, #data    ; Load immediate
+MOV A, Rn       ; Register to accumulator
+MOVX A, @DPTR   ; External data memory read
+MOVC A, @A+DPTR ; Code memory read (lookup table)
+PUSH direct     ; Push to stack
+POP direct      ; Pop from stack
+
+; Arithmetic
+ADD A, Rn       ; A = A + Rn
+ADDC A, Rn      ; A = A + Rn + CY
+SUBB A, Rn      ; A = A - Rn - CY (always subtracts borrow)
+INC A           ; A = A + 1
+DEC A           ; A = A - 1
+MUL AB          ; A*B, result: B(high byte), A(low byte)
+DIV AB          ; A/B, quotient: A, remainder: B
+DA A            ; Decimal adjust after BCD addition
+
+; Logical
+ANL A, Rn       ; AND
+ORL A, Rn       ; OR
+XRL A, Rn       ; XOR
+CLR A           ; A = 0
+CPL A           ; Complement A
+RL A            ; Rotate left
+RR A            ; Rotate right
+RLC A           ; Rotate left through carry
+RRC A           ; Rotate right through carry
+SWAP A          ; Swap nibbles of A
+
+; Boolean (Bit manipulation)
+SETB bit        ; Set bit to 1
+CLR bit         ; Clear bit to 0
+CPL bit         ; Complement bit
+MOV C, bit      ; Copy bit to carry
+JB bit, rel     ; Jump if bit = 1
+JNB bit, rel    ; Jump if bit = 0
+JBC bit, rel    ; Jump if bit = 1, then clear bit
+
+; Branching
+SJMP rel        ; Short jump (-128 to +127)
+LJMP addr16     ; Long jump (64 KB range)
+AJMP addr11     ; Absolute jump (2 KB page)
+ACALL addr11    ; Absolute call
+LCALL addr16    ; Long call
+RET             ; Return from subroutine
+RETI            ; Return from interrupt
+DJNZ Rn, rel    ; Decrement and jump if not zero
+CJNE A, #data, rel ; Compare and jump if not equal</code></pre>
+
+  <div class="important">
+    <strong>SUBB vs. SUB:</strong> The 8051 has no SUB instruction. SUBB (Subtract with Borrow) always subtracts the carry flag. To perform a simple subtraction, first clear carry: <code>CLR C</code> then <code>SUBB A, Rn</code>.
+  </div>
+
+  <h2>8. Applications</h2>
+  <ul>
+    <li>Home appliances (washing machines, microwave ovens)</li>
+    <li>Industrial control and automation</li>
+    <li>Automotive systems</li>
+    <li>Medical instruments</li>
+    <li>Communication equipment</li>
+    <li>Robotics and motor control</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: 8051 Microcontroller",
+    "questions": [
+      {
+        "question": "The 8051 has how many bytes of on-chip RAM?",
+        "options": ["64 bytes", "128 bytes", "256 bytes", "512 bytes"],
+        "answer": 1,
+        "explanation": "The standard 8051 has 128 bytes of on-chip RAM (00H-7FH). The 8052 variant has 256 bytes."
+      },
+      {
+        "question": "Which port of 8051 is open-drain and needs external pull-ups?",
+        "options": ["P0", "P1", "P2", "P3"],
+        "answer": 0,
+        "explanation": "Port 0 is open-drain. When used as general I/O, it requires external pull-up resistors. Ports P1, P2, P3 have internal pull-ups."
+      },
+      {
+        "question": "The 8051 machine cycle with a 12 MHz crystal is:",
+        "options": ["0.5 microseconds", "1 microsecond", "2 microseconds", "12 microseconds"],
+        "answer": 1,
+        "explanation": "Machine cycle = 12 clock cycles / 12 MHz = 1 microsecond."
+      },
+      {
+        "question": "Timer Mode 2 in 8051 provides:",
+        "options": ["13-bit timer", "16-bit timer", "8-bit auto-reload timer", "Two 8-bit timers"],
+        "answer": 2,
+        "explanation": "Mode 2 is an 8-bit auto-reload mode where TL counts and TH holds the reload value automatically loaded on overflow."
+      },
+      {
+        "question": "The interrupt vector address for Timer 0 overflow is:",
+        "options": ["0003H", "000BH", "0013H", "001BH"],
+        "answer": 1,
+        "explanation": "Timer 0 interrupt vectors to 000BH. The vectors are spaced 8 bytes apart: INT0=0003H, T0=000BH, INT1=0013H, T1=001BH, Serial=0023H."
+      },
+      {
+        "question": "The instruction MOVC A, @A+DPTR is used for:",
+        "options": ["External data memory access", "Code memory (ROM) lookup table", "Stack operations", "Register indirect access"],
+        "answer": 1,
+        "explanation": "MOVC reads from code (program) memory space, typically used for lookup tables stored in ROM."
+      },
+      {
+        "question": "How many register banks does the 8051 have?",
+        "options": ["1", "2", "4", "8"],
+        "answer": 2,
+        "explanation": "The 8051 has 4 register banks (Bank 0-3), each containing R0-R7, selected by RS1:RS0 bits in PSW."
+      },
+      {
+        "question": "To generate standard baud rates, the ideal crystal frequency for 8051 is:",
+        "options": ["12 MHz", "11.0592 MHz", "16 MHz", "8 MHz"],
+        "answer": 1,
+        "explanation": "11.0592 MHz is chosen because it divides evenly to produce standard baud rates (9600, 19200, etc.) with zero error."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

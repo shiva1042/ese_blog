@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thevenin's &amp; Norton's Theorem | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true});</script>
+</head>
+<body>
+<article>
+  <h1>Thevenin's &amp; Norton's Theorem</h1>
+  <p class="article-section-tag">Network Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Thevenin's and Norton's theorems are among the most powerful tools in circuit analysis. They allow any linear two-terminal network to be replaced by a simple equivalent circuit, greatly simplifying the analysis of complex networks, especially when the load varies.</p>
+
+  <!-- Thevenin's Theorem -->
+  <h2>1. Thevenin's Theorem</h2>
+  <p><strong>Statement:</strong> Any linear, bilateral two-terminal network containing independent and/or dependent sources can be replaced by an equivalent circuit consisting of a voltage source V<sub>Th</sub> in series with a resistance R<sub>Th</sub>.</p>
+
+  <pre><code>Thevenin Equivalent:
+
+    +---[ R_Th ]---+
+    |               |
+   (+)             Load
+   V_Th
+   (-)
+    |               |
+    +---------------+</code></pre>
+
+  <h3>Finding V<sub>Th</sub> (Thevenin Voltage)</h3>
+  <ol>
+    <li>Remove the load from the terminals of interest.</li>
+    <li>Find the open-circuit voltage across the terminals.</li>
+    <li>This open-circuit voltage is V<sub>Th</sub> = V<sub>OC</sub>.</li>
+  </ol>
+
+  <h3>Finding R<sub>Th</sub> (Thevenin Resistance)</h3>
+  <p>There are three methods depending on the circuit:</p>
+  <table>
+    <tr><th>Method</th><th>When to Use</th><th>Procedure</th></tr>
+    <tr>
+      <td>Method 1: Direct</td>
+      <td>Only independent sources</td>
+      <td>Deactivate all independent sources (voltage sources &rarr; short circuit, current sources &rarr; open circuit). Find equivalent resistance looking into the terminals.</td>
+    </tr>
+    <tr>
+      <td>Method 2: V<sub>OC</sub>/I<sub>SC</sub></td>
+      <td>Independent and/or dependent sources</td>
+      <td>R<sub>Th</sub> = V<sub>OC</sub> / I<sub>SC</sub>, where I<sub>SC</sub> is the short-circuit current when the terminals are shorted.</td>
+    </tr>
+    <tr>
+      <td>Method 3: Test source</td>
+      <td>Only dependent sources (no independent sources)</td>
+      <td>Apply a test voltage V<sub>test</sub> (or current I<sub>test</sub>) at the terminals. R<sub>Th</sub> = V<sub>test</sub> / I<sub>test</sub>.</td>
+    </tr>
+  </table>
+
+  <div class="important">
+    <strong>Key Point:</strong> When deactivating sources, dependent sources are NEVER deactivated. Only independent sources are turned off.
+  </div>
+
+  <div class="example">
+    <strong>Example 1 (Thevenin Equivalent):</strong> Find the Thevenin equivalent across terminals A-B for a circuit with a 24 V source in series with R<sub>1</sub> = 6 &Omega; and R<sub>2</sub> = 12 &Omega; (R<sub>2</sub> connected from junction to terminal A, terminal B connected back to source).<br><br>
+    <strong>Step 1 &mdash; Find V<sub>Th</sub>:</strong><br>
+    With terminals A-B open, no current flows through R<sub>2</sub>.<br>
+    Current through R<sub>1</sub> = 0 (since circuit is open at A-B for this topology).<br>
+    Actually, let us clarify: Assume 24 V source, R<sub>1</sub> = 6 &Omega; in series from + terminal, junction point connects to R<sub>2</sub> = 12 &Omega; going to terminal A, and R<sub>3</sub> = 4 &Omega; from junction to ground (terminal B).<br><br>
+    With A-B open, current flows through R<sub>1</sub> and R<sub>3</sub> only:<br>
+    <code>I = 24 / (6 + 4) = 2.4 A</code><br>
+    <code>V<sub>Th</sub> = V across R<sub>3</sub> = 2.4 &times; 4 = 9.6 V</code><br><br>
+    <strong>Step 2 &mdash; Find R<sub>Th</sub>:</strong><br>
+    Deactivate the 24 V source (replace with short circuit).<br>
+    Looking into A-B: R<sub>2</sub> is in series with (R<sub>1</sub> &Vert; R<sub>3</sub>)<br>
+    <code>R<sub>1</sub> &Vert; R<sub>3</sub> = (6 &times; 4)/(6 + 4) = 2.4 &Omega;</code><br>
+    <code>R<sub>Th</sub> = 12 + 2.4 = 14.4 &Omega;</code><br><br>
+    <strong>Thevenin Equivalent:</strong> 9.6 V source in series with 14.4 &Omega;.
+  </div>
+
+  <!-- Norton's Theorem -->
+  <h2>2. Norton's Theorem</h2>
+  <p><strong>Statement:</strong> Any linear, bilateral two-terminal network can be replaced by an equivalent circuit consisting of a current source I<sub>N</sub> in parallel with a resistance R<sub>N</sub>.</p>
+
+  <pre><code>Norton Equivalent:
+
+    +-------+-------+
+    |       |       |
+   (^)    R_N     Load
+   I_N
+    |       |       |
+    +-------+-------+</code></pre>
+
+  <h3>Finding Norton Parameters</h3>
+  <pre><code>I_N = I_SC  (short-circuit current across the terminals)
+R_N = R_Th  (same as Thevenin resistance)
+
+Relationship:  V_Th = I_N &times; R_N
+               I_N = V_Th / R_Th</code></pre>
+
+  <div class="note">
+    <strong>Note:</strong> R<sub>N</sub> = R<sub>Th</sub> always. The Thevenin and Norton equivalents are source transformations of each other.
+  </div>
+
+  <!-- Source Transformation -->
+  <h2>3. Source Transformation</h2>
+  <p>A voltage source V<sub>s</sub> in series with resistance R can be converted to a current source I<sub>s</sub> = V<sub>s</sub>/R in parallel with the same resistance R, and vice versa.</p>
+
+  <table>
+    <tr><th>Voltage Source Form</th><th>Current Source Form</th></tr>
+    <tr><td>V<sub>s</sub> in series with R</td><td>I<sub>s</sub> = V<sub>s</sub>/R in parallel with R</td></tr>
+    <tr><td>Polarity: + terminal corresponds to</td><td>Arrow direction of current source pointing toward that terminal</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Limitations:</strong>
+    <ul>
+      <li>An ideal voltage source (R = 0) cannot be converted to a current source.</li>
+      <li>An ideal current source (R = &infin;) cannot be converted to a voltage source.</li>
+      <li>Source transformation preserves the external circuit behavior, but the internal power dissipation changes.</li>
+    </ul>
+  </div>
+
+  <div class="example">
+    <strong>Example 2 (Source Transformation):</strong> Convert a 20 V source in series with 5 &Omega; to its Norton equivalent.<br><br>
+    <code>I<sub>N</sub> = V<sub>s</sub> / R = 20 / 5 = 4 A</code><br>
+    <code>R<sub>N</sub> = 5 &Omega;</code> (in parallel with the 4 A current source)
+  </div>
+
+  <!-- Maximum Power Transfer -->
+  <h2>4. Maximum Power Transfer Theorem</h2>
+  <p><strong>Statement:</strong> Maximum power is delivered to the load when the load resistance equals the Thevenin resistance of the source network.</p>
+
+  <h3>For DC Circuits</h3>
+  <pre><code>Condition:  R_L = R_Th
+
+Maximum Power:  P_max = V_Th&sup2; / (4 &times; R_Th)
+
+Efficiency at maximum power transfer = 50%</code></pre>
+
+  <h3>For AC Circuits</h3>
+  <pre><code>Condition:  Z_L = Z_Th*  (complex conjugate)
+
+If Z_Th = R_Th + jX_Th, then Z_L = R_Th &minus; jX_Th
+
+Maximum Power:  P_max = |V_Th|&sup2; / (8 &times; R_Th)</code></pre>
+
+  <div class="note">
+    <strong>Special Cases for AC Maximum Power Transfer:</strong>
+    <ul>
+      <li>If R<sub>L</sub> is fixed but X<sub>L</sub> is variable: Set X<sub>L</sub> = &minus;X<sub>Th</sub></li>
+      <li>If both R<sub>L</sub> and X<sub>L</sub> are variable: Set Z<sub>L</sub> = Z<sub>Th</sub>*</li>
+      <li>If only |Z<sub>L</sub>| is variable (angle fixed): Set |Z<sub>L</sub>| = |Z<sub>Th</sub>|</li>
+      <li>If only R<sub>L</sub> is variable (X<sub>L</sub> = 0): Set R<sub>L</sub> = |Z<sub>Th</sub>| = &radic;(R<sub>Th</sub>&sup2; + X<sub>Th</sub>&sup2;)</li>
+    </ul>
+  </div>
+
+  <div class="example">
+    <strong>Example 3 (Maximum Power Transfer):</strong> A circuit has V<sub>Th</sub> = 48 V and R<sub>Th</sub> = 12 &Omega;. Find the load resistance for maximum power transfer and the maximum power.<br><br>
+    <code>R<sub>L</sub> = R<sub>Th</sub> = 12 &Omega;</code><br>
+    <code>P<sub>max</sub> = V<sub>Th</sub>&sup2; / (4R<sub>Th</sub>) = 48&sup2; / (4 &times; 12) = 2304 / 48 = 48 W</code><br><br>
+    Verification: <code>I = V<sub>Th</sub>/(R<sub>Th</sub> + R<sub>L</sub>) = 48/24 = 2 A</code><br>
+    <code>P<sub>L</sub> = I&sup2;R<sub>L</sub> = 4 &times; 12 = 48 W</code> &#10003;
+  </div>
+
+  <h2>5. Step-by-Step Procedure Summary</h2>
+
+  <div class="mermaid">
+    flowchart TD
+      A[Identify load terminals] --> B[Remove load]
+      B --> C[Find V_OC = V_Th]
+      B --> D[Find I_SC = I_N]
+      C --> E[R_Th = V_OC / I_SC]
+      D --> E
+      E --> F{Need Thevenin?}
+      F -->|Yes| G[V_Th in series with R_Th]
+      F -->|No| H[I_N in parallel with R_N = R_Th]
+  </div>
+
+  <h2>6. Thevenin vs. Norton Comparison</h2>
+  <table>
+    <tr><th>Property</th><th>Thevenin</th><th>Norton</th></tr>
+    <tr><td>Equivalent source</td><td>Voltage source (V<sub>Th</sub>)</td><td>Current source (I<sub>N</sub>)</td></tr>
+    <tr><td>Internal element</td><td>Series resistance (R<sub>Th</sub>)</td><td>Parallel resistance (R<sub>N</sub>)</td></tr>
+    <tr><td>Open-circuit voltage</td><td>V<sub>Th</sub></td><td>I<sub>N</sub> &times; R<sub>N</sub></td></tr>
+    <tr><td>Short-circuit current</td><td>V<sub>Th</sub> / R<sub>Th</sub></td><td>I<sub>N</sub></td></tr>
+    <tr><td>Best suited for</td><td>Series loads, voltage analysis</td><td>Parallel loads, current analysis</td></tr>
+  </table>
+
+  <h2>7. Dependent Source Handling</h2>
+  <p>When dependent sources are present:</p>
+  <ul>
+    <li>Dependent sources are <strong>never</strong> deactivated.</li>
+    <li>Use Method 2 (V<sub>OC</sub>/I<sub>SC</sub>) or Method 3 (test source) to find R<sub>Th</sub>.</li>
+    <li>R<sub>Th</sub> can be <strong>negative</strong> when dependent sources are present, which indicates the circuit can deliver power (active behavior).</li>
+  </ul>
+
+  <div class="important">
+    <strong>ESE Exam Tip:</strong> A negative R<sub>Th</sub> does not violate physics &mdash; it means the network with dependent sources is active. Maximum power transfer theorem does not apply when R<sub>Th</sub> is negative. Also, if asked for R<sub>Th</sub> of a network with only dependent sources and no independent sources, V<sub>OC</sub> = 0 and I<sub>SC</sub> = 0, so use the test source method.
+  </div>
+
+  <!-- Quiz -->
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Thevenin's & Norton's Theorem",
+    "questions": [
+      {
+        "question": "The Thevenin voltage V_Th is equal to:",
+        "options": ["Short-circuit current at the terminals", "Open-circuit voltage at the terminals", "Voltage across the load", "Source voltage"],
+        "answer": 1,
+        "explanation": "V_Th is the open-circuit voltage measured across the terminals of interest after removing the load."
+      },
+      {
+        "question": "To find R_Th in a circuit with only independent sources, we:",
+        "options": ["Short all sources", "Open all sources", "Deactivate all independent sources (short voltage, open current)", "Remove all resistors"],
+        "answer": 2,
+        "explanation": "Independent voltage sources are replaced by short circuits and independent current sources by open circuits. Then the equivalent resistance is found looking into the terminals."
+      },
+      {
+        "question": "The relationship between Thevenin and Norton equivalents is:",
+        "options": ["V_Th = I_N + R_Th", "V_Th = I_N / R_Th", "V_Th = I_N x R_Th", "V_Th = I_N x R_Th^2"],
+        "answer": 2,
+        "explanation": "V_Th = I_N x R_Th, where R_N = R_Th. This is essentially Ohm's law applied to the equivalence."
+      },
+      {
+        "question": "For maximum power transfer in DC circuits, the load resistance should be:",
+        "options": ["Zero", "Infinity", "Equal to R_Th", "Twice R_Th"],
+        "answer": 2,
+        "explanation": "Maximum power is transferred when R_L = R_Th. This results in 50% efficiency."
+      },
+      {
+        "question": "The maximum power delivered to the load in a DC circuit is:",
+        "options": ["V_Th^2 / R_Th", "V_Th^2 / (2 x R_Th)", "V_Th^2 / (4 x R_Th)", "V_Th^2 / (8 x R_Th)"],
+        "answer": 2,
+        "explanation": "P_max = V_Th^2 / (4 x R_Th). At maximum power transfer, the current is V_Th/(2R_Th), and power in R_L = I^2 x R_L = V_Th^2/(4R_Th)."
+      },
+      {
+        "question": "The efficiency at maximum power transfer in a DC circuit is:",
+        "options": ["25%", "50%", "75%", "100%"],
+        "answer": 1,
+        "explanation": "At maximum power transfer, R_L = R_Th, so half the power is dissipated in R_Th and half in R_L, giving 50% efficiency."
+      },
+      {
+        "question": "When only dependent sources are present (no independent sources), R_Th is found by:",
+        "options": ["Deactivating all sources", "Using V_OC / I_SC", "Applying a test source at the terminals", "It equals zero"],
+        "answer": 2,
+        "explanation": "With only dependent sources, both V_OC = 0 and I_SC = 0, making the ratio indeterminate. A test voltage or current source must be applied at the terminals to find R_Th = V_test / I_test."
+      },
+      {
+        "question": "For maximum power transfer in AC circuits, the load impedance Z_L should be:",
+        "options": ["Equal to Z_Th", "Complex conjugate of Z_Th", "Twice Z_Th", "Equal to |Z_Th|"],
+        "answer": 1,
+        "explanation": "For AC circuits, Z_L = Z_Th* (complex conjugate). If Z_Th = R + jX, then Z_L = R - jX for maximum power transfer."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

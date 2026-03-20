@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antenna Parameters &amp; Radiation Pattern | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Antenna Parameters &amp; Radiation Pattern</h1>
+  <p class="article-section-tag">Antenna &amp; Wave Propagation &mdash; Fundamental Concepts</p>
+
+  <h2>1. Radiation Pattern</h2>
+  <p>The radiation pattern is a graphical representation of the radiation properties of an antenna as a function of angular coordinates (&theta;, &phi;). It is typically plotted in two principal planes:</p>
+  <ul>
+    <li><strong>E-plane:</strong> The plane containing the electric field vector and the direction of maximum radiation</li>
+    <li><strong>H-plane:</strong> The plane containing the magnetic field vector and the direction of maximum radiation</li>
+  </ul>
+
+  <h3>Pattern Types</h3>
+  <table>
+    <tr><th>Pattern</th><th>Description</th><th>Example Antenna</th></tr>
+    <tr><td>Isotropic</td><td>Equal radiation in all directions (theoretical)</td><td>Reference only</td></tr>
+    <tr><td>Omnidirectional</td><td>Uniform in one plane, directive in orthogonal plane</td><td>Dipole, monopole</td></tr>
+    <tr><td>Directional</td><td>Maximum in a preferred direction</td><td>Yagi-Uda, horn, parabolic</td></tr>
+  </table>
+
+  <h3>Pattern Components</h3>
+  <ul>
+    <li><strong>Main lobe:</strong> The lobe containing the direction of maximum radiation</li>
+    <li><strong>Side lobes:</strong> Lobes other than the main lobe</li>
+    <li><strong>Back lobe:</strong> The lobe in the direction opposite to the main lobe</li>
+    <li><strong>Nulls:</strong> Directions of zero (or minimum) radiation</li>
+  </ul>
+
+  <h3>Side Lobe Level (SLL)</h3>
+  <p><code>SLL (dB) = 20 log(|E_sidelobe| / |E_mainlobe|)</code></p>
+  <p>For a uniform aperture: SLL = &minus;13.2 dB. For a uniform linear array: SLL = &minus;13.2 dB.</p>
+
+  <h2>2. Beamwidth</h2>
+  <p><strong>Half-Power Beamwidth (HPBW):</strong> Angular width between the two directions where the power is half (&minus;3 dB) of the peak value.</p>
+  <p><strong>First Null Beamwidth (FNBW):</strong> Angular width between the first nulls on either side of the main lobe.</p>
+  <p>Approximate relationship: <code>FNBW &asymp; 2 &times; HPBW</code></p>
+
+  <h2>3. Directivity</h2>
+  <p>Directivity is the ratio of the radiation intensity in a given direction to the average radiation intensity over all directions.</p>
+  <p><code>D = U_max / U_avg = 4&pi; U_max / P_rad</code></p>
+  <p>where U is radiation intensity (W/sr) and P_rad is total radiated power.</p>
+
+  <p>For an antenna with a single narrow main beam:</p>
+  <p><code>D &asymp; 4&pi; / (&Omega;_A)</code></p>
+  <p>where &Omega;_A is the beam solid angle.</p>
+
+  <p>Approximate formula using beamwidths (in radians):</p>
+  <p><code>D &asymp; 4&pi; / (&theta;_E &times; &theta;_H)</code></p>
+  <p>Or in degrees: <code>D &asymp; 41253 / (&theta;_E&deg; &times; &theta;_H&deg;)</code></p>
+
+  <table>
+    <tr><th>Antenna</th><th>Directivity</th><th>Directivity (dBi)</th></tr>
+    <tr><td>Isotropic</td><td>1</td><td>0</td></tr>
+    <tr><td>Hertzian dipole</td><td>1.5</td><td>1.76</td></tr>
+    <tr><td>Half-wave dipole</td><td>1.64</td><td>2.15</td></tr>
+    <tr><td>Quarter-wave monopole</td><td>3.28</td><td>5.15</td></tr>
+  </table>
+
+  <h2>4. Antenna Gain</h2>
+  <p>Gain accounts for both directivity and efficiency:</p>
+  <p><code>G = &eta; &times; D</code></p>
+  <p>where &eta; is the radiation efficiency (0 &le; &eta; &le; 1).</p>
+  <p><code>&eta; = P_rad / P_input = R_rad / (R_rad + R_loss)</code></p>
+
+  <p>Gain in dBi: <code>G(dBi) = 10 log(G)</code> (relative to isotropic)</p>
+  <p>Gain in dBd: <code>G(dBd) = G(dBi) &minus; 2.15</code> (relative to half-wave dipole)</p>
+
+  <div class="important">
+    <strong>ESE Exam Tip:</strong> Always note whether gain is specified in dBi or dBd. The difference is 2.15 dB. <code>G(dBi) = G(dBd) + 2.15</code>
+  </div>
+
+  <h2>5. Effective Aperture (Effective Area)</h2>
+  <p>The effective aperture A_e relates the power received by the antenna to the incident power density:</p>
+  <p><code>P_r = A_e &times; S</code></p>
+  <p>where S is the power density (W/m&sup2;) of the incoming wave.</p>
+
+  <p>Relationship between gain and effective aperture:</p>
+  <p><code>G = 4&pi; A_e / &lambda;&sup2;</code></p>
+  <p>Or: <code>A_e = G &lambda;&sup2; / (4&pi;)</code></p>
+
+  <p>For an isotropic antenna: <code>A_e = &lambda;&sup2; / (4&pi;)</code></p>
+  <p>For a half-wave dipole: <code>A_e = 0.13 &lambda;&sup2;</code></p>
+
+  <h3>Aperture Efficiency</h3>
+  <p>For aperture antennas: <code>&eta;_ap = A_e / A_physical</code></p>
+  <p>Typical values: 50&ndash;75% for horn antennas, 55&ndash;70% for parabolic reflectors.</p>
+
+  <h2>6. Polarization</h2>
+  <p>Polarization describes the orientation of the electric field vector as a function of time at a fixed point in space.</p>
+
+  <h3>Types of Polarization</h3>
+  <ul>
+    <li><strong>Linear:</strong> E-field oscillates in a single plane (vertical, horizontal, or slant). Dipole antennas produce linear polarization.</li>
+    <li><strong>Circular:</strong> E-field tip traces a circle. Achieved when two orthogonal linear components have equal amplitude and 90&deg; phase difference. RHCP (right-hand) or LHCP (left-hand).</li>
+    <li><strong>Elliptical:</strong> Most general case. E-field tip traces an ellipse. Characterized by axial ratio (AR), tilt angle, and sense of rotation.</li>
+  </ul>
+
+  <h3>Axial Ratio</h3>
+  <p><code>AR = E_major / E_minor</code> (1 &le; AR &le; &infin;)</p>
+  <p>AR = 1 &rarr; circular polarization; AR = &infin; &rarr; linear polarization</p>
+  <p>AR in dB: <code>AR(dB) = 20 log(AR)</code>. Circular: 0 dB; Linear: &infin; dB.</p>
+
+  <h3>Polarization Loss Factor (PLF)</h3>
+  <p><code>PLF = |&rho;_a &middot; &rho;_w|&sup2;</code></p>
+  <p>where &rho;_a and &rho;_w are the polarization unit vectors of the antenna and the wave.</p>
+  <p>For co-polarized: PLF = 1 (0 dB loss). For cross-polarized: PLF = 0 (infinite loss).</p>
+  <p>For circular-to-linear mismatch: PLF = 0.5 (&minus;3 dB loss).</p>
+
+  <h2>7. Antenna Temperature</h2>
+  <p>The antenna temperature T_A is a measure of the noise power collected by the antenna from its surroundings:</p>
+  <p><code>T_A = (1/4&pi;) &int;&int; T_B(&theta;,&phi;) G(&theta;,&phi;) d&Omega;</code></p>
+  <p>where T_B is the brightness temperature distribution of the environment.</p>
+  <p>The noise power at the antenna terminals: <code>P_n = k T_A B</code></p>
+  <p>where k = 1.38 &times; 10^&minus;23 J/K (Boltzmann constant) and B is the bandwidth.</p>
+
+  <h2>8. Friis Transmission Equation</h2>
+  <p>The Friis equation relates the received power to the transmitted power for two antennas separated by distance R in free space:</p>
+  <p><code>P_r / P_t = G_t &times; G_r &times; (&lambda; / (4&pi;R))&sup2;</code></p>
+
+  <p>In dB form:</p>
+  <p><code>P_r(dBm) = P_t(dBm) + G_t(dBi) + G_r(dBi) &minus; FSPL(dB)</code></p>
+  <p>where Free Space Path Loss: <code>FSPL = 20 log(4&pi;R/&lambda;) = 32.44 + 20 log(f_MHz) + 20 log(d_km)</code></p>
+
+  <div class="example">
+    <strong>Example:</strong> A 10 GHz link operates over 20 km. Transmit power = 1W (30 dBm), G_t = 40 dBi, G_r = 40 dBi.<br>
+    FSPL = 32.44 + 20 log(10000) + 20 log(20) = 32.44 + 80 + 26.02 = 138.46 dB<br>
+    P_r = 30 + 40 + 40 &minus; 138.46 = &minus;28.46 dBm
+  </div>
+
+  <h2>9. Bandwidth</h2>
+  <p>Antenna bandwidth defines the frequency range over which performance (impedance, gain, pattern, polarization) meets specified criteria.</p>
+  <ul>
+    <li><strong>Impedance bandwidth:</strong> Range where VSWR &lt; 2:1 (or return loss &lt; &minus;10 dB)</li>
+    <li><strong>Pattern bandwidth:</strong> Range where gain, beamwidth, SLL remain acceptable</li>
+  </ul>
+  <p>Expressed as percentage: <code>BW% = ((f_H &minus; f_L) / f_0) &times; 100</code></p>
+  <p>Or as ratio for wideband antennas: <code>f_H : f_L</code></p>
+
+  <h2>10. Input Impedance and VSWR</h2>
+  <p>The antenna input impedance: <code>Z_A = R_A + jX_A = (R_rad + R_loss) + jX_A</code></p>
+  <p>For maximum power transfer, the antenna impedance should be conjugate matched to the transmission line impedance.</p>
+  <p>Reflection coefficient: <code>&Gamma; = (Z_A &minus; Z_0) / (Z_A + Z_0)</code></p>
+  <p>VSWR: <code>S = (1 + |&Gamma;|) / (1 &minus; |&Gamma;|)</code></p>
+  <p>Return loss: <code>RL = &minus;20 log|&Gamma;|</code></p>
+  <p>Mismatch loss: <code>ML = &minus;10 log(1 &minus; |&Gamma;|&sup2;)</code></p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Antenna Parameters",
+    "questions": [
+      {
+        "question": "The directivity of a half-wave dipole in dBi is approximately:",
+        "options": ["0 dBi", "1.76 dBi", "2.15 dBi", "5.15 dBi"],
+        "answer": 2
+      },
+      {
+        "question": "The relationship between gain (G) and effective aperture (A_e) is:",
+        "options": ["G = 2*pi*A_e/lambda^2", "G = 4*pi*A_e/lambda^2", "G = A_e/lambda", "G = A_e*lambda^2"],
+        "answer": 1
+      },
+      {
+        "question": "An axial ratio of 1 (0 dB) corresponds to:",
+        "options": ["Linear polarization", "Circular polarization", "Elliptical polarization", "Unpolarized"],
+        "answer": 1
+      },
+      {
+        "question": "The polarization loss factor for a circularly polarized wave received by a linearly polarized antenna is:",
+        "options": ["0 dB", "-3 dB", "-6 dB", "Infinite loss"],
+        "answer": 1
+      },
+      {
+        "question": "The Friis free space path loss increases with distance as:",
+        "options": ["1/R", "1/R^2 (20 log R)", "1/R^3", "1/R^4"],
+        "answer": 1
+      },
+      {
+        "question": "The difference between dBi and dBd is:",
+        "options": ["1.0 dB", "2.15 dB", "3.0 dB", "6.0 dB"],
+        "answer": 1
+      },
+      {
+        "question": "For VSWR = 2, the return loss is approximately:",
+        "options": ["-3 dB", "-6 dB", "-9.5 dB", "-20 dB"],
+        "answer": 2
+      },
+      {
+        "question": "Antenna noise temperature is related to:",
+        "options": ["Physical temperature of antenna metal", "Brightness temperature of the surrounding environment", "Ambient air temperature only", "Transmit power"],
+        "answer": 1
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

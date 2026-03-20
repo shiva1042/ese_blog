@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DC-DC Choppers: Buck, Boost &amp; Buck-Boost | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>DC-DC Choppers: Buck, Boost &amp; Buck-Boost</h1>
+  <p class="article-section-tag">Power Electronics &mdash; DC-DC Converters</p>
+
+  <h2>1. Introduction to DC-DC Conversion</h2>
+  <p>DC-DC converters (choppers) convert a fixed DC voltage to a variable DC voltage. They are essential in battery-powered systems, solar energy converters, electric vehicles, and regulated power supplies. The key advantage over linear regulators is high efficiency (85&ndash;98%).</p>
+
+  <h3>Classification of Choppers</h3>
+  <table>
+    <tr><th>Type</th><th>Quadrant</th><th>V_o</th><th>I_o</th><th>Application</th></tr>
+    <tr><td>Type A (Step-down)</td><td>First</td><td>+</td><td>+</td><td>Motor drive, voltage regulator</td></tr>
+    <tr><td>Type B (Step-up)</td><td>Second</td><td>+</td><td>&minus;</td><td>Regenerative braking</td></tr>
+    <tr><td>Type C</td><td>I &amp; II</td><td>+</td><td>&plusmn;</td><td>Two-quadrant drive</td></tr>
+    <tr><td>Type D</td><td>I &amp; IV</td><td>&plusmn;</td><td>+</td><td>Two-quadrant drive</td></tr>
+    <tr><td>Type E</td><td>All four</td><td>&plusmn;</td><td>&plusmn;</td><td>Four-quadrant drive</td></tr>
+  </table>
+
+  <h2>2. Buck Converter (Step-Down Chopper)</h2>
+  <p>The buck converter produces an output voltage lower than the input. It consists of a switch (MOSFET/IGBT), a freewheeling diode, an inductor L, and a capacitor C.</p>
+
+  <h3>Operating Principle</h3>
+  <p><strong>Switch ON (0 &lt; t &lt; DT):</strong> The switch conducts, diode is reverse biased. Current flows from source through inductor to load. The inductor stores energy as the current ramps up.</p>
+  <p><code>V_L = V_s - V_o</code> (positive, current increasing)</p>
+
+  <p><strong>Switch OFF (DT &lt; t &lt; T):</strong> The switch opens, inductor current freewheels through the diode. The inductor releases stored energy.</p>
+  <p><code>V_L = -V_o</code> (negative, current decreasing)</p>
+
+  <h3>Key Equations</h3>
+  <p>Applying the volt-second balance on the inductor (steady state: average V_L = 0):</p>
+  <p><code>V_o = D &times; V_s</code></p>
+  <p>where D = duty cycle = T_on / T, and 0 &le; D &le; 1.</p>
+
+  <p>Inductor current ripple:</p>
+  <p><code>&Delta;I_L = (V_s - V_o) &times; D / (f_s &times; L) = V_o(1-D) / (f_s &times; L)</code></p>
+
+  <p>Output voltage ripple (with capacitor):</p>
+  <p><code>&Delta;V_o / V_o = (1-D) / (8 L C f_s&sup2;)</code></p>
+
+  <h3>Boundary between CCM and DCM</h3>
+  <p><strong>Continuous Conduction Mode (CCM):</strong> Inductor current never reaches zero. Condition: <code>I_o &gt; &Delta;I_L / 2</code></p>
+  <p><strong>Discontinuous Conduction Mode (DCM):</strong> Inductor current reaches zero during part of the switching cycle. The output voltage depends on load current in DCM.</p>
+  <p>Critical inductance for CCM boundary:</p>
+  <p><code>L_min = (1-D) R / (2 f_s)</code></p>
+
+  <div class="example">
+    <strong>Example:</strong> A buck converter has V_s = 48V, V_o = 12V, L = 100&mu;H, C = 220&mu;F, f_s = 100kHz, R = 6&Omega;.<br>
+    D = 12/48 = 0.25<br>
+    &Delta;I_L = 12(1-0.25)/(100000 &times; 100&times;10^-6) = 0.9 A<br>
+    I_o = 12/6 = 2 A (CCM since 2 &gt; 0.45)<br>
+    &Delta;V_o/V_o = (1-0.25)/(8 &times; 100e-6 &times; 220e-6 &times; 100000&sup2;) = 0.043% (very low ripple)
+  </div>
+
+  <h2>3. Boost Converter (Step-Up Chopper)</h2>
+  <p>The boost converter produces an output voltage higher than the input. The inductor is placed at the input, and the switch is between the inductor and ground.</p>
+
+  <h3>Operating Principle</h3>
+  <p><strong>Switch ON:</strong> Inductor is connected across the source. Current ramps up, storing energy in L. The diode is reverse biased; the capacitor supplies the load.</p>
+  <p><code>V_L = V_s</code></p>
+
+  <p><strong>Switch OFF:</strong> Inductor releases energy through the diode to the load and capacitor. The inductor voltage adds to the source voltage.</p>
+  <p><code>V_L = V_s - V_o</code> (negative since V_o &gt; V_s)</p>
+
+  <h3>Key Equations</h3>
+  <p><code>V_o = V_s / (1 - D)</code></p>
+  <p>As D increases from 0 to 1, V_o increases from V_s to infinity (theoretically). In practice, parasitic losses limit the boost ratio to about 4&ndash;5.</p>
+
+  <p>Inductor current ripple:</p>
+  <p><code>&Delta;I_L = V_s &times; D / (f_s &times; L)</code></p>
+
+  <p>Output voltage ripple:</p>
+  <p><code>&Delta;V_o / V_o = D / (R C f_s)</code></p>
+
+  <p>Critical inductance:</p>
+  <p><code>L_min = D(1-D)&sup2; R / (2 f_s)</code></p>
+
+  <div class="note">
+    <strong>Note:</strong> The boost converter draws continuous current from the source (advantage for PV and battery applications) but has pulsating output current (diode current is discontinuous).
+  </div>
+
+  <h2>4. Buck-Boost Converter</h2>
+  <p>The buck-boost converter can produce an output voltage that is either higher or lower than the input, with <strong>inverted polarity</strong>.</p>
+
+  <h3>Operating Principle</h3>
+  <p><strong>Switch ON:</strong> Source charges the inductor. Diode is reverse biased.</p>
+  <p><strong>Switch OFF:</strong> Inductor releases energy through the diode to the load (with reversed polarity).</p>
+
+  <h3>Key Equations</h3>
+  <p><code>V_o = V_s &times; D / (1 - D)</code></p>
+  <ul>
+    <li>D &lt; 0.5: V_o &lt; V_s (buck mode)</li>
+    <li>D = 0.5: V_o = V_s</li>
+    <li>D &gt; 0.5: V_o &gt; V_s (boost mode)</li>
+  </ul>
+
+  <p>Inductor current ripple: <code>&Delta;I_L = V_s D / (f_s L)</code></p>
+  <p>Output voltage ripple: <code>&Delta;V_o / V_o = D / (R C f_s)</code></p>
+  <p>Critical inductance: <code>L_min = (1-D)&sup2; R / (2 f_s)</code></p>
+
+  <div class="important">
+    <strong>Important:</strong> The output voltage of a buck-boost converter is inverted with respect to the input. Both input and output currents are pulsating (discontinuous), which increases filter requirements.
+  </div>
+
+  <h2>5. Comparison of Basic Converters</h2>
+  <table>
+    <tr><th>Parameter</th><th>Buck</th><th>Boost</th><th>Buck-Boost</th></tr>
+    <tr><td>V_o / V_s</td><td>D</td><td>1/(1-D)</td><td>D/(1-D)</td></tr>
+    <tr><td>Output polarity</td><td>Same</td><td>Same</td><td>Inverted</td></tr>
+    <tr><td>Input current</td><td>Pulsating</td><td>Continuous</td><td>Pulsating</td></tr>
+    <tr><td>Output current</td><td>Continuous</td><td>Pulsating</td><td>Pulsating</td></tr>
+    <tr><td>Voltage stress on switch</td><td>V_s</td><td>V_o</td><td>V_s + V_o</td></tr>
+    <tr><td>Typical applications</td><td>Point-of-load regulators</td><td>PV systems, PFC</td><td>Battery chargers</td></tr>
+  </table>
+
+  <h2>6. Cuk Converter</h2>
+  <p>The Cuk converter provides inverted output (like buck-boost) but with continuous input and output currents. It uses two inductors and a coupling capacitor for energy transfer.</p>
+  <p><code>V_o = V_s D / (1-D)</code> (same ratio as buck-boost)</p>
+  <p>Advantage: Both input and output currents are non-pulsating when properly designed, reducing EMI filtering requirements.</p>
+
+  <h2>7. SEPIC Converter</h2>
+  <p>The Single-Ended Primary-Inductor Converter (SEPIC) can step up or step down voltage with non-inverted output. It combines advantages of buck-boost voltage range with positive output polarity.</p>
+  <p><code>V_o = V_s D / (1-D)</code></p>
+  <p>The SEPIC is widely used in battery-powered applications where the input voltage can be above or below the required output.</p>
+
+  <h2>8. Control Methods for DC-DC Converters</h2>
+
+  <h3>8.1 Pulse Width Modulation (PWM)</h3>
+  <p>Fixed frequency, variable duty cycle. The switching frequency is kept constant while the ON time is varied. This is the most common method.</p>
+  <p>Advantages: Fixed frequency simplifies filter design and reduces EMI. Well-suited for IC implementation.</p>
+
+  <h3>8.2 Pulse Frequency Modulation (PFM)</h3>
+  <p>Fixed ON time, variable frequency. Used in light-load conditions to improve efficiency.</p>
+
+  <h3>8.3 Hysteretic (Bang-Bang) Control</h3>
+  <p>The switch is toggled when the output voltage (or inductor current) reaches upper/lower bounds. Very fast transient response but variable switching frequency.</p>
+
+  <h3>8.4 Voltage Mode vs Current Mode Control</h3>
+  <table>
+    <tr><th>Feature</th><th>Voltage Mode</th><th>Current Mode</th></tr>
+    <tr><td>Feedback signal</td><td>Output voltage only</td><td>Output voltage + inductor current</td></tr>
+    <tr><td>Loop compensation</td><td>More complex (two poles)</td><td>Simpler (one pole in power stage)</td></tr>
+    <tr><td>Line regulation</td><td>Slower</td><td>Faster (inherent feedforward)</td></tr>
+    <tr><td>Current limiting</td><td>Requires extra circuit</td><td>Built-in (cycle-by-cycle)</td></tr>
+    <tr><td>Subharmonic oscillation</td><td>Not an issue</td><td>Occurs for D &gt; 0.5 (needs slope compensation)</td></tr>
+  </table>
+
+  <h2>9. Switching Losses and Efficiency</h2>
+  <p>Total power loss = Conduction loss + Switching loss + Gate drive loss + Inductor core/copper loss + Capacitor ESR loss</p>
+  <p>Conduction loss: <code>P_cond = I_rms&sup2; &times; R_DS(on)</code> (for MOSFET)</p>
+  <p>Switching loss: <code>P_sw = 0.5 &times; V_s &times; I_o &times; (t_r + t_f) &times; f_s</code></p>
+  <p>Efficiency: <code>&eta; = P_out / (P_out + P_losses)</code></p>
+
+  <div class="note">
+    <strong>Design Trade-off:</strong> Higher switching frequency reduces inductor/capacitor size but increases switching losses. Modern converters use 100 kHz &ndash; 2 MHz with GaN/SiC devices enabling higher frequencies with lower losses.
+  </div>
+
+  <h2>10. Isolated DC-DC Converters</h2>
+  <p>For applications requiring galvanic isolation:</p>
+  <ul>
+    <li><strong>Flyback:</strong> Isolated version of buck-boost. Simple, low-cost. Used in &lt;100W applications (phone chargers, standby supplies).</li>
+    <li><strong>Forward:</strong> Isolated version of buck. Single-ended, up to 200W.</li>
+    <li><strong>Push-Pull, Half-Bridge, Full-Bridge:</strong> For higher power (200W to several kW).</li>
+    <li><strong>LLC Resonant:</strong> Soft-switching for high efficiency. Used in server power supplies and EV chargers.</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: DC-DC Choppers",
+    "questions": [
+      {
+        "question": "The output voltage of a buck converter with duty cycle D is:",
+        "options": ["V_s / D", "V_s * D", "V_s / (1-D)", "V_s * D / (1-D)"],
+        "answer": 1
+      },
+      {
+        "question": "A boost converter has V_s = 12V and D = 0.75. The output voltage is:",
+        "options": ["9V", "16V", "36V", "48V"],
+        "answer": 3
+      },
+      {
+        "question": "The buck-boost converter output voltage polarity is:",
+        "options": ["Same as input", "Inverted from input", "Depends on duty cycle", "Always positive"],
+        "answer": 1
+      },
+      {
+        "question": "In a buck converter, the critical inductance for CCM is proportional to:",
+        "options": ["D", "(1-D)", "D/(1-D)", "(1-D)/D"],
+        "answer": 1
+      },
+      {
+        "question": "Current mode control requires slope compensation when:",
+        "options": ["D < 0.25", "D > 0.5", "D = 0", "D = 1"],
+        "answer": 1
+      },
+      {
+        "question": "Which converter has both continuous input and output currents?",
+        "options": ["Buck", "Boost", "Buck-Boost", "Cuk"],
+        "answer": 3
+      },
+      {
+        "question": "The isolated equivalent of a buck-boost converter is the:",
+        "options": ["Forward converter", "Flyback converter", "Push-pull converter", "Full-bridge converter"],
+        "answer": 1
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

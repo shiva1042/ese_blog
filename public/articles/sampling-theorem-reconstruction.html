@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sampling Theorem &amp; Reconstruction | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Sampling Theorem &amp; Reconstruction</h1>
+  <p class="article-section-tag">Signals &amp; Systems &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>The sampling theorem is the bridge between continuous-time (analog) and discrete-time (digital) signal processing. It defines the conditions under which a continuous signal can be perfectly represented by its samples and subsequently reconstructed without any loss of information. This theorem underpins all of modern digital communication and signal processing.</p>
+
+  <h2>1. The Nyquist-Shannon Sampling Theorem</h2>
+  <p><strong>Statement:</strong> A bandlimited signal x(t) with maximum frequency f<sub>max</sub> (bandwidth W Hz) can be uniquely represented by, and perfectly reconstructed from, its uniformly spaced samples taken at a rate f<sub>s</sub> &ge; 2f<sub>max</sub>.</p>
+
+  <h3>Key Definitions</h3>
+  <table>
+    <tr><th>Term</th><th>Symbol</th><th>Definition</th></tr>
+    <tr><td>Nyquist Rate</td><td>f<sub>N</sub> = 2f<sub>max</sub></td><td>Minimum sampling rate for perfect reconstruction</td></tr>
+    <tr><td>Nyquist Interval</td><td>T<sub>N</sub> = 1/(2f<sub>max</sub>)</td><td>Maximum sampling interval (time between samples)</td></tr>
+    <tr><td>Nyquist Frequency</td><td>f<sub>s</sub>/2</td><td>Half the sampling rate; maximum representable frequency</td></tr>
+    <tr><td>Sampling Period</td><td>T<sub>s</sub> = 1/f<sub>s</sub></td><td>Time between successive samples</td></tr>
+    <tr><td>Oversampling</td><td>f<sub>s</sub> &gt; 2f<sub>max</sub></td><td>Sampling faster than the Nyquist rate</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> An audio signal has frequencies up to 20 kHz.<br>
+    Nyquist rate = 2 &times; 20 kHz = 40 kHz<br>
+    CD audio uses f<sub>s</sub> = 44.1 kHz (10.25% oversampling), which is above the Nyquist rate.<br>
+    Telephone audio (300-3400 Hz): f<sub>s</sub> = 8 kHz (Nyquist rate for 4 kHz bandwidth).
+  </div>
+
+  <h2>2. Mathematical Formulation of Sampling</h2>
+
+  <h3>Ideal Sampling (Impulse Sampling)</h3>
+  <p>The sampled signal is modeled as multiplication with an impulse train:</p>
+  <p><code>x<sub>s</sub>(t) = x(t) &middot; p(t) = x(t) &middot; &Sigma;<sub>n=-&infin;</sub><sup>&infin;</sup> &delta;(t - nT<sub>s</sub>)</code></p>
+  <p><code>x<sub>s</sub>(t) = &Sigma;<sub>n=-&infin;</sub><sup>&infin;</sup> x(nT<sub>s</sub>) &delta;(t - nT<sub>s</sub>)</code></p>
+
+  <h3>Spectrum of Sampled Signal</h3>
+  <p>Multiplication in time corresponds to convolution in frequency (divided by the period):</p>
+  <p><code>X<sub>s</sub>(f) = f<sub>s</sub> &Sigma;<sub>k=-&infin;</sub><sup>&infin;</sup> X(f - kf<sub>s</sub>)</code></p>
+  <p>The spectrum of the sampled signal consists of periodic replicas of X(f), centered at multiples of f<sub>s</sub>.</p>
+
+  <pre><code>Original spectrum X(f):
+        ___/\___
+    -fmax  0  fmax
+
+Sampled spectrum Xs(f), fs > 2fmax (no aliasing):
+  ___/\___    ___/\___    ___/\___
+-fs-fmax -fs  -fmax 0 fmax  fs  fs+fmax
+
+Sampled spectrum Xs(f), fs < 2fmax (ALIASING!):
+  __/XX\__/XX\__/XX\__
+  Spectral replicas overlap = distortion!</code></pre>
+
+  <h2>3. Aliasing</h2>
+  <p>When f<sub>s</sub> &lt; 2f<sub>max</sub>, the spectral replicas overlap, causing <strong>aliasing</strong>. Higher frequencies are indistinguishable from (appear as) lower frequencies.</p>
+
+  <div class="important">
+    <strong>Aliasing is irreversible.</strong> Once aliased, the original signal cannot be recovered from the samples. Aliased frequency: f<sub>alias</sub> = |f - round(f/f<sub>s</sub>) &middot; f<sub>s</sub>|
+  </div>
+
+  <div class="example">
+    <strong>Example &mdash; Aliasing:</strong> A 900 Hz sine wave sampled at f<sub>s</sub> = 1000 Hz.<br>
+    f<sub>alias</sub> = |900 - 1&middot;1000| = 100 Hz<br>
+    The 900 Hz signal appears as a 100 Hz signal in the sampled data. These two frequencies are <strong>aliases</strong> of each other at this sampling rate.
+  </div>
+
+  <h3>Anti-Aliasing Filter</h3>
+  <p>A low-pass filter (anti-aliasing filter) must be applied <strong>before</strong> sampling to remove frequency components above f<sub>s</sub>/2. This is an analog filter that must precede the A/D converter.</p>
+  <p>Ideal anti-aliasing filter: passband 0 to f<sub>s</sub>/2, stopband above f<sub>s</sub>/2.</p>
+
+  <h2>4. Reconstruction of Continuous Signal</h2>
+
+  <h3>Ideal Reconstruction (Sinc Interpolation)</h3>
+  <p>When f<sub>s</sub> &ge; 2f<sub>max</sub>, the original signal is recovered by passing x<sub>s</sub>(t) through an ideal low-pass filter with cutoff at f<sub>s</sub>/2:</p>
+  <p><code>x(t) = &Sigma;<sub>n=-&infin;</sub><sup>&infin;</sup> x(nT<sub>s</sub>) sinc[(t - nT<sub>s</sub>)/T<sub>s</sub>]</code></p>
+  <p>where sinc(x) = sin(&pi;x)/(&pi;x). Each sample is weighted by a sinc function, and the sum of all weighted sinc functions reconstructs x(t) exactly.</p>
+
+  <div class="note">
+    <strong>Ideal LPF Characteristics:</strong><br>
+    &bull; Gain = T<sub>s</sub> in the passband |f| &lt; f<sub>s</sub>/2<br>
+    &bull; Gain = 0 in the stopband |f| &gt; f<sub>s</sub>/2<br>
+    &bull; Impulse response: h(t) = sinc(t/T<sub>s</sub>), which is non-causal (extends to t = -&infin;)
+  </div>
+
+  <h2>5. Zero-Order Hold (ZOH)</h2>
+  <p>Practical D/A converters use zero-order hold, which holds each sample value constant until the next sample:</p>
+  <p><code>x<sub>ZOH</sub>(t) = x(nT<sub>s</sub>) for nT<sub>s</sub> &le; t &lt; (n+1)T<sub>s</sub></code></p>
+
+  <h3>ZOH Transfer Function</h3>
+  <p><code>H<sub>ZOH</sub>(f) = T<sub>s</sub> sinc(fT<sub>s</sub>) e<sup>-j&pi;fT<sub>s</sub></sup></code></p>
+  <p>The ZOH introduces:</p>
+  <ul>
+    <li><strong>Amplitude distortion:</strong> sinc roll-off attenuates higher frequencies within the baseband</li>
+    <li><strong>Phase distortion:</strong> half-sample delay (linear phase)</li>
+    <li>Images at multiples of f<sub>s</sub> are not fully eliminated</li>
+  </ul>
+
+  <h3>ZOH Compensation</h3>
+  <p>A compensation filter (inverse sinc filter) can be applied to correct the amplitude droop. Additionally, an analog low-pass (reconstruction/smoothing) filter removes spectral images.</p>
+
+  <h2>6. First-Order Hold (FOH)</h2>
+  <p>Linear interpolation between successive samples. Provides smoother reconstruction than ZOH but introduces different distortion characteristics:</p>
+  <p><code>|H<sub>FOH</sub>(f)| = T<sub>s</sub> sinc<sup>2</sup>(fT<sub>s</sub>)</code></p>
+
+  <h2>7. Practical Considerations</h2>
+
+  <h3>Natural Sampling vs. Flat-Top Sampling</h3>
+  <table>
+    <tr><th>Type</th><th>Description</th><th>Spectrum Effect</th></tr>
+    <tr><td>Ideal (Impulse)</td><td>Infinitely narrow pulses</td><td>Perfect replicas, no distortion</td></tr>
+    <tr><td>Natural</td><td>Pulse tops follow signal shape</td><td>Perfect replicas (within bandwidth)</td></tr>
+    <tr><td>Flat-Top</td><td>Pulse tops are flat (sample-and-hold)</td><td>sinc envelope on replicas (aperture effect)</td></tr>
+  </table>
+
+  <h3>Aperture Effect</h3>
+  <p>In flat-top sampling, the finite pulse width &tau; causes the spectrum to be multiplied by sinc(f&tau;), attenuating higher-frequency components within the baseband. This is corrected with an equalizer.</p>
+
+  <h2>8. Oversampling and Its Benefits</h2>
+  <p>Sampling at rates significantly above the Nyquist rate (e.g., 4x, 8x, 64x oversampling) provides several practical advantages:</p>
+  <ul>
+    <li><strong>Relaxed anti-aliasing filter:</strong> Wider transition band allowed since there is more spectral separation between replicas.</li>
+    <li><strong>Noise shaping:</strong> Quantization noise can be shaped to out-of-band frequencies and filtered away.</li>
+    <li><strong>Improved SNR:</strong> Each doubling of f<sub>s</sub> provides approximately 3 dB improvement in SNR after digital filtering.</li>
+    <li><strong>Simpler reconstruction:</strong> Post-DAC analog filter can have a gentle roll-off.</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example &mdash; CD Audio Oversampling:</strong><br>
+    CD uses f<sub>s</sub> = 44.1 kHz for f<sub>max</sub> = 20 kHz.<br>
+    With 8x oversampling in the DAC: effective rate = 352.8 kHz.<br>
+    The reconstruction filter now only needs to attenuate frequencies above 176.4 kHz (instead of 22.05 kHz), making the analog filter much simpler and cheaper.
+  </div>
+
+  <h2>9. Bandpass Sampling</h2>
+  <p>For bandpass signals (centered at f<sub>c</sub> with bandwidth B), the minimum sampling rate is not 2f<sub>c</sub> + B but rather:</p>
+  <p><code>f<sub>s</sub> &ge; 2B</code> (under certain conditions on f<sub>c</sub> and B)</p>
+  <p>More precisely: <code>f<sub>s</sub> = 2f<sub>H</sub>/n</code> where f<sub>H</sub> is the upper band edge and n = floor(f<sub>H</sub>/B).</p>
+
+  <div class="note">
+    <strong>Bandpass Sampling Application:</strong> In software-defined radio, a signal centered at 100 MHz with 1 MHz bandwidth can be sampled at just 2 MHz (instead of 200+ MHz), with the sampling process performing frequency down-conversion.
+  </div>
+
+  <h2>10. Practical Sampling System Architecture</h2>
+  <pre><code>Analog Signal
+    |
+    v
+[Anti-Aliasing LPF] -- Removes frequencies above fs/2
+    |
+    v
+[Sample & Hold] -- Holds signal constant during conversion
+    |
+    v
+[A/D Converter] -- Quantizes to digital values
+    |
+    v
+[Digital Processing] -- Filtering, analysis, etc.
+    |
+    v
+[D/A Converter] -- Converts back to analog (ZOH)
+    |
+    v
+[Reconstruction LPF] -- Smooths staircase output
+    |
+    v
+Reconstructed Analog Signal</code></pre>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Sampling Theorem & Reconstruction",
+    "questions": [
+      {
+        "question": "The Nyquist rate for a signal with maximum frequency 5 kHz is:",
+        "options": ["5 kHz", "10 kHz", "2.5 kHz", "20 kHz"],
+        "answer": 1,
+        "explanation": "Nyquist rate = 2 x fmax = 2 x 5 kHz = 10 kHz."
+      },
+      {
+        "question": "A 1500 Hz signal sampled at 1000 Hz will alias to:",
+        "options": ["500 Hz", "1500 Hz", "250 Hz", "750 Hz"],
+        "answer": 0,
+        "explanation": "f_alias = |1500 - 1x1000| = 500 Hz. The 1500 Hz signal appears as 500 Hz."
+      },
+      {
+        "question": "Ideal reconstruction uses which interpolation function?",
+        "options": ["Rectangular", "Triangular", "Sinc", "Gaussian"],
+        "answer": 2,
+        "explanation": "Ideal reconstruction uses sinc interpolation: x(t) = sum of x(nTs) * sinc((t-nTs)/Ts)."
+      },
+      {
+        "question": "The anti-aliasing filter must be:",
+        "options": ["A digital high-pass filter", "An analog low-pass filter before sampling", "A digital low-pass filter after sampling", "An analog high-pass filter"],
+        "answer": 1,
+        "explanation": "Anti-aliasing filter must be analog (before the A/D converter) and low-pass (removing frequencies above fs/2). Digital filtering after sampling cannot remove aliasing."
+      },
+      {
+        "question": "Zero-order hold introduces which distortion to the spectrum?",
+        "options": ["Gaussian roll-off", "Sinc amplitude roll-off", "Exponential decay", "No distortion"],
+        "answer": 1,
+        "explanation": "ZOH multiplies the spectrum by sinc(fTs), causing amplitude droop at higher frequencies (aperture effect)."
+      },
+      {
+        "question": "Oversampling by a factor of 4 allows:",
+        "options": [
+          "More aggressive quantization",
+          "Relaxed anti-aliasing filter requirements",
+          "Higher signal amplitude",
+          "Fewer bits per sample"
+        ],
+        "answer": 1,
+        "explanation": "Oversampling increases the spectral gap between the baseband and replicas, allowing the anti-aliasing filter to have a gentler (wider) transition band."
+      },
+      {
+        "question": "A bandpass signal with bandwidth B can theoretically be sampled at a minimum rate of:",
+        "options": ["2B", "B", "4B", "2fmax"],
+        "answer": 0,
+        "explanation": "Bandpass sampling theorem states that a minimum rate of 2B (twice the bandwidth, not twice the highest frequency) is sufficient under certain conditions."
+      },
+      {
+        "question": "The ideal reconstruction filter is non-causal because:",
+        "options": [
+          "It has infinite gain",
+          "Its impulse response (sinc) extends to t = -infinity",
+          "It requires future samples",
+          "Both B and C"
+        ],
+        "answer": 3,
+        "explanation": "The sinc impulse response extends infinitely in both directions (non-causal), which means it requires knowledge of future samples for exact reconstruction."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

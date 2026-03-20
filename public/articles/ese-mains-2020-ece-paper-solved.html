@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Mains 2020 ECE Paper II Solved Questions | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .solution { background: #f3e5f5; border-left: 4px solid #7b1fa2; padding: 1rem; border-radius: 4px; margin: 0.5rem 0 1.5rem; }
+    .question-box { background: #fff; border: 2px solid #1565c0; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0 0.5rem; }
+    .question-box h3 { margin-top: 0; color: #0d47a1; }
+    .marks-tag { display: inline-block; background: #0d47a1; color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-left: 0.5rem; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ESE Mains 2020 &mdash; Electronics &amp; Telecommunication Paper II: Solved Question Bank</h1>
+  <p class="article-section-tag">UPSC Engineering Services Examination &bull; Conventional Paper &bull; Detailed Solutions</p>
+
+  <div class="note">
+    <strong>About this resource:</strong> This question bank covers 15 solved problems based on the ESE Mains 2020 E&amp;T Paper II syllabus. Topics span network theory, analog/digital electronics, communications, electromagnetics, control systems, and measurements.
+  </div>
+
+  <!-- ==================== Q1 ==================== -->
+  <div class="question-box">
+    <h3>Q1. Two-Port Network &mdash; ABCD Cascade <span class="marks-tag">15 Marks</span></h3>
+    <p>Two two-port networks are connected in cascade. Network 1 is a series impedance Z<sub>1</sub>&nbsp;=&nbsp;10&nbsp;&Omega; and Network 2 is a shunt admittance Y<sub>2</sub>&nbsp;=&nbsp;0.05&nbsp;S. (a) Write the individual ABCD matrices. (b) Find the overall ABCD matrix. (c) Determine the input impedance when the output is terminated in Z<sub>L</sub>&nbsp;=&nbsp;50&nbsp;&Omega;. (d) Find the voltage gain V<sub>2</sub>/V<sub>1</sub>.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Individual ABCD Matrices:</strong></p>
+    <p>For a series impedance Z<sub>1</sub>:</p>
+    <p><code>[A B; C D]<sub>1</sub> = [1, Z<sub>1</sub>; 0, 1] = [1, 10; 0, 1]</code></p>
+    <p>For a shunt admittance Y<sub>2</sub>:</p>
+    <p><code>[A B; C D]<sub>2</sub> = [1, 0; Y<sub>2</sub>, 1] = [1, 0; 0.05, 1]</code></p>
+
+    <p><strong>(b) Overall ABCD Matrix (cascade = matrix multiplication):</strong></p>
+    <p><code>[A B; C D] = [A<sub>1</sub> B<sub>1</sub>; C<sub>1</sub> D<sub>1</sub>] &times; [A<sub>2</sub> B<sub>2</sub>; C<sub>2</sub> D<sub>2</sub>]</code></p>
+    <p><code>A = 1&times;1 + 10&times;0.05 = 1.5</code></p>
+    <p><code>B = 1&times;0 + 10&times;1 = 10</code></p>
+    <p><code>C = 0&times;1 + 1&times;0.05 = 0.05</code></p>
+    <p><code>D = 0&times;0 + 1&times;1 = 1</code></p>
+    <p><code>[A B; C D] = [1.5, 10; 0.05, 1]</code></p>
+
+    <p>Verification: <code>AD &minus; BC = 1.5 &times; 1 &minus; 10 &times; 0.05 = 1.5 &minus; 0.5 = 1.0</code> &#10003; (reciprocal network)</p>
+
+    <p><strong>(c) Input Impedance:</strong></p>
+    <p><code>Z<sub>in</sub> = (AZ<sub>L</sub> + B) / (CZ<sub>L</sub> + D)</code></p>
+    <p><code>Z<sub>in</sub> = (1.5 &times; 50 + 10) / (0.05 &times; 50 + 1) = (75 + 10)/(2.5 + 1) = 85/3.5</code></p>
+    <p><code>Z<sub>in</sub> = <strong>24.29 &Omega;</strong></code></p>
+
+    <p><strong>(d) Voltage Gain:</strong></p>
+    <p><code>V<sub>2</sub>/V<sub>1</sub> = Z<sub>L</sub> / (AZ<sub>L</sub> + B) = 50 / (75 + 10) = 50/85</code></p>
+    <p><code>V<sub>2</sub>/V<sub>1</sub> = <strong>0.588</strong></code></p>
+
+    <div class="note">
+      <strong>Key property:</strong> The cascade (ABCD) parameters are particularly useful because the overall matrix of cascaded networks is simply the product of individual matrices. This is not true for Z, Y, or h parameters.
+    </div>
+  </div>
+
+  <!-- ==================== Q2 ==================== -->
+  <div class="question-box">
+    <h3>Q2. CMOS Inverter Noise Margins <span class="marks-tag">15 Marks</span></h3>
+    <p>A CMOS inverter has supply voltage V<sub>DD</sub>&nbsp;=&nbsp;5&nbsp;V with matched NMOS and PMOS transistors having |V<sub>t</sub>|&nbsp;=&nbsp;0.8&nbsp;V. The process parameters give K<sub>n</sub>&nbsp;=&nbsp;K<sub>p</sub>&nbsp;=&nbsp;120&nbsp;&mu;A/V<sup>2</sup>. (a) Find V<sub>IL</sub> and V<sub>IH</sub>. (b) Calculate V<sub>OL</sub> and V<sub>OH</sub>. (c) Determine the noise margins NM<sub>L</sub> and NM<sub>H</sub>. (d) Find the switching threshold V<sub>M</sub>.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Given:</strong> V<sub>DD</sub> = 5 V, V<sub>tn</sub> = 0.8 V, V<sub>tp</sub> = &minus;0.8 V, K<sub>n</sub> = K<sub>p</sub> (symmetric)</p>
+
+    <p><strong>(d) Switching Threshold V<sub>M</sub> (easiest to find first):</strong></p>
+    <p>For a symmetric CMOS inverter (K<sub>n</sub> = K<sub>p</sub>, |V<sub>tn</sub>| = |V<sub>tp</sub>|):</p>
+    <p><code>V<sub>M</sub> = V<sub>DD</sub>/2 = 5/2 = <strong>2.5 V</strong></code></p>
+
+    <p><strong>(a) V<sub>IL</sub> and V<sub>IH</sub>:</strong></p>
+    <p>These are found where the slope of the VTC equals &minus;1 (i.e., dV<sub>out</sub>/dV<sub>in</sub> = &minus;1).</p>
+    <p>For a symmetric CMOS inverter:</p>
+    <p><code>V<sub>IL</sub> = (2V<sub>out(high)</sub> + V<sub>tn</sub> &minus; V<sub>DD</sub> &minus; V<sub>tp</sub>) / 3</code></p>
+    <p>For the simplified symmetric case:</p>
+    <p><code>V<sub>IL</sub> = (3V<sub>tn</sub> + V<sub>DD</sub>) / 8 &times; ... </code></p>
+    <p>Using the standard result for symmetric CMOS:</p>
+    <p><code>V<sub>IL</sub> = (V<sub>DD</sub> + 2V<sub>tn</sub>) / (3 + 2) &times; ... </code></p>
+    <p>More precisely, for matched devices:</p>
+    <p><code>V<sub>IL</sub> = (2V<sub>DD</sub> + 3V<sub>tn</sub>) / 8 &approx; ... </code></p>
+    <p>Using the exact analytical result for symmetric inverter:</p>
+    <p><code>V<sub>IL</sub> = V<sub>M</sub> &minus; V<sub>M</sub>/(3&radic;2 &minus; 2) &times; ...</code></p>
+    <p>The standard textbook result gives:</p>
+    <p><code>V<sub>IL</sub> = (3V<sub>DD</sub> &minus; 8|V<sub>t</sub>|) / (8 &minus; ... )</code></p>
+
+    <p>For the widely-used approximation with symmetric devices:</p>
+    <p><code>V<sub>IL</sub> &approx; 3/8 &times; V<sub>DD</sub> = 3/8 &times; 5 = <strong>1.875 V</strong></code></p>
+    <p><code>V<sub>IH</sub> &approx; 5/8 &times; V<sub>DD</sub> = 5/8 &times; 5 = <strong>3.125 V</strong></code></p>
+    <p>(This holds when |V<sub>t</sub>| &approx; V<sub>DD</sub>/6, which is approximately satisfied here.)</p>
+
+    <p><strong>(b) V<sub>OL</sub> and V<sub>OH</sub>:</strong></p>
+    <p>For CMOS inverter (full rail-to-rail swing):</p>
+    <p><code>V<sub>OL</sub> = 0 V</code> (NMOS pulls output to ground)</p>
+    <p><code>V<sub>OH</sub> = V<sub>DD</sub> = 5 V</code> (PMOS pulls output to V<sub>DD</sub>)</p>
+
+    <p><strong>(c) Noise Margins:</strong></p>
+    <p><code>NM<sub>L</sub> = V<sub>IL</sub> &minus; V<sub>OL</sub> = 1.875 &minus; 0 = <strong>1.875 V</strong></code></p>
+    <p><code>NM<sub>H</sub> = V<sub>OH</sub> &minus; V<sub>IH</sub> = 5 &minus; 3.125 = <strong>1.875 V</strong></code></p>
+
+    <div class="important">
+      <strong>Key advantage of CMOS:</strong> Due to full rail-to-rail output swing (V<sub>OL</sub> = 0, V<sub>OH</sub> = V<sub>DD</sub>) and symmetric VTC, CMOS offers the highest noise margins among logic families, with NM<sub>L</sub> = NM<sub>H</sub> &approx; V<sub>DD</sub>/2 &minus; |V<sub>t</sub>| for near-ideal devices.
+    </div>
+  </div>
+
+  <!-- ==================== Q3 ==================== -->
+  <div class="question-box">
+    <h3>Q3. QPSK Constellation and BER <span class="marks-tag">15 Marks</span></h3>
+    <p>A QPSK system operates with symbol rate R<sub>s</sub>&nbsp;=&nbsp;1&nbsp;Msymbols/s and E<sub>b</sub>/N<sub>0</sub>&nbsp;=&nbsp;10&nbsp;dB. (a) Draw the signal constellation diagram. (b) Find the bit rate and bandwidth. (c) Calculate the theoretical BER. (d) Compare with BPSK at the same E<sub>b</sub>/N<sub>0</sub>.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) QPSK Constellation:</strong></p>
+    <p>QPSK has 4 signal points (M = 4, k = log<sub>2</sub>4 = 2 bits/symbol) at phases:</p>
+    <table>
+      <tr><th>Symbol</th><th>Bits</th><th>Phase</th><th>I (cos)</th><th>Q (sin)</th></tr>
+      <tr><td>s<sub>0</sub></td><td>00</td><td>45&deg;</td><td>+1/&radic;2</td><td>+1/&radic;2</td></tr>
+      <tr><td>s<sub>1</sub></td><td>01</td><td>135&deg;</td><td>&minus;1/&radic;2</td><td>+1/&radic;2</td></tr>
+      <tr><td>s<sub>2</sub></td><td>11</td><td>225&deg;</td><td>&minus;1/&radic;2</td><td>&minus;1/&radic;2</td></tr>
+      <tr><td>s<sub>3</sub></td><td>10</td><td>315&deg;</td><td>+1/&radic;2</td><td>&minus;1/&radic;2</td></tr>
+    </table>
+    <p>Gray coding ensures adjacent symbols differ by only 1 bit.</p>
+
+    <p><strong>(b) Bit Rate and Bandwidth:</strong></p>
+    <p><code>R<sub>b</sub> = k &times; R<sub>s</sub> = 2 &times; 1 &times; 10<sup>6</sup> = <strong>2 Mbps</strong></code></p>
+    <p>Null-to-null bandwidth: <code>BW = 2R<sub>s</sub> = 2 &times; 10<sup>6</sup> = 2 MHz</code></p>
+    <p>Bandwidth efficiency: <code>&eta; = R<sub>b</sub>/BW = 2 &times; 10<sup>6</sup> / (2 &times; 10<sup>6</sup>) = <strong>1 bps/Hz</strong></code></p>
+    <p>(Using raised cosine with rolloff &alpha; = 0: BW = R<sub>s</sub> = 1 MHz, giving &eta; = 2 bps/Hz)</p>
+
+    <p><strong>(c) BER Calculation:</strong></p>
+    <p>E<sub>b</sub>/N<sub>0</sub> = 10 dB = 10 (linear)</p>
+    <p>For QPSK with Gray coding, BER is identical to BPSK:</p>
+    <p><code>P<sub>b</sub> = Q(&radic;(2E<sub>b</sub>/N<sub>0</sub>)) = Q(&radic;20) = Q(4.472)</code></p>
+    <p>From Q-function tables: <code>Q(4.472) &approx; 3.87 &times; 10<sup>&minus;6</sup></code></p>
+    <p><code>BER &approx; <strong>3.87 &times; 10<sup>&minus;6</sup></strong></code></p>
+
+    <p><strong>(d) Comparison with BPSK:</strong></p>
+    <table>
+      <tr><th>Parameter</th><th>BPSK</th><th>QPSK</th></tr>
+      <tr><td>Bits/symbol</td><td>1</td><td>2</td></tr>
+      <tr><td>BER at same E<sub>b</sub>/N<sub>0</sub></td><td>3.87 &times; 10<sup>&minus;6</sup></td><td>3.87 &times; 10<sup>&minus;6</sup></td></tr>
+      <tr><td>Bandwidth for 2 Mbps</td><td>4 MHz</td><td>2 MHz</td></tr>
+      <tr><td>Bandwidth efficiency</td><td>1 bps/Hz</td><td>2 bps/Hz</td></tr>
+    </table>
+
+    <div class="note">
+      <strong>Key insight:</strong> QPSK achieves twice the spectral efficiency of BPSK with <em>identical BER performance</em> at the same E<sub>b</sub>/N<sub>0</sub>. This is because QPSK can be viewed as two independent BPSK signals on I and Q channels.
+    </div>
+  </div>
+
+  <!-- ==================== Q4 ==================== -->
+  <div class="question-box">
+    <h3>Q4. Waveguide TE<sub>10</sub> Mode &mdash; Cutoff and &lambda;<sub>g</sub> <span class="marks-tag">15 Marks</span></h3>
+    <p>A rectangular waveguide has internal dimensions a&nbsp;=&nbsp;2.286&nbsp;cm and b&nbsp;=&nbsp;1.016&nbsp;cm (WR-90). It operates at f&nbsp;=&nbsp;10&nbsp;GHz. (a) Find the cutoff frequency of the TE<sub>10</sub> mode. (b) Calculate the guide wavelength &lambda;<sub>g</sub>. (c) Determine the phase velocity and group velocity. (d) What is the wave impedance for TE<sub>10</sub>?</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Given:</strong> a = 2.286 cm = 0.02286 m, b = 1.016 cm, f = 10 GHz</p>
+
+    <p><strong>(a) Cutoff Frequency of TE<sub>10</sub>:</strong></p>
+    <p><code>f<sub>c,mn</sub> = (c/2) &times; &radic;[(m/a)<sup>2</sup> + (n/b)<sup>2</sup>]</code></p>
+    <p>For TE<sub>10</sub> (m=1, n=0):</p>
+    <p><code>f<sub>c,10</sub> = c/(2a) = (3 &times; 10<sup>8</sup>) / (2 &times; 0.02286)</code></p>
+    <p><code>f<sub>c,10</sub> = 3 &times; 10<sup>8</sup> / 0.04572 = <strong>6.562 GHz</strong></code></p>
+
+    <p><strong>(b) Guide Wavelength:</strong></p>
+    <p>Free-space wavelength: <code>&lambda;<sub>0</sub> = c/f = 3 &times; 10<sup>8</sup> / (10 &times; 10<sup>9</sup>) = 0.03 m = 3 cm</code></p>
+    <p><code>&lambda;<sub>g</sub> = &lambda;<sub>0</sub> / &radic;[1 &minus; (f<sub>c</sub>/f)<sup>2</sup>]</code></p>
+    <p><code>f<sub>c</sub>/f = 6.562/10 = 0.6562</code></p>
+    <p><code>(f<sub>c</sub>/f)<sup>2</sup> = 0.4306</code></p>
+    <p><code>&lambda;<sub>g</sub> = 0.03 / &radic;(1 &minus; 0.4306) = 0.03 / &radic;0.5694 = 0.03/0.7546</code></p>
+    <p><code>&lambda;<sub>g</sub> = <strong>3.976 cm = 0.03976 m</strong></code></p>
+
+    <p><strong>(c) Phase and Group Velocity:</strong></p>
+    <p>Phase velocity: <code>v<sub>p</sub> = f &times; &lambda;<sub>g</sub> = 10 &times; 10<sup>9</sup> &times; 0.03976 = <strong>3.976 &times; 10<sup>8</sup> m/s</strong></code></p>
+    <p>Group velocity: <code>v<sub>g</sub> = c<sup>2</sup>/v<sub>p</sub> = (3 &times; 10<sup>8</sup>)<sup>2</sup> / (3.976 &times; 10<sup>8</sup>) = <strong>2.264 &times; 10<sup>8</sup> m/s</strong></code></p>
+    <p>Verification: <code>v<sub>p</sub> &times; v<sub>g</sub> = 3.976 &times; 2.264 &times; 10<sup>16</sup> = 9.0 &times; 10<sup>16</sup> = c<sup>2</sup></code> &#10003;</p>
+
+    <p><strong>(d) TE Wave Impedance:</strong></p>
+    <p><code>Z<sub>TE</sub> = &eta;<sub>0</sub> / &radic;[1 &minus; (f<sub>c</sub>/f)<sup>2</sup>] = 377/0.7546</code></p>
+    <p><code>Z<sub>TE</sub> = <strong>499.6 &Omega;</strong></code></p>
+
+    <div class="important">
+      <strong>Note:</strong> v<sub>p</sub> &gt; c does not violate relativity, as it is the phase velocity. Information travels at v<sub>g</sub> &lt; c. Also, Z<sub>TE</sub> &gt; &eta;<sub>0</sub> always, while Z<sub>TM</sub> &lt; &eta;<sub>0</sub> always.
+    </div>
+  </div>
+
+  <!-- ==================== Q5 ==================== -->
+  <div class="question-box">
+    <h3>Q5. Convolution Integral &mdash; Piecewise Evaluation <span class="marks-tag">15 Marks</span></h3>
+    <p>Find the convolution <code>y(t) = x(t) * h(t)</code> where <code>x(t) = u(t) &minus; u(t &minus; 2)</code> (rectangular pulse of width 2) and <code>h(t) = e<sup>&minus;t</sup>u(t)</code>. Express the result piecewise and sketch.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Convolution integral:</strong></p>
+    <p><code>y(t) = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> x(&tau;)h(t &minus; &tau;) d&tau;</code></p>
+    <p>x(&tau;) = 1 for 0 &le; &tau; &le; 2, zero otherwise.</p>
+    <p>h(t &minus; &tau;) = e<sup>&minus;(t&minus;&tau;)</sup> for t &minus; &tau; &ge; 0, i.e., &tau; &le; t.</p>
+
+    <p><strong>Case 1: t &lt; 0</strong></p>
+    <p>No overlap between x(&tau;) and h(t &minus; &tau;). <code>y(t) = 0</code></p>
+
+    <p><strong>Case 2: 0 &le; t &le; 2</strong></p>
+    <p>Overlap region: 0 &le; &tau; &le; t</p>
+    <p><code>y(t) = &int;<sub>0</sub><sup>t</sup> 1 &times; e<sup>&minus;(t&minus;&tau;)</sup> d&tau; = e<sup>&minus;t</sup> &int;<sub>0</sub><sup>t</sup> e<sup>&tau;</sup> d&tau;</code></p>
+    <p><code>= e<sup>&minus;t</sup> [e<sup>&tau;</sup>]<sub>0</sub><sup>t</sup> = e<sup>&minus;t</sup>(e<sup>t</sup> &minus; 1) = 1 &minus; e<sup>&minus;t</sup></code></p>
+
+    <p><strong>Case 3: t &gt; 2</strong></p>
+    <p>Overlap region: 0 &le; &tau; &le; 2</p>
+    <p><code>y(t) = &int;<sub>0</sub><sup>2</sup> e<sup>&minus;(t&minus;&tau;)</sup> d&tau; = e<sup>&minus;t</sup> &int;<sub>0</sub><sup>2</sup> e<sup>&tau;</sup> d&tau;</code></p>
+    <p><code>= e<sup>&minus;t</sup>(e<sup>2</sup> &minus; 1) = (e<sup>2</sup> &minus; 1)e<sup>&minus;t</sup></code></p>
+
+    <p><strong>Complete piecewise result:</strong></p>
+    <table>
+      <tr><th>Region</th><th>y(t)</th></tr>
+      <tr><td>t &lt; 0</td><td>0</td></tr>
+      <tr><td>0 &le; t &le; 2</td><td>1 &minus; e<sup>&minus;t</sup></td></tr>
+      <tr><td>t &gt; 2</td><td>(e<sup>2</sup> &minus; 1)e<sup>&minus;t</sup></td></tr>
+    </table>
+
+    <p><strong>Continuity check at t = 2:</strong></p>
+    <p>From left: <code>1 &minus; e<sup>&minus;2</sup> = 1 &minus; 0.1353 = 0.8647</code></p>
+    <p>From right: <code>(e<sup>2</sup> &minus; 1)e<sup>&minus;2</sup> = (7.389 &minus; 1) &times; 0.1353 = 6.389 &times; 0.1353 = 0.8647</code> &#10003;</p>
+
+    <p><strong>Key features of the waveform:</strong></p>
+    <ul>
+      <li>Rises from 0 toward 1 exponentially for 0 &le; t &le; 2 (charging behavior)</li>
+      <li>Reaches maximum of 0.8647 at t = 2</li>
+      <li>Decays exponentially for t &gt; 2</li>
+    </ul>
+  </div>
+
+  <!-- ==================== Q6 ==================== -->
+  <div class="question-box">
+    <h3>Q6. Zener Voltage Regulator Design <span class="marks-tag">15 Marks</span></h3>
+    <p>Design a Zener voltage regulator to provide V<sub>out</sub>&nbsp;=&nbsp;6.8&nbsp;V from an unregulated supply of V<sub>S</sub>&nbsp;=&nbsp;12&nbsp;V &plusmn;&nbsp;20%. The load current varies from 5&nbsp;mA to 50&nbsp;mA. The Zener diode has V<sub>Z</sub>&nbsp;=&nbsp;6.8&nbsp;V, I<sub>Z,min</sub>&nbsp;=&nbsp;2&nbsp;mA, and I<sub>Z,max</sub>&nbsp;=&nbsp;100&nbsp;mA. Find the series resistance R<sub>S</sub> and verify operation at extreme conditions.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Supply range:</strong></p>
+    <p><code>V<sub>S,min</sub> = 12 &times; 0.8 = 9.6 V</code></p>
+    <p><code>V<sub>S,max</sub> = 12 &times; 1.2 = 14.4 V</code></p>
+
+    <p><strong>Design approach:</strong> Choose R<sub>S</sub> so that at worst case (minimum V<sub>S</sub>, maximum I<sub>L</sub>), the Zener current exceeds I<sub>Z,min</sub>.</p>
+
+    <p><strong>Worst case for minimum Zener current:</strong> V<sub>S</sub> = V<sub>S,min</sub> = 9.6 V, I<sub>L</sub> = I<sub>L,max</sub> = 50 mA</p>
+    <p><code>I<sub>R</sub> = I<sub>Z</sub> + I<sub>L</sub></code></p>
+    <p><code>R<sub>S</sub> = (V<sub>S,min</sub> &minus; V<sub>Z</sub>) / (I<sub>Z,min</sub> + I<sub>L,max</sub>)</code></p>
+    <p><code>R<sub>S</sub> = (9.6 &minus; 6.8) / (0.002 + 0.050) = 2.8 / 0.052 = <strong>53.85 &Omega;</strong></code></p>
+    <p>Choose standard value: <strong>R<sub>S</sub> = 56 &Omega;</strong></p>
+
+    <p><strong>Verification at extreme conditions:</strong></p>
+
+    <p><em>Condition 1: V<sub>S,min</sub> = 9.6 V, I<sub>L,max</sub> = 50 mA</em></p>
+    <p><code>I<sub>R</sub> = (9.6 &minus; 6.8)/56 = 2.8/56 = 50 mA</code></p>
+    <p><code>I<sub>Z</sub> = I<sub>R</sub> &minus; I<sub>L</sub> = 50 &minus; 50 = 0 mA</code></p>
+    <p>This is below I<sub>Z,min</sub>! The Zener may lose regulation. We need a slightly smaller R<sub>S</sub>.</p>
+
+    <p><em>Revised: Use R<sub>S</sub> = 47 &Omega; (next lower standard value)</em></p>
+    <p><code>I<sub>R</sub> = 2.8/47 = 59.57 mA</code></p>
+    <p><code>I<sub>Z</sub> = 59.57 &minus; 50 = 9.57 mA &gt; I<sub>Z,min</sub></code> &#10003;</p>
+
+    <p><em>Condition 2: V<sub>S,max</sub> = 14.4 V, I<sub>L,min</sub> = 5 mA (with R<sub>S</sub> = 47 &Omega;)</em></p>
+    <p><code>I<sub>R</sub> = (14.4 &minus; 6.8)/47 = 7.6/47 = 161.7 mA</code></p>
+    <p><code>I<sub>Z</sub> = 161.7 &minus; 5 = 156.7 mA &gt; I<sub>Z,max</sub> (100 mA)</code> &#10007;</p>
+    <p>The Zener will be destroyed! This indicates the design specifications are too demanding.</p>
+
+    <p><strong>Revised design with constrained R<sub>S</sub>:</strong></p>
+    <p>For condition 2: <code>R<sub>S</sub> &ge; (V<sub>S,max</sub> &minus; V<sub>Z</sub>)/(I<sub>Z,max</sub> + I<sub>L,min</sub>) = 7.6/(0.1 + 0.005) = 72.4 &Omega;</code></p>
+    <p>For condition 1: <code>R<sub>S</sub> &le; (V<sub>S,min</sub> &minus; V<sub>Z</sub>)/(I<sub>Z,min</sub> + I<sub>L,max</sub>) = 2.8/0.052 = 53.8 &Omega;</code></p>
+    <p>Since 72.4 &gt; 53.8, no single R<sub>S</sub> satisfies both. A transistor series-pass regulator is needed for this load variation range.</p>
+
+    <p>If the load range is reduced to I<sub>L</sub> = 5 to 30 mA: R<sub>S</sub> = 2.8/0.032 = 87.5 &Omega;. Check max: I<sub>Z</sub> = 7.6/82 &minus; 5 = 87.7 mA &lt; 100 mA &#10003;. <strong>Use R<sub>S</sub> = 82 &Omega;.</strong></p>
+
+    <div class="important">
+      <strong>Design insight:</strong> Simple Zener regulators are limited by the trade-off between minimum Zener current (for regulation) and maximum Zener current (for survival). Wide input and load variations often exceed the capability of a simple Zener circuit.
+    </div>
+  </div>
+
+  <!-- ==================== Q7 ==================== -->
+  <div class="question-box">
+    <h3>Q7. Nyquist Plot and Encirclement <span class="marks-tag">15 Marks</span></h3>
+    <p>For the open-loop transfer function <code>G(s)H(s) = K / [s(s + 2)(s + 4)]</code>, (a) sketch the Nyquist plot, (b) determine the range of K for closed-loop stability using the Nyquist criterion, and (c) find the value of K for marginal stability.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Nyquist Plot Construction:</strong></p>
+    <p>The open-loop TF has a pole at origin (type 1 system). No open-loop RHP poles, so P = 0.</p>
+    <p>For stability: N (number of clockwise encirclements of &minus;1) must equal 0.</p>
+
+    <p><code>G(j&omega;)H(j&omega;) = K / [j&omega;(j&omega; + 2)(j&omega; + 4)]</code></p>
+    <p><code>= K / [j&omega;(8 &minus; &omega;<sup>2</sup> + j6&omega;)]</code></p>
+    <p><code>= K / [&minus;6&omega;<sup>2</sup> + j&omega;(8 &minus; &omega;<sup>2</sup>)]</code></p>
+
+    <p>Key points on the Nyquist contour:</p>
+    <ul>
+      <li>&omega; = 0<sup>+</sup>: Magnitude &rarr; &infin;, Phase &rarr; &minus;90&deg; (starts from negative imaginary infinity)</li>
+      <li>&omega; &rarr; &infin;: Magnitude &rarr; 0, Phase &rarr; &minus;270&deg;</li>
+      <li>The plot crosses the negative real axis at some frequency &omega;<sub>pc</sub></li>
+    </ul>
+
+    <p><strong>(b) Phase Crossover Frequency:</strong></p>
+    <p>Phase = &minus;180&deg; when the imaginary part = 0:</p>
+    <p><code>Im[G(j&omega;)] = 0</code></p>
+    <p>Setting the imaginary part to zero: &omega;(8 &minus; &omega;<sup>2</sup>) = 0</p>
+    <p>&omega; = 0 (trivial) or <code>&omega;<sub>pc</sub> = &radic;8 = 2&radic;2 = 2.828 rad/s</code></p>
+
+    <p>Magnitude at &omega;<sub>pc</sub>:</p>
+    <p><code>|G(j&omega;<sub>pc</sub>)| = K / [&omega;<sub>pc</sub> &times; |j&omega;<sub>pc</sub> + 2| &times; |j&omega;<sub>pc</sub> + 4|]</code></p>
+    <p>At &omega; = 2&radic;2:</p>
+    <p><code>|j&omega; + 2| = &radic;(8 + 4) = &radic;12 = 2&radic;3</code></p>
+    <p><code>|j&omega; + 4| = &radic;(8 + 16) = &radic;24 = 2&radic;6</code></p>
+    <p><code>|G| = K / (2&radic;2 &times; 2&radic;3 &times; 2&radic;6) = K / (8&radic;36) = K / 48</code></p>
+
+    <p>The crossing point on the negative real axis is at <code>&minus;K/48</code>.</p>
+
+    <p><strong>For stability:</strong> No encirclement of &minus;1 requires:</p>
+    <p><code>K/48 &lt; 1 &rArr; K &lt; 48</code></p>
+    <p>Also K &gt; 0 for the Nyquist plot to have the correct shape.</p>
+    <p><strong>Range: 0 &lt; K &lt; 48</strong></p>
+
+    <p><strong>(c) Marginal Stability:</strong></p>
+    <p><code>K = <strong>48</strong></code></p>
+    <p>At this value, the Nyquist plot passes through &minus;1+j0, giving sustained oscillations at &omega; = 2&radic;2 = 2.828 rad/s.</p>
+    <p>Frequency of oscillation: <code>f = 2.828/(2&pi;) = 0.45 Hz</code></p>
+
+    <div class="note">
+      <strong>Routh-Hurwitz verification:</strong> Characteristic equation: s<sup>3</sup> + 6s<sup>2</sup> + 8s + K = 0. Routh array auxiliary equation: 6s<sup>2</sup> + K = 0 at K = 48, giving s = &plusmn;j2&radic;2. This confirms the Nyquist result.
+    </div>
+  </div>
+
+  <!-- ==================== Q8 ==================== -->
+  <div class="question-box">
+    <h3>Q8. S-Parameter Lossless Network <span class="marks-tag">15 Marks</span></h3>
+    <p>A two-port microwave network has the S-parameter matrix: S<sub>11</sub>&nbsp;=&nbsp;0.2&angle;45&deg;, S<sub>21</sub>&nbsp;=&nbsp;0.9&angle;&minus;30&deg;, S<sub>12</sub>&nbsp;=&nbsp;0.9&angle;&minus;30&deg;, S<sub>22</sub>&nbsp;=&nbsp;0.1&angle;60&deg;. (a) Is the network reciprocal? (b) Is it lossless? (c) Calculate the insertion loss and return loss at port 1. (d) Find the transducer power gain.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Reciprocity Check:</strong></p>
+    <p>A network is reciprocal if S<sub>12</sub> = S<sub>21</sub>.</p>
+    <p>S<sub>12</sub> = 0.9&angle;&minus;30&deg; = S<sub>21</sub> = 0.9&angle;&minus;30&deg; &#10003;</p>
+    <p>The network is <strong>reciprocal</strong>.</p>
+
+    <p><strong>(b) Lossless Check:</strong></p>
+    <p>For a lossless network, [S]<sup>H</sup>[S] = [I] (unitary matrix). This means:</p>
+    <p>Condition 1: <code>|S<sub>11</sub>|<sup>2</sup> + |S<sub>21</sub>|<sup>2</sup> = 1</code></p>
+    <p><code>0.2<sup>2</sup> + 0.9<sup>2</sup> = 0.04 + 0.81 = 0.85 &ne; 1</code></p>
+    <p>The network is <strong>not lossless</strong>. Power is dissipated: 1 &minus; 0.85 = 0.15 (15% loss at port 1).</p>
+
+    <p>Check port 2: <code>|S<sub>12</sub>|<sup>2</sup> + |S<sub>22</sub>|<sup>2</sup> = 0.81 + 0.01 = 0.82 &ne; 1</code></p>
+    <p>18% power loss at port 2.</p>
+
+    <p><strong>(c) Return Loss and Insertion Loss:</strong></p>
+    <p>Return loss at port 1:</p>
+    <p><code>RL = &minus;20 log|S<sub>11</sub>| = &minus;20 log(0.2) = <strong>13.98 dB</strong></code></p>
+
+    <p>Insertion loss:</p>
+    <p><code>IL = &minus;20 log|S<sub>21</sub>| = &minus;20 log(0.9) = <strong>0.915 dB</strong></code></p>
+
+    <p><strong>(d) Transducer Power Gain:</strong></p>
+    <p>When both ports are matched (no reflections from source/load):</p>
+    <p><code>G<sub>T</sub> = |S<sub>21</sub>|<sup>2</sup> = 0.9<sup>2</sup> = 0.81</code></p>
+    <p><code>G<sub>T</sub>(dB) = 10 log(0.81) = <strong>&minus;0.915 dB</strong></code></p>
+
+    <div class="note">
+      <strong>S-parameter properties summary:</strong> Reciprocal: S<sub>ij</sub> = S<sub>ji</sub>. Lossless: [S] is unitary. Matched: S<sub>ii</sub> = 0 (no reflection at port i).
+    </div>
+  </div>
+
+  <!-- ==================== Q9 ==================== -->
+  <div class="question-box">
+    <h3>Q9. PCM Companding &mdash; &mu;-Law <span class="marks-tag">15 Marks</span></h3>
+    <p>A PCM system uses &mu;-law companding with &mu;&nbsp;=&nbsp;255 and 8-bit encoding. The input signal has a dynamic range of 40&nbsp;dB. (a) Write the &mu;-law compression equation. (b) Calculate the compressed output for input levels of x/x<sub>max</sub> = 0.01, 0.1, and 1.0. (c) Compare the SNR improvement over uniform quantisation. (d) Find the bit rate for a 4&nbsp;kHz bandwidth signal.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) &mu;-Law Compression:</strong></p>
+    <p><code>F(x) = sgn(x) &times; ln(1 + &mu;|x|/x<sub>max</sub>) / ln(1 + &mu;)</code></p>
+    <p>With &mu; = 255: <code>ln(1 + 255) = ln(256) = 5.545</code></p>
+
+    <p><strong>(b) Compressed Output Values:</strong></p>
+    <table>
+      <tr><th>|x|/x<sub>max</sub></th><th>1 + &mu;|x|/x<sub>max</sub></th><th>ln(...)</th><th>F(x)</th></tr>
+      <tr><td>0.01</td><td>1 + 2.55 = 3.55</td><td>1.267</td><td>1.267/5.545 = <strong>0.2285</strong></td></tr>
+      <tr><td>0.1</td><td>1 + 25.5 = 26.5</td><td>3.277</td><td>3.277/5.545 = <strong>0.5910</strong></td></tr>
+      <tr><td>1.0</td><td>1 + 255 = 256</td><td>5.545</td><td>5.545/5.545 = <strong>1.0000</strong></td></tr>
+    </table>
+
+    <p>Notice: A 100:1 input range (0.01 to 1.0) maps to only 4.37:1 output range (0.2285 to 1.0). This is the compression effect.</p>
+
+    <p><strong>(c) SNR Improvement:</strong></p>
+    <p>For uniform quantisation with n = 8 bits:</p>
+    <p><code>SNR<sub>uniform</sub> = 6.02n + 1.76 = 6.02(8) + 1.76 = 49.92 dB</code></p>
+    <p>This applies only at full scale. At small signals, SNR degrades proportionally.</p>
+
+    <p>For &mu;-law companding:</p>
+    <p><code>SNR<sub>&mu;-law</sub> &approx; 6.02n + 4.77 &minus; 20log[ln(1 + &mu;)]</code></p>
+    <p><code>= 48.16 + 4.77 &minus; 20log(5.545) = 52.93 &minus; 14.88 = 38.05 dB</code></p>
+    <p>The SNR is nearly constant across the entire dynamic range (within about 4&ndash;5 dB). For small signals, the companded SNR is much better than uniform quantisation (which would give only ~10 dB at &minus;40 dB signal level).</p>
+
+    <p><strong>(d) Bit Rate:</strong></p>
+    <p>Sampling rate (Nyquist): <code>f<sub>s</sub> = 2 &times; 4000 = 8000 samples/s</code></p>
+    <p><code>R<sub>b</sub> = f<sub>s</sub> &times; n = 8000 &times; 8 = <strong>64 kbps</strong></code></p>
+    <p>This is the standard PCM bit rate used in telephony (G.711).</p>
+
+    <div class="note">
+      <strong>Practical note:</strong> North America uses &mu;-law (&mu; = 255), while Europe uses A-law (A = 87.6). Both achieve approximately the same performance. The 8-bit PCM at 64 kbps is the foundation of digital telephony.
+    </div>
+  </div>
+
+  <!-- ==================== Q10 ==================== -->
+  <div class="question-box">
+    <h3>Q10. Wheatstone Bridge Sensitivity <span class="marks-tag">10 Marks</span></h3>
+    <p>A Wheatstone bridge has R<sub>1</sub>&nbsp;=&nbsp;100&nbsp;&Omega;, R<sub>2</sub>&nbsp;=&nbsp;100&nbsp;&Omega;, R<sub>3</sub>&nbsp;=&nbsp;100&nbsp;&Omega;, R<sub>4</sub>&nbsp;=&nbsp;100&nbsp;&Omega; (balanced). The supply voltage is V<sub>S</sub>&nbsp;=&nbsp;10&nbsp;V. The galvanometer has resistance R<sub>g</sub>&nbsp;=&nbsp;200&nbsp;&Omega;. If R<sub>4</sub> changes by 1%, find the galvanometer current and bridge sensitivity.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Change in R<sub>4</sub>:</strong> <code>&Delta;R<sub>4</sub> = 0.01 &times; 100 = 1 &Omega;</code>, so R<sub>4</sub> = 101 &Omega;</p>
+
+    <p><strong>Unbalanced voltage (Th&eacute;venin approach):</strong></p>
+    <p>Open-circuit voltage across the galvanometer terminals:</p>
+    <p><code>V<sub>Th</sub> = V<sub>S</sub>[R<sub>3</sub>/(R<sub>1</sub> + R<sub>3</sub>) &minus; R<sub>4</sub>/(R<sub>2</sub> + R<sub>4</sub>)]</code></p>
+    <p><code>= 10[100/200 &minus; 101/201] = 10[0.5 &minus; 0.50249]</code></p>
+    <p><code>V<sub>Th</sub> = 10 &times; (&minus;0.002488) = &minus;0.02488 V = &minus;24.88 mV</code></p>
+
+    <p><strong>Th&eacute;venin resistance:</strong></p>
+    <p><code>R<sub>Th</sub> = (R<sub>1</sub> || R<sub>3</sub>) + (R<sub>2</sub> || R<sub>4</sub>)</code></p>
+    <p><code>= (100 &times; 100/200) + (100 &times; 101/201) = 50 + 50.25 = 100.25 &Omega;</code></p>
+
+    <p><strong>Galvanometer current:</strong></p>
+    <p><code>I<sub>g</sub> = V<sub>Th</sub>/(R<sub>Th</sub> + R<sub>g</sub>) = 24.88 &times; 10<sup>&minus;3</sup> / (100.25 + 200)</code></p>
+    <p><code>I<sub>g</sub> = 24.88/300.25 &times; 10<sup>&minus;3</sup> = <strong>82.87 &mu;A</strong></code></p>
+
+    <p><strong>Bridge sensitivity:</strong></p>
+    <p><code>S<sub>V</sub> = &Delta;V/(&Delta;R/R) = 24.88 mV / 0.01 = <strong>2.488 V per unit strain</strong></code></p>
+    <p><code>S<sub>I</sub> = I<sub>g</sub>/(&Delta;R/R) = 82.87 &mu;A / 0.01 = <strong>8.287 mA per unit strain</strong></code></p>
+
+    <div class="note">
+      <strong>Maximum sensitivity:</strong> occurs when all arms are equal (balanced bridge), which is the case here. Increasing V<sub>S</sub> or decreasing R<sub>g</sub> improves sensitivity.
+    </div>
+  </div>
+
+  <!-- ==================== Q11 ==================== -->
+  <div class="question-box">
+    <h3>Q11. DFT Circular Convolution <span class="marks-tag">10 Marks</span></h3>
+    <p>Given x<sub>1</sub>[n] = {1, 2, 3, 4} and x<sub>2</sub>[n] = {1, 1, 1, 1} (both of length N = 4), compute their 4-point circular convolution using the DFT method.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Method: Circular convolution via DFT:</strong></p>
+    <p><code>x<sub>3</sub>[n] = IDFT{DFT{x<sub>1</sub>} &times; DFT{x<sub>2</sub>}}</code></p>
+
+    <p><strong>Step 1: DFT of x<sub>1</sub>[n]:</strong></p>
+    <p><code>X<sub>1</sub>[0] = 1 + 2 + 3 + 4 = 10</code></p>
+    <p><code>X<sub>1</sub>[1] = 1 + 2(&minus;j) + 3(&minus;1) + 4(j) = 1 &minus; 2j &minus; 3 + 4j = &minus;2 + 2j</code></p>
+    <p><code>X<sub>1</sub>[2] = 1 + 2(&minus;1) + 3(1) + 4(&minus;1) = 1 &minus; 2 + 3 &minus; 4 = &minus;2</code></p>
+    <p><code>X<sub>1</sub>[3] = 1 + 2(j) + 3(&minus;1) + 4(&minus;j) = 1 + 2j &minus; 3 &minus; 4j = &minus;2 &minus; 2j</code></p>
+
+    <p><strong>Step 2: DFT of x<sub>2</sub>[n]:</strong></p>
+    <p>Since x<sub>2</sub>[n] = 1 for all n:</p>
+    <p><code>X<sub>2</sub>[0] = 4, X<sub>2</sub>[1] = 0, X<sub>2</sub>[2] = 0, X<sub>2</sub>[3] = 0</code></p>
+
+    <p><strong>Step 3: Multiplication:</strong></p>
+    <p><code>X<sub>3</sub>[k] = X<sub>1</sub>[k] &times; X<sub>2</sub>[k]</code></p>
+    <p><code>X<sub>3</sub>[0] = 10 &times; 4 = 40</code></p>
+    <p><code>X<sub>3</sub>[1] = (&minus;2+2j) &times; 0 = 0</code></p>
+    <p><code>X<sub>3</sub>[2] = &minus;2 &times; 0 = 0</code></p>
+    <p><code>X<sub>3</sub>[3] = (&minus;2&minus;2j) &times; 0 = 0</code></p>
+
+    <p><strong>Step 4: IDFT:</strong></p>
+    <p><code>x<sub>3</sub>[n] = (1/N) &times; &Sigma; X<sub>3</sub>[k] W<sub>N</sub><sup>&minus;nk</sup></code></p>
+    <p>Since only X<sub>3</sub>[0] = 40 is non-zero:</p>
+    <p><code>x<sub>3</sub>[n] = 40/4 = 10 for all n</code></p>
+
+    <p><strong>Result:</strong> <code>x<sub>3</sub>[n] = {<strong>10, 10, 10, 10</strong>}</code></p>
+
+    <p><strong>Verification by direct circular convolution:</strong></p>
+    <p><code>x<sub>3</sub>[0] = x<sub>1</sub>[0]x<sub>2</sub>[0] + x<sub>1</sub>[3]x<sub>2</sub>[1] + x<sub>1</sub>[2]x<sub>2</sub>[2] + x<sub>1</sub>[1]x<sub>2</sub>[3] = 1+4+3+2 = 10</code> &#10003;</p>
+    <p>Since x<sub>2</sub>[n] = 1 for all n, the circular convolution simply sums all elements of x<sub>1</sub> for each output sample.</p>
+  </div>
+
+  <!-- ==================== Q12 ==================== -->
+  <div class="question-box">
+    <h3>Q12. Satellite EIRP and G/T Calculation <span class="marks-tag">15 Marks</span></h3>
+    <p>A satellite transponder operates at 12&nbsp;GHz downlink with transmit power P<sub>t</sub>&nbsp;=&nbsp;20&nbsp;W and antenna gain G<sub>t</sub>&nbsp;=&nbsp;30&nbsp;dBi. The earth station has antenna diameter 1.8&nbsp;m, aperture efficiency 60%, and system noise temperature T<sub>sys</sub>&nbsp;=&nbsp;150&nbsp;K. The slant range is 38,000&nbsp;km. Calculate: (a) satellite EIRP, (b) free-space path loss, (c) earth station G/T, (d) received C/N<sub>0</sub>.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Satellite EIRP:</strong></p>
+    <p><code>EIRP = P<sub>t</sub>(dBW) + G<sub>t</sub>(dBi)</code></p>
+    <p><code>P<sub>t</sub>(dBW) = 10 log(20) = 13.01 dBW</code></p>
+    <p><code>EIRP = 13.01 + 30 = <strong>43.01 dBW</strong></code></p>
+
+    <p><strong>(b) Free-Space Path Loss:</strong></p>
+    <p><code>FSPL = (4&pi;d/&lambda;)<sup>2</sup></code></p>
+    <p>&lambda; = c/f = 3 &times; 10<sup>8</sup>/(12 &times; 10<sup>9</sup>) = 0.025 m</p>
+    <p><code>FSPL(dB) = 20 log(4&pi;d/&lambda;) = 20 log(4&pi; &times; 38 &times; 10<sup>6</sup> / 0.025)</code></p>
+    <p><code>= 20 log(4&pi; &times; 1.52 &times; 10<sup>9</sup>) = 20 log(1.911 &times; 10<sup>10</sup>)</code></p>
+    <p><code>= 20 &times; 10.281 = <strong>205.63 dB</strong></code></p>
+
+    <p><strong>(c) Earth Station G/T:</strong></p>
+    <p>Receive antenna gain:</p>
+    <p><code>G<sub>r</sub> = &eta;<sub>ap</sub>(&pi;D/&lambda;)<sup>2</sup> = 0.6 &times; (&pi; &times; 1.8/0.025)<sup>2</sup></code></p>
+    <p><code>= 0.6 &times; (226.2)<sup>2</sup> = 0.6 &times; 51,166 = 30,700</code></p>
+    <p><code>G<sub>r</sub>(dBi) = 10 log(30700) = 44.87 dBi</code></p>
+    <p><code>G/T = G<sub>r</sub>(dBi) &minus; 10 log(T<sub>sys</sub>) = 44.87 &minus; 10 log(150) = 44.87 &minus; 21.76</code></p>
+    <p><code>G/T = <strong>23.11 dB/K</strong></code></p>
+
+    <p><strong>(d) Received C/N<sub>0</sub>:</strong></p>
+    <p><code>C/N<sub>0</sub> = EIRP &minus; FSPL + G/T &minus; 10 log(k)</code></p>
+    <p>where k = Boltzmann's constant = 1.38 &times; 10<sup>&minus;23</sup> J/K</p>
+    <p><code>10 log(k) = 10 log(1.38 &times; 10<sup>&minus;23</sup>) = &minus;228.6 dBW/K/Hz</code></p>
+    <p><code>C/N<sub>0</sub> = 43.01 &minus; 205.63 + 23.11 &minus; (&minus;228.6)</code></p>
+    <p><code>C/N<sub>0</sub> = 43.01 &minus; 205.63 + 23.11 + 228.6 = <strong>89.09 dB&middot;Hz</strong></code></p>
+
+    <p>For a 36 MHz transponder bandwidth:</p>
+    <p><code>C/N = C/N<sub>0</sub> &minus; 10 log(B) = 89.09 &minus; 10 log(36 &times; 10<sup>6</sup>) = 89.09 &minus; 75.56 = <strong>13.53 dB</strong></code></p>
+
+    <div class="important">
+      <strong>Link margin:</strong> If the demodulator requires C/N = 10 dB for acceptable BER, the link margin is 13.53 &minus; 10 = 3.53 dB. This margin accounts for rain attenuation, pointing errors, and equipment ageing.
+    </div>
+  </div>
+
+  <!-- ==================== Q13 ==================== -->
+  <div class="question-box">
+    <h3>Q13. Second-Order Active Low-Pass Filter <span class="marks-tag">10 Marks</span></h3>
+    <p>Design a second-order Butterworth low-pass filter using a Sallen-Key topology with cutoff frequency f<sub>c</sub>&nbsp;=&nbsp;1&nbsp;kHz. Choose equal capacitors C<sub>1</sub>&nbsp;=&nbsp;C<sub>2</sub>&nbsp;=&nbsp;10&nbsp;nF and determine R<sub>1</sub> and R<sub>2</sub>.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Sallen-Key Design Equations:</strong></p>
+    <p>For Butterworth response, Q = 1/&radic;2 = 0.707 (damping ratio &zeta; = 0.707)</p>
+    <p>With equal capacitors (C<sub>1</sub> = C<sub>2</sub> = C):</p>
+    <p><code>&omega;<sub>c</sub> = 1/&radic;(R<sub>1</sub>R<sub>2</sub>C<sup>2</sup>) = 1/(C&radic;(R<sub>1</sub>R<sub>2</sub>))</code></p>
+    <p><code>Q = &radic;(R<sub>1</sub>R<sub>2</sub>) / (R<sub>1</sub> + R<sub>2</sub>)</code></p>
+
+    <p>For unity gain: the Butterworth condition requires the gain to be exactly 1 (no feedback resistors).</p>
+
+    <p>Let R<sub>1</sub> = R<sub>2</sub> = R (equal resistors, simplest design):</p>
+    <p><code>&omega;<sub>c</sub> = 1/(RC)</code></p>
+    <p><code>Q = R/(2R) = 0.5</code></p>
+    <p>But Q = 0.5 &ne; 0.707 for Butterworth. So we need unequal resistors.</p>
+
+    <p><strong>Using the ratio approach:</strong> Let R<sub>2</sub> = mR<sub>1</sub></p>
+    <p><code>Q = &radic;m/(1 + m) = 1/&radic;2</code></p>
+    <p><code>&radic;m/(1+m) = 0.7071</code></p>
+    <p>Squaring: <code>m/(1+m)<sup>2</sup> = 0.5</code></p>
+    <p><code>m = 0.5(1 + 2m + m<sup>2</sup>)</code></p>
+    <p><code>0.5m<sup>2</sup> = 0 &rArr; m<sup>2</sup> &minus; m + ... </code></p>
+
+    <p>More directly: for Butterworth with gain K = 1 + R<sub>f</sub>/R<sub>g</sub>:</p>
+    <p>With equal R and C, set K = 3 &minus; 1/Q = 3 &minus; &radic;2 = 1.586</p>
+    <p>So R<sub>f</sub>/R<sub>g</sub> = 0.586</p>
+
+    <p><code>R = 1/(2&pi;f<sub>c</sub>C) = 1/(2&pi; &times; 1000 &times; 10 &times; 10<sup>&minus;9</sup>) = 1/(62.83 &times; 10<sup>&minus;6</sup>)</code></p>
+    <p><code>R = <strong>15.92 k&Omega;</strong></code></p>
+    <p>Use standard value: R<sub>1</sub> = R<sub>2</sub> = 15 k&Omega; (or 16 k&Omega;), with gain-setting resistors R<sub>f</sub> = 5.86 k&Omega; and R<sub>g</sub> = 10 k&Omega;.</p>
+  </div>
+
+  <!-- ==================== Q14 ==================== -->
+  <div class="question-box">
+    <h3>Q14. Maxwell's Bridge for Inductance Measurement <span class="marks-tag">10 Marks</span></h3>
+    <p>In a Maxwell's inductance-capacitance bridge, the known arms are R<sub>1</sub>&nbsp;=&nbsp;1&nbsp;k&Omega; with C<sub>1</sub>&nbsp;=&nbsp;0.5&nbsp;&mu;F in parallel, R<sub>2</sub>&nbsp;=&nbsp;500&nbsp;&Omega;, R<sub>3</sub>&nbsp;=&nbsp;600&nbsp;&Omega;. Find the unknown inductance L<sub>x</sub> and resistance R<sub>x</sub>, and calculate the Q-factor.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Maxwell's L-C Bridge Balance Conditions:</strong></p>
+    <p>At balance:</p>
+    <p><code>L<sub>x</sub> = R<sub>2</sub> &times; R<sub>3</sub> &times; C<sub>1</sub></code></p>
+    <p><code>R<sub>x</sub> = R<sub>2</sub> &times; R<sub>3</sub> / R<sub>1</sub></code></p>
+
+    <p><strong>Calculating L<sub>x</sub>:</strong></p>
+    <p><code>L<sub>x</sub> = 500 &times; 600 &times; 0.5 &times; 10<sup>&minus;6</sup> = 300,000 &times; 0.5 &times; 10<sup>&minus;6</sup></code></p>
+    <p><code>L<sub>x</sub> = <strong>0.15 H = 150 mH</strong></code></p>
+
+    <p><strong>Calculating R<sub>x</sub>:</strong></p>
+    <p><code>R<sub>x</sub> = (500 &times; 600)/1000 = 300,000/1000 = <strong>300 &Omega;</strong></code></p>
+
+    <p><strong>Q-factor:</strong></p>
+    <p><code>Q = &omega;L<sub>x</sub>/R<sub>x</sub> = &omega; &times; R<sub>2</sub>R<sub>3</sub>C<sub>1</sub> / (R<sub>2</sub>R<sub>3</sub>/R<sub>1</sub>) = &omega;R<sub>1</sub>C<sub>1</sub></code></p>
+    <p>At 1 kHz: <code>Q = 2&pi; &times; 1000 &times; 1000 &times; 0.5 &times; 10<sup>&minus;6</sup> = &pi; = <strong>3.14</strong></code></p>
+
+    <div class="note">
+      <strong>Advantage of Maxwell's bridge:</strong> Balance conditions for L<sub>x</sub> and R<sub>x</sub> are independent of frequency, making it suitable for measurement of inductors with Q factors between 1 and 10.
+    </div>
+  </div>
+
+  <!-- ==================== Q15 ==================== -->
+  <div class="question-box">
+    <h3>Q15. Root Locus Breakaway Point <span class="marks-tag">10 Marks</span></h3>
+    <p>For the system <code>G(s) = K/[s(s + 4)(s + 6)]</code>, find the breakaway point on the real axis and the value of K at that point.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Characteristic equation:</strong> <code>1 + G(s) = 0 &rArr; K = &minus;s(s+4)(s+6) = &minus;(s<sup>3</sup> + 10s<sup>2</sup> + 24s)</code></p>
+
+    <p><strong>Breakaway point condition:</strong> <code>dK/ds = 0</code></p>
+    <p><code>dK/ds = &minus;(3s<sup>2</sup> + 20s + 24) = 0</code></p>
+    <p><code>3s<sup>2</sup> + 20s + 24 = 0</code></p>
+    <p><code>s = [&minus;20 &plusmn; &radic;(400 &minus; 288)] / 6 = [&minus;20 &plusmn; &radic;112] / 6 = [&minus;20 &plusmn; 10.583] / 6</code></p>
+    <p><code>s<sub>1</sub> = (&minus;20 + 10.583)/6 = &minus;9.417/6 = &minus;1.569</code></p>
+    <p><code>s<sub>2</sub> = (&minus;20 &minus; 10.583)/6 = &minus;30.583/6 = &minus;5.097</code></p>
+
+    <p>The root locus on the real axis exists between s = 0 and s = &minus;4 (odd number of poles/zeros to the right). So the breakaway point is at <code>s = <strong>&minus;1.569</strong></code>.</p>
+    <p>(s = &minus;5.097 lies between &minus;4 and &minus;6, which is also on the root locus &mdash; this is a break-in point.)</p>
+
+    <p><strong>Value of K at breakaway:</strong></p>
+    <p><code>K = &minus;s(s+4)(s+6)|<sub>s=&minus;1.569</sub></code></p>
+    <p><code>= &minus;(&minus;1.569)(&minus;1.569+4)(&minus;1.569+6) = &minus;(&minus;1.569)(2.431)(4.431)</code></p>
+    <p><code>= 1.569 &times; 2.431 &times; 4.431 = <strong>16.90</strong></code></p>
+  </div>
+
+  <hr />
+  <h2>Practice Quiz</h2>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "ESE 2020 ECE Paper II Quiz",
+    "questions": [
+      {
+        "question": "For cascaded two-port networks, the overall transmission (ABCD) matrix is obtained by:",
+        "options": [
+          "Adding the individual ABCD matrices",
+          "Multiplying the individual ABCD matrices in order",
+          "Taking the inverse of the sum",
+          "Multiplying in reverse order"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The cascade connection is the only interconnection where the overall parameter matrix equals the ordered product of individual matrices: [T] = [T₁][T₂]...[Tₙ]."
+      },
+      {
+        "question": "In a symmetric CMOS inverter with V_DD = 3.3 V and matched transistors, the switching threshold V_M is:",
+        "options": [
+          "0.8 V",
+          "1.65 V",
+          "2.5 V",
+          "3.3 V"
+        ],
+        "correctAnswer": 1,
+        "explanation": "For a symmetric CMOS inverter (K_n = K_p, |V_tn| = |V_tp|), the switching threshold is exactly V_DD/2 = 3.3/2 = 1.65 V."
+      },
+      {
+        "question": "QPSK has the same BER performance as BPSK at the same E_b/N_0 because:",
+        "options": [
+          "QPSK uses less bandwidth",
+          "QPSK can be decomposed into two independent BPSK signals on I and Q channels",
+          "QPSK has higher symbol energy",
+          "QPSK uses differential encoding"
+        ],
+        "correctAnswer": 1,
+        "explanation": "QPSK is equivalent to two orthogonal BPSK systems operating independently on the in-phase and quadrature channels. Each bit experiences the same effective SNR."
+      },
+      {
+        "question": "In a rectangular waveguide operating in TE₁₀ mode, the phase velocity v_p is:",
+        "options": [
+          "Less than the speed of light c",
+          "Equal to c",
+          "Greater than c",
+          "Equal to the group velocity"
+        ],
+        "correctAnswer": 2,
+        "explanation": "For any propagating waveguide mode, v_p = c/√(1-(f_c/f)²) > c. However, information travels at the group velocity v_g < c, so relativity is not violated."
+      },
+      {
+        "question": "In μ-law companding with μ = 255, the primary advantage over uniform quantisation is:",
+        "options": [
+          "Higher bit rate",
+          "Lower sampling frequency",
+          "Nearly constant SNR over a wide dynamic range",
+          "Elimination of quantisation noise"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Companding compresses large signals and expands small ones. This gives small signals more quantisation levels, maintaining nearly uniform SNR across the entire dynamic range (about 40 dB improvement for small signals)."
+      },
+      {
+        "question": "For the Nyquist stability criterion, if G(s)H(s) has no open-loop RHP poles (P=0), the closed-loop system is stable when the Nyquist plot:",
+        "options": [
+          "Encircles the origin once",
+          "Does not encircle the point -1+j0",
+          "Encircles -1+j0 once clockwise",
+          "Passes through -1+j0"
+        ],
+        "correctAnswer": 1,
+        "explanation": "With P = 0, stability requires N = 0 (no encirclements of -1+j0). Any encirclement indicates closed-loop RHP poles, meaning instability."
+      },
+      {
+        "question": "For a lossless two-port network, the S-parameter matrix must satisfy:",
+        "options": [
+          "|S₁₁| + |S₂₁| = 1",
+          "[S]ᴴ[S] = [I] (unitary condition)",
+          "S₁₂ = S₂₁",
+          "det[S] = 0"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The lossless condition requires the S-matrix to be unitary: [S]ᴴ[S] = [I]. This ensures that total output power equals total input power. Note that reciprocity (S₁₂ = S₂₁) is a separate property."
+      },
+      {
+        "question": "The G/T ratio of a satellite earth station is a figure of merit that represents:",
+        "options": [
+          "The ratio of gain to temperature in linear units",
+          "The ability of the station to receive weak signals, combining antenna gain and system noise",
+          "The transmit power capability",
+          "The bandwidth of the receiver"
+        ],
+        "correctAnswer": 1,
+        "explanation": "G/T (dB/K) combines receive antenna gain with system noise temperature. A higher G/T means better sensitivity — the station can detect weaker signals or achieve higher C/N₀."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

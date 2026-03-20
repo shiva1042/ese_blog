@@ -1,0 +1,905 @@
+[
+  {
+    "slug": "kvl-kcl-analysis-techniques",
+    "title": "KVL and KCL: Systematic Circuit Analysis Techniques",
+    "description": "Master Kirchhoff's Voltage and Current Laws with step-by-step mesh and nodal analysis methods for ESE-level circuit problems.",
+    "date": "2026-03-01",
+    "section": "Network Theory"
+  },
+  {
+    "slug": "thevenin-norton-theorem",
+    "title": "Thevenin and Norton Equivalent Circuits",
+    "description": "Learn to simplify complex networks using Thevenin and Norton theorems with solved numerical examples and source transformation.",
+    "date": "2026-03-01",
+    "section": "Network Theory"
+  },
+  {
+    "slug": "ac-circuit-analysis-phasors",
+    "title": "AC Circuit Analysis Using Phasor Representation",
+    "description": "Understand phasor diagrams, impedance, admittance, and power factor calculations in single-phase AC circuits.",
+    "date": "2026-03-02",
+    "section": "Network Theory"
+  },
+  {
+    "slug": "resonance-series-parallel",
+    "title": "Series and Parallel Resonance in RLC Circuits",
+    "description": "Derive resonant frequency, quality factor, bandwidth, and selectivity for series and parallel RLC resonant circuits.",
+    "date": "2026-03-02",
+    "section": "Network Theory"
+  },
+  {
+    "slug": "two-port-network-parameters",
+    "title": "Two-Port Network Parameters: Z, Y, h, and ABCD",
+    "description": "Comprehensive guide to computing and converting two-port parameters with interconnection of two-port networks.",
+    "date": "2026-03-03",
+    "section": "Network Theory"
+  },
+  {
+    "slug": "transient-analysis-rl-rc-rlc",
+    "title": "Transient Analysis of RL, RC, and RLC Circuits",
+    "description": "Solve first-order and second-order transient response problems using differential equations and Laplace transform approach.",
+    "date": "2026-03-03",
+    "section": "Network Theory"
+  },
+  {
+    "slug": "network-functions-transfer-impedance",
+    "title": "Network Functions, Transfer Functions, and Driving Point Impedance",
+    "description": "Analyze poles, zeros, and stability of network functions including driving point and transfer impedance/admittance.",
+    "date": "2026-03-04",
+    "section": "Network Theory"
+  },
+  {
+    "slug": "pn-junction-diode-characteristics",
+    "title": "PN Junction Diode: Physics and V-I Characteristics",
+    "description": "Understand depletion region formation, built-in potential, forward/reverse bias, and diode equation for ESE problems.",
+    "date": "2026-03-01",
+    "section": "Electronic Devices & Circuits"
+  },
+  {
+    "slug": "bjt-operation-modes-biasing",
+    "title": "BJT Operating Modes, Biasing, and Small-Signal Models",
+    "description": "Detailed study of bipolar junction transistor regions of operation, DC biasing techniques, and hybrid-pi model analysis.",
+    "date": "2026-03-02",
+    "section": "Electronic Devices & Circuits"
+  },
+  {
+    "slug": "mosfet-characteristics-biasing",
+    "title": "MOSFET: Structure, Characteristics, and Biasing Circuits",
+    "description": "Cover enhancement and depletion mode MOSFETs, threshold voltage, channel length modulation, and biasing configurations.",
+    "date": "2026-03-03",
+    "section": "Electronic Devices & Circuits"
+  },
+  {
+    "slug": "semiconductor-physics-energy-bands",
+    "title": "Semiconductor Physics: Energy Bands and Carrier Transport",
+    "description": "Review intrinsic and extrinsic semiconductors, Fermi level, drift-diffusion, mobility, and Hall effect for ESE preparation.",
+    "date": "2026-03-04",
+    "section": "Electronic Devices & Circuits"
+  },
+  {
+    "slug": "zener-diode-special-diodes",
+    "title": "Zener Diode, Schottky, Tunnel, and Varactor Diodes",
+    "description": "Study the operating principles and applications of special-purpose diodes including Zener regulation and tunnel diode characteristics.",
+    "date": "2026-03-05",
+    "section": "Electronic Devices & Circuits"
+  },
+  {
+    "slug": "amplifier-configurations-ce-cb-cc",
+    "title": "BJT Amplifier Configurations: CE, CB, and CC Analysis",
+    "description": "Compare voltage gain, current gain, input and output impedance for common-emitter, common-base, and common-collector amplifiers.",
+    "date": "2026-03-02",
+    "section": "Analog Circuits"
+  },
+  {
+    "slug": "operational-amplifier-applications",
+    "title": "Op-Amp Applications: Inverting, Non-Inverting, and Beyond",
+    "description": "Master ideal and practical op-amp circuits including summing amplifier, difference amplifier, integrator, and differentiator.",
+    "date": "2026-03-03",
+    "section": "Analog Circuits"
+  },
+  {
+    "slug": "feedback-amplifiers-topologies",
+    "title": "Feedback Amplifiers: Topologies and Stability Analysis",
+    "description": "Understand series-shunt, shunt-series, series-series, and shunt-shunt feedback configurations and their effect on gain and bandwidth.",
+    "date": "2026-03-04",
+    "section": "Analog Circuits"
+  },
+  {
+    "slug": "oscillator-circuits-barkhausen",
+    "title": "Oscillator Circuits: Barkhausen Criterion and Practical Designs",
+    "description": "Study RC, LC, and crystal oscillators including Wien bridge, Colpitts, Hartley, and phase-shift oscillator circuits.",
+    "date": "2026-03-05",
+    "section": "Analog Circuits"
+  },
+  {
+    "slug": "active-passive-filter-design",
+    "title": "Active and Passive Filter Design: LP, HP, BP, and Notch",
+    "description": "Design and analyze Butterworth, Chebyshev, and Sallen-Key filter topologies with frequency response calculations.",
+    "date": "2026-03-06",
+    "section": "Analog Circuits"
+  },
+  {
+    "slug": "adc-dac-conversion-techniques",
+    "title": "ADC and DAC: Conversion Techniques and Performance Metrics",
+    "description": "Compare flash, successive approximation, sigma-delta ADCs and R-2R ladder, weighted resistor DAC architectures.",
+    "date": "2026-03-07",
+    "section": "Analog Circuits"
+  },
+  {
+    "slug": "boolean-algebra-logic-minimization",
+    "title": "Boolean Algebra and Logic Minimization Using K-Maps",
+    "description": "Apply Boolean theorems, SOP/POS forms, and Karnaugh maps for 2, 3, 4, and 5 variable minimization problems.",
+    "date": "2026-03-01",
+    "section": "Digital Electronics"
+  },
+  {
+    "slug": "combinational-circuits-mux-decoder",
+    "title": "Combinational Circuits: Multiplexers, Decoders, and Adders",
+    "description": "Design and analyze multiplexers, demultiplexers, encoders, decoders, and arithmetic circuits for digital systems.",
+    "date": "2026-03-02",
+    "section": "Digital Electronics"
+  },
+  {
+    "slug": "sequential-circuits-flip-flops",
+    "title": "Sequential Circuits: Flip-Flops, Counters, and Registers",
+    "description": "Master SR, JK, D, and T flip-flops along with synchronous and asynchronous counter design techniques.",
+    "date": "2026-03-03",
+    "section": "Digital Electronics"
+  },
+  {
+    "slug": "finite-state-machines-design",
+    "title": "Finite State Machine Design: Mealy and Moore Models",
+    "description": "State diagram construction, state table derivation, and state assignment methods for FSM-based digital design.",
+    "date": "2026-03-04",
+    "section": "Digital Electronics"
+  },
+  {
+    "slug": "memory-devices-rom-ram",
+    "title": "Memory Devices: ROM, RAM, Flash, and Memory Hierarchy",
+    "description": "Understand static and dynamic RAM, ROM types, cache memory concepts, and memory organization for digital systems.",
+    "date": "2026-03-05",
+    "section": "Digital Electronics"
+  },
+  {
+    "slug": "number-systems-codes-error-detection",
+    "title": "Number Systems, Binary Codes, and Error Detection",
+    "description": "Cover binary, octal, hexadecimal conversions, BCD, Gray code, Hamming code, and parity-based error detection.",
+    "date": "2026-03-06",
+    "section": "Digital Electronics"
+  },
+  {
+    "slug": "lti-systems-convolution-properties",
+    "title": "LTI Systems: Convolution and System Properties",
+    "description": "Analyze linear time-invariant systems using convolution integral and sum, causality, stability, and impulse response.",
+    "date": "2026-03-01",
+    "section": "Signals & Systems"
+  },
+  {
+    "slug": "fourier-series-transform",
+    "title": "Fourier Series and Fourier Transform with Properties",
+    "description": "Compute Fourier series coefficients, CTFT and DTFT pairs, and apply properties like Parseval's theorem and duality.",
+    "date": "2026-03-02",
+    "section": "Signals & Systems"
+  },
+  {
+    "slug": "laplace-transform-applications",
+    "title": "Laplace Transform: ROC, Properties, and Inverse Transform",
+    "description": "Apply unilateral and bilateral Laplace transforms, partial fraction expansion, and initial/final value theorems.",
+    "date": "2026-03-03",
+    "section": "Signals & Systems"
+  },
+  {
+    "slug": "z-transform-discrete-systems",
+    "title": "Z-Transform Analysis of Discrete-Time Systems",
+    "description": "Evaluate Z-transform pairs, ROC determination, inverse Z-transform methods, and difference equation solutions.",
+    "date": "2026-03-04",
+    "section": "Signals & Systems"
+  },
+  {
+    "slug": "sampling-theorem-reconstruction",
+    "title": "Sampling Theorem, Aliasing, and Signal Reconstruction",
+    "description": "Understand Nyquist rate, aliasing effects, ideal and practical reconstruction filters, and quantization noise.",
+    "date": "2026-03-05",
+    "section": "Signals & Systems"
+  },
+  {
+    "slug": "dft-fft-spectral-analysis",
+    "title": "DFT, FFT, and Spectral Analysis of Discrete Signals",
+    "description": "Compute DFT, understand circular convolution, apply FFT algorithms, and interpret spectral leakage and windowing.",
+    "date": "2026-03-06",
+    "section": "Signals & Systems"
+  },
+  {
+    "slug": "transfer-function-block-diagram",
+    "title": "Transfer Function, Block Diagram, and Signal Flow Graphs",
+    "description": "Derive transfer functions using block diagram reduction and Mason's gain formula for control system analysis.",
+    "date": "2026-03-02",
+    "section": "Control Systems"
+  },
+  {
+    "slug": "time-domain-response-specifications",
+    "title": "Time Domain Response and Performance Specifications",
+    "description": "Analyze rise time, settling time, peak overshoot, and steady-state error for first and second order systems.",
+    "date": "2026-03-03",
+    "section": "Control Systems"
+  },
+  {
+    "slug": "routh-hurwitz-stability-criterion",
+    "title": "Routh-Hurwitz Stability Criterion and Special Cases",
+    "description": "Apply Routh array construction, handle zero and row-of-zeros special cases, and determine stability margins.",
+    "date": "2026-03-04",
+    "section": "Control Systems"
+  },
+  {
+    "slug": "root-locus-technique",
+    "title": "Root Locus Technique: Construction Rules and Analysis",
+    "description": "Plot root locus diagrams, determine breakaway points, angles of departure, and gain margin from root locus.",
+    "date": "2026-03-05",
+    "section": "Control Systems"
+  },
+  {
+    "slug": "bode-plot-analysis-design",
+    "title": "Bode Plot: Magnitude and Phase Plot Construction",
+    "description": "Draw Bode plots for standard transfer functions, determine gain and phase margins, and assess relative stability.",
+    "date": "2026-03-06",
+    "section": "Control Systems"
+  },
+  {
+    "slug": "nyquist-stability-criterion",
+    "title": "Nyquist Stability Criterion and Contour Mapping",
+    "description": "Apply Nyquist criterion using polar plots, encirclement principle, and determine closed-loop stability from open-loop data.",
+    "date": "2026-03-07",
+    "section": "Control Systems"
+  },
+  {
+    "slug": "state-space-representation",
+    "title": "State Space Representation and State Transition Matrix",
+    "description": "Formulate state equations, compute state transition matrix, and analyze controllability and observability criteria.",
+    "date": "2026-03-08",
+    "section": "Control Systems"
+  },
+  {
+    "slug": "pid-controller-compensator-design",
+    "title": "PID Controllers and Lead-Lag Compensator Design",
+    "description": "Design PID controllers and lead, lag, and lead-lag compensators to meet transient and steady-state specifications.",
+    "date": "2026-03-09",
+    "section": "Control Systems"
+  },
+  {
+    "slug": "amplitude-modulation-dsb-ssb",
+    "title": "Amplitude Modulation: DSB-FC, DSB-SC, and SSB Techniques",
+    "description": "Derive AM waveform expressions, modulation index, power efficiency, and sideband spectrum for DSB and SSB schemes.",
+    "date": "2026-03-03",
+    "section": "Communication Systems"
+  },
+  {
+    "slug": "frequency-phase-modulation",
+    "title": "Frequency and Phase Modulation: FM Spectrum and Bandwidth",
+    "description": "Analyze FM and PM signals, Carson's rule for bandwidth, Bessel function coefficients, and wideband FM generation.",
+    "date": "2026-03-04",
+    "section": "Communication Systems"
+  },
+  {
+    "slug": "digital-modulation-ask-fsk-psk",
+    "title": "Digital Modulation: ASK, FSK, PSK, and QAM Schemes",
+    "description": "Compare bit error rate performance, bandwidth efficiency, and constellation diagrams for digital modulation techniques.",
+    "date": "2026-03-05",
+    "section": "Communication Systems"
+  },
+  {
+    "slug": "information-theory-entropy-capacity",
+    "title": "Information Theory: Entropy, Channel Capacity, and Coding",
+    "description": "Calculate Shannon entropy, mutual information, and channel capacity with applications of source and channel coding theorems.",
+    "date": "2026-03-06",
+    "section": "Communication Systems"
+  },
+  {
+    "slug": "pulse-modulation-pam-pwm-pcm",
+    "title": "Pulse Modulation: PAM, PWM, PPM, and PCM Systems",
+    "description": "Understand analog pulse modulation schemes, PCM quantization, companding, and time-division multiplexing concepts.",
+    "date": "2026-03-07",
+    "section": "Communication Systems"
+  },
+  {
+    "slug": "spread-spectrum-cdma",
+    "title": "Spread Spectrum Techniques: DSSS, FHSS, and CDMA",
+    "description": "Study direct sequence and frequency hopping spread spectrum, processing gain, and CDMA multiple access principles.",
+    "date": "2026-03-08",
+    "section": "Communication Systems"
+  },
+  {
+    "slug": "noise-snr-receiver-performance",
+    "title": "Noise in Communication Systems: SNR and Receiver Figures of Merit",
+    "description": "Analyze noise figure, noise temperature, SNR improvement in superheterodyne receivers, and noise performance of AM/FM systems.",
+    "date": "2026-03-09",
+    "section": "Communication Systems"
+  },
+  {
+    "slug": "maxwells-equations-integral-differential",
+    "title": "Maxwell's Equations in Integral and Differential Forms",
+    "description": "Derive and apply Maxwell's four equations, displacement current, and boundary conditions for electromagnetic fields.",
+    "date": "2026-03-04",
+    "section": "Electromagnetic Theory"
+  },
+  {
+    "slug": "electromagnetic-wave-propagation",
+    "title": "Electromagnetic Wave Propagation in Free Space and Media",
+    "description": "Analyze plane wave propagation, Poynting vector, skin depth, and wave behavior in lossy and lossless media.",
+    "date": "2026-03-05",
+    "section": "Electromagnetic Theory"
+  },
+  {
+    "slug": "transmission-line-theory-smith-chart",
+    "title": "Transmission Line Theory and Smith Chart Applications",
+    "description": "Solve transmission line problems using VSWR, reflection coefficient, impedance matching, and Smith chart techniques.",
+    "date": "2026-03-06",
+    "section": "Electromagnetic Theory"
+  },
+  {
+    "slug": "waveguide-modes-cutoff",
+    "title": "Rectangular and Circular Waveguides: Modes and Cutoff Frequencies",
+    "description": "Derive TE and TM mode field expressions, cutoff frequencies, and guide wavelength for rectangular and circular waveguides.",
+    "date": "2026-03-07",
+    "section": "Electromagnetic Theory"
+  },
+  {
+    "slug": "electrostatics-coulombs-gauss-law",
+    "title": "Electrostatics: Coulomb's Law, Gauss's Law, and Potential",
+    "description": "Apply Coulomb's law, Gauss's law, and electric potential concepts to solve charge distribution and capacitance problems.",
+    "date": "2026-03-08",
+    "section": "Electromagnetic Theory"
+  },
+  {
+    "slug": "magnetostatics-biot-savart-ampere",
+    "title": "Magnetostatics: Biot-Savart Law and Ampere's Circuital Law",
+    "description": "Calculate magnetic fields due to current distributions using Biot-Savart and Ampere's laws with practical applications.",
+    "date": "2026-03-09",
+    "section": "Electromagnetic Theory"
+  },
+  {
+    "slug": "8085-architecture-instruction-set",
+    "title": "8085 Microprocessor: Architecture and Instruction Set",
+    "description": "Study 8085 pin diagram, register organization, instruction classification, and addressing modes for ESE problems.",
+    "date": "2026-03-05",
+    "section": "Microprocessors & Microcontrollers"
+  },
+  {
+    "slug": "8086-segmented-memory-architecture",
+    "title": "8086 Microprocessor: Segmented Memory and Pipelining",
+    "description": "Understand 8086 BIU/EU architecture, memory segmentation, physical address calculation, and instruction pipelining.",
+    "date": "2026-03-06",
+    "section": "Microprocessors & Microcontrollers"
+  },
+  {
+    "slug": "peripheral-interfacing-8255-8257",
+    "title": "Peripheral Interfacing: 8255 PPI, 8257 DMA, and 8259 PIC",
+    "description": "Interface programmable peripheral devices including 8255 modes, DMA controller operation, and interrupt controller programming.",
+    "date": "2026-03-07",
+    "section": "Microprocessors & Microcontrollers"
+  },
+  {
+    "slug": "arm-processor-basics-architecture",
+    "title": "ARM Processor Architecture and Instruction Set Basics",
+    "description": "Introduction to ARM Cortex architecture, RISC features, pipeline stages, and commonly tested ARM assembly instructions.",
+    "date": "2026-03-08",
+    "section": "Microprocessors & Microcontrollers"
+  },
+  {
+    "slug": "8051-microcontroller-programming",
+    "title": "8051 Microcontroller: Architecture, Ports, and Programming",
+    "description": "Learn 8051 internal architecture, SFRs, timer/counter modes, serial communication, and interrupt handling.",
+    "date": "2026-03-09",
+    "section": "Microprocessors & Microcontrollers"
+  },
+  {
+    "slug": "bridge-circuits-wheatstone-maxwell",
+    "title": "Bridge Circuits: Wheatstone, Maxwell, and Schering Bridges",
+    "description": "Derive balance conditions and analyze sensitivity for DC and AC bridge circuits used in precision measurements.",
+    "date": "2026-03-05",
+    "section": "Measurements & Instrumentation"
+  },
+  {
+    "slug": "transducers-strain-gauge-lvdt",
+    "title": "Transducers: Strain Gauge, LVDT, Thermocouple, and RTD",
+    "description": "Classify and analyze resistive, inductive, and capacitive transducers with their characteristics and applications.",
+    "date": "2026-03-06",
+    "section": "Measurements & Instrumentation"
+  },
+  {
+    "slug": "cathode-ray-oscilloscope-measurements",
+    "title": "CRO: Construction, Working, and Measurement Techniques",
+    "description": "Understand CRO block diagram, time base generation, Lissajous patterns, and frequency/phase measurement using CRO.",
+    "date": "2026-03-07",
+    "section": "Measurements & Instrumentation"
+  },
+  {
+    "slug": "error-analysis-measurement-uncertainty",
+    "title": "Error Analysis and Measurement Uncertainty in Instruments",
+    "description": "Calculate systematic and random errors, limiting error, probable error, and standard deviation in measurement systems.",
+    "date": "2026-03-08",
+    "section": "Measurements & Instrumentation"
+  },
+  {
+    "slug": "digital-instruments-multimeter-counter",
+    "title": "Digital Instruments: Multimeters, Counters, and Analyzers",
+    "description": "Study digital voltmeters, frequency counters, logic analyzers, and spectrum analyzer operation principles.",
+    "date": "2026-03-09",
+    "section": "Measurements & Instrumentation"
+  },
+  {
+    "slug": "scr-thyristor-characteristics",
+    "title": "SCR and Thyristor Devices: Characteristics and Triggering",
+    "description": "Analyze SCR two-transistor model, V-I characteristics, gate triggering methods, and commutation techniques.",
+    "date": "2026-03-06",
+    "section": "Power Electronics"
+  },
+  {
+    "slug": "rectifier-circuits-controlled-uncontrolled",
+    "title": "Rectifier Circuits: Controlled and Uncontrolled Topologies",
+    "description": "Design single-phase and three-phase rectifiers, calculate average output voltage, ripple factor, and THD.",
+    "date": "2026-03-07",
+    "section": "Power Electronics"
+  },
+  {
+    "slug": "dc-dc-choppers-buck-boost",
+    "title": "DC-DC Choppers: Buck, Boost, and Buck-Boost Converters",
+    "description": "Derive duty cycle relations, output voltage and current waveforms for step-down, step-up, and buck-boost converters.",
+    "date": "2026-03-08",
+    "section": "Power Electronics"
+  },
+  {
+    "slug": "inverter-circuits-single-three-phase",
+    "title": "Inverter Circuits: Single-Phase and Three-Phase VSI",
+    "description": "Analyze voltage source inverters, PWM techniques, harmonic elimination, and output waveform quality metrics.",
+    "date": "2026-03-09",
+    "section": "Power Electronics"
+  },
+  {
+    "slug": "power-mosfet-igbt-applications",
+    "title": "Power MOSFET and IGBT: Characteristics and Applications",
+    "description": "Compare power MOSFET and IGBT switching characteristics, safe operating area, and application domains.",
+    "date": "2026-03-10",
+    "section": "Power Electronics"
+  },
+  {
+    "slug": "antenna-parameters-radiation-pattern",
+    "title": "Antenna Parameters: Radiation Pattern, Gain, and Directivity",
+    "description": "Define and calculate antenna gain, directivity, beamwidth, radiation resistance, and effective aperture for ESE problems.",
+    "date": "2026-03-07",
+    "section": "Antenna & Wave Propagation"
+  },
+  {
+    "slug": "dipole-antenna-half-wave-hertzian",
+    "title": "Dipole Antennas: Hertzian Dipole and Half-Wave Dipole Analysis",
+    "description": "Derive radiation patterns, input impedance, and radiation resistance for short dipole and half-wave dipole antennas.",
+    "date": "2026-03-08",
+    "section": "Antenna & Wave Propagation"
+  },
+  {
+    "slug": "antenna-arrays-pattern-multiplication",
+    "title": "Antenna Arrays and Pattern Multiplication Theorem",
+    "description": "Design uniform linear arrays, calculate array factor, and apply pattern multiplication for broadside and endfire arrays.",
+    "date": "2026-03-09",
+    "section": "Antenna & Wave Propagation"
+  },
+  {
+    "slug": "radio-wave-propagation-modes",
+    "title": "Radio Wave Propagation: Ground, Sky, and Space Waves",
+    "description": "Analyze ground wave attenuation, ionospheric refraction for sky wave, and line-of-sight calculations for space wave propagation.",
+    "date": "2026-03-10",
+    "section": "Antenna & Wave Propagation"
+  },
+  {
+    "slug": "aperture-antennas-horn-parabolic",
+    "title": "Aperture Antennas: Horn and Parabolic Reflector Designs",
+    "description": "Study horn antenna types, parabolic reflector geometry, aperture efficiency, and feed arrangements.",
+    "date": "2026-03-11",
+    "section": "Antenna & Wave Propagation"
+  },
+  {
+    "slug": "klystron-magnetron-twt-operation",
+    "title": "Klystron, Magnetron, and TWT: Microwave Tube Operation",
+    "description": "Understand velocity modulation in klystron, crossed-field interaction in magnetron, and slow-wave structure in TWT.",
+    "date": "2026-03-08",
+    "section": "Microwave Engineering"
+  },
+  {
+    "slug": "waveguide-components-tees-couplers",
+    "title": "Waveguide Components: Tees, Couplers, and Circulators",
+    "description": "Analyze magic tee, directional couplers, isolators, circulators, and attenuators used in microwave systems.",
+    "date": "2026-03-09",
+    "section": "Microwave Engineering"
+  },
+  {
+    "slug": "s-parameters-microwave-networks",
+    "title": "S-Parameters and Microwave Network Analysis",
+    "description": "Define scattering parameters, interpret S-matrix properties, and apply S-parameters for microwave device characterization.",
+    "date": "2026-03-10",
+    "section": "Microwave Engineering"
+  },
+  {
+    "slug": "microstrip-lines-planar-circuits",
+    "title": "Microstrip Lines and Planar Microwave Circuits",
+    "description": "Design microstrip transmission lines, calculate effective permittivity, and understand planar circuit fabrication.",
+    "date": "2026-03-11",
+    "section": "Microwave Engineering"
+  },
+  {
+    "slug": "cavity-resonators-quality-factor",
+    "title": "Cavity Resonators: Modes, Q-Factor, and Applications",
+    "description": "Analyze rectangular and cylindrical cavity resonators, resonant frequencies, quality factor, and coupling methods.",
+    "date": "2026-03-12",
+    "section": "Microwave Engineering"
+  },
+  {
+    "slug": "optical-fiber-types-propagation",
+    "title": "Optical Fiber: Types, Structure, and Light Propagation",
+    "description": "Classify step-index and graded-index fibers, derive numerical aperture, and analyze mode propagation in single and multimode fibers.",
+    "date": "2026-03-09",
+    "section": "Optical Communication"
+  },
+  {
+    "slug": "optical-sources-led-laser",
+    "title": "Optical Sources: LED and Laser Diode Characteristics",
+    "description": "Compare LED and laser diode emission mechanisms, spectral width, modulation bandwidth, and coupling efficiency.",
+    "date": "2026-03-10",
+    "section": "Optical Communication"
+  },
+  {
+    "slug": "optical-detectors-pin-apd",
+    "title": "Optical Detectors: PIN and APD Photodiodes",
+    "description": "Analyze responsivity, quantum efficiency, bandwidth, and noise characteristics of PIN and avalanche photodiodes.",
+    "date": "2026-03-11",
+    "section": "Optical Communication"
+  },
+  {
+    "slug": "fiber-optic-system-design-budget",
+    "title": "Fiber Optic System Design: Link Budget and Power Penalties",
+    "description": "Calculate optical link power budget, rise time budget, and system margin for point-to-point fiber communication links.",
+    "date": "2026-03-12",
+    "section": "Optical Communication"
+  },
+  {
+    "slug": "fiber-losses-dispersion-effects",
+    "title": "Fiber Losses, Dispersion, and Signal Degradation",
+    "description": "Quantify attenuation mechanisms, material and waveguide dispersion, and inter-symbol interference in optical fibers.",
+    "date": "2026-03-13",
+    "section": "Optical Communication"
+  },
+  {
+    "slug": "satellite-orbits-kepler-laws",
+    "title": "Satellite Orbits: Kepler's Laws and Orbital Mechanics",
+    "description": "Apply Kepler's laws, calculate orbital parameters, and understand geostationary, LEO, MEO, and HEO satellite orbits.",
+    "date": "2026-03-10",
+    "section": "Satellite Communication"
+  },
+  {
+    "slug": "satellite-link-budget-analysis",
+    "title": "Satellite Link Budget: EIRP, G/T, and C/N Calculations",
+    "description": "Compute uplink and downlink budgets, effective isotropic radiated power, figure of merit, and carrier-to-noise ratio.",
+    "date": "2026-03-11",
+    "section": "Satellite Communication"
+  },
+  {
+    "slug": "multiple-access-fdma-tdma-cdma",
+    "title": "Multiple Access Techniques: FDMA, TDMA, and CDMA in Satellites",
+    "description": "Compare frequency, time, and code division multiple access schemes for satellite transponder sharing and capacity.",
+    "date": "2026-03-12",
+    "section": "Satellite Communication"
+  },
+  {
+    "slug": "satellite-subsystems-transponder",
+    "title": "Satellite Subsystems: Transponder, Attitude, and Power",
+    "description": "Study communication payload, attitude and orbit control, thermal management, and solar power subsystems.",
+    "date": "2026-03-13",
+    "section": "Satellite Communication"
+  },
+  {
+    "slug": "ese-exam-pattern-preparation-strategy",
+    "title": "ESE Exam Pattern, Syllabus, and Preparation Strategy",
+    "description": "Complete overview of UPSC ESE examination structure, paper pattern, marking scheme, and an effective study plan for E&T.",
+    "date": "2026-03-01",
+    "section": "ESE Essentials"
+  },
+  {
+    "slug": "ese-eligibility-application-process",
+    "title": "ESE Eligibility Criteria, Application Process, and Important Dates",
+    "description": "Step-by-step guide to ESE application, eligibility requirements, age limits, and exam calendar for 2026.",
+    "date": "2026-03-02",
+    "section": "ESE Essentials"
+  },
+  {
+    "slug": "ese-paper-wise-weightage-analysis",
+    "title": "ESE Paper-Wise Weightage and Topic Priority Analysis",
+    "description": "Data-driven analysis of subject-wise weightage across ESE papers with recommended topic priority order.",
+    "date": "2026-03-03",
+    "section": "ESE Essentials"
+  },
+  {
+    "slug": "ese-time-management-exam-day-tips",
+    "title": "ESE Time Management and Exam Day Tips for E&T Aspirants",
+    "description": "Practical strategies for time allocation, question selection, and avoiding negative marking during the ESE exam.",
+    "date": "2026-03-04",
+    "section": "ESE Essentials"
+  },
+  {
+    "slug": "general-aptitude-quantitative-shortcuts",
+    "title": "Quantitative Aptitude Shortcuts for ESE General Studies",
+    "description": "Speed tricks and shortcut methods for arithmetic, algebra, number series, and data interpretation in ESE Paper I.",
+    "date": "2026-03-05",
+    "section": "General Aptitude"
+  },
+  {
+    "slug": "logical-reasoning-practice-problems",
+    "title": "Logical Reasoning Practice Problems for ESE",
+    "description": "Solve coding-decoding, blood relations, syllogisms, and analytical reasoning problems frequently asked in ESE.",
+    "date": "2026-03-06",
+    "section": "General Aptitude"
+  },
+  {
+    "slug": "english-comprehension-ese-paper",
+    "title": "English Comprehension and Verbal Ability for ESE Paper I",
+    "description": "Improve reading comprehension, sentence correction, vocabulary, and para-jumble solving skills for ESE General Studies.",
+    "date": "2026-03-07",
+    "section": "General Aptitude"
+  },
+  {
+    "slug": "current-affairs-science-technology",
+    "title": "Current Affairs in Science and Technology for ESE 2026",
+    "description": "Key developments in space technology, defense systems, telecom policy, and digital India initiatives relevant to ESE.",
+    "date": "2026-03-08",
+    "section": "General Aptitude"
+  },
+  {
+    "slug": "linear-algebra-matrices-eigenvalues",
+    "title": "Linear Algebra: Matrices, Determinants, and Eigenvalues",
+    "description": "Solve ESE problems on matrix operations, rank, inverse, eigenvalue-eigenvector pairs, and Cayley-Hamilton theorem.",
+    "date": "2026-03-01",
+    "section": "Engineering Mathematics"
+  },
+  {
+    "slug": "calculus-differential-integral-ese",
+    "title": "Calculus: Differentiation, Integration, and Series Expansion",
+    "description": "Cover limits, continuity, maxima-minima, definite integrals, multiple integrals, and Taylor/Maclaurin series for ESE.",
+    "date": "2026-03-02",
+    "section": "Engineering Mathematics"
+  },
+  {
+    "slug": "differential-equations-ode-pde",
+    "title": "Differential Equations: ODE and PDE Solution Methods",
+    "description": "Solve first-order, higher-order ODEs, and partial differential equations using standard methods for ESE preparation.",
+    "date": "2026-03-03",
+    "section": "Engineering Mathematics"
+  },
+  {
+    "slug": "complex-analysis-residue-theorem",
+    "title": "Complex Analysis: Analytic Functions and Residue Theorem",
+    "description": "Apply Cauchy-Riemann equations, contour integration, residue theorem, and conformal mapping in ESE mathematics.",
+    "date": "2026-03-04",
+    "section": "Engineering Mathematics"
+  },
+  {
+    "slug": "probability-statistics-random-variables",
+    "title": "Probability and Statistics: Random Variables and Distributions",
+    "description": "Master probability axioms, Bayes' theorem, PDF/CDF, expectation, variance, and standard distributions for ESE.",
+    "date": "2026-03-05",
+    "section": "Engineering Mathematics"
+  },
+  {
+    "slug": "numerical-methods-interpolation-integration",
+    "title": "Numerical Methods: Interpolation, Integration, and Root Finding",
+    "description": "Apply Newton-Raphson, bisection, Newton's interpolation, Simpson's rule, and Runge-Kutta methods for ESE problems.",
+    "date": "2026-03-06",
+    "section": "Engineering Mathematics"
+  },
+  {
+    "slug": "quick-revision-network-theory-formulas",
+    "title": "Quick Revision: Network Theory Key Formulas and Concepts",
+    "description": "Last-minute revision sheet covering all critical network theory formulas, theorems, and frequently tested concepts.",
+    "date": "2026-03-14",
+    "section": "Quick Revision"
+  },
+  {
+    "slug": "quick-revision-signals-systems-transforms",
+    "title": "Quick Revision: Signals and Systems Transform Pairs",
+    "description": "One-page reference for Fourier, Laplace, and Z-transform pairs with properties and commonly used results.",
+    "date": "2026-03-15",
+    "section": "Quick Revision"
+  },
+  {
+    "slug": "quick-revision-control-systems-plots",
+    "title": "Quick Revision: Control Systems Stability Criteria and Plots",
+    "description": "Condensed summary of Routh, root locus, Bode, and Nyquist plot rules with stability margin calculations.",
+    "date": "2026-03-16",
+    "section": "Quick Revision"
+  },
+  {
+    "slug": "quick-revision-communication-modulation",
+    "title": "Quick Revision: Communication Systems Modulation Formulas",
+    "description": "Rapid review of AM, FM, digital modulation bandwidth and SNR formulas with comparison tables.",
+    "date": "2026-03-17",
+    "section": "Quick Revision"
+  },
+  {
+    "slug": "quick-revision-electromagnetics-waveguides",
+    "title": "Quick Revision: Electromagnetic Theory and Waveguide Summary",
+    "description": "Essential Maxwell's equations, wave equations, boundary conditions, and waveguide mode formulas at a glance.",
+    "date": "2026-03-18",
+    "section": "Quick Revision"
+  },
+  {
+    "slug": "ese-mock-test-paper-2-technical",
+    "title": "ESE Mock Test: Paper II Technical Subjects Full Length",
+    "description": "Full-length mock test covering all E&T technical subjects with detailed solutions and performance analysis.",
+    "date": "2026-03-15",
+    "section": "Test Series"
+  },
+  {
+    "slug": "ese-mock-test-paper-1-general",
+    "title": "ESE Mock Test: Paper I General Studies and Engineering Aptitude",
+    "description": "Practice paper for ESE Paper I covering general aptitude, engineering aptitude, and current affairs sections.",
+    "date": "2026-03-16",
+    "section": "Test Series"
+  },
+  {
+    "slug": "ese-sectional-test-analog-digital",
+    "title": "ESE Sectional Test: Analog and Digital Electronics Combined",
+    "description": "Focused sectional test on analog circuits and digital electronics with 50 MCQs and detailed explanations.",
+    "date": "2026-03-17",
+    "section": "Test Series"
+  },
+  {
+    "slug": "ese-sectional-test-signals-control",
+    "title": "ESE Sectional Test: Signals, Systems, and Control Engineering",
+    "description": "Practice test combining signals and systems with control systems topics, 40 questions with step-by-step solutions.",
+    "date": "2026-03-18",
+    "section": "Test Series"
+  },
+  {
+    "slug": "ese-previous-year-network-theory-solved",
+    "title": "ESE Previous Year Solved: Network Theory (2015-2025)",
+    "description": "Compilation of ESE previous year network theory questions with detailed solutions and topic-wise trend analysis.",
+    "date": "2026-03-10",
+    "section": "ESE Previous Years"
+  },
+  {
+    "slug": "ese-previous-year-communication-systems-solved",
+    "title": "ESE Previous Year Solved: Communication Systems (2015-2025)",
+    "description": "Year-wise solved problems from ESE communication systems papers with pattern analysis and difficulty breakdown.",
+    "date": "2026-03-11",
+    "section": "ESE Previous Years"
+  },
+  {
+    "slug": "ese-previous-year-control-systems-solved",
+    "title": "ESE Previous Year Solved: Control Systems (2015-2025)",
+    "description": "All ESE control systems questions from past decade with solutions, common traps, and expected question types.",
+    "date": "2026-03-12",
+    "section": "ESE Previous Years"
+  },
+  {
+    "slug": "ese-previous-year-electromagnetics-solved",
+    "title": "ESE Previous Year Solved: Electromagnetic Theory (2015-2025)",
+    "description": "Solved electromagnetic theory questions from past ESE exams with shortcut methods and conceptual explanations.",
+    "date": "2026-03-13",
+    "section": "ESE Previous Years"
+  },
+  {
+    "slug": "problem-solving-network-numericals",
+    "title": "Problem Solving: Network Theory Numerical Practice Set",
+    "description": "50 graded numerical problems on mesh analysis, nodal analysis, superposition, and maximum power transfer with solutions.",
+    "date": "2026-03-14",
+    "section": "Problem Solving"
+  },
+  {
+    "slug": "problem-solving-signals-transform-practice",
+    "title": "Problem Solving: Signals and Transforms Worked Examples",
+    "description": "Step-by-step solved problems on Fourier series, Laplace transform, Z-transform, and convolution for ESE practice.",
+    "date": "2026-03-15",
+    "section": "Problem Solving"
+  },
+  {
+    "slug": "problem-solving-control-systems-numericals",
+    "title": "Problem Solving: Control Systems Numerical Problem Set",
+    "description": "Practice problems on transfer function derivation, stability analysis, compensator design, and state space with solutions.",
+    "date": "2026-03-16",
+    "section": "Problem Solving"
+  },
+  {
+    "slug": "problem-solving-digital-electronics-practice",
+    "title": "Problem Solving: Digital Electronics Design and Analysis Problems",
+    "description": "Practice set covering K-map minimization, counter design, FSM synthesis, and memory interfacing with worked solutions.",
+    "date": "2026-03-17",
+    "section": "Problem Solving"
+  },
+  {
+    "slug": "problem-solving-analog-circuits-numericals",
+    "title": "Problem Solving: Analog Circuits Numerical Practice Set",
+    "description": "Solved numerical problems on amplifier gain, feedback analysis, oscillator frequency, and filter design calculations.",
+    "date": "2026-03-18",
+    "section": "Problem Solving"
+  },
+  {
+    "slug": "problem-solving-em-theory-practice",
+    "title": "Problem Solving: Electromagnetic Theory Numerical Practice",
+    "description": "Worked examples on field calculations, transmission line impedance matching, and waveguide parameter computations.",
+    "date": "2026-03-19",
+    "section": "Problem Solving"
+  },
+  {
+    "slug": "problem-solving-communication-snr-ber",
+    "title": "Problem Solving: Communication Systems SNR and BER Calculations",
+    "description": "Practice numerical problems on modulation index, bandwidth, SNR improvement, and bit error rate for various modulation schemes.",
+    "date": "2026-03-20",
+    "section": "Problem Solving"
+  },
+  {
+    "slug": "ese-mains-2024-ece-paper-solved",
+    "title": "ESE Mains 2024 — E&T Paper II Solved Question Bank",
+    "description": "Complete ESE 2024 Mains Electronics & Telecommunication Paper II with detailed solutions, step-by-step working, and key concepts.",
+    "date": "2026-03-20",
+    "section": "ESE Previous Years"
+  },
+  {
+    "slug": "ese-mains-2023-ece-paper-solved",
+    "title": "ESE Mains 2023 — E&T Paper II Solved Question Bank",
+    "description": "Full ESE 2023 Mains E&T paper with comprehensive solutions covering network theory, analog, digital, signals, control, and communication.",
+    "date": "2026-03-20",
+    "section": "ESE Previous Years"
+  },
+  {
+    "slug": "ese-mains-2022-ece-paper-solved",
+    "title": "ESE Mains 2022 — E&T Paper II Solved Question Bank",
+    "description": "ESE 2022 Electronics & Telecom Mains paper solved with detailed explanations, formulas, and exam-oriented approach.",
+    "date": "2026-03-19",
+    "section": "ESE Previous Years"
+  },
+  {
+    "slug": "ese-mains-2021-ece-paper-solved",
+    "title": "ESE Mains 2021 — E&T Paper II Solved Question Bank",
+    "description": "Complete ESE 2021 E&T Mains solved paper with step-by-step solutions for all conventional and MCQ questions.",
+    "date": "2026-03-19",
+    "section": "ESE Previous Years"
+  },
+  {
+    "slug": "ese-mains-2020-ece-paper-solved",
+    "title": "ESE Mains 2020 — E&T Paper II Solved Question Bank",
+    "description": "ESE 2020 Mains E&T paper fully solved with circuit diagrams, derivations, and numerical computations.",
+    "date": "2026-03-18",
+    "section": "ESE Previous Years"
+  },
+  {
+    "slug": "ese-mains-2019-ece-paper-solved",
+    "title": "ESE Mains 2019 — E&T Paper II Solved Question Bank",
+    "description": "Solved ESE 2019 E&T Mains paper covering EMT, microwave, antenna, communication, and control system questions.",
+    "date": "2026-03-18",
+    "section": "ESE Previous Years"
+  },
+  {
+    "slug": "ese-mains-2018-ece-paper-solved",
+    "title": "ESE Mains 2018 — E&T Paper II Solved Question Bank",
+    "description": "ESE 2018 E&T Mains with detailed solutions — network analysis, semiconductor devices, digital systems, and signal processing.",
+    "date": "2026-03-17",
+    "section": "ESE Previous Years"
+  },
+  {
+    "slug": "ese-mains-2017-ece-paper-solved",
+    "title": "ESE Mains 2017 — E&T Paper II Solved Question Bank",
+    "description": "Complete solved paper for ESE 2017 Mains E&T with worked-out problems and conceptual explanations.",
+    "date": "2026-03-17",
+    "section": "ESE Previous Years"
+  },
+  {
+    "slug": "ese-mains-2016-ece-paper-solved",
+    "title": "ESE Mains 2016 — E&T Paper II Solved Question Bank",
+    "description": "ESE 2016 E&T Mains solved — optical communication, satellite systems, power electronics, and instrumentation questions.",
+    "date": "2026-03-16",
+    "section": "ESE Previous Years"
+  },
+  {
+    "slug": "ese-mains-2015-ece-paper-solved",
+    "title": "ESE Mains 2015 — E&T Paper II Solved Question Bank",
+    "description": "Oldest in the 10-year set — ESE 2015 E&T Mains fully solved with topic-wise analysis and difficulty rating.",
+    "date": "2026-03-16",
+    "section": "ESE Previous Years"
+  }
+]

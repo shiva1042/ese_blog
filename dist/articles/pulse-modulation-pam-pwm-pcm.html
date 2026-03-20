@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Modulation: PAM, PWM, PCM & Delta Modulation | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Pulse Modulation: PAM, PWM, PCM &amp; Delta Modulation</h1>
+  <p class="article-section-tag">Communication Systems &mdash; ESE Electronics &amp; Telecommunication</p>
+
+  <h2>1. Sampling Theorem</h2>
+  <p>The foundation of all pulse modulation techniques is the sampling theorem:</p>
+
+  <div class="important">
+    <strong>Nyquist-Shannon Sampling Theorem:</strong>
+    <br>A bandlimited signal with maximum frequency f_m can be perfectly reconstructed from its samples if the sampling rate satisfies:
+    <br><code>f_s >= 2 * f_m</code>
+    <br><br>
+    <strong>Nyquist rate:</strong> f_N = 2 * f_m (minimum sampling rate)
+    <br><strong>Nyquist interval:</strong> T_N = 1/(2*f_m) (maximum time between samples)
+    <br><br>
+    If f_s < 2*f_m: <strong>aliasing</strong> occurs (frequency components overlap, causing irreversible distortion). An anti-aliasing filter (LPF with cutoff at f_s/2) must be used before sampling.
+  </div>
+
+  <h2>2. PAM (Pulse Amplitude Modulation)</h2>
+
+  <h3>2.1 Natural PAM</h3>
+  <pre><code>The pulse amplitude follows the signal shape during the pulse duration.
+Each pulse has the shape of the original signal within the pulse width.
+
+s_PAM(t) = m(t) * SUM[n] p(t - n*T_s)
+
+where p(t) is the pulse shape and T_s = 1/f_s is the sampling period.</code></pre>
+
+  <h3>2.2 Flat-top PAM (Sample and Hold)</h3>
+  <pre><code>Each pulse has a constant amplitude equal to the signal value at the sampling instant.
+
+s_PAM(t) = SUM[n] m(n*T_s) * p(t - n*T_s)
+
+This introduces aperture effect (high-frequency distortion due to
+the rectangular pulse shape), which can be compensated by an
+equalizer with transfer function 1/sinc(f*tau) where tau is pulse width.</code></pre>
+
+  <h3>2.3 PAM Properties</h3>
+  <ul>
+    <li>PAM is an analog pulse modulation technique (the amplitude is continuous)</li>
+    <li>Bandwidth: theoretically infinite (due to pulse edges), practically limited by pulse shape</li>
+    <li>Susceptible to noise (amplitude carries information)</li>
+    <li>Basis for PCM (PAM + quantization + coding)</li>
+  </ul>
+
+  <h2>3. PWM (Pulse Width Modulation)</h2>
+  <pre><code>The width (duration) of each pulse is proportional to the signal amplitude.
+
+For message m(t) at sampling instant n*T_s:
+Pulse width: tau_n = tau_0 * [1 + k_p * m(n*T_s)]
+
+where tau_0 = unmodulated pulse width
+      k_p = modulation sensitivity</code></pre>
+
+  <h3>3.1 Properties</h3>
+  <ul>
+    <li>Better noise immunity than PAM (information in pulse width, not amplitude)</li>
+    <li>Variable bandwidth (depends on pulse edges)</li>
+    <li>Higher average power than PAM</li>
+    <li>Generated using a comparator: compare the message with a sawtooth/triangular wave</li>
+    <li>Demodulated using an LPF (average value of PWM is proportional to the message)</li>
+  </ul>
+
+  <h2>4. PPM (Pulse Position Modulation)</h2>
+  <pre><code>The position (time shift) of each pulse relative to a reference
+is proportional to the signal amplitude. All pulses have fixed
+amplitude and width.
+
+Pulse position: delta_t_n = k * m(n*T_s)
+
+Generated from PWM: differentiate PWM signal, then use the
+trailing (or leading) edge to trigger a fixed-width pulse.</code></pre>
+
+  <h3>4.1 PPM Properties</h3>
+  <ul>
+    <li>Best noise immunity among analog pulse modulation (PAM, PWM, PPM)</li>
+    <li>Constant pulse amplitude and width (power efficient)</li>
+    <li>Requires synchronization between transmitter and receiver</li>
+    <li>Cannot be directly used in TDM</li>
+  </ul>
+
+  <h2>5. Comparison of Analog Pulse Modulation</h2>
+  <table>
+    <tr><th>Feature</th><th>PAM</th><th>PWM</th><th>PPM</th></tr>
+    <tr><td>Information in</td><td>Amplitude</td><td>Width</td><td>Position</td></tr>
+    <tr><td>Noise immunity</td><td>Poor</td><td>Good</td><td>Best</td></tr>
+    <tr><td>Bandwidth</td><td>Moderate</td><td>High</td><td>High</td></tr>
+    <tr><td>Power</td><td>Variable</td><td>Variable</td><td>Constant</td></tr>
+    <tr><td>Synchronization</td><td>Simple</td><td>Moderate</td><td>Complex</td></tr>
+    <tr><td>TDM compatible</td><td>Yes</td><td>No (variable width)</td><td>No (variable position)</td></tr>
+  </table>
+
+  <h2>6. PCM (Pulse Code Modulation)</h2>
+  <p>PCM is a <strong>digital</strong> pulse modulation technique that converts an analog signal to a digital bit stream.</p>
+
+  <h3>6.1 PCM Process</h3>
+  <pre><code>Analog Signal --> Anti-alias Filter --> Sampler --> Quantizer --> Encoder --> PCM Output
+
+1. Sampling: at rate f_s >= 2*f_m
+2. Quantization: map continuous amplitude to L discrete levels
+3. Encoding: convert each quantized level to an n-bit binary code
+   where n = log2(L) = number of bits per sample</code></pre>
+
+  <h3>6.2 Quantization</h3>
+  <div class="important">
+    <strong>Uniform Quantization:</strong>
+    <br>Step size: <code>Delta = (V_max - V_min) / L = 2*V_p / L</code> (for bipolar signal with peak V_p)
+    <br>Number of levels: <code>L = 2^n</code>
+    <br><br>
+    <strong>Quantization error (noise):</strong>
+    <br>Range: <code>-Delta/2 to +Delta/2</code>
+    <br>Quantization noise power: <code>N_q = Delta^2 / 12</code>
+    <br><br>
+    <strong>Signal-to-Quantization-Noise Ratio (SQNR):</strong>
+    <br>For full-scale sinusoidal input:
+    <br><code>SQNR = 3 * L^2 / 2 = 3 * 2^(2n) / 2</code>
+    <br><code>SQNR(dB) = 1.76 + 6.02*n  dB</code>
+    <br><br>
+    <strong>Each additional bit improves SQNR by approximately 6 dB.</strong>
+  </div>
+
+  <h3>6.3 PCM Bandwidth and Bit Rate</h3>
+  <pre><code>Bit rate: R_b = n * f_s = n * 2 * f_m  (minimum)
+
+Bandwidth: BW >= R_b / 2 = n * f_m  (Nyquist minimum bandwidth)
+
+Example: Telephone-quality PCM:
+  f_m = 4 kHz, f_s = 8 kHz, n = 8 bits
+  R_b = 8 * 8000 = 64 kbps
+  BW >= 32 kHz</code></pre>
+
+  <h2>7. Companding</h2>
+  <p>For signals with large dynamic range, uniform quantization is inefficient. <strong>Companding</strong> (compressing at transmitter + expanding at receiver) provides uniform SQNR across all signal levels.</p>
+
+  <h3>7.1 mu-law Companding (North America, Japan)</h3>
+  <pre><code>Compression characteristic:
+|y| = (ln(1 + mu*|x|)) / (ln(1 + mu))    for 0 <= |x| <= 1
+
+Standard value: mu = 255
+
+SQNR improvement: approximately uniform SQNR across 40 dB dynamic range
+Equivalent to about 13-bit uniform quantization with only 8 bits</code></pre>
+
+  <h3>7.2 A-law Companding (Europe, International)</h3>
+  <pre><code>Compression characteristic:
+|y| = A*|x| / (1 + ln(A))           for 0 <= |x| <= 1/A
+|y| = (1 + ln(A*|x|)) / (1 + ln(A))  for 1/A <= |x| <= 1
+
+Standard value: A = 87.6</code></pre>
+
+  <h3>7.3 Comparison</h3>
+  <table>
+    <tr><th>Feature</th><th>mu-law</th><th>A-law</th></tr>
+    <tr><td>Parameter</td><td>mu = 255</td><td>A = 87.6</td></tr>
+    <tr><td>Used in</td><td>North America, Japan</td><td>Europe, rest of world</td></tr>
+    <tr><td>Idle channel noise</td><td>Higher</td><td>Lower</td></tr>
+    <tr><td>Small signal quality</td><td>Better</td><td>Slightly worse</td></tr>
+    <tr><td>Linearity at zero</td><td>Non-linear (log)</td><td>Linear (for |x| < 1/A)</td></tr>
+  </table>
+
+  <h2>8. TDM (Time Division Multiplexing)</h2>
+  <pre><code>Multiple PAM/PCM signals share a single channel by interleaving in time.
+
+Each signal is assigned a time slot within a frame.
+Frame duration: T_f = 1/f_s = T_s
+
+For N channels, each sampled at f_s:
+Total bit rate = N * n * f_s
+
+Example: T1 System (North America):
+  24 voice channels + 1 sync bit per frame
+  n = 8 bits/sample, f_s = 8 kHz
+  Frame: 24 * 8 + 1 = 193 bits
+  Bit rate: 193 * 8000 = 1.544 Mbps (DS-1)
+  Frame duration: 125 microseconds</code></pre>
+
+  <h2>9. Delta Modulation (DM)</h2>
+  <p>Delta modulation transmits only 1 bit per sample, indicating whether the signal has increased or decreased since the last sample.</p>
+
+  <h3>9.1 Operation</h3>
+  <pre><code>At each sampling instant:
+If m(n*T_s) > m_hat(n*T_s):  transmit "1" and increment staircase by +Delta
+If m(n*T_s) < m_hat(n*T_s):  transmit "0" and decrement staircase by -Delta
+
+where m_hat is the staircase approximation and Delta is the step size.</code></pre>
+
+  <h3>9.2 Errors in Delta Modulation</h3>
+  <div class="note">
+    <strong>Slope Overload:</strong> Occurs when the signal changes faster than the staircase can follow.
+    <br>Condition: <code>|dm/dt|_max > Delta * f_s</code>
+    <br>For sinusoidal input A*sin(2*pi*f_m*t): slope overload occurs when <code>2*pi*f_m*A > Delta*f_s</code>
+    <br><br>
+    <strong>Granular Noise:</strong> Occurs when the signal is relatively flat but the staircase oscillates around it with step size Delta.
+    <br><br>
+    <strong>Tradeoff:</strong> Large Delta reduces slope overload but increases granular noise, and vice versa.
+  </div>
+
+  <h2>10. DPCM (Differential PCM)</h2>
+  <pre><code>Instead of encoding the sample value, DPCM encodes the difference
+(prediction error) between the actual sample and a predicted value.
+
+e(n) = m(n) - m_hat(n)  [prediction error]
+m_hat(n) = SUM[k=1 to p] a_k * m_q(n-k)  [linear prediction]
+
+Since prediction errors have smaller dynamic range than the original
+signal, fewer bits are needed.
+
+Typical: 4-bit DPCM gives quality similar to 8-bit PCM.</code></pre>
+
+  <h2>11. Adaptive Delta Modulation (ADM)</h2>
+  <pre><code>The step size Delta adapts to the signal characteristics:
+- Increase Delta when consecutive bits are the same (slope overload region)
+- Decrease Delta when consecutive bits alternate (granular noise region)
+
+Algorithms:
+- Continuously Variable Slope DM (CVSD): multiply Delta by a factor > 1
+  for same bits, divide for alternating bits
+- ADM provides 10-15 dB improvement in SQNR over fixed-step DM</code></pre>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Pulse Modulation",
+    "questions": [
+      {
+        "question": "The minimum sampling rate for a signal with bandwidth 4 kHz is:",
+        "options": ["4 kHz", "8 kHz", "2 kHz", "16 kHz"],
+        "answer": 1,
+        "explanation": "By the Nyquist theorem, f_s >= 2*f_m = 2*4 = 8 kHz."
+      },
+      {
+        "question": "For 8-bit PCM, the SQNR (for full-scale sinusoidal input) is approximately:",
+        "options": ["48 dB", "50 dB", "36 dB", "64 dB"],
+        "answer": 1,
+        "explanation": "SQNR(dB) = 1.76 + 6.02*n = 1.76 + 6.02*8 = 1.76 + 48.16 = 49.92 ≈ 50 dB."
+      },
+      {
+        "question": "Each additional bit in PCM improves the SQNR by approximately:",
+        "options": ["3 dB", "6 dB", "10 dB", "20 dB"],
+        "answer": 1,
+        "explanation": "From the SQNR formula, each additional bit adds 6.02 dB of SQNR improvement."
+      },
+      {
+        "question": "Slope overload in delta modulation occurs when:",
+        "options": ["The signal is constant", "The signal changes too slowly", "The signal changes faster than the step size can follow", "The step size is too large"],
+        "answer": 2,
+        "explanation": "Slope overload occurs when |dm/dt|_max > Delta*f_s, meaning the signal slope exceeds the tracking ability of the staircase."
+      },
+      {
+        "question": "The bit rate of a T1 PCM system is:",
+        "options": ["2.048 Mbps", "1.544 Mbps", "64 kbps", "8 Mbps"],
+        "answer": 1,
+        "explanation": "T1: 24 channels * 8 bits + 1 framing bit = 193 bits/frame * 8000 frames/s = 1.544 Mbps."
+      },
+      {
+        "question": "Companding is used in PCM to:",
+        "options": ["Reduce bandwidth", "Provide uniform SQNR across signal levels", "Increase sampling rate", "Eliminate aliasing"],
+        "answer": 1,
+        "explanation": "Companding compresses the dynamic range before uniform quantization, providing approximately uniform SQNR for both small and large signals."
+      },
+      {
+        "question": "Which pulse modulation technique has the best noise immunity among PAM, PWM, and PPM?",
+        "options": ["PAM", "PWM", "PPM", "All are equal"],
+        "answer": 2,
+        "explanation": "PPM has the best noise immunity because information is encoded in pulse position, and pulses have constant amplitude and width. Noise primarily affects amplitude, not position."
+      },
+      {
+        "question": "The quantization noise power for a uniform quantizer with step size Delta is:",
+        "options": ["Delta^2", "Delta^2/12", "Delta^2/6", "Delta/12"],
+        "answer": 1,
+        "explanation": "For a uniform quantizer, the quantization error is uniformly distributed over [-Delta/2, Delta/2], giving noise power = Delta^2/12."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

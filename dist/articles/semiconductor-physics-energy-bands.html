@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semiconductor Physics &amp; Energy Bands | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Semiconductor Physics: Crystal Structure, Energy Bands &amp; Carrier Transport</h1>
+  <div class="article-section-tag">Electronic Devices &amp; Circuits &mdash; ESE Electronics &amp; Telecom</div>
+
+  <h2>1. Crystal Structure of Semiconductors</h2>
+  <p>Semiconductors such as Silicon (Si) and Germanium (Ge) crystallize in the <strong>diamond cubic</strong> lattice structure, which is essentially two interpenetrating FCC (Face-Centered Cubic) sublattices offset by (a/4, a/4, a/4) where a is the lattice constant.</p>
+
+  <h3>1.1 Key Properties</h3>
+  <table>
+    <tr><th>Property</th><th>Silicon (Si)</th><th>Germanium (Ge)</th><th>GaAs</th></tr>
+    <tr><td>Atomic number</td><td>14</td><td>32</td><td>31/33</td></tr>
+    <tr><td>Crystal structure</td><td>Diamond cubic</td><td>Diamond cubic</td><td>Zinc blende</td></tr>
+    <tr><td>Lattice constant (Angstrom)</td><td>5.43</td><td>5.66</td><td>5.65</td></tr>
+    <tr><td>Bandgap at 300 K (eV)</td><td>1.12</td><td>0.66</td><td>1.42</td></tr>
+    <tr><td>Bandgap type</td><td>Indirect</td><td>Indirect</td><td>Direct</td></tr>
+    <tr><td>n_i at 300 K (cm^-3)</td><td>1.5 x 10^10</td><td>2.4 x 10^13</td><td>1.8 x 10^6</td></tr>
+    <tr><td>Electron mobility (cm^2/Vs)</td><td>1350</td><td>3900</td><td>8500</td></tr>
+    <tr><td>Hole mobility (cm^2/Vs)</td><td>480</td><td>1900</td><td>400</td></tr>
+    <tr><td>Dielectric constant</td><td>11.7</td><td>16.0</td><td>13.1</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Direct vs Indirect Bandgap:</strong> In a <em>direct bandgap</em> semiconductor (GaAs), the conduction band minimum and valence band maximum occur at the same crystal momentum (k-value). This allows efficient photon emission/absorption (used in LEDs, lasers). In an <em>indirect bandgap</em> semiconductor (Si, Ge), a phonon must participate to conserve momentum, making optical transitions less efficient.
+  </div>
+
+  <h2>2. Energy Band Theory</h2>
+  <p>When atoms come together to form a crystal, their discrete energy levels broaden into energy bands due to interaction between neighboring atoms. The two most important bands are:</p>
+  <ul>
+    <li><strong>Valence Band (VB):</strong> The highest energy band that is fully occupied at 0 K. Electrons here are bound to atoms.</li>
+    <li><strong>Conduction Band (CB):</strong> The next higher energy band, empty at 0 K. Electrons here are free to conduct.</li>
+    <li><strong>Bandgap (E_g):</strong> The forbidden energy region between VB and CB where no allowed energy states exist.</li>
+  </ul>
+
+  <h3>2.1 Classification by Bandgap</h3>
+  <table>
+    <tr><th>Material Type</th><th>Bandgap</th><th>Conductivity at 300 K</th><th>Examples</th></tr>
+    <tr><td>Conductor (Metal)</td><td>0 eV (overlapping bands)</td><td>10^4 - 10^6 S/cm</td><td>Cu, Al, Au</td></tr>
+    <tr><td>Semiconductor</td><td>0.1 - 4 eV</td><td>10^-8 - 10^3 S/cm</td><td>Si, Ge, GaAs</td></tr>
+    <tr><td>Insulator</td><td>&gt; 4 eV</td><td>&lt; 10^-10 S/cm</td><td>SiO2, Diamond</td></tr>
+  </table>
+
+  <h3>2.2 Temperature Dependence of Bandgap</h3>
+  <p>The bandgap decreases with increasing temperature according to the Varshni equation:</p>
+  <pre><code>E_g(T) = E_g(0) - alpha * T^2 / (T + beta)</code></pre>
+  <p>For silicon: E_g(0) = 1.166 eV, alpha = 4.73 x 10^-4 eV/K, beta = 636 K.</p>
+
+  <h2>3. Intrinsic Semiconductors</h2>
+  <p>A pure (undoped) semiconductor is called intrinsic. At T &gt; 0 K, thermal energy excites some electrons from VB to CB, creating electron-hole pairs (EHPs).</p>
+
+  <h3>3.1 Intrinsic Carrier Concentration</h3>
+  <pre><code>n_i = sqrt(N_C * N_V) * exp(-E_g / (2*k*T))
+
+where:
+  N_C = 2 * (2*pi*m_n*k*T / h^2)^(3/2)   (effective density of states in CB)
+  N_V = 2 * (2*pi*m_p*k*T / h^2)^(3/2)   (effective density of states in VB)</code></pre>
+
+  <p>In an intrinsic semiconductor: <code>n = p = n_i</code> (electron concentration equals hole concentration).</p>
+
+  <div class="important">
+    <strong>Mass Action Law:</strong> For any semiconductor in thermal equilibrium (whether intrinsic or extrinsic): <code>n * p = n_i^2</code>. This fundamental relation holds at a given temperature regardless of doping.
+  </div>
+
+  <h2>4. Extrinsic Semiconductors</h2>
+  <p>Doping introduces impurity atoms to control conductivity:</p>
+
+  <h3>4.1 n-type Semiconductor</h3>
+  <ul>
+    <li>Doped with <strong>pentavalent</strong> (donor) impurities: P, As, Sb</li>
+    <li>Donors provide extra electrons to the conduction band</li>
+    <li>Electrons are majority carriers; holes are minority carriers</li>
+    <li>Donor energy level (E_D) is just below the conduction band edge (~0.045 eV for P in Si)</li>
+  </ul>
+  <pre><code>n = N_D  (for complete ionization, N_D >> n_i)
+p = n_i^2 / N_D</code></pre>
+
+  <h3>4.2 p-type Semiconductor</h3>
+  <ul>
+    <li>Doped with <strong>trivalent</strong> (acceptor) impurities: B, Al, Ga, In</li>
+    <li>Acceptors create holes in the valence band</li>
+    <li>Holes are majority carriers; electrons are minority carriers</li>
+    <li>Acceptor energy level (E_A) is just above the valence band edge (~0.045 eV for B in Si)</li>
+  </ul>
+  <pre><code>p = N_A  (for complete ionization, N_A >> n_i)
+n = n_i^2 / N_A</code></pre>
+
+  <h3>4.3 Compensated Semiconductor</h3>
+  <p>When both donors and acceptors are present:</p>
+  <pre><code>If N_D > N_A:  n-type with n = N_D - N_A,  p = n_i^2 / (N_D - N_A)
+If N_A > N_D:  p-type with p = N_A - N_D,  n = n_i^2 / (N_A - N_D)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Silicon at 300 K is doped with N_D = 10^16 cm^-3 donors. Find electron and hole concentrations.<br>
+    n = N_D = 10^16 cm^-3 (since N_D >> n_i = 1.5 x 10^10)<br>
+    p = n_i^2 / n = (1.5 x 10^10)^2 / 10^16 = 2.25 x 10^20 / 10^16 = <strong>2.25 x 10^4 cm^-3</strong><br>
+    Note: The minority carrier concentration is extremely small compared to majority carriers.
+  </div>
+
+  <h2>5. Fermi Level</h2>
+  <p>The Fermi level (E_F) is the energy level at which the probability of occupation by an electron is exactly 1/2. It determines the carrier concentrations:</p>
+  <pre><code>n = N_C * exp(-(E_C - E_F) / (k*T))
+p = N_V * exp(-(E_F - E_V) / (k*T))</code></pre>
+
+  <h3>5.1 Fermi Level Position</h3>
+  <table>
+    <tr><th>Semiconductor Type</th><th>Fermi Level Position</th></tr>
+    <tr><td>Intrinsic</td><td>Near midgap: E_Fi = (E_C + E_V)/2 + (kT/2)*ln(N_V/N_C)</td></tr>
+    <tr><td>n-type</td><td>Above midgap, closer to E_C: E_F = E_Fi + kT*ln(n/n_i)</td></tr>
+    <tr><td>p-type</td><td>Below midgap, closer to E_V: E_F = E_Fi - kT*ln(p/n_i)</td></tr>
+    <tr><td>Heavily n-type (degenerate)</td><td>Inside the conduction band (E_F > E_C)</td></tr>
+    <tr><td>Heavily p-type (degenerate)</td><td>Inside the valence band (E_F < E_V)</td></tr>
+  </table>
+
+  <h3>5.2 Fermi-Dirac Distribution Function</h3>
+  <pre><code>f(E) = 1 / (1 + exp((E - E_F) / (k*T)))</code></pre>
+  <p>At E = E_F: f(E_F) = 1/2. At T = 0 K: f(E) is a step function (1 below E_F, 0 above E_F).</p>
+
+  <h2>6. Carrier Transport: Drift and Diffusion</h2>
+
+  <h3>6.1 Drift Current</h3>
+  <p>When an electric field E is applied, carriers experience a force and acquire a drift velocity:</p>
+  <pre><code>v_dn = -mu_n * E      (electrons, drift opposite to field)
+v_dp = mu_p * E       (holes, drift along the field)
+
+Drift current density:
+J_n(drift) = q * n * mu_n * E
+J_p(drift) = q * p * mu_p * E
+J_total(drift) = q * (n*mu_n + p*mu_p) * E = sigma * E</code></pre>
+  <p>where <code>sigma = q*(n*mu_n + p*mu_p)</code> is the conductivity and <code>rho = 1/sigma</code> is the resistivity.</p>
+
+  <h3>6.2 Diffusion Current</h3>
+  <p>When a concentration gradient exists, carriers diffuse from high to low concentration:</p>
+  <pre><code>J_n(diffusion) = q * D_n * (dn/dx)
+J_p(diffusion) = -q * D_p * (dp/dx)</code></pre>
+
+  <h3>6.3 Einstein Relation</h3>
+  <p>The diffusion coefficient and mobility are related by:</p>
+  <pre><code>D_n / mu_n = D_p / mu_p = kT / q = V_T</code></pre>
+  <p>At 300 K: V_T = 26 mV. For Si: D_n = 1350 * 0.026 = 35.1 cm^2/s, D_p = 480 * 0.026 = 12.5 cm^2/s.</p>
+
+  <h3>6.4 Total Current Density</h3>
+  <pre><code>J_n = q*n*mu_n*E + q*D_n*(dn/dx)    (drift + diffusion for electrons)
+J_p = q*p*mu_p*E - q*D_p*(dp/dx)    (drift + diffusion for holes)
+J_total = J_n + J_p</code></pre>
+
+  <h2>7. Continuity Equation</h2>
+  <pre><code>dp/dt = G_p - R_p - (1/q) * div(J_p)
+dn/dt = G_n - R_n + (1/q) * div(J_n)</code></pre>
+  <p>where G is generation rate and R is recombination rate. In steady state with no generation:</p>
+  <pre><code>d^2(delta_p)/dx^2 = delta_p / L_p^2
+
+where L_p = sqrt(D_p * tau_p) is the diffusion length</code></pre>
+
+  <h2>8. Hall Effect</h2>
+  <p>When a current-carrying conductor is placed in a perpendicular magnetic field, a voltage (Hall voltage) develops across the conductor in the direction perpendicular to both current and magnetic field.</p>
+
+  <h3>8.1 Hall Voltage</h3>
+  <pre><code>V_H = R_H * I * B / t
+
+where:
+  R_H = Hall coefficient = 1 / (q * n)  for n-type
+  R_H = -1 / (q * p)  for p-type
+  I = current
+  B = magnetic field
+  t = thickness of the sample</code></pre>
+
+  <h3>8.2 Applications of Hall Effect</h3>
+  <ul>
+    <li>Determine carrier type (sign of V_H): positive for p-type, negative for n-type</li>
+    <li>Measure carrier concentration: n = 1 / (q * |R_H|)</li>
+    <li>Measure carrier mobility: mu = |R_H| * sigma = |R_H| / rho</li>
+    <li>Hall effect sensors for magnetic field measurement</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> A silicon sample has resistivity rho = 0.5 ohm-cm. Hall measurement gives R_H = -500 cm^3/C. Find carrier type, concentration, and mobility.<br><br>
+    R_H is negative, so it is <strong>n-type</strong>.<br>
+    n = 1/(q * |R_H|) = 1 / (1.6 x 10^-19 * 500) = <strong>1.25 x 10^16 cm^-3</strong><br>
+    mu_n = |R_H| / rho = 500 / 0.5 = <strong>1000 cm^2/Vs</strong>
+  </div>
+
+  <h2>9. Key Formulas Summary</h2>
+  <table>
+    <tr><th>Formula</th><th>Description</th></tr>
+    <tr><td><code>n * p = n_i^2</code></td><td>Mass action law</td></tr>
+    <tr><td><code>n_i = sqrt(N_C*N_V)*exp(-E_g/(2kT))</code></td><td>Intrinsic carrier concentration</td></tr>
+    <tr><td><code>sigma = q*(n*mu_n + p*mu_p)</code></td><td>Conductivity</td></tr>
+    <tr><td><code>D/mu = kT/q = V_T</code></td><td>Einstein relation</td></tr>
+    <tr><td><code>L = sqrt(D * tau)</code></td><td>Diffusion length</td></tr>
+    <tr><td><code>E_F = E_Fi + kT*ln(n/n_i)</code></td><td>Fermi level (n-type)</td></tr>
+    <tr><td><code>V_H = R_H * I * B / t</code></td><td>Hall voltage</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Semiconductor Physics & Energy Bands",
+    "questions": [
+      {
+        "question": "The mass action law states that for a semiconductor in thermal equilibrium:",
+        "options": ["n + p = n_i", "n * p = n_i^2", "n - p = n_i", "n / p = n_i^2"],
+        "answer": 1,
+        "explanation": "The mass action law n*p = n_i^2 holds for any semiconductor in thermal equilibrium, regardless of doping. It is a fundamental relation."
+      },
+      {
+        "question": "Silicon has an indirect bandgap. This means:",
+        "options": ["It cannot conduct electricity", "The CB minimum and VB maximum are at different k-values", "It has zero bandgap", "It emits light more efficiently than GaAs"],
+        "answer": 1,
+        "explanation": "In an indirect bandgap material, the conduction band minimum and valence band maximum occur at different crystal momenta (k-values), requiring phonon assistance for optical transitions."
+      },
+      {
+        "question": "In an n-type semiconductor, the Fermi level is located:",
+        "options": ["At the center of the bandgap", "Closer to the valence band", "Closer to the conduction band", "Inside the valence band"],
+        "answer": 2,
+        "explanation": "In n-type material, the high electron concentration shifts the Fermi level above midgap, closer to the conduction band edge."
+      },
+      {
+        "question": "The Einstein relation connects:",
+        "options": ["Drift velocity and electric field", "Diffusion coefficient and mobility", "Bandgap and temperature", "Carrier concentration and doping"],
+        "answer": 1,
+        "explanation": "The Einstein relation D/mu = kT/q = V_T connects the diffusion coefficient D to the mobility mu. At 300 K, V_T = 26 mV."
+      },
+      {
+        "question": "In a Hall effect measurement, a negative Hall coefficient indicates:",
+        "options": ["p-type semiconductor", "n-type semiconductor", "Intrinsic semiconductor", "Insulator"],
+        "answer": 1,
+        "explanation": "A negative Hall coefficient (R_H = -1/(q*n)) indicates n-type material where electrons are the majority carriers."
+      },
+      {
+        "question": "If a silicon sample is doped with N_D = 10^17 cm^-3 donors, the minority carrier (hole) concentration at 300 K is approximately:",
+        "options": ["10^17 cm^-3", "1.5 x 10^10 cm^-3", "2.25 x 10^3 cm^-3", "10^7 cm^-3"],
+        "answer": 2,
+        "explanation": "p = n_i^2 / N_D = (1.5 x 10^10)^2 / 10^17 = 2.25 x 10^20 / 10^17 = 2.25 x 10^3 cm^-3."
+      },
+      {
+        "question": "The intrinsic carrier concentration n_i increases with:",
+        "options": ["Decrease in temperature", "Increase in bandgap", "Increase in temperature", "Increase in doping"],
+        "answer": 2,
+        "explanation": "n_i = sqrt(N_C*N_V)*exp(-E_g/(2kT)). As temperature increases, more thermal energy is available to excite electrons across the bandgap, increasing n_i exponentially."
+      },
+      {
+        "question": "The diffusion length L_p represents:",
+        "options": ["The length of the semiconductor sample", "The average distance a hole diffuses before recombining", "The depletion width", "The wavelength of emitted light"],
+        "answer": 1,
+        "explanation": "The diffusion length L_p = sqrt(D_p * tau_p) is the average distance minority carriers (holes in n-type) travel before recombining."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

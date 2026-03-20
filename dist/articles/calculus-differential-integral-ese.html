@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculus: Differential & Integral for ESE | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Calculus: Differential &amp; Integral for ESE</h1>
+  <p class="article-section-tag">Engineering Mathematics | Calculus</p>
+
+  <p>Calculus questions in ESE test your understanding of limits, derivatives, integrals, series expansions, and their applications. This comprehensive guide covers all essential formulas and problem-solving techniques.</p>
+
+  <h2>1. Limits &amp; Continuity</h2>
+
+  <h3>Important Limits</h3>
+  <table>
+    <tr><th>Limit</th><th>Value</th></tr>
+    <tr><td>lim(x-&gt;0) sin(x)/x</td><td>1</td></tr>
+    <tr><td>lim(x-&gt;0) (1 - cos(x))/x<sup>2</sup></td><td>1/2</td></tr>
+    <tr><td>lim(x-&gt;0) tan(x)/x</td><td>1</td></tr>
+    <tr><td>lim(x-&gt;0) (e<sup>x</sup> - 1)/x</td><td>1</td></tr>
+    <tr><td>lim(x-&gt;0) ln(1+x)/x</td><td>1</td></tr>
+    <tr><td>lim(x-&gt;0) (a<sup>x</sup> - 1)/x</td><td>ln(a)</td></tr>
+    <tr><td>lim(n-&gt;inf) (1 + 1/n)<sup>n</sup></td><td>e</td></tr>
+    <tr><td>lim(x-&gt;0) (1 + x)<sup>1/x</sup></td><td>e</td></tr>
+  </table>
+
+  <h3>L'Hopital's Rule</h3>
+  <div class="note">
+    If lim f(x)/g(x) gives 0/0 or inf/inf form, then:<br>
+    <code>lim f(x)/g(x) = lim f'(x)/g'(x)</code><br>
+    Can be applied repeatedly until the indeterminate form is resolved.
+  </div>
+
+  <h3>Continuity Conditions</h3>
+  <p>A function f(x) is continuous at x = a if:</p>
+  <ol>
+    <li>f(a) is defined</li>
+    <li>lim(x-&gt;a) f(x) exists (left limit = right limit)</li>
+    <li>lim(x-&gt;a) f(x) = f(a)</li>
+  </ol>
+
+  <h2>2. Differentiation</h2>
+
+  <h3>Standard Derivatives</h3>
+  <table>
+    <tr><th>f(x)</th><th>f'(x)</th><th>f(x)</th><th>f'(x)</th></tr>
+    <tr><td>x<sup>n</sup></td><td>nx<sup>n-1</sup></td><td>e<sup>x</sup></td><td>e<sup>x</sup></td></tr>
+    <tr><td>sin(x)</td><td>cos(x)</td><td>a<sup>x</sup></td><td>a<sup>x</sup> ln(a)</td></tr>
+    <tr><td>cos(x)</td><td>-sin(x)</td><td>ln(x)</td><td>1/x</td></tr>
+    <tr><td>tan(x)</td><td>sec<sup>2</sup>(x)</td><td>log<sub>a</sub>(x)</td><td>1/(x ln a)</td></tr>
+    <tr><td>sec(x)</td><td>sec(x)tan(x)</td><td>sin<sup>-1</sup>(x)</td><td>1/sqrt(1-x<sup>2</sup>)</td></tr>
+    <tr><td>csc(x)</td><td>-csc(x)cot(x)</td><td>tan<sup>-1</sup>(x)</td><td>1/(1+x<sup>2</sup>)</td></tr>
+  </table>
+
+  <h3>Rules of Differentiation</h3>
+  <ul>
+    <li><strong>Product Rule:</strong> <code>(uv)' = u'v + uv'</code></li>
+    <li><strong>Quotient Rule:</strong> <code>(u/v)' = (u'v - uv')/v<sup>2</sup></code></li>
+    <li><strong>Chain Rule:</strong> <code>d/dx[f(g(x))] = f'(g(x)) * g'(x)</code></li>
+    <li><strong>Leibniz Rule (nth derivative of product):</strong> <code>(uv)<sup>(n)</sup> = sum C(n,k) * u<sup>(n-k)</sup> * v<sup>(k)</sup></code></li>
+  </ul>
+
+  <h2>3. Maxima &amp; Minima</h2>
+
+  <h3>First Derivative Test</h3>
+  <ul>
+    <li>Find critical points where f'(x) = 0 or f'(x) is undefined</li>
+    <li>If f'(x) changes from + to -, it's a local maximum</li>
+    <li>If f'(x) changes from - to +, it's a local minimum</li>
+  </ul>
+
+  <h3>Second Derivative Test</h3>
+  <ul>
+    <li>At critical point x = c: if f''(c) &lt; 0, local maximum</li>
+    <li>If f''(c) &gt; 0, local minimum</li>
+    <li>If f''(c) = 0, test is inconclusive (use higher derivatives)</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> Find maxima/minima of f(x) = x<sup>3</sup> - 3x + 2<br>
+    f'(x) = 3x<sup>2</sup> - 3 = 0 gives x = 1 and x = -1<br>
+    f''(x) = 6x<br>
+    f''(1) = 6 &gt; 0: <strong>Local minimum at x = 1, f(1) = 0</strong><br>
+    f''(-1) = -6 &lt; 0: <strong>Local maximum at x = -1, f(-1) = 4</strong>
+  </div>
+
+  <h3>Maxima/Minima for Functions of Two Variables</h3>
+  <p>For f(x,y), at critical point (a,b) where f<sub>x</sub> = f<sub>y</sub> = 0:</p>
+  <ul>
+    <li>Let D = f<sub>xx</sub> * f<sub>yy</sub> - (f<sub>xy</sub>)<sup>2</sup></li>
+    <li>D &gt; 0 and f<sub>xx</sub> &lt; 0: Local maximum</li>
+    <li>D &gt; 0 and f<sub>xx</sub> &gt; 0: Local minimum</li>
+    <li>D &lt; 0: Saddle point</li>
+    <li>D = 0: Inconclusive</li>
+  </ul>
+
+  <h2>4. Taylor &amp; Maclaurin Series</h2>
+
+  <h3>Taylor Series</h3>
+  <pre><code>f(x) = f(a) + f'(a)(x-a) + f''(a)(x-a)^2/2! + f'''(a)(x-a)^3/3! + ...</code></pre>
+
+  <h3>Maclaurin Series (Taylor series at a = 0)</h3>
+  <table>
+    <tr><th>Function</th><th>Series</th><th>Valid Range</th></tr>
+    <tr><td>e<sup>x</sup></td><td>1 + x + x<sup>2</sup>/2! + x<sup>3</sup>/3! + ...</td><td>All x</td></tr>
+    <tr><td>sin(x)</td><td>x - x<sup>3</sup>/3! + x<sup>5</sup>/5! - ...</td><td>All x</td></tr>
+    <tr><td>cos(x)</td><td>1 - x<sup>2</sup>/2! + x<sup>4</sup>/4! - ...</td><td>All x</td></tr>
+    <tr><td>ln(1+x)</td><td>x - x<sup>2</sup>/2 + x<sup>3</sup>/3 - ...</td><td>-1 &lt; x &le; 1</td></tr>
+    <tr><td>(1+x)<sup>n</sup></td><td>1 + nx + n(n-1)x<sup>2</sup>/2! + ...</td><td>|x| &lt; 1</td></tr>
+    <tr><td>tan<sup>-1</sup>(x)</td><td>x - x<sup>3</sup>/3 + x<sup>5</sup>/5 - ...</td><td>|x| &le; 1</td></tr>
+  </table>
+
+  <h2>5. Integration</h2>
+
+  <h3>Standard Integrals</h3>
+  <table>
+    <tr><th>Integral</th><th>Result</th></tr>
+    <tr><td>integral of x<sup>n</sup> dx</td><td>x<sup>n+1</sup>/(n+1) + C (n not -1)</td></tr>
+    <tr><td>integral of 1/x dx</td><td>ln|x| + C</td></tr>
+    <tr><td>integral of e<sup>x</sup> dx</td><td>e<sup>x</sup> + C</td></tr>
+    <tr><td>integral of sin(x) dx</td><td>-cos(x) + C</td></tr>
+    <tr><td>integral of cos(x) dx</td><td>sin(x) + C</td></tr>
+    <tr><td>integral of sec<sup>2</sup>(x) dx</td><td>tan(x) + C</td></tr>
+    <tr><td>integral of 1/(1+x<sup>2</sup>) dx</td><td>tan<sup>-1</sup>(x) + C</td></tr>
+    <tr><td>integral of 1/sqrt(1-x<sup>2</sup>) dx</td><td>sin<sup>-1</sup>(x) + C</td></tr>
+    <tr><td>integral of 1/sqrt(x<sup>2</sup>+a<sup>2</sup>) dx</td><td>ln|x + sqrt(x<sup>2</sup>+a<sup>2</sup>)| + C</td></tr>
+  </table>
+
+  <h3>Techniques of Integration</h3>
+  <ul>
+    <li><strong>Substitution:</strong> Let u = g(x), then integral becomes integral of f(u) du</li>
+    <li><strong>Integration by Parts:</strong> <code>integral of u dv = uv - integral of v du</code> (LIATE rule for choosing u)</li>
+    <li><strong>Partial Fractions:</strong> Decompose rational functions before integrating</li>
+    <li><strong>Trigonometric Substitution:</strong> For sqrt(a<sup>2</sup>-x<sup>2</sup>), let x = a*sin(t)</li>
+  </ul>
+
+  <h3>LIATE Rule (Priority for u in Integration by Parts)</h3>
+  <p>L - Logarithmic, I - Inverse trig, A - Algebraic, T - Trigonometric, E - Exponential</p>
+
+  <h2>6. Definite Integrals</h2>
+
+  <h3>Properties</h3>
+  <ul>
+    <li><code>integral(a to b) f(x)dx = -integral(b to a) f(x)dx</code></li>
+    <li><code>integral(a to b) f(x)dx = integral(a to c) f(x)dx + integral(c to b) f(x)dx</code></li>
+    <li><code>integral(0 to a) f(x)dx = integral(0 to a) f(a-x)dx</code></li>
+    <li>If f(x) is even: <code>integral(-a to a) f(x)dx = 2 * integral(0 to a) f(x)dx</code></li>
+    <li>If f(x) is odd: <code>integral(-a to a) f(x)dx = 0</code></li>
+  </ul>
+
+  <h3>Reduction Formulas</h3>
+  <div class="note">
+    <strong>Walli's Formula:</strong><br>
+    <code>integral(0 to pi/2) sin<sup>n</sup>(x) dx = integral(0 to pi/2) cos<sup>n</sup>(x) dx</code><br>
+    = [(n-1)(n-3)...1 or 2] / [n(n-2)...2 or 1] * (pi/2 if n is even, 1 if n is odd)
+  </div>
+
+  <h2>7. Multiple Integrals</h2>
+
+  <h3>Double Integral</h3>
+  <p><code>integral integral f(x,y) dA</code> -- evaluate inner integral first, then outer.</p>
+
+  <h3>Change of Order of Integration</h3>
+  <p>When limits are complex, drawing the region and changing the order can simplify the computation.</p>
+
+  <h3>Polar Coordinates</h3>
+  <p><code>dA = r dr d(theta)</code>, x = r*cos(theta), y = r*sin(theta)</p>
+
+  <div class="example">
+    <strong>Example:</strong> Evaluate integral(0 to 1) integral(0 to x) (x+y) dy dx<br>
+    Inner integral: integral(0 to x) (x+y) dy = [xy + y<sup>2</sup>/2] from 0 to x = x<sup>2</sup> + x<sup>2</sup>/2 = 3x<sup>2</sup>/2<br>
+    Outer integral: integral(0 to 1) 3x<sup>2</sup>/2 dx = [x<sup>3</sup>/2] from 0 to 1 = <strong>1/2</strong>
+  </div>
+
+  <h2>8. Applications of Integration</h2>
+  <table>
+    <tr><th>Application</th><th>Formula</th></tr>
+    <tr><td>Area under curve</td><td>A = integral(a to b) f(x) dx</td></tr>
+    <tr><td>Area between curves</td><td>A = integral(a to b) |f(x) - g(x)| dx</td></tr>
+    <tr><td>Volume of revolution (disk)</td><td>V = pi * integral(a to b) [f(x)]<sup>2</sup> dx</td></tr>
+    <tr><td>Volume (shell method)</td><td>V = 2*pi * integral(a to b) x*f(x) dx</td></tr>
+    <tr><td>Arc length</td><td>L = integral(a to b) sqrt(1 + [f'(x)]<sup>2</sup>) dx</td></tr>
+    <tr><td>Surface area of revolution</td><td>S = 2*pi * integral(a to b) f(x)*sqrt(1 + [f'(x)]<sup>2</sup>) dx</td></tr>
+  </table>
+
+  <h2>9. Vector Calculus Essentials</h2>
+  <ul>
+    <li><strong>Gradient:</strong> grad(f) = (df/dx)i + (df/dy)j + (df/dz)k -- points in direction of maximum increase</li>
+    <li><strong>Divergence:</strong> div(F) = dF<sub>x</sub>/dx + dF<sub>y</sub>/dy + dF<sub>z</sub>/dz -- scalar measure of source/sink</li>
+    <li><strong>Curl:</strong> curl(F) = determinant of [i j k; d/dx d/dy d/dz; F<sub>x</sub> F<sub>y</sub> F<sub>z</sub>] -- vector measure of rotation</li>
+    <li><strong>Gauss Divergence Theorem:</strong> Surface integral of F.dS = Volume integral of div(F) dV</li>
+    <li><strong>Stokes' Theorem:</strong> Line integral of F.dr = Surface integral of curl(F).dS</li>
+    <li><strong>Green's Theorem:</strong> 2D special case of Stokes' theorem</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Calculus for ESE",
+    "questions": [
+      {
+        "question": "What is lim(x->0) sin(3x)/x?",
+        "options": ["1", "3", "1/3", "0"],
+        "answer": 1,
+        "explanation": "lim(x->0) sin(3x)/x = lim(x->0) 3*sin(3x)/(3x) = 3 * 1 = 3."
+      },
+      {
+        "question": "The Maclaurin series of e^x starts with:",
+        "options": ["x + x^2/2 + ...", "1 + x + x^2/2! + ...", "1 - x + x^2/2! - ...", "x - x^3/3! + ..."],
+        "answer": 1,
+        "explanation": "e^x = 1 + x + x^2/2! + x^3/3! + ..."
+      },
+      {
+        "question": "If f(x) = x^3 - 6x^2 + 9x + 1, at x = 1:",
+        "options": ["Local maximum", "Local minimum", "Point of inflection", "Neither max nor min"],
+        "answer": 0,
+        "explanation": "f'(x) = 3x^2 - 12x + 9 = 3(x-1)(x-3). f''(x) = 6x - 12. f''(1) = -6 < 0, so local maximum."
+      },
+      {
+        "question": "integral of sin^2(x) dx equals:",
+        "options": ["x/2 - sin(2x)/4 + C", "x/2 + sin(2x)/4 + C", "-cos^2(x)/2 + C", "sin(2x)/2 + C"],
+        "answer": 0,
+        "explanation": "Using identity sin^2(x) = (1 - cos(2x))/2, integral = x/2 - sin(2x)/4 + C."
+      },
+      {
+        "question": "For an odd function f(x), integral from -a to a of f(x) dx equals:",
+        "options": ["2 * integral(0 to a) f(x)dx", "0", "a * f(0)", "Cannot be determined"],
+        "answer": 1,
+        "explanation": "For odd functions, f(-x) = -f(x), so the integral over a symmetric interval is always 0."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

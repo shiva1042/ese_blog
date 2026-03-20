@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transducers: Strain Gauge, LVDT & More | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Transducers: Strain Gauge, LVDT &amp; Temperature Sensors</h1>
+  <p class="article-section-tag">Measurements &amp; Instrumentation &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>A transducer converts one form of energy to another for the purpose of measurement. In instrumentation, transducers convert physical quantities (displacement, temperature, pressure, force) into electrical signals (voltage, current, resistance change) that can be measured, processed, and displayed.</p>
+
+  <h2>1. Transducer Classification</h2>
+
+  <h3>Based on Principle</h3>
+  <table>
+    <tr><th>Type</th><th>Principle</th><th>Examples</th></tr>
+    <tr><td>Resistive</td><td>Change in resistance</td><td>Strain gauge, RTD, thermistor, potentiometer</td></tr>
+    <tr><td>Inductive</td><td>Change in inductance</td><td>LVDT, variable reluctance sensor</td></tr>
+    <tr><td>Capacitive</td><td>Change in capacitance</td><td>Capacitive pressure sensor, proximity sensor</td></tr>
+    <tr><td>Piezoelectric</td><td>Charge generation under stress</td><td>Quartz crystal, PZT accelerometer</td></tr>
+    <tr><td>Thermoelectric</td><td>Seebeck effect</td><td>Thermocouple</td></tr>
+    <tr><td>Photoelectric</td><td>Photon-electron interaction</td><td>Photodiode, LDR, solar cell</td></tr>
+    <tr><td>Electromagnetic</td><td>Faraday's law</td><td>Tachometer, electromagnetic flowmeter</td></tr>
+  </table>
+
+  <h3>Active vs. Passive Transducers</h3>
+  <table>
+    <tr><th>Feature</th><th>Active (Self-generating)</th><th>Passive (Externally powered)</th></tr>
+    <tr><td>External power</td><td>Not required</td><td>Required</td></tr>
+    <tr><td>Output</td><td>Voltage or current</td><td>Change in R, L, or C</td></tr>
+    <tr><td>Examples</td><td>Thermocouple, piezoelectric, photovoltaic</td><td>Strain gauge, LVDT, RTD, thermistor</td></tr>
+  </table>
+
+  <h2>2. Strain Gauge</h2>
+
+  <p>A strain gauge measures mechanical strain (deformation) through a change in electrical resistance. It is the most widely used transducer for force, pressure, torque, and weight measurement.</p>
+
+  <h3>Principle</h3>
+  <pre><code>R = &rho;L/A
+
+When strained: &Delta;R/R = (1 + 2&nu;) &times; &epsilon; + (&Delta;&rho;/&rho;)/&epsilon; &times; &epsilon;
+
+Gauge Factor (GF) = (&Delta;R/R) / &epsilon;
+where &epsilon; = &Delta;L/L = strain</code></pre>
+
+  <h3>Gauge Factor Values</h3>
+  <table>
+    <tr><th>Material</th><th>Gauge Factor</th><th>Notes</th></tr>
+    <tr><td>Metal foil (constantan)</td><td>~2.0</td><td>Most common, linear, stable</td></tr>
+    <tr><td>Nichrome</td><td>~2.2</td><td>Good for high temperature</td></tr>
+    <tr><td>Platinum</td><td>~4.0 to 6.0</td><td>Higher sensitivity</td></tr>
+    <tr><td>Semiconductor (Si/Ge)</td><td>50-200</td><td>Very high sensitivity but nonlinear, temperature sensitive</td></tr>
+  </table>
+
+  <h3>Strain Gauge Bridge Circuit</h3>
+  <p>Strain gauges are almost always used in a Wheatstone bridge configuration for measuring small resistance changes:</p>
+
+  <pre><code>Single active gauge (quarter bridge):
+V_out = (V_s/4) &times; GF &times; &epsilon;
+
+Two active gauges (half bridge, e.g., bending beam):
+V_out = (V_s/2) &times; GF &times; &epsilon;
+
+Four active gauges (full bridge):
+V_out = V_s &times; GF &times; &epsilon;</code></pre>
+
+  <div class="note">
+    <strong>Temperature Compensation:</strong> A dummy gauge (unstrained, same material) in an adjacent arm compensates for temperature-induced resistance changes. In a half-bridge or full-bridge configuration, temperature compensation is inherent.
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> A strain gauge with GF = 2, R = 120 &Omega; is subjected to a strain of 500 &mu;&epsilon; (microstrain) in a quarter bridge with V_s = 10V.<br>
+    &Delta;R/R = GF &times; &epsilon; = 2 &times; 500 &times; 10&supmin;&sup6; = 0.001 = 0.1%<br>
+    &Delta;R = 0.12 &Omega;<br>
+    V_out = (10/4) &times; 2 &times; 500 &times; 10&supmin;&sup6; = 2.5 mV
+  </div>
+
+  <h2>3. LVDT (Linear Variable Differential Transformer)</h2>
+
+  <p>The LVDT measures linear displacement with high accuracy and infinite resolution.</p>
+
+  <h3>Construction and Operation</h3>
+  <ul>
+    <li>One primary coil and two secondary coils wound on a cylindrical former</li>
+    <li>A ferromagnetic core (armature) moves inside the coils</li>
+    <li>Secondary coils are connected in series opposition (differential output)</li>
+    <li>When core is at null position: V_s1 = V_s2, V_out = 0</li>
+    <li>When core moves: one secondary voltage increases, the other decreases</li>
+    <li>V_out = V_s1 - V_s2 is proportional to displacement</li>
+  </ul>
+
+  <h3>Characteristics</h3>
+  <table>
+    <tr><th>Feature</th><th>Value/Description</th></tr>
+    <tr><td>Range</td><td>&plusmn;0.1 mm to &plusmn;250 mm</td></tr>
+    <tr><td>Sensitivity</td><td>Typically 0.5 to 2 mV/V/mm</td></tr>
+    <tr><td>Linearity</td><td>&plusmn;0.25% to &plusmn;0.5% of full scale</td></tr>
+    <tr><td>Resolution</td><td>Theoretically infinite (contactless)</td></tr>
+    <tr><td>Excitation</td><td>AC (1-10 kHz typical)</td></tr>
+    <tr><td>Output</td><td>AC voltage (needs demodulation for DC output)</td></tr>
+    <tr><td>Friction</td><td>Zero (no contact between core and coil)</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>LVDT Advantages:</strong> Infinite resolution (no wipers or contacts), high linearity, rugged construction, no friction/wear, high output (no amplification needed for some applications), direction-sensitive (phase of output indicates direction).
+  </div>
+
+  <h2>4. Temperature Transducers</h2>
+
+  <h3>Thermocouple</h3>
+  <p>Based on the <strong>Seebeck effect</strong>: when two dissimilar metals are joined and the junctions are at different temperatures, an EMF is generated.</p>
+
+  <pre><code>EMF = a(T_h - T_c) + b(T_h - T_c)&sup2; + ...
+Approximately: EMF &asymp; S &times; &Delta;T  (for small &Delta;T)
+where S = Seebeck coefficient (&mu;V/&deg;C)</code></pre>
+
+  <table>
+    <tr><th>Type</th><th>Materials</th><th>Range</th><th>Sensitivity</th></tr>
+    <tr><td>J</td><td>Iron / Constantan</td><td>-210 to 760&deg;C</td><td>~52 &mu;V/&deg;C</td></tr>
+    <tr><td>K</td><td>Chromel / Alumel</td><td>-270 to 1260&deg;C</td><td>~41 &mu;V/&deg;C</td></tr>
+    <tr><td>T</td><td>Copper / Constantan</td><td>-270 to 370&deg;C</td><td>~43 &mu;V/&deg;C</td></tr>
+    <tr><td>E</td><td>Chromel / Constantan</td><td>-270 to 870&deg;C</td><td>~68 &mu;V/&deg;C</td></tr>
+    <tr><td>S</td><td>Platinum / Pt-10%Rh</td><td>-50 to 1480&deg;C</td><td>~10 &mu;V/&deg;C</td></tr>
+    <tr><td>R</td><td>Platinum / Pt-13%Rh</td><td>-50 to 1480&deg;C</td><td>~10 &mu;V/&deg;C</td></tr>
+  </table>
+
+  <h3>RTD (Resistance Temperature Detector)</h3>
+  <p>Based on the principle that resistance of pure metals increases linearly with temperature:</p>
+  <pre><code>R(T) = R_0(1 + &alpha;T + &beta;T&sup2; + ...)
+For Pt100: R_0 = 100 &Omega; at 0&deg;C, &alpha; = 0.00385 &Omega;/&Omega;/&deg;C</code></pre>
+
+  <table>
+    <tr><th>Feature</th><th>RTD</th><th>Thermocouple</th><th>Thermistor</th></tr>
+    <tr><td>Accuracy</td><td>High (&plusmn;0.1&deg;C)</td><td>Moderate (&plusmn;1-2&deg;C)</td><td>Moderate (&plusmn;0.5&deg;C)</td></tr>
+    <tr><td>Range</td><td>-200 to 850&deg;C</td><td>-270 to 1800&deg;C</td><td>-80 to 300&deg;C</td></tr>
+    <tr><td>Linearity</td><td>Good</td><td>Moderate</td><td>Poor (highly nonlinear)</td></tr>
+    <tr><td>Sensitivity</td><td>Low (~0.4 &Omega;/&deg;C)</td><td>Low (~40 &mu;V/&deg;C)</td><td>Very high (~kilo-ohms/&deg;C)</td></tr>
+    <tr><td>Self-heating</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Response time</td><td>Slow</td><td>Fast</td><td>Medium</td></tr>
+    <tr><td>Power supply</td><td>Required</td><td>Not required</td><td>Required</td></tr>
+    <tr><td>Cost</td><td>High</td><td>Low</td><td>Low</td></tr>
+  </table>
+
+  <h3>Thermistor</h3>
+  <p>Semiconductor temperature sensor with very high sensitivity but nonlinear response:</p>
+  <pre><code>NTC (Negative Temperature Coefficient):
+R(T) = R_0 exp[B(1/T - 1/T_0)]
+where B = material constant (3000-5000 K)
+
+PTC (Positive Temperature Coefficient):
+Resistance increases sharply above a critical temperature</code></pre>
+
+  <h2>5. Piezoelectric Transducers</h2>
+
+  <p>Certain crystals (quartz, PZT, Rochelle salt) generate electric charge when mechanically stressed:</p>
+  <pre><code>Q = d &times; F  (charge = piezoelectric coefficient &times; force)
+V = Q/C = dF/C  (voltage across crystal capacitance)</code></pre>
+
+  <h3>Characteristics</h3>
+  <ul>
+    <li><strong>Dynamic measurement only:</strong> Cannot measure static quantities (charge leaks away)</li>
+    <li>Excellent for vibration, acceleration, acoustic pressure measurement</li>
+    <li>Very high natural frequency (wide bandwidth)</li>
+    <li>Self-generating (no external power needed for sensing element)</li>
+    <li>Requires charge amplifier or high-impedance voltage amplifier</li>
+  </ul>
+
+  <h2>6. Capacitive Transducers</h2>
+
+  <pre><code>C = &epsilon;A/d
+
+Three variations:
+1. Variable distance (d): C changes as plates move apart &rarr; displacement
+2. Variable area (A): C changes as overlap area changes &rarr; angular/linear displacement
+3. Variable dielectric (&epsilon;): C changes as dielectric material changes &rarr; level, moisture</code></pre>
+
+  <table>
+    <tr><th>Variation</th><th>Characteristic</th><th>Application</th></tr>
+    <tr><td>Variable d</td><td>Nonlinear (1/d), high sensitivity</td><td>Pressure, small displacement</td></tr>
+    <tr><td>Variable A</td><td>Linear</td><td>Angular position, large displacement</td></tr>
+    <tr><td>Variable &epsilon;</td><td>Depends on material</td><td>Liquid level, humidity, material testing</td></tr>
+  </table>
+
+  <h2>7. Transducer Selection Criteria</h2>
+
+  <table>
+    <tr><th>Criterion</th><th>Description</th></tr>
+    <tr><td>Range</td><td>Must cover the expected measurement range</td></tr>
+    <tr><td>Sensitivity</td><td>Output per unit input; must be adequate for the application</td></tr>
+    <tr><td>Accuracy</td><td>Closeness to true value</td></tr>
+    <tr><td>Linearity</td><td>Linear relationship between input and output preferred</td></tr>
+    <tr><td>Resolution</td><td>Smallest detectable change in input</td></tr>
+    <tr><td>Response time</td><td>Speed of response to input changes</td></tr>
+    <tr><td>Environmental</td><td>Temperature range, humidity, vibration tolerance</td></tr>
+    <tr><td>Loading effect</td><td>Transducer should not significantly affect the measured quantity</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Transducers",
+    "questions": [
+      {
+        "question": "The gauge factor of a metallic strain gauge is typically:",
+        "options": ["0.1 to 0.5", "2", "50 to 200", "500 to 1000"],
+        "answer": 1,
+        "explanation": "Metal foil strain gauges (constantan) have a gauge factor of approximately 2. Semiconductor gauges have GF of 50-200."
+      },
+      {
+        "question": "LVDT has theoretically infinite resolution because:",
+        "options": ["It uses digital encoding", "There is no physical contact between core and coils", "It operates at very high frequency", "It uses laser interferometry"],
+        "answer": 1,
+        "explanation": "The LVDT core moves freely inside the coil without any physical contact (no wipers, brushes, or friction), giving theoretically infinite resolution."
+      },
+      {
+        "question": "A thermocouple is an example of:",
+        "options": ["Passive transducer", "Active (self-generating) transducer", "Digital transducer", "Resistive transducer"],
+        "answer": 1,
+        "explanation": "A thermocouple generates its own EMF (Seebeck effect) without external power, making it an active/self-generating transducer."
+      },
+      {
+        "question": "The Pt100 RTD has a resistance of 100 ohms at:",
+        "options": ["25 degrees C", "0 degrees C", "100 degrees C", "-40 degrees C"],
+        "answer": 1,
+        "explanation": "Pt100 means platinum with 100 ohms at 0 degrees C. The resistance increases with temperature (alpha approximately 0.00385/degree C)."
+      },
+      {
+        "question": "Piezoelectric transducers cannot measure:",
+        "options": ["Vibration", "Static force", "Acoustic pressure", "Dynamic pressure"],
+        "answer": 1,
+        "explanation": "Piezoelectric transducers generate charge only when force changes. The charge leaks away for static forces, so only dynamic quantities can be measured."
+      },
+      {
+        "question": "An NTC thermistor has a resistance that:",
+        "options": ["Increases linearly with temperature", "Decreases exponentially with temperature", "Is constant", "Increases exponentially with temperature"],
+        "answer": 1,
+        "explanation": "NTC (Negative Temperature Coefficient) thermistors have resistance that decreases exponentially as temperature increases: R = R0*exp(B(1/T - 1/T0))."
+      },
+      {
+        "question": "In a strain gauge quarter-bridge with Vs = 10V, GF = 2, and strain = 1000 microstrain, the output voltage is:",
+        "options": ["5 mV", "2.5 mV", "10 mV", "1 mV"],
+        "answer": 0,
+        "explanation": "V_out = (Vs/4) * GF * epsilon = (10/4) * 2 * 1000e-6 = 5 mV."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

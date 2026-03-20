@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KVL, KCL & Circuit Analysis Techniques | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true});</script>
+</head>
+<body>
+<article>
+  <h1>Kirchhoff's Laws &amp; Circuit Analysis Techniques</h1>
+  <p class="article-section-tag">Network Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Kirchhoff's Voltage Law (KVL) and Kirchhoff's Current Law (KCL) are the two foundational pillars of circuit analysis. Together with mesh and nodal analysis, they form the systematic approach to solving any linear electrical network. Mastery of these techniques is essential for the ESE exam.</p>
+
+  <!-- KCL Section -->
+  <h2>1. Kirchhoff's Current Law (KCL)</h2>
+  <p><strong>Statement:</strong> The algebraic sum of all currents entering (or leaving) any node in a circuit is zero at every instant of time.</p>
+  <p>Mathematically:</p>
+  <pre><code>&Sigma; I_entering = &Sigma; I_leaving
+
+Equivalently:  &Sigma; I_k = 0  (at any node)</code></pre>
+
+  <div class="note">
+    <strong>Physical Basis:</strong> KCL is based on the principle of conservation of electric charge. Charge cannot accumulate at a node in a lumped-parameter circuit.
+  </div>
+
+  <h3>KCL Sign Convention</h3>
+  <table>
+    <tr><th>Convention</th><th>Current Entering</th><th>Current Leaving</th></tr>
+    <tr><td>Convention A</td><td>Positive (+)</td><td>Negative (&minus;)</td></tr>
+    <tr><td>Convention B</td><td>Negative (&minus;)</td><td>Positive (+)</td></tr>
+  </table>
+  <p>Either convention may be used consistently. Most textbooks use Convention A.</p>
+
+  <h3>Generalized KCL</h3>
+  <p>KCL can be applied not only to a single node but also to any closed surface (super-node) enclosing part of the circuit. The algebraic sum of all currents crossing the boundary of any closed surface is zero.</p>
+
+  <div class="example">
+    <strong>Example 1:</strong> At a node, three branches carry currents I<sub>1</sub> = 5 A (entering), I<sub>2</sub> = 3 A (leaving), and I<sub>3</sub> (unknown, entering). Find I<sub>3</sub>.<br><br>
+    Applying KCL (Convention A):<br>
+    <code>I<sub>1</sub> &minus; I<sub>2</sub> + I<sub>3</sub> = 0</code><br>
+    <code>5 &minus; 3 + I<sub>3</sub> = 0</code><br>
+    <code>I<sub>3</sub> = &minus;2 A</code><br>
+    The negative sign means I<sub>3</sub> is actually leaving the node, with magnitude 2 A.
+  </div>
+
+  <!-- KVL Section -->
+  <h2>2. Kirchhoff's Voltage Law (KVL)</h2>
+  <p><strong>Statement:</strong> The algebraic sum of all voltages around any closed loop (mesh) in a circuit is zero at every instant of time.</p>
+  <pre><code>&Sigma; V_k = 0  (around any closed loop)</code></pre>
+
+  <div class="note">
+    <strong>Physical Basis:</strong> KVL is based on the principle of conservation of energy. The net work done in moving a unit charge around a closed path is zero in a conservative electric field.
+  </div>
+
+  <h3>KVL Sign Convention</h3>
+  <p>When traversing a loop in a chosen direction:</p>
+  <table>
+    <tr><th>Element</th><th>Traversal Direction</th><th>Voltage Sign</th></tr>
+    <tr><td>Resistor</td><td>In direction of current</td><td>&minus;IR (voltage drop)</td></tr>
+    <tr><td>Resistor</td><td>Against current direction</td><td>+IR (voltage rise)</td></tr>
+    <tr><td>Voltage Source</td><td>&minus; to + terminal</td><td>+V (voltage rise)</td></tr>
+    <tr><td>Voltage Source</td><td>+ to &minus; terminal</td><td>&minus;V (voltage drop)</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example 2:</strong> A series loop contains a 12 V source, R<sub>1</sub> = 4 &Omega;, R<sub>2</sub> = 2 &Omega;. Find the loop current I.<br><br>
+    Applying KVL (clockwise):<br>
+    <code>12 &minus; 4I &minus; 2I = 0</code><br>
+    <code>6I = 12</code><br>
+    <code>I = 2 A</code>
+  </div>
+
+  <!-- Mesh Analysis -->
+  <h2>3. Mesh Analysis (Loop Current Method)</h2>
+  <p>Mesh analysis uses KVL applied to each independent mesh (loop) in a planar circuit. A mesh is a loop that does not contain any other loop within it.</p>
+
+  <h3>Steps for Mesh Analysis</h3>
+  <ol>
+    <li>Identify all meshes in the circuit.</li>
+    <li>Assign a mesh current (usually clockwise) to each mesh.</li>
+    <li>Apply KVL to each mesh, expressing voltages in terms of mesh currents.</li>
+    <li>Solve the resulting system of simultaneous equations.</li>
+  </ol>
+
+  <h3>Number of Mesh Equations</h3>
+  <pre><code>Number of independent mesh equations = b &minus; n + 1
+
+where b = number of branches, n = number of nodes</code></pre>
+
+  <div class="mermaid">
+    graph LR
+      A((Node A)) -->|R1| B((Node B))
+      B -->|R3| C((Node C))
+      A -->|R2| C
+      A -->|Vs| A
+      style A fill:#e3f2fd
+      style B fill:#e3f2fd
+      style C fill:#e3f2fd
+  </div>
+
+  <h3>Mesh Equations in Matrix Form</h3>
+  <p>For a circuit with two meshes:</p>
+  <pre><code>| R11   R12 | | I1 |   | V1 |
+|           | |    | = |    |
+| R21   R22 | | I2 |   | V2 |
+
+Where:
+  R11 = sum of resistances in mesh 1
+  R22 = sum of resistances in mesh 2
+  R12 = R21 = &minus;(mutual resistance between mesh 1 and mesh 2)
+  V1, V2 = algebraic sum of voltage sources in respective meshes</code></pre>
+
+  <div class="important">
+    <strong>Exam Tip:</strong> If all mesh currents are assumed clockwise, the resistance matrix is symmetric (R<sub>ij</sub> = R<sub>ji</sub>) and off-diagonal elements are negative for circuits without dependent sources.
+  </div>
+
+  <div class="example">
+    <strong>Example 3 (Mesh Analysis):</strong> Consider two meshes sharing a common resistor R<sub>3</sub> = 6 &Omega;. Mesh 1 has a 30 V source and R<sub>1</sub> = 4 &Omega;. Mesh 2 has a 10 V source and R<sub>2</sub> = 2 &Omega;.<br><br>
+    Mesh 1 (KVL): <code>30 &minus; 4I<sub>1</sub> &minus; 6(I<sub>1</sub> &minus; I<sub>2</sub>) = 0</code><br>
+    <code>30 &minus; 10I<sub>1</sub> + 6I<sub>2</sub> = 0</code> ... (i)<br><br>
+    Mesh 2 (KVL): <code>&minus;10 &minus; 2I<sub>2</sub> &minus; 6(I<sub>2</sub> &minus; I<sub>1</sub>) = 0</code><br>
+    <code>&minus;10 + 6I<sub>1</sub> &minus; 8I<sub>2</sub> = 0</code> ... (ii)<br><br>
+    Solving (i) and (ii):<br>
+    From (i): <code>10I<sub>1</sub> &minus; 6I<sub>2</sub> = 30</code><br>
+    From (ii): <code>6I<sub>1</sub> &minus; 8I<sub>2</sub> = 10</code><br><br>
+    Multiply (i) by 4 and (ii) by 3:<br>
+    <code>40I<sub>1</sub> &minus; 24I<sub>2</sub> = 120</code><br>
+    <code>18I<sub>1</sub> &minus; 24I<sub>2</sub> = 30</code><br><br>
+    Subtract: <code>22I<sub>1</sub> = 90 &rArr; I<sub>1</sub> = 90/22 = 4.09 A</code><br>
+    <code>I<sub>2</sub> = (6 &times; 4.09 &minus; 10)/8 = 14.54/8 = 1.82 A</code>
+  </div>
+
+  <h3>Handling Current Sources in Mesh Analysis</h3>
+  <table>
+    <tr><th>Case</th><th>Method</th></tr>
+    <tr><td>Current source in outer branch of a mesh</td><td>Mesh current equals the source current (constraint equation)</td></tr>
+    <tr><td>Current source shared between two meshes</td><td>Form a super-mesh by combining the two meshes (eliminate the shared branch) and add the constraint equation from the current source</td></tr>
+  </table>
+
+  <!-- Nodal Analysis -->
+  <h2>4. Nodal Analysis (Node Voltage Method)</h2>
+  <p>Nodal analysis uses KCL applied at each node. One node is selected as the reference (ground) node, and voltages at all other nodes are expressed relative to it.</p>
+
+  <h3>Steps for Nodal Analysis</h3>
+  <ol>
+    <li>Identify all nodes and select a reference node (usually the one with the most connections).</li>
+    <li>Assign node voltages V<sub>1</sub>, V<sub>2</sub>, ... to all non-reference nodes.</li>
+    <li>Apply KCL at each non-reference node, expressing branch currents in terms of node voltages using Ohm's law: <code>I = (V<sub>a</sub> &minus; V<sub>b</sub>) / R</code>.</li>
+    <li>Solve the resulting system of simultaneous equations.</li>
+  </ol>
+
+  <h3>Number of Nodal Equations</h3>
+  <pre><code>Number of independent nodal equations = n &minus; 1
+
+where n = number of nodes</code></pre>
+
+  <h3>Conductance Matrix Form</h3>
+  <pre><code>| G11   G12 | | V1 |   | I1 |
+|           | |    | = |    |
+| G21   G22 | | V2 |   | I2 |
+
+Where:
+  G11 = sum of conductances connected to node 1
+  G22 = sum of conductances connected to node 2
+  G12 = G21 = &minus;(conductance between nodes 1 and 2)
+  I1, I2 = algebraic sum of current sources at respective nodes
+           (positive if entering the node)</code></pre>
+
+  <div class="example">
+    <strong>Example 4 (Nodal Analysis):</strong> Two nodes V<sub>1</sub> and V<sub>2</sub> are connected by a 5 &Omega; resistor. A 3 A current source feeds into node 1. Node 1 is also connected to ground via 10 &Omega;. Node 2 is connected to ground via 4 &Omega;.<br><br>
+    At node 1 (KCL): <code>V<sub>1</sub>/10 + (V<sub>1</sub> &minus; V<sub>2</sub>)/5 = 3</code><br>
+    <code>V<sub>1</sub>(1/10 + 1/5) &minus; V<sub>2</sub>/5 = 3</code><br>
+    <code>0.3V<sub>1</sub> &minus; 0.2V<sub>2</sub> = 3</code> ... (i)<br><br>
+    At node 2 (KCL): <code>V<sub>2</sub>/4 + (V<sub>2</sub> &minus; V<sub>1</sub>)/5 = 0</code><br>
+    <code>&minus;0.2V<sub>1</sub> + 0.45V<sub>2</sub> = 0</code> ... (ii)<br><br>
+    From (ii): <code>V<sub>1</sub> = 0.45V<sub>2</sub>/0.2 = 2.25V<sub>2</sub></code><br>
+    Substituting in (i): <code>0.3(2.25V<sub>2</sub>) &minus; 0.2V<sub>2</sub> = 3</code><br>
+    <code>0.675V<sub>2</sub> &minus; 0.2V<sub>2</sub> = 3</code><br>
+    <code>V<sub>2</sub> = 3/0.475 = 6.32 V</code><br>
+    <code>V<sub>1</sub> = 2.25 &times; 6.32 = 14.21 V</code>
+  </div>
+
+  <h3>Handling Voltage Sources in Nodal Analysis</h3>
+  <table>
+    <tr><th>Case</th><th>Method</th></tr>
+    <tr><td>Voltage source connected to reference node</td><td>Node voltage is directly known from the source voltage</td></tr>
+    <tr><td>Voltage source between two non-reference nodes</td><td>Form a super-node enclosing both nodes and the source. Write KCL for the super-node and add the constraint equation from the voltage source</td></tr>
+  </table>
+
+  <!-- Comparison -->
+  <h2>5. Mesh vs. Nodal Analysis: When to Use Which</h2>
+  <table>
+    <tr><th>Criterion</th><th>Prefer Mesh Analysis</th><th>Prefer Nodal Analysis</th></tr>
+    <tr><td>Circuit type</td><td>Series-dominant circuits</td><td>Parallel-dominant circuits</td></tr>
+    <tr><td>Source type</td><td>Voltage sources present</td><td>Current sources present</td></tr>
+    <tr><td>Fewer equations when</td><td>b &minus; n + 1 &lt; n &minus; 1</td><td>n &minus; 1 &lt; b &minus; n + 1</td></tr>
+    <tr><td>Planarity requirement</td><td>Circuit must be planar</td><td>Works for non-planar circuits too</td></tr>
+    <tr><td>Op-amp circuits</td><td>Less common</td><td>More natural</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>ESE Exam Tip:</strong> For non-planar circuits, mesh analysis cannot be directly applied. Use nodal analysis instead. Also, if the problem asks for voltage, nodal analysis may be more direct; if it asks for current, mesh analysis may be more efficient.
+  </div>
+
+  <h2>6. Key Formulas Summary</h2>
+  <table>
+    <tr><th>Law / Technique</th><th>Formula</th></tr>
+    <tr><td>KCL</td><td>&Sigma; I<sub>k</sub> = 0 at any node</td></tr>
+    <tr><td>KVL</td><td>&Sigma; V<sub>k</sub> = 0 around any closed loop</td></tr>
+    <tr><td>Ohm's Law</td><td>V = IR, I = V/R, R = V/I</td></tr>
+    <tr><td>Series Resistance</td><td>R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub> + ... + R<sub>n</sub></td></tr>
+    <tr><td>Parallel Resistance</td><td>1/R<sub>eq</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + ... + 1/R<sub>n</sub></td></tr>
+    <tr><td>Two Resistors in Parallel</td><td>R<sub>eq</sub> = R<sub>1</sub>R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)</td></tr>
+    <tr><td>Voltage Divider</td><td>V<sub>x</sub> = V<sub>total</sub> &times; R<sub>x</sub> / (R<sub>1</sub> + R<sub>2</sub>)</td></tr>
+    <tr><td>Current Divider</td><td>I<sub>x</sub> = I<sub>total</sub> &times; R<sub>other</sub> / (R<sub>1</sub> + R<sub>2</sub>)</td></tr>
+    <tr><td>Mesh equations count</td><td>b &minus; n + 1</td></tr>
+    <tr><td>Nodal equations count</td><td>n &minus; 1</td></tr>
+  </table>
+
+  <h2>7. Common Mistakes to Avoid</h2>
+  <ul>
+    <li>Forgetting to account for the direction of mesh currents through shared branches.</li>
+    <li>Incorrect sign convention when applying KVL &mdash; be consistent once you choose a direction.</li>
+    <li>Not using super-mesh when a current source is shared between two meshes.</li>
+    <li>Not using super-node when a voltage source is between two non-reference nodes.</li>
+    <li>Confusing conductance (G = 1/R) with resistance when setting up nodal equations.</li>
+    <li>Applying mesh analysis to non-planar circuits.</li>
+  </ul>
+
+  <!-- Quiz -->
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: KVL, KCL & Circuit Analysis Techniques",
+    "questions": [
+      {
+        "question": "KCL is based on the principle of conservation of:",
+        "options": ["Energy", "Charge", "Momentum", "Mass"],
+        "answer": 1,
+        "explanation": "KCL is based on conservation of electric charge. The total charge entering a node must equal the total charge leaving it."
+      },
+      {
+        "question": "KVL is based on the principle of conservation of:",
+        "options": ["Charge", "Flux", "Energy", "Power"],
+        "answer": 2,
+        "explanation": "KVL is based on conservation of energy. The net energy gained or lost by a charge traversing a closed loop is zero."
+      },
+      {
+        "question": "In a circuit with b = 8 branches and n = 5 nodes, how many independent mesh equations are needed?",
+        "options": ["3", "4", "5", "8"],
+        "answer": 1,
+        "explanation": "Number of mesh equations = b - n + 1 = 8 - 5 + 1 = 4."
+      },
+      {
+        "question": "When a current source is shared between two meshes, the technique used is called:",
+        "options": ["Super-node", "Super-mesh", "Source transformation", "Star-delta"],
+        "answer": 1,
+        "explanation": "A super-mesh is formed by combining the two meshes that share the current source, removing the branch containing the source."
+      },
+      {
+        "question": "In nodal analysis, a voltage source between two non-reference nodes is handled using:",
+        "options": ["Super-mesh", "Source absorption", "Super-node", "Norton equivalent"],
+        "answer": 2,
+        "explanation": "A super-node encloses both nodes and the voltage source. KCL is applied to the super-node boundary, and the voltage source provides the constraint equation."
+      },
+      {
+        "question": "For a circuit with 6 nodes, how many independent nodal equations are required?",
+        "options": ["5", "6", "4", "7"],
+        "answer": 0,
+        "explanation": "Number of nodal equations = n - 1 = 6 - 1 = 5."
+      },
+      {
+        "question": "Mesh analysis can only be applied to:",
+        "options": ["Linear circuits", "Non-linear circuits", "Planar circuits", "Circuits with current sources only"],
+        "answer": 2,
+        "explanation": "Mesh analysis requires the circuit to be planar (can be drawn on a plane without crossing branches). For non-planar circuits, nodal analysis must be used."
+      },
+      {
+        "question": "In the conductance matrix of nodal analysis, the off-diagonal terms G_ij (i != j) are:",
+        "options": ["Always positive", "Always negative", "Always zero", "Can be positive or negative"],
+        "answer": 1,
+        "explanation": "For circuits without dependent sources, off-diagonal terms in the conductance matrix are the negative of the conductance connecting nodes i and j, hence always negative (or zero if no direct connection)."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

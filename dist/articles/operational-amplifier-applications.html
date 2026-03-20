@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operational Amplifier Applications | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Operational Amplifier: Ideal Properties &amp; Key Applications</h1>
+  <div class="article-section-tag">Analog Circuits &mdash; ESE Electronics &amp; Telecom</div>
+
+  <h2>1. Ideal Op-Amp Properties</h2>
+  <table>
+    <tr><th>Property</th><th>Ideal Value</th><th>Typical (741)</th></tr>
+    <tr><td>Open-loop voltage gain (A_OL)</td><td>Infinite</td><td>~200,000 (106 dB)</td></tr>
+    <tr><td>Input impedance (Z_in)</td><td>Infinite</td><td>~2 Mohms</td></tr>
+    <tr><td>Output impedance (Z_out)</td><td>Zero</td><td>~75 ohms</td></tr>
+    <tr><td>Bandwidth</td><td>Infinite</td><td>~1 MHz (GBW)</td></tr>
+    <tr><td>CMRR</td><td>Infinite</td><td>~90 dB</td></tr>
+    <tr><td>Slew rate</td><td>Infinite</td><td>~0.5 V/us</td></tr>
+    <tr><td>Input offset voltage</td><td>Zero</td><td>~1-5 mV</td></tr>
+    <tr><td>Input bias current</td><td>Zero</td><td>~80 nA</td></tr>
+  </table>
+
+  <h3>1.1 Golden Rules for Ideal Op-Amp Analysis</h3>
+  <div class="important">
+    <strong>Rule 1 (Virtual Short):</strong> When negative feedback is applied, V+ = V- (the differential input voltage is zero).<br>
+    <strong>Rule 2 (No Input Current):</strong> No current flows into either input terminal (I+ = I- = 0).<br><br>
+    These rules apply ONLY when the op-amp operates in the <strong>linear region</strong> (with negative feedback). They do NOT apply in open-loop or positive feedback (comparator) configurations.
+  </div>
+
+  <h2>2. Inverting Amplifier</h2>
+  <pre><code>Circuit: V_in ---[R_1]---(-) Op-Amp---[R_f]--- V_out
+                          (+) connected to GND
+
+Analysis (using golden rules):
+  V- = V+ = 0  (virtual ground)
+  I_1 = V_in / R_1
+  I_f = I_1  (no current into op-amp)
+  V_out = -I_f * R_f = -V_in * R_f / R_1
+
+Closed-loop gain:    A_v = V_out / V_in = -R_f / R_1
+Input impedance:     Z_in = R_1  (virtual ground at inverting input)
+Output impedance:    Z_out ≈ 0  (ideal op-amp)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> R_1 = 10 kohms, R_f = 100 kohms.<br>
+    A_v = -100/10 = <strong>-10</strong> (gain of 10 with phase inversion).<br>
+    Input impedance = R_1 = <strong>10 kohms</strong>.
+  </div>
+
+  <h2>3. Non-Inverting Amplifier</h2>
+  <pre><code>Circuit: V_in ---(+) Op-Amp---[R_f]--- V_out
+                  (-) ---[R_1]--- GND
+                  (-) ---[R_f]--- V_out
+
+Analysis:
+  V- = V+ = V_in  (virtual short)
+  V_out = V_in * (1 + R_f / R_1)
+
+Closed-loop gain:    A_v = 1 + R_f / R_1
+Input impedance:     Z_in = infinity (ideal)
+Output impedance:    Z_out ≈ 0</code></pre>
+
+  <div class="note">
+    <strong>Special Case &mdash; Voltage Follower (Unity Gain Buffer):</strong> Set R_f = 0 and R_1 = infinity (direct connection from output to inverting input). A_v = 1. Used for impedance matching and buffering.
+  </div>
+
+  <h2>4. Summing Amplifier (Inverting Adder)</h2>
+  <pre><code>Circuit: Multiple inputs V_1, V_2, V_3 through R_1, R_2, R_3 to inverting input.
+         Feedback resistor R_f from output to inverting input.
+         Non-inverting input grounded.
+
+V_out = -R_f * (V_1/R_1 + V_2/R_2 + V_3/R_3)
+
+If R_1 = R_2 = R_3 = R:
+  V_out = -(R_f / R) * (V_1 + V_2 + V_3)
+
+If additionally R_f = R:
+  V_out = -(V_1 + V_2 + V_3)    (simple inverting summer)</code></pre>
+  <p>Applications: Audio mixing, DAC (weighted resistor type), analog computation.</p>
+
+  <h2>5. Difference Amplifier (Subtractor)</h2>
+  <pre><code>Circuit: V_1 through R_1 to inverting input.
+         V_2 through R_2 to non-inverting input.
+         R_f from output to inverting input.
+         R_3 from non-inverting input to ground.
+
+General output:
+  V_out = V_2 * R_f*(R_1+R_3) / (R_1*(R_2+R_3)) - V_1 * R_f/R_1
+
+For R_1 = R_2 and R_f = R_3:
+  V_out = (R_f / R_1) * (V_2 - V_1)
+
+CMRR of difference amplifier depends on resistor matching:
+  CMRR ≈ (1 + R_f/R_1) / (4 * delta_R/R)
+  where delta_R/R is the worst-case resistor tolerance</code></pre>
+
+  <div class="important">
+    <strong>ESE Key Point:</strong> A simple difference amplifier has limited CMRR due to resistor mismatch. For high CMRR applications, use an <strong>instrumentation amplifier</strong> instead.
+  </div>
+
+  <h2>6. Integrator</h2>
+  <pre><code>Circuit: R in input path, C in feedback path (replaces R_f with C_f).
+
+V_out(t) = -(1 / (R*C)) * integral(V_in(t) dt) + V_out(0)
+
+Transfer function: H(s) = -1 / (s*R*C)
+                   H(jw) = -1 / (jw*R*C)
+
+Magnitude: |H(jw)| = 1 / (w*R*C)  (decreases at 20 dB/decade)
+Phase: -90 degrees (constant, plus inversion = -270 or +90 degrees)</code></pre>
+
+  <h3>6.1 Practical Integrator</h3>
+  <p>A large resistor R_f is placed in parallel with C to limit DC gain and prevent output saturation from input offset voltage and bias currents:</p>
+  <pre><code>DC gain limited to: A_v(DC) = -R_f / R
+Integration works for: f >> 1/(2*pi*R_f*C)</code></pre>
+
+  <h2>7. Differentiator</h2>
+  <pre><code>Circuit: C in input path, R in feedback path (replaces R_1 with C_1).
+
+V_out(t) = -R*C * dV_in(t)/dt
+
+Transfer function: H(s) = -s*R*C
+                   H(jw) = -jw*R*C
+
+Magnitude: |H(jw)| = w*R*C  (increases at 20 dB/decade)
+Phase: +90 degrees (plus inversion)</code></pre>
+
+  <h3>7.1 Practical Differentiator</h3>
+  <p>A small resistor R_1 is placed in series with C to limit high-frequency gain and improve stability:</p>
+  <pre><code>High-frequency gain limited to: A_v(HF) = -R_f / R_1
+Differentiation works for: f << 1/(2*pi*R_1*C_1)</code></pre>
+
+  <div class="note">
+    <strong>Integrator vs Differentiator:</strong> The integrator is inherently stable (gain decreases with frequency) and is widely used. The differentiator amplifies noise (gain increases with frequency) and is prone to instability, so it always needs compensation.
+  </div>
+
+  <h2>8. Comparator</h2>
+  <p>An op-amp used in open-loop (no feedback) or with positive feedback acts as a comparator:</p>
+  <pre><code>If V+ > V-: V_out = +V_sat (positive saturation, ~V_CC - 1 V)
+If V+ < V-: V_out = -V_sat (negative saturation, ~V_EE + 1 V)
+
+Zero-crossing detector: V_ref = 0 at one input.
+Level detector: V_ref = specific threshold.</code></pre>
+
+  <h2>9. Schmitt Trigger (Comparator with Hysteresis)</h2>
+  <p>The Schmitt trigger uses <strong>positive feedback</strong> to create two different threshold voltages, preventing output oscillation due to noise on a slowly varying input signal.</p>
+
+  <h3>9.1 Non-Inverting Schmitt Trigger</h3>
+  <pre><code>Feedback from output to non-inverting (+) input through voltage divider R_1, R_2.
+
+Upper Threshold (V_UTP): V_UTP = +V_sat * R_1 / (R_1 + R_2)
+Lower Threshold (V_LTP): V_LTP = -V_sat * R_1 / (R_1 + R_2)
+Hysteresis width: V_H = V_UTP - V_LTP = 2 * V_sat * R_1 / (R_1 + R_2)</code></pre>
+
+  <h3>9.2 Inverting Schmitt Trigger</h3>
+  <pre><code>Input to non-inverting (+) input through R_1, feedback from output through R_2.
+
+V_UTP = V_sat * R_1 / (R_1 + R_2)    (when output is at +V_sat)
+V_LTP = -V_sat * R_1 / (R_1 + R_2)   (when output is at -V_sat)
+
+With reference voltage V_ref:
+V_UTP = V_ref * R_2/(R_1+R_2) + V_sat * R_1/(R_1+R_2)
+V_LTP = V_ref * R_2/(R_1+R_2) - V_sat * R_1/(R_1+R_2)</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> Design a Schmitt trigger with V_UTP = 3 V and V_LTP = 1 V. V_sat = 12 V.<br>
+    Hysteresis: V_H = 3 - 1 = 2 V. Center = (3+1)/2 = 2 V.<br>
+    For non-inverting type centered at 0: R_1/R_2 = V_H / (2*V_sat - V_H) = 2 / (24-2) = 2/22<br>
+    Choose R_1 = 1 kohm, R_2 = 11 kohms. Add V_ref = 2 V to shift the thresholds.
+  </div>
+
+  <h2>10. Instrumentation Amplifier</h2>
+  <p>An instrumentation amplifier provides high CMRR, high input impedance, and adjustable gain using a single resistor. It consists of three op-amps: two input buffer stages and one difference stage.</p>
+
+  <pre><code>Stage 1: Two non-inverting amplifiers (A1, A2) with a gain-setting resistor R_G between them.
+Stage 2: Standard difference amplifier (A3) with matched resistors.
+
+Overall gain: A_v = (1 + 2*R_1/R_G) * (R_3/R_2)
+
+If R_2 = R_3: A_v = 1 + 2*R_1/R_G
+
+Advantages:
+  - Very high input impedance (both inputs see non-inverting input of op-amp)
+  - High CMRR (depends on resistor matching in A3 stage)
+  - Gain set by single resistor R_G
+  - Balanced, differential input</code></pre>
+
+  <h3>10.1 Applications</h3>
+  <ul>
+    <li>Biomedical signal acquisition (ECG, EEG, EMG)</li>
+    <li>Strain gauge and bridge circuit measurement</li>
+    <li>Thermocouple amplification</li>
+    <li>Data acquisition systems</li>
+    <li>Any application requiring amplification of small differential signals in the presence of large common-mode noise</li>
+  </ul>
+
+  <h2>11. Op-Amp Applications Summary Table</h2>
+  <table>
+    <tr><th>Circuit</th><th>Gain / Transfer Function</th><th>Key Feature</th></tr>
+    <tr><td>Inverting amplifier</td><td>-R_f / R_1</td><td>Virtual ground, Z_in = R_1</td></tr>
+    <tr><td>Non-inverting amplifier</td><td>1 + R_f / R_1</td><td>High Z_in, no inversion</td></tr>
+    <tr><td>Voltage follower</td><td>1</td><td>Unity gain buffer</td></tr>
+    <tr><td>Summing amplifier</td><td>-R_f * sum(V_i/R_i)</td><td>Weighted addition</td></tr>
+    <tr><td>Difference amplifier</td><td>(R_f/R_1) * (V2-V1)</td><td>Subtraction</td></tr>
+    <tr><td>Integrator</td><td>-1/(sRC)</td><td>Low-pass, -20 dB/dec slope</td></tr>
+    <tr><td>Differentiator</td><td>-sRC</td><td>High-pass, +20 dB/dec slope</td></tr>
+    <tr><td>Comparator</td><td>Open-loop</td><td>Binary output</td></tr>
+    <tr><td>Schmitt trigger</td><td>Positive feedback</td><td>Hysteresis, noise immunity</td></tr>
+    <tr><td>Instrumentation amp</td><td>1 + 2R/R_G</td><td>High CMRR, single R_G gain set</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Operational Amplifier Applications",
+    "questions": [
+      {
+        "question": "The closed-loop voltage gain of an inverting amplifier with R_1 = 2 kohms and R_f = 20 kohms is:",
+        "options": ["+10", "-10", "+11", "-11"],
+        "answer": 1,
+        "explanation": "For an inverting amplifier, A_v = -R_f/R_1 = -20k/2k = -10. The negative sign indicates phase inversion."
+      },
+      {
+        "question": "The input impedance of an ideal inverting amplifier is:",
+        "options": ["Infinite", "R_f", "R_1", "R_1 + R_f"],
+        "answer": 2,
+        "explanation": "The inverting input is at virtual ground (0 V), so the input impedance seen by the source is simply R_1. This is a disadvantage compared to the non-inverting configuration."
+      },
+      {
+        "question": "A voltage follower (unity gain buffer) has a gain of:",
+        "options": ["0", "1", "-1", "Infinity"],
+        "answer": 1,
+        "explanation": "A voltage follower is a non-inverting amplifier with R_f = 0 and R_1 = infinity, giving A_v = 1 + 0/infinity = 1. It provides impedance transformation without voltage change."
+      },
+      {
+        "question": "An op-amp integrator with R = 10 kohms and C = 1 uF has a gain magnitude of 1 (0 dB) at what frequency?",
+        "options": ["15.9 Hz", "159 Hz", "1.59 kHz", "15.9 kHz"],
+        "answer": 0,
+        "explanation": "|H(jw)| = 1/(wRC) = 1 when w = 1/RC. f = 1/(2*pi*RC) = 1/(2*pi*10^4*10^-6) = 1/(0.0628) = 15.9 Hz."
+      },
+      {
+        "question": "A Schmitt trigger differs from a simple comparator by having:",
+        "options": ["Higher open-loop gain", "Negative feedback", "Positive feedback creating hysteresis", "Lower output voltage"],
+        "answer": 2,
+        "explanation": "The Schmitt trigger uses positive feedback to create two different switching thresholds (hysteresis), which provides noise immunity and prevents output chattering on noisy signals."
+      },
+      {
+        "question": "In an instrumentation amplifier with R_1 = 25 kohms and R_G = 1 kohm (R_2 = R_3), the overall gain is:",
+        "options": ["25", "50", "51", "26"],
+        "answer": 2,
+        "explanation": "A_v = 1 + 2*R_1/R_G = 1 + 2*25k/1k = 1 + 50 = 51."
+      },
+      {
+        "question": "Which op-amp application inherently amplifies high-frequency noise?",
+        "options": ["Integrator", "Differentiator", "Summing amplifier", "Voltage follower"],
+        "answer": 1,
+        "explanation": "The differentiator has a gain that increases with frequency (|H| = wRC), so it amplifies high-frequency noise. This is why practical differentiators always include compensation to limit high-frequency gain."
+      },
+      {
+        "question": "The virtual short concept in op-amp analysis applies when:",
+        "options": ["The op-amp is in open-loop", "Positive feedback is used", "Negative feedback is applied and the op-amp is in linear region", "The op-amp is saturated"],
+        "answer": 2,
+        "explanation": "The virtual short (V+ = V-) only applies when negative feedback keeps the op-amp in its linear region. In open-loop or with positive feedback, the output saturates and V+ is not equal to V-."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

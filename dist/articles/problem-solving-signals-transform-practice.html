@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Problem Solving: Signals & Transform Practice | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Problem Solving: Signals &amp; Systems Transform Practice (20 Problems)</h1>
+  <p class="article-section-tag">Problem Solving | Signals &amp; Systems</p>
+  <p>20 problems on Fourier Transform, Laplace Transform, Z-Transform, convolution, and sampling with step-by-step solutions.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Signals & Systems Practice (20 Problems)",
+    "questions": [
+      {"question": "P1. Fourier Transform of x(t) = e^(-3t)*u(t):", "options": ["1/(3+j*omega)", "3/(9+omega^2)", "1/(j*omega-3)", "3/(3+j*omega)"], "answer": 0, "explanation": "FT{e^(-at)*u(t)} = 1/(a+j*omega). With a=3: 1/(3+j*omega)."},
+      {"question": "P2. Inverse Laplace of F(s) = 5/(s+2):", "options": ["5*e^(-2t)*u(t)", "5*e^(2t)*u(t)", "2*e^(-5t)*u(t)", "5*delta(t)"], "answer": 0, "explanation": "L^(-1){A/(s+a)} = A*e^(-at)*u(t). So 5*e^(-2t)*u(t)."},
+      {"question": "P3. Z-transform of x[n] = 3*(0.5)^n*u[n]:", "options": ["3z/(z-0.5)", "0.5z/(z-3)", "3/(z-0.5)", "z/(z-1.5)"], "answer": 0, "explanation": "Z{a^n*u[n]} = z/(z-a). So Z{3*(0.5)^n*u[n]} = 3z/(z-0.5)."},
+      {"question": "P4. Convolution of e^(-t)*u(t) with e^(-2t)*u(t):", "options": ["(e^(-t)-e^(-2t))*u(t)", "e^(-3t)*u(t)", "(e^(-t)+e^(-2t))*u(t)", "t*e^(-t)*u(t)"], "answer": 0, "explanation": "In s-domain: H(s)=1/((s+1)(s+2))=1/(s+1)-1/(s+2). ILT=(e^(-t)-e^(-2t))*u(t)."},
+      {"question": "P5. Nyquist rate of x(t) = 3*cos(100*pi*t)*cos(500*pi*t):", "options": ["300 Hz", "600 Hz", "500 Hz", "1000 Hz"], "answer": 1, "explanation": "Product gives cos(400*pi*t)+cos(600*pi*t). Frequencies: 200Hz, 300Hz. f_max=300. Nyquist=600 Hz."},
+      {"question": "P6. Energy of x(t) = 2*e^(-t)*u(t):", "options": ["1", "2", "4", "0.5"], "answer": 1, "explanation": "E = integral_0^inf |2*e^(-t)|^2 dt = 4*integral e^(-2t) dt = 4*(1/2) = 2."},
+      {"question": "P7. The system H(s) = (s-1)/(s+2) is:", "options": ["Minimum phase", "Non-minimum phase", "All-pass", "Unstable"], "answer": 1, "explanation": "Zero at s=1 (RHP). System with RHP zeros is non-minimum phase."},
+      {"question": "P8. Final value of F(s) = 10/(s(s+5)):", "options": ["0", "2", "5", "10"], "answer": 1, "explanation": "Final value = lim(s->0) s*F(s) = lim 10/(s+5) = 10/5 = 2."},
+      {"question": "P9. Initial value of F(s) = (3s+2)/(s^2+4s+3):", "options": ["0", "3", "2", "1"], "answer": 1, "explanation": "Initial value = lim(s->inf) s*F(s) = lim s(3s+2)/(s^2+4s+3) = lim (3s^2+2s)/(s^2+4s+3) = 3."},
+      {"question": "P10. DFT frequency resolution with f_s=1000 Hz and N=256:", "options": ["3.91 Hz", "7.81 Hz", "1.95 Hz", "256 Hz"], "answer": 0, "explanation": "Delta_f = f_s/N = 1000/256 = 3.91 Hz."},
+      {"question": "P11. The impulse response h[n]=(0.8)^n*u[n]. Is the system stable?", "options": ["Yes, sum converges to 5", "Yes, sum converges to 10", "No, sum diverges", "Cannot determine"], "answer": 0, "explanation": "Sum|h[n]| = sum(0.8^n) = 1/(1-0.8) = 5 < infinity. Stable."},
+      {"question": "P12. Laplace transform of sin(5t)*u(t):", "options": ["5/(s^2+25)", "s/(s^2+25)", "5/(s^2+5)", "1/(s^2+25)"], "answer": 0, "explanation": "L{sin(omega*t)*u(t)} = omega/(s^2+omega^2) = 5/(s^2+25)."},
+      {"question": "P13. If X(z) = z/(z-0.5) with ROC |z|>0.5, then x[n] is:", "options": ["(0.5)^n * u[n]", "-(0.5)^n * u[-n-1]", "(0.5)^(-n) * u[n]", "delta[n]"], "answer": 0, "explanation": "ROC |z|>0.5 is outside the pole, indicating right-sided (causal) signal: (0.5)^n*u[n]."},
+      {"question": "P14. Convolution of delta[n] with x[n]:", "options": ["0", "x[n]", "delta[n]", "x[n]*delta[n]"], "answer": 1, "explanation": "delta[n] is the identity for convolution: x[n]*delta[n] = x[n]."},
+      {"question": "P15. The Fourier Series coefficient c_0 of f(t) = 3+2cos(t)+sin(2t):", "options": ["3", "2", "1", "0"], "answer": 0, "explanation": "c_0 = DC component = average value = 3."},
+      {"question": "P16. System y[n] = x[n^2] is:", "options": ["Linear, time-invariant", "Linear, time-varying", "Non-linear, time-invariant", "Non-linear, time-varying"], "answer": 1, "explanation": "y[n]=x[n^2] is linear (satisfies superposition) but time-varying (shift in input doesn't produce same shift in output)."},
+      {"question": "P17. The inverse Z-transform of X(z)=1/(1-0.5*z^(-1)), |z|>0.5:", "options": ["(0.5)^n*u[n]", "-(0.5)^n*u[-n-1]", "2^n*u[n]", "delta[n]"], "answer": 0, "explanation": "X(z) = z/(z-0.5), ROC |z|>0.5 (right-sided). x[n] = (0.5)^n*u[n]."},
+      {"question": "P18. Bandwidth of e^(-5t)*u(t) (3-dB bandwidth):", "options": ["5 rad/s", "5/(2*pi) Hz", "Both A and B", "10 rad/s"], "answer": 2, "explanation": "H(omega) = 1/(5+j*omega). |H| = 1/sqrt(25+omega^2). 3dB at omega=5 rad/s = 5/(2*pi) Hz."},
+      {"question": "P19. x(t)*delta(t-3) where x(t)=t^2:", "options": ["t^2", "9", "9*delta(t-3)", "(t-3)^2"], "answer": 3, "explanation": "x(t)*delta(t-t0) = x(t-t0). So t^2*delta(t-3) evaluated through convolution = (t-3)^2*u(t-3). As function: x(t-3) = (t-3)^2."},
+      {"question": "P20. The sampling frequency must be at least ___ for signal with bandwidth 4 kHz:", "options": ["4 kHz", "8 kHz", "2 kHz", "16 kHz"], "answer": 1, "explanation": "Nyquist: f_s >= 2*f_max = 2*4 = 8 kHz."}
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

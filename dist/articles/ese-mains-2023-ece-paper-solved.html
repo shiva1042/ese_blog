@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Mains 2023 Electronics &amp; Telecommunication Paper II Solved | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .solution { background: #f3e5f5; border-left: 4px solid #7b1fa2; padding: 1rem; border-radius: 4px; margin: 0.5rem 0 1.5rem; }
+    .question-box { background: #fff; border: 2px solid #1565c0; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0 0.5rem; }
+    .question-box h3 { margin-top: 0; color: #0d47a1; }
+    .marks-tag { display: inline-block; background: #0d47a1; color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-left: 0.5rem; }
+  </style>
+</head>
+<body>
+<article>
+
+  <div class="article-section-tag">ESE Previous Years &mdash; Mains Paper II (Electronics &amp; Telecommunication)</div>
+
+  <h1>ESE Mains 2023 &mdash; Electronics &amp; Telecommunication Engineering Paper II: Solved Question Bank</h1>
+
+  <h2>Paper Overview</h2>
+  <table>
+    <tr><th>Parameter</th><th>Details</th></tr>
+    <tr><td>Total Marks</td><td>300</td></tr>
+    <tr><td>Duration</td><td>3 Hours</td></tr>
+    <tr><td>Number of Sections</td><td>2 (Section A &amp; Section B)</td></tr>
+    <tr><td>Section A</td><td>Answer any 4 out of 6 questions &times; 37.5 marks = 150 marks</td></tr>
+    <tr><td>Section B</td><td>Answer any 4 out of 6 questions &times; 37.5 marks = 150 marks</td></tr>
+    <tr><td>Nature</td><td>Conventional (descriptive, analytical)</td></tr>
+  </table>
+
+  <div class="important"><strong>Exam Strategy:</strong> Allocate approximately 22 minutes per question. Start with your strongest topics to build confidence and secure marks early.</div>
+
+  <!-- ===================== SECTION A ===================== -->
+  <h2>Section A</h2>
+
+  <!-- Q1 -->
+  <div class="question-box">
+    <h3>Q1. BJT Feedback Amplifier Analysis <span class="marks-tag">20 Marks</span></h3>
+    <p>A single-stage CE BJT amplifier uses a collector-to-base feedback resistor R<sub>F</sub> = 100 k&Omega;. The BJT has &beta; = 150, V<sub>BE(on)</sub> = 0.7 V, and V<sub>CC</sub> = 12 V. The collector load R<sub>C</sub> = 4.7 k&Omega; and r<sub>&pi;</sub> = 2.5 k&Omega;.</p>
+    <p>(a) Determine the Q-point (I<sub>C</sub>, V<sub>CE</sub>) of the transistor.</p>
+    <p>(b) Identify the feedback topology and calculate the voltage gain A<sub>v</sub>, input impedance Z<sub>in</sub>, and output impedance Z<sub>out</sub> with feedback.</p>
+    <p>(c) Discuss the advantages of this feedback configuration over a fixed-bias circuit.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Q-Point Calculation</strong></p>
+    <p>In collector-to-base feedback, the base current I<sub>B</sub> flows through R<sub>F</sub> from the collector:</p>
+    <p><code>V<sub>CC</sub> = I<sub>C</sub>R<sub>C</sub> + V<sub>CE</sub></code> and <code>V<sub>CE</sub> = I<sub>B</sub>R<sub>F</sub> + V<sub>BE</sub></code></p>
+    <p>Since I<sub>C</sub> = &beta;I<sub>B</sub>:</p>
+    <p><code>V<sub>CC</sub> = &beta;I<sub>B</sub>R<sub>C</sub> + I<sub>B</sub>R<sub>F</sub> + V<sub>BE</sub></code></p>
+    <p><code>I<sub>B</sub> = (V<sub>CC</sub> &minus; V<sub>BE</sub>) / (&beta;R<sub>C</sub> + R<sub>F</sub>)</code></p>
+    <p><code>= (12 &minus; 0.7) / (150 &times; 4700 + 100000)</code></p>
+    <p><code>= 11.3 / (705000 + 100000) = 11.3 / 805000 = 14.04 &mu;A</code></p>
+    <p><code>I<sub>C</sub> = &beta;I<sub>B</sub> = 150 &times; 14.04 &times; 10<sup>&minus;6</sup> = 2.106 mA</code></p>
+    <p><code>V<sub>CE</sub> = V<sub>CC</sub> &minus; I<sub>C</sub>R<sub>C</sub> = 12 &minus; 2.106 &times; 10<sup>&minus;3</sup> &times; 4700 = 12 &minus; 9.898 = 2.10 V</code></p>
+    <p>Q-point: <strong>I<sub>C</sub> = 2.106 mA, V<sub>CE</sub> = 2.10 V</strong></p>
+
+    <p><strong>Part (b): Feedback Analysis</strong></p>
+    <p>Feedback topology: <strong>Shunt-shunt (voltage-current) feedback</strong>. The feedback samples the output voltage (at collector) and feeds back a current to the input (base) through R<sub>F</sub>.</p>
+
+    <p>Without feedback, open-loop parameters:</p>
+    <p>Transconductance: <code>g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub> = 2.106 &times; 10<sup>&minus;3</sup> / 0.026 = 81.0 mA/V</code></p>
+    <p>Open-loop voltage gain (without R<sub>F</sub>):</p>
+    <p><code>A<sub>v,OL</sub> = &minus;g<sub>m</sub> &times; (R<sub>C</sub> || R<sub>F</sub>) = &minus;81.0 &times; 10<sup>&minus;3</sup> &times; (4700 || 100000) = &minus;81.0 &times; 4489 = &minus;363.6</code></p>
+
+    <p>For shunt-shunt feedback, feedback factor:</p>
+    <p><code>f = &minus;1/R<sub>F</sub> = &minus;1/100000 = &minus;10<sup>&minus;5</sup> A/V</code></p>
+
+    <p>Transresistance: <code>R<sub>m,OL</sub> = A<sub>v,OL</sub> &times; r<sub>&pi;</sub> = &minus;363.6 &times; 2500 = &minus;909 k&Omega;</code></p>
+    <p>Loop gain: <code>T = &minus;R<sub>m,OL</sub> &times; f = &minus;(&minus;909000) &times; (&minus;10<sup>&minus;5</sup>) = &minus;9.09</code></p>
+    <p>Wait &mdash; for negative feedback, T should be positive. Let us reconsider:</p>
+    <p>Return ratio: <code>|T| = g<sub>m</sub>(R<sub>C</sub> || R<sub>F</sub>) &times; (r<sub>&pi;</sub>/(r<sub>&pi;</sub> + R<sub>F</sub>)) &asymp; g<sub>m</sub>R<sub>C</sub> &times; r<sub>&pi;</sub>/R<sub>F</sub></code></p>
+
+    <p>Using the simplified feedback approach for voltage gain:</p>
+    <p><code>A<sub>v</sub> = &minus;g<sub>m</sub>(R<sub>C</sub> || R<sub>F</sub>) &times; [r<sub>&pi;</sub> || R<sub>F</sub>] / [r<sub>&pi;</sub> || R<sub>F</sub>]</code></p>
+
+    <p>More directly, with the feedback resistor included in the small-signal model:</p>
+    <p><code>Z<sub>in</sub> = (r<sub>&pi;</sub> || R<sub>F</sub>) / (1 + g<sub>m</sub>R<sub>C</sub> &times; r<sub>&pi;</sub>/R<sub>F</sub>)</code> is complex. Let us use the direct circuit analysis:</p>
+
+    <p>Input node KCL: V<sub>in</sub>/r<sub>&pi;</sub> + (V<sub>in</sub> &minus; V<sub>out</sub>)/R<sub>F</sub> = I<sub>in</sub></p>
+    <p>Output node: V<sub>out</sub> = &minus;g<sub>m</sub>V<sub>&pi;</sub> &times; (R<sub>C</sub> || R<sub>F</sub>) where V<sub>&pi;</sub> = V<sub>in</sub></p>
+
+    <p>Closed-loop voltage gain:</p>
+    <p><code>A<sub>v</sub> = V<sub>out</sub>/V<sub>in</sub> = &minus;g<sub>m</sub>(R<sub>C</sub> || R<sub>F</sub>)</code></p>
+    <p><code>R<sub>C</sub> || R<sub>F</sub> = (4700 &times; 100000)/(4700 + 100000) = 4489 &Omega;</code></p>
+    <p><code>A<sub>v</sub> = &minus;81.0 &times; 10<sup>&minus;3</sup> &times; 4489 = &minus;363.6</code></p>
+
+    <p>Input impedance with feedback (seen at base):</p>
+    <p><code>Z<sub>in</sub> = r<sub>&pi;</sub> || [R<sub>F</sub>/(1 + |A<sub>v</sub>|)] = 2500 || [100000/364.6]</code></p>
+    <p><code>= 2500 || 274.3 = (2500 &times; 274.3)/(2500 + 274.3) = 247.2 &Omega;</code></p>
+
+    <p>Output impedance with feedback:</p>
+    <p><code>Z<sub>out</sub> = R<sub>C</sub> || R<sub>F</sub> || [r<sub>o</sub>] &asymp; R<sub>C</sub> || R<sub>F</sub> = 4489 &Omega;</code></p>
+    <p>With the Miller effect, Z<sub>out</sub> is approximately R<sub>C</sub> for most practical purposes.</p>
+
+    <p><strong>Part (c): Advantages of Collector-to-Base Feedback</strong></p>
+    <ul>
+      <li><strong>Bias stability:</strong> If I<sub>C</sub> increases, V<sub>CE</sub> drops, reducing I<sub>B</sub> through R<sub>F</sub>, providing automatic correction. The stability factor S is much lower than fixed bias.</li>
+      <li><strong>Reduced sensitivity to &beta; variations:</strong> The Q-point is relatively independent of transistor &beta; since feedback controls the operating point.</li>
+      <li><strong>Bandwidth improvement:</strong> Negative feedback extends the bandwidth by the factor (1 + T).</li>
+      <li><strong>Lower distortion:</strong> Non-linearity is reduced by the feedback factor.</li>
+      <li><strong>Simple design:</strong> Only one resistor R<sub>F</sub> provides both biasing and AC feedback.</li>
+    </ul>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-box">
+    <h3>Q2. Nyquist Stability Criterion <span class="marks-tag">20 Marks</span></h3>
+    <p>A unity-feedback system has the open-loop transfer function:</p>
+    <p><code>G(s) = K / [s(s + 2)(s + 4)]</code></p>
+    <p>(a) Determine the number of open-loop poles in the right half of the s-plane (P).</p>
+    <p>(b) Sketch the Nyquist plot of G(j&omega;) for K = 48 and determine the number of encirclements of the &minus;1 + j0 point.</p>
+    <p>(c) Using the Nyquist criterion, determine the range of K for closed-loop stability.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Open-Loop Poles</strong></p>
+    <p>Poles of G(s): s = 0, s = &minus;2, s = &minus;4.</p>
+    <p>All poles are on the negative real axis or at the origin. Number of right-half-plane poles: <strong>P = 0</strong>.</p>
+    <p>(The pole at origin is on the j&omega; axis and is handled by the Nyquist contour indentation.)</p>
+
+    <p><strong>Part (b): Nyquist Plot for K = 48</strong></p>
+    <p>Substitute s = j&omega;:</p>
+    <p><code>G(j&omega;) = 48 / [j&omega;(j&omega; + 2)(j&omega; + 4)]</code></p>
+    <p><code>= 48 / [j&omega;(8 &minus; &omega;<sup>2</sup> + j6&omega;)]</code></p>
+    <p><code>= 48 / [j&omega;(8 &minus; &omega;<sup>2</sup>) &minus; 6&omega;<sup>2</sup>]</code></p>
+    <p><code>= 48 / [&minus;6&omega;<sup>2</sup> + j&omega;(8 &minus; &omega;<sup>2</sup>)]</code></p>
+
+    <p>Phase crossover frequency (where &angle;G = &minus;180&deg;): the imaginary part of the denominator must produce a total phase of &minus;180&deg;.</p>
+    <p>Phase of G(j&omega;) = &minus;90&deg; &minus; tan<sup>&minus;1</sup>(&omega;/2) &minus; tan<sup>&minus;1</sup>(&omega;/4)</p>
+    <p>Setting phase = &minus;180&deg;:</p>
+    <p><code>&minus;90&deg; &minus; tan<sup>&minus;1</sup>(&omega;/2) &minus; tan<sup>&minus;1</sup>(&omega;/4) = &minus;180&deg;</code></p>
+    <p><code>tan<sup>&minus;1</sup>(&omega;/2) + tan<sup>&minus;1</sup>(&omega;/4) = 90&deg;</code></p>
+    <p>Using the identity: if tan<sup>&minus;1</sup>(a) + tan<sup>&minus;1</sup>(b) = 90&deg;, then ab = 1:</p>
+    <p><code>(&omega;/2)(&omega;/4) = 1 &rArr; &omega;<sup>2</sup>/8 = 1 &rArr; &omega;<sub>pc</sub> = 2&radic;2 = 2.828 rad/s</code></p>
+
+    <p>Magnitude at &omega;<sub>pc</sub>:</p>
+    <p><code>|G(j2.828)| = 48 / [2.828 &times; &radic;(4 + 8) &times; &radic;(16 + 8)]</code></p>
+    <p><code>= 48 / [2.828 &times; &radic;12 &times; &radic;24] = 48 / [2.828 &times; 3.464 &times; 4.899]</code></p>
+    <p><code>= 48 / 48.0 = 1.0</code></p>
+
+    <p>For K = 48, the Nyquist plot passes exactly through &minus;1 + j0 (since at &omega;<sub>pc</sub> the magnitude is exactly 1 and phase is &minus;180&deg;). The system is <strong>marginally stable</strong>.</p>
+
+    <p>Number of encirclements N = 0 for K &lt; 48 (Nyquist plot does not encircle &minus;1).</p>
+
+    <p><strong>Part (c): Range of K for Stability</strong></p>
+    <p>By the Nyquist criterion: Z = N + P, where Z = number of closed-loop RHP poles.</p>
+    <p>For stability: Z = 0, so N = &minus;P = 0 (since P = 0).</p>
+    <p>The Nyquist plot must not encircle &minus;1 + j0.</p>
+
+    <p>At the phase crossover frequency &omega;<sub>pc</sub> = 2&radic;2:</p>
+    <p><code>|G(j&omega;<sub>pc</sub>)| = K/48</code></p>
+    <p>For |G| &lt; 1 at the &minus;180&deg; crossing: K/48 &lt; 1 &rArr; <strong>K &lt; 48</strong>.</p>
+    <p>Also K &gt; 0 for the system to make physical sense.</p>
+    <p>Range for stability: <strong>0 &lt; K &lt; 48</strong>.</p>
+
+    <div class="note"><strong>Cross-check with Routh:</strong> Characteristic equation: s<sup>3</sup> + 6s<sup>2</sup> + 8s + K = 0. Routh array s<sup>1</sup> row: (48 &minus; K)/6 &gt; 0 &rArr; K &lt; 48. Confirmed.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-box">
+    <h3>Q3. OFDM System Design <span class="marks-tag">20 Marks</span></h3>
+    <p>An OFDM system for wireless broadband uses the following parameters: total bandwidth B = 20 MHz, number of subcarriers N = 64, and cyclic prefix length N<sub>CP</sub> = 16 samples.</p>
+    <p>(a) Calculate the subcarrier spacing &Delta;f, the useful OFDM symbol duration T<sub>u</sub>, the cyclic prefix duration T<sub>CP</sub>, and the total OFDM symbol duration T<sub>s</sub>.</p>
+    <p>(b) If each subcarrier uses 16-QAM modulation and 52 out of 64 subcarriers carry data, compute the data rate.</p>
+    <p>(c) Explain the purpose of the cyclic prefix and its relationship to the channel delay spread. What is the maximum tolerable delay spread?</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): OFDM Timing Parameters</strong></p>
+    <p>Sampling period: <code>T<sub>sample</sub> = 1/B = 1/(20 &times; 10<sup>6</sup>) = 50 ns</code></p>
+    <p>Subcarrier spacing:</p>
+    <p><code>&Delta;f = B/N = 20 &times; 10<sup>6</sup> / 64 = 312.5 kHz</code></p>
+    <p>Useful OFDM symbol duration:</p>
+    <p><code>T<sub>u</sub> = 1/&Delta;f = 1/312500 = 3.2 &mu;s</code></p>
+    <p>(Equivalently: T<sub>u</sub> = N &times; T<sub>sample</sub> = 64 &times; 50 ns = 3.2 &mu;s)</p>
+    <p>Cyclic prefix duration:</p>
+    <p><code>T<sub>CP</sub> = N<sub>CP</sub> &times; T<sub>sample</sub> = 16 &times; 50 ns = 0.8 &mu;s</code></p>
+    <p>Total OFDM symbol duration:</p>
+    <p><code>T<sub>s</sub> = T<sub>u</sub> + T<sub>CP</sub> = 3.2 + 0.8 = 4.0 &mu;s</code></p>
+
+    <p><strong>Part (b): Data Rate Calculation</strong></p>
+    <p>Bits per subcarrier (16-QAM): k = log<sub>2</sub>(16) = 4 bits/symbol</p>
+    <p>Data subcarriers: 52 (remaining 12 are pilots, guard, and DC null)</p>
+    <p>Bits per OFDM symbol: <code>52 &times; 4 = 208 bits</code></p>
+    <p>OFDM symbol rate: <code>1/T<sub>s</sub> = 1/(4 &times; 10<sup>&minus;6</sup>) = 250,000 symbols/s</code></p>
+    <p>Data rate:</p>
+    <p><code>R<sub>b</sub> = 208 &times; 250000 = 52 &times; 10<sup>6</sup> = 52 Mbps</code></p>
+
+    <p>Spectral efficiency: <code>&eta; = 52/20 = 2.6 bps/Hz</code></p>
+    <p>(Without CP overhead: 208/3.2 &mu;s = 65 Mbps, so CP overhead = (65 &minus; 52)/65 = 20%)</p>
+
+    <p><strong>Part (c): Cyclic Prefix Purpose and Delay Spread</strong></p>
+    <p>The cyclic prefix (CP) serves two purposes:</p>
+    <ul>
+      <li><strong>Guard interval:</strong> It absorbs the inter-symbol interference (ISI) caused by multipath delay spread. As long as the channel delay spread &tau;<sub>max</sub> &lt; T<sub>CP</sub>, the delayed copies of the previous symbol do not corrupt the current symbol.</li>
+      <li><strong>Circular convolution:</strong> The CP converts the linear convolution of the channel into circular convolution, which enables simple single-tap equalization in the frequency domain using the FFT. Each subcarrier sees a flat (single complex coefficient) channel.</li>
+    </ul>
+    <p>Maximum tolerable delay spread:</p>
+    <p><code>&tau;<sub>max</sub> &le; T<sub>CP</sub> = 0.8 &mu;s = 800 ns</code></p>
+    <p>This corresponds to a maximum path length difference of:</p>
+    <p><code>&Delta;d = c &times; &tau;<sub>max</sub> = 3 &times; 10<sup>8</sup> &times; 0.8 &times; 10<sup>&minus;6</sup> = 240 m</code></p>
+
+    <div class="note"><strong>Design Trade-off:</strong> A longer CP provides immunity against larger delay spreads but reduces spectral efficiency (more overhead). The CP length is chosen based on the expected channel environment.</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-box">
+    <h3>Q4. Smith Chart Impedance Matching <span class="marks-tag">20 Marks</span></h3>
+    <p>A load impedance Z<sub>L</sub> = (25 &minus; j50) &Omega; is connected to a 50 &Omega; transmission line at a frequency of 1 GHz.</p>
+    <p>(a) Normalize the impedance and plot it on the Smith chart. Determine the reflection coefficient &Gamma; (magnitude and angle).</p>
+    <p>(b) Design a single-stub matching network using a short-circuited stub. Specify the stub length and its distance from the load (both in terms of wavelength).</p>
+    <p>(c) Calculate the VSWR before and after matching.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Normalized Impedance and Reflection Coefficient</strong></p>
+    <p>Normalized impedance:</p>
+    <p><code>z<sub>L</sub> = Z<sub>L</sub>/Z<sub>0</sub> = (25 &minus; j50)/50 = 0.5 &minus; j1.0</code></p>
+
+    <p>Reflection coefficient:</p>
+    <p><code>&Gamma; = (z<sub>L</sub> &minus; 1)/(z<sub>L</sub> + 1) = (0.5 &minus; j1.0 &minus; 1)/(0.5 &minus; j1.0 + 1)</code></p>
+    <p><code>= (&minus;0.5 &minus; j1.0)/(1.5 &minus; j1.0)</code></p>
+    <p>Multiply numerator and denominator by conjugate of denominator:</p>
+    <p><code>= (&minus;0.5 &minus; j1.0)(1.5 + j1.0) / [(1.5)<sup>2</sup> + (1.0)<sup>2</sup>]</code></p>
+    <p><code>= [&minus;0.75 &minus; j0.5 &minus; j1.5 + 1.0] / [2.25 + 1.0]</code></p>
+    <p><code>= [0.25 &minus; j2.0] / 3.25 = 0.0769 &minus; j0.6154</code></p>
+    <p><code>|&Gamma;| = &radic;(0.0769<sup>2</sup> + 0.6154<sup>2</sup>) = &radic;(0.00592 + 0.3787) = &radic;0.3846 = 0.620</code></p>
+    <p><code>&angle;&Gamma; = tan<sup>&minus;1</sup>(&minus;0.6154/0.0769) = tan<sup>&minus;1</sup>(&minus;8.0) &asymp; &minus;83.0&deg;</code> (in fourth quadrant since real part is positive, imaginary is negative)</p>
+    <p>Wait: real part is positive (0.0769) and imaginary is negative (&minus;0.6154), so angle is in the fourth quadrant:</p>
+    <p><code>&angle;&Gamma; = &minus;82.9&deg;</code></p>
+
+    <p><strong>Part (b): Single-Stub Matching</strong></p>
+    <p>Step 1: Convert to normalized admittance:</p>
+    <p><code>y<sub>L</sub> = 1/z<sub>L</sub> = 1/(0.5 &minus; j1.0) = (0.5 + j1.0)/[(0.5)<sup>2</sup> + (1.0)<sup>2</sup>] = (0.5 + j1.0)/1.25 = 0.4 + j0.8</code></p>
+
+    <p>Step 2: Move along the transmission line from the load toward the generator until the real part of the admittance equals 1 (i.e., y = 1 + jb). On the Smith chart (admittance coordinates), rotate clockwise from y<sub>L</sub> = 0.4 + j0.8 until the constant-|&Gamma;| circle intersects the g = 1 circle.</p>
+
+    <p>The two intersection points on the g = 1 circle give two possible solutions. Using analytical method:</p>
+    <p>The admittance at distance d from the load:</p>
+    <p><code>y(d) = [y<sub>L</sub> + j tan(&beta;d)] / [1 + jy<sub>L</sub> tan(&beta;d)]</code></p>
+
+    <p>Setting Re{y(d)} = 1 and solving (letting t = tan(&beta;d)):</p>
+    <p>After algebraic manipulation with y<sub>L</sub> = 0.4 + j0.8:</p>
+    <p><code>t<sup>2</sup>(g<sub>L</sub> &minus; 1) &minus; 2b<sub>L</sub>t + (g<sub>L</sub> &minus; g<sub>L</sub><sup>2</sup> &minus; b<sub>L</sub><sup>2</sup>) = 0</code></p>
+    <p><code>t<sup>2</sup>(&minus;0.6) &minus; 2(0.8)t + (0.4 &minus; 0.16 &minus; 0.64) = 0</code></p>
+    <p><code>&minus;0.6t<sup>2</sup> &minus; 1.6t &minus; 0.4 = 0</code></p>
+    <p><code>0.6t<sup>2</sup> + 1.6t + 0.4 = 0</code></p>
+    <p><code>t = [&minus;1.6 &plusmn; &radic;(2.56 &minus; 0.96)] / 1.2 = [&minus;1.6 &plusmn; &radic;1.6] / 1.2 = [&minus;1.6 &plusmn; 1.265] / 1.2</code></p>
+
+    <p>Solution 1: t<sub>1</sub> = (&minus;1.6 + 1.265)/1.2 = &minus;0.279 &rArr; &beta;d<sub>1</sub> = &pi; &minus; tan<sup>&minus;1</sup>(0.279) = &pi; &minus; 0.272 = 2.870 rad &rArr; d<sub>1</sub>/&lambda; = 2.870/(2&pi;) = <strong>0.457&lambda;</strong></p>
+
+    <p>Solution 2: t<sub>2</sub> = (&minus;1.6 &minus; 1.265)/1.2 = &minus;2.388 &rArr; &beta;d<sub>2</sub> = &pi; &minus; tan<sup>&minus;1</sup>(2.388) = &pi; &minus; 1.174 = 1.968 rad &rArr; d<sub>2</sub>/&lambda; = 1.968/(2&pi;) = <strong>0.313&lambda;</strong></p>
+
+    <p>Taking solution 2 (d = 0.313&lambda;): the susceptance at this point is y = 1 + jb. Substituting t<sub>2</sub> back:</p>
+    <p>The susceptance b &asymp; +1.82. The stub must cancel this: b<sub>stub</sub> = &minus;1.82.</p>
+
+    <p>For a short-circuited stub: <code>b<sub>stub</sub> = &minus;1/tan(&beta;l)</code></p>
+    <p><code>&minus;1.82 = &minus;1/tan(&beta;l) &rArr; tan(&beta;l) = 1/1.82 = 0.549</code></p>
+    <p><code>&beta;l = tan<sup>&minus;1</sup>(0.549) = 0.502 rad &rArr; l/&lambda; = 0.502/(2&pi;) = <strong>0.080&lambda;</strong></code></p>
+
+    <p><strong>Part (c): VSWR Before and After Matching</strong></p>
+    <p>Before matching:</p>
+    <p><code>VSWR = (1 + |&Gamma;|)/(1 &minus; |&Gamma;|) = (1 + 0.620)/(1 &minus; 0.620) = 1.620/0.380 = 4.26</code></p>
+
+    <p>After matching: the impedance is matched to Z<sub>0</sub> = 50 &Omega;, so &Gamma; = 0 and:</p>
+    <p><code>VSWR = 1.0</code> (perfect match)</p>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-box">
+    <h3>Q5. Laplace Transform Circuit Analysis <span class="marks-tag">20 Marks</span></h3>
+    <p>In the circuit below, a voltage source v<sub>s</sub>(t) = 10u(t) V is applied to a series RLC circuit with R = 10 &Omega;, L = 1 H, and C = 0.01 F. Initially, the inductor current i<sub>L</sub>(0<sup>&minus;</sup>) = 0 A and the capacitor voltage v<sub>C</sub>(0<sup>&minus;</sup>) = 0 V.</p>
+    <p>(a) Write the s-domain circuit equation and find the current I(s).</p>
+    <p>(b) Determine the nature of the response (overdamped, critically damped, or underdamped). Find the damping ratio &zeta; and natural frequency &omega;<sub>n</sub>.</p>
+    <p>(c) Obtain the time-domain expression for i(t) using inverse Laplace transform.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): s-Domain Equation</strong></p>
+    <p>Taking Laplace transforms with zero initial conditions:</p>
+    <p><code>V<sub>s</sub>(s) = I(s)[R + sL + 1/(sC)]</code></p>
+    <p><code>10/s = I(s)[10 + s + 100/s]</code></p>
+    <p><code>10/s = I(s)[(s<sup>2</sup> + 10s + 100)/s]</code></p>
+    <p><code>I(s) = 10 / (s<sup>2</sup> + 10s + 100)</code></p>
+
+    <p><strong>Part (b): Response Characterization</strong></p>
+    <p>Characteristic equation: <code>s<sup>2</sup> + 10s + 100 = 0</code></p>
+    <p>Comparing with <code>s<sup>2</sup> + 2&zeta;&omega;<sub>n</sub>s + &omega;<sub>n</sub><sup>2</sup> = 0</code>:</p>
+    <p><code>&omega;<sub>n</sub> = &radic;100 = 10 rad/s</code></p>
+    <p><code>2&zeta;&omega;<sub>n</sub> = 10 &rArr; &zeta; = 10/(2 &times; 10) = 0.5</code></p>
+    <p>Since &zeta; = 0.5 &lt; 1, the response is <strong>underdamped</strong>.</p>
+
+    <p>Roots: <code>s = &minus;5 &plusmn; j&radic;(100 &minus; 25) = &minus;5 &plusmn; j5&radic;3 = &minus;5 &plusmn; j8.66</code></p>
+    <p>Damped frequency: <code>&omega;<sub>d</sub> = &omega;<sub>n</sub>&radic;(1 &minus; &zeta;<sup>2</sup>) = 10&radic;0.75 = 8.66 rad/s</code></p>
+
+    <p><strong>Part (c): Time-Domain Solution</strong></p>
+    <p><code>I(s) = 10 / [(s + 5)<sup>2</sup> + (8.66)<sup>2</sup>]</code></p>
+    <p>Using the standard Laplace pair: <code>&pound;<sup>&minus;1</sup>{&omega;<sub>d</sub>/[(s+&alpha;)<sup>2</sup> + &omega;<sub>d</sub><sup>2</sup>]} = e<sup>&minus;&alpha;t</sup>sin(&omega;<sub>d</sub>t)</code></p>
+    <p><code>I(s) = (10/8.66) &times; [8.66 / ((s+5)<sup>2</sup> + 8.66<sup>2</sup>)]</code></p>
+    <p><code>i(t) = (10/8.66) &times; e<sup>&minus;5t</sup> sin(8.66t) &times; u(t)</code></p>
+    <p><code>i(t) = 1.155 e<sup>&minus;5t</sup> sin(8.66t) A, &nbsp; t &ge; 0</code></p>
+
+    <p>Key parameters of the response:</p>
+    <table>
+      <tr><th>Parameter</th><th>Value</th></tr>
+      <tr><td>Peak current</td><td>&asymp; 0.93 A (at t &asymp; 0.13 s)</td></tr>
+      <tr><td>Settling time (2%)</td><td>&asymp; 4/(&zeta;&omega;<sub>n</sub>) = 4/5 = 0.8 s</td></tr>
+      <tr><td>Oscillation period</td><td>T<sub>d</sub> = 2&pi;/&omega;<sub>d</sub> = 0.726 s</td></tr>
+    </table>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-box">
+    <h3>Q6. Semiconductor Hall Effect <span class="marks-tag">20 Marks</span></h3>
+    <p>A rectangular semiconductor bar (n-type silicon) of dimensions: length L = 10 mm, width w = 2 mm, thickness t = 0.5 mm carries a current I = 10 mA in the x-direction. A magnetic field B = 0.5 T is applied in the z-direction.</p>
+    <p>(a) Explain the Hall effect with a diagram and derive the expression for the Hall voltage V<sub>H</sub>.</p>
+    <p>(b) If the measured Hall voltage is V<sub>H</sub> = 6.25 mV, calculate the carrier concentration n and the Hall coefficient R<sub>H</sub>.</p>
+    <p>(c) If the resistivity of the sample is &rho; = 0.05 &Omega;&middot;m, determine the electron mobility &mu;<sub>n</sub>.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Hall Effect Explanation and Derivation</strong></p>
+    <p>When a current-carrying conductor is placed in a magnetic field perpendicular to the current, the charge carriers experience a Lorentz force that deflects them transversely. This creates a charge accumulation on one side, building up an electric field (Hall field) that opposes further deflection. At equilibrium:</p>
+    <p><code>qE<sub>H</sub> = qv<sub>d</sub>B</code></p>
+    <p>where v<sub>d</sub> is the drift velocity and E<sub>H</sub> is the Hall electric field.</p>
+
+    <p>Current density: <code>J = nqv<sub>d</sub> &rArr; v<sub>d</sub> = J/(nq) = I/(nqwt)</code></p>
+    <p>Hall voltage: <code>V<sub>H</sub> = E<sub>H</sub> &times; w = v<sub>d</sub>Bw = (I &times; B)/(nqt)</code></p>
+    <p>Hall coefficient: <code>R<sub>H</sub> = 1/(nq) = V<sub>H</sub>t/(IB)</code></p>
+
+    <p>For n-type semiconductor: V<sub>H</sub> is negative (electrons deflect opposite to conventional current). For p-type: V<sub>H</sub> is positive.</p>
+
+    <p><strong>Part (b): Carrier Concentration and Hall Coefficient</strong></p>
+    <p>Hall coefficient:</p>
+    <p><code>R<sub>H</sub> = V<sub>H</sub> &times; t / (I &times; B)</code></p>
+    <p><code>= 6.25 &times; 10<sup>&minus;3</sup> &times; 0.5 &times; 10<sup>&minus;3</sup> / (10 &times; 10<sup>&minus;3</sup> &times; 0.5)</code></p>
+    <p><code>= 3.125 &times; 10<sup>&minus;6</sup> / 5 &times; 10<sup>&minus;3</sup> = 6.25 &times; 10<sup>&minus;4</sup> m<sup>3</sup>/C</code></p>
+
+    <p>Carrier concentration:</p>
+    <p><code>n = 1/(R<sub>H</sub> &times; q) = 1/(6.25 &times; 10<sup>&minus;4</sup> &times; 1.6 &times; 10<sup>&minus;19</sup>)</code></p>
+    <p><code>= 1/(10<sup>&minus;22</sup>) = 10<sup>22</sup> /m<sup>3</sup> = 10<sup>16</sup> /cm<sup>3</sup></code></p>
+
+    <p><strong>Part (c): Electron Mobility</strong></p>
+    <p>The relationship between Hall coefficient, resistivity, and mobility:</p>
+    <p><code>&mu;<sub>n</sub> = R<sub>H</sub> / &rho; = 6.25 &times; 10<sup>&minus;4</sup> / 0.05 = 0.0125 m<sup>2</sup>/(V&middot;s) = 125 cm<sup>2</sup>/(V&middot;s)</code></p>
+
+    <p>Verification: <code>&sigma; = nq&mu;<sub>n</sub> = 10<sup>22</sup> &times; 1.6 &times; 10<sup>&minus;19</sup> &times; 0.0125 = 20 S/m</code></p>
+    <p><code>&rho; = 1/&sigma; = 0.05 &Omega;&middot;m</code> &#10003;</p>
+
+    <div class="note"><strong>Applications:</strong> The Hall effect is used for measuring magnetic fields (Hall sensors), determining carrier type and concentration in semiconductors, and in current sensing applications.</div>
+  </div>
+
+  <!-- ===================== SECTION B ===================== -->
+  <h2>Section B</h2>
+
+  <!-- Q7 -->
+  <div class="question-box">
+    <h3>Q7. Antenna Array Factor <span class="marks-tag">20 Marks</span></h3>
+    <p>A uniform linear array (ULA) consists of N = 8 isotropic radiating elements spaced d = &lambda;/2 apart. The elements are fed with equal amplitude and progressive phase shift &alpha;.</p>
+    <p>(a) Derive the array factor AF(&theta;) expression for this array.</p>
+    <p>(b) For broadside radiation (&alpha; = 0), calculate the half-power beamwidth (HPBW), first-null beamwidth (FNBW), and directivity.</p>
+    <p>(c) Determine the value of &alpha; for end-fire radiation and find the corresponding HPBW.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Array Factor Derivation</strong></p>
+    <p>For a ULA with N elements, the array factor is:</p>
+    <p><code>AF = &sum;<sub>n=0</sub><sup>N&minus;1</sup> e<sup>jn&psi;</sup></code></p>
+    <p>where <code>&psi; = &beta;d cos&theta; + &alpha; = (2&pi;/&lambda;)(d)cos&theta; + &alpha;</code></p>
+    <p>For d = &lambda;/2: <code>&psi; = &pi; cos&theta; + &alpha;</code></p>
+
+    <p>Summing the geometric series:</p>
+    <p><code>AF = [1 &minus; e<sup>jN&psi;</sup>] / [1 &minus; e<sup>j&psi;</sup>] = e<sup>j(N&minus;1)&psi;/2</sup> &times; sin(N&psi;/2) / sin(&psi;/2)</code></p>
+
+    <p>Normalized array factor (magnitude):</p>
+    <p><code>|AF<sub>n</sub>| = (1/N) |sin(N&psi;/2) / sin(&psi;/2)| = (1/8) |sin(4&psi;) / sin(&psi;/2)|</code></p>
+
+    <p><strong>Part (b): Broadside Array (&alpha; = 0)</strong></p>
+    <p>For broadside: &alpha; = 0 &rArr; maximum radiation at &theta; = 90&deg; (broadside).</p>
+    <p><code>&psi; = &pi; cos&theta;</code></p>
+
+    <p>First null beamwidth (FNBW):</p>
+    <p>Nulls occur when N&psi;/2 = &plusmn;m&pi; (m &ne; 0, N, 2N...)</p>
+    <p>First null: 4&psi; = &plusmn;&pi; &rArr; &psi; = &plusmn;&pi;/4</p>
+    <p><code>&pi; cos&theta;<sub>null</sub> = &plusmn;&pi;/4 &rArr; cos&theta;<sub>null</sub> = &plusmn;0.25</code></p>
+    <p><code>&theta;<sub>null</sub> = 75.52&deg; and 104.48&deg;</code></p>
+    <p><code>FNBW = 2 &times; (90&deg; &minus; 75.52&deg;) = 28.96&deg;</code></p>
+
+    <p>Half-power beamwidth (HPBW):</p>
+    <p>For large N: <code>HPBW &asymp; 0.886 &times; &lambda;/(Nd) = 0.886 &times; 2/8 = 0.886/4 = 0.2215 rad = 12.7&deg;</code></p>
+
+    <p>Directivity of broadside ULA:</p>
+    <p><code>D = 2Nd/&lambda; = 2 &times; 8 &times; 0.5 = 8.0 &asymp; 9.03 dBi</code></p>
+
+    <p><strong>Part (c): End-Fire Array</strong></p>
+    <p>For end-fire (maximum along &theta; = 0&deg;):</p>
+    <p><code>&alpha; = &minus;&beta;d = &minus;(2&pi;/&lambda;)(&lambda;/2) = &minus;&pi;</code></p>
+    <p>Then <code>&psi; = &pi; cos&theta; &minus; &pi; = &pi;(cos&theta; &minus; 1)</code></p>
+    <p>At &theta; = 0: &psi; = 0 &rArr; maximum (by L'H&ocirc;pital's, AF = N).</p>
+
+    <p>HPBW for end-fire (Hansen-Woodyard approximation):</p>
+    <p><code>HPBW &asymp; 2 &times; cos<sup>&minus;1</sup>(1 &minus; 0.443&lambda;/(Nd))</code></p>
+    <p><code>= 2 &times; cos<sup>&minus;1</sup>(1 &minus; 0.443/4) = 2 &times; cos<sup>&minus;1</sup>(0.889) = 2 &times; 27.2&deg; = 54.4&deg;</code></p>
+
+    <p>End-fire directivity: <code>D = 4Nd/&lambda; = 4 &times; 4 = 16 &asymp; 12.04 dBi</code></p>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-box">
+    <h3>Q8. Delta Modulation SNR <span class="marks-tag">20 Marks</span></h3>
+    <p>A delta modulation (DM) system encodes a sinusoidal signal x(t) = A sin(2&pi;f<sub>m</sub>t) where A = 1 V and f<sub>m</sub> = 1 kHz. The sampling frequency is f<sub>s</sub> = 64 kHz and the step size is &Delta;.</p>
+    <p>(a) Determine the minimum step size &Delta;<sub>min</sub> to avoid slope overload.</p>
+    <p>(b) Calculate the signal-to-granular-noise ratio (SNR<sub>g</sub>) for the optimum step size.</p>
+    <p>(c) Compare the performance with a 4-bit PCM system operating at the same bit rate. Which system provides better SNR?</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Minimum Step Size for No Slope Overload</strong></p>
+    <p>Slope overload occurs when the signal slope exceeds the maximum tracking slope of the DM encoder:</p>
+    <p>Maximum signal slope: <code>(dx/dt)<sub>max</sub> = 2&pi;f<sub>m</sub>A = 2&pi; &times; 1000 &times; 1 = 6283.2 V/s</code></p>
+    <p>Maximum DM tracking slope: <code>&Delta; &times; f<sub>s</sub></code></p>
+    <p>No slope overload condition: <code>&Delta; &times; f<sub>s</sub> &ge; 2&pi;f<sub>m</sub>A</code></p>
+    <p><code>&Delta;<sub>min</sub> = 2&pi;f<sub>m</sub>A / f<sub>s</sub> = 6283.2 / 64000 = 0.0982 V &asymp; 98.2 mV</code></p>
+
+    <p><strong>Part (b): Signal-to-Granular-Noise Ratio</strong></p>
+    <p>Signal power: <code>S = A<sup>2</sup>/2 = 0.5 W</code> (into 1 &Omega;)</p>
+
+    <p>Granular noise power for DM (assuming white quantization noise uniformly distributed over bandwidth B = f<sub>m</sub>):</p>
+    <p><code>N<sub>g</sub> = &Delta;<sup>2</sup>f<sub>m</sub> / (3f<sub>s</sub>)</code></p>
+    <p>Using &Delta; = &Delta;<sub>min</sub> = 0.0982 V:</p>
+    <p><code>N<sub>g</sub> = (0.0982)<sup>2</sup> &times; 1000 / (3 &times; 64000) = 0.00964 &times; 1000 / 192000</code></p>
+    <p><code>= 9.64 / 192000 = 5.02 &times; 10<sup>&minus;5</sup> W</code></p>
+
+    <p><code>SNR<sub>g</sub> = S/N<sub>g</sub> = 0.5 / (5.02 &times; 10<sup>&minus;5</sup>) = 9960</code></p>
+    <p><code>SNR<sub>g</sub> (dB) = 10 log<sub>10</sub>(9960) = 39.98 dB</code></p>
+
+    <p>Using the standard formula for sinusoidal DM: <code>SNR = (3/8&pi;<sup>2</sup>)(f<sub>s</sub>/f<sub>m</sub>)<sup>3</sup></code></p>
+    <p><code>= (3/(8 &times; 9.87)) &times; (64)<sup>3</sup> = 0.03799 &times; 262144 = 9960</code></p>
+    <p><code>SNR = 39.98 dB</code> &#10003;</p>
+
+    <p><strong>Part (c): Comparison with 4-bit PCM</strong></p>
+    <p>Same bit rate: R<sub>b</sub> = f<sub>s</sub> = 64 kbps (DM: 1 bit per sample at 64 kHz).</p>
+    <p>For PCM with n = 4 bits: sampling rate = R<sub>b</sub>/n = 64000/4 = 16000 Hz (well above Nyquist for f<sub>m</sub> = 1 kHz).</p>
+    <p>PCM SNR: <code>SQNR = 1.76 + 6.02 &times; 4 = 1.76 + 24.08 = 25.84 dB</code></p>
+
+    <p>Comparison:</p>
+    <table>
+      <tr><th>System</th><th>Bit Rate</th><th>SNR</th></tr>
+      <tr><td>Delta Modulation</td><td>64 kbps</td><td>39.98 dB</td></tr>
+      <tr><td>4-bit PCM</td><td>64 kbps</td><td>25.84 dB</td></tr>
+    </table>
+    <p><strong>DM provides about 14 dB better SNR</strong> than 4-bit PCM at the same bit rate for this single-tone sinusoidal signal, due to its high oversampling ratio (f<sub>s</sub>/f<sub>m</sub> = 64). However, DM struggles with fast-changing signals and has slope overload issues. PCM is more robust for general signals.</p>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-box">
+    <h3>Q9. Routh-Hurwitz Stability with Parameter K <span class="marks-tag">20 Marks</span></h3>
+    <p>A unity-feedback control system has the characteristic equation:</p>
+    <p><code>s<sup>4</sup> + 2s<sup>3</sup> + (4 + K)s<sup>2</sup> + 6s + (3 + K) = 0</code></p>
+    <p>(a) Construct the Routh array in terms of K.</p>
+    <p>(b) Determine the range of K for which the closed-loop system is stable.</p>
+    <p>(c) Find the value of K at which the system becomes marginally stable and determine the frequency of oscillation.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Routh Array</strong></p>
+    <table>
+      <tr><th>Row</th><th>Col 1</th><th>Col 2</th><th>Col 3</th></tr>
+      <tr><td>s<sup>4</sup></td><td>1</td><td>4 + K</td><td>3 + K</td></tr>
+      <tr><td>s<sup>3</sup></td><td>2</td><td>6</td><td>0</td></tr>
+      <tr><td>s<sup>2</sup></td><td>(2(4+K) &minus; 6)/2 = (2+2K)/2 = 1 + K</td><td>3 + K</td><td>0</td></tr>
+      <tr><td>s<sup>1</sup></td><td>[(1+K)&times;6 &minus; 2(3+K)]/(1+K) = [6+6K &minus; 6 &minus; 2K]/(1+K) = 4K/(1+K)</td><td>0</td><td>0</td></tr>
+      <tr><td>s<sup>0</sup></td><td>3 + K</td><td>0</td><td>0</td></tr>
+    </table>
+
+    <p><strong>Part (b): Stability Conditions</strong></p>
+    <p>For stability, all elements in the first column must be positive:</p>
+    <ul>
+      <li>s<sup>4</sup>: 1 &gt; 0 &#10003; (always)</li>
+      <li>s<sup>3</sup>: 2 &gt; 0 &#10003; (always)</li>
+      <li>s<sup>2</sup>: 1 + K &gt; 0 &rArr; K &gt; &minus;1</li>
+      <li>s<sup>1</sup>: 4K/(1 + K) &gt; 0 &rArr; K and (1+K) must have same sign &rArr; K &gt; 0 or K &lt; &minus;1</li>
+      <li>s<sup>0</sup>: 3 + K &gt; 0 &rArr; K &gt; &minus;3</li>
+    </ul>
+    <p>Combining: K &gt; &minus;1 (from s<sup>2</sup>) AND (K &gt; 0 or K &lt; &minus;1) (from s<sup>1</sup>) AND K &gt; &minus;3 (from s<sup>0</sup>).</p>
+    <p>Intersection: <strong>K &gt; 0</strong></p>
+
+    <p><strong>Part (c): Marginal Stability</strong></p>
+    <p>Marginal stability occurs when K = 0 (s<sup>1</sup> row becomes zero).</p>
+    <p>At K = 0: The s<sup>1</sup> row element is 0. We use the auxiliary equation from the s<sup>2</sup> row:</p>
+    <p><code>A(s) = (1 + K)s<sup>2</sup> + (3 + K) = s<sup>2</sup> + 3 = 0</code></p>
+    <p><code>s<sup>2</sup> = &minus;3 &rArr; s = &plusmn;j&radic;3</code></p>
+    <p>Frequency of oscillation: <code>&omega; = &radic;3 &asymp; 1.732 rad/s</code></p>
+    <p>The system oscillates at frequency <strong>f = &radic;3/(2&pi;) &asymp; 0.276 Hz</strong>.</p>
+
+    <div class="note"><strong>Verification:</strong> At K = 0, the characteristic equation becomes s<sup>4</sup> + 2s<sup>3</sup> + 4s<sup>2</sup> + 6s + 3 = 0. This factors as (s<sup>2</sup> + 3)(s<sup>2</sup> + 2s + 1) = (s<sup>2</sup> + 3)(s + 1)<sup>2</sup> = 0. Roots: s = &plusmn;j&radic;3, s = &minus;1 (double). The purely imaginary roots confirm marginal stability.</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-box">
+    <h3>Q10. Power MOSFET Switching Analysis <span class="marks-tag">20 Marks</span></h3>
+    <p>A power MOSFET (IRF540 type) is used as a switch to drive a resistive load R<sub>L</sub> = 10 &Omega; from a V<sub>DD</sub> = 48 V supply. The MOSFET has R<sub>DS(on)</sub> = 0.04 &Omega;, and switching times t<sub>r</sub> = 50 ns (rise) and t<sub>f</sub> = 35 ns (fall). The switching frequency is f<sub>sw</sub> = 100 kHz and duty cycle D = 0.6.</p>
+    <p>(a) Calculate the conduction (I<sup>2</sup>R) losses during the ON state.</p>
+    <p>(b) Calculate the switching losses per cycle and average switching power loss.</p>
+    <p>(c) Determine the total power dissipation and estimate the junction temperature if &theta;<sub>JA</sub> = 40&deg;C/W and T<sub>ambient</sub> = 25&deg;C.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Conduction Losses</strong></p>
+    <p>Load current (ON state): <code>I<sub>D</sub> = V<sub>DD</sub>/(R<sub>L</sub> + R<sub>DS(on)</sub>) = 48/(10 + 0.04) = 48/10.04 = 4.78 A</code></p>
+    <p>Conduction loss during ON time:</p>
+    <p><code>P<sub>cond</sub> = I<sub>D</sub><sup>2</sup> &times; R<sub>DS(on)</sub> &times; D = (4.78)<sup>2</sup> &times; 0.04 &times; 0.6</code></p>
+    <p><code>= 22.85 &times; 0.04 &times; 0.6 = 0.548 W</code></p>
+
+    <p><strong>Part (b): Switching Losses</strong></p>
+    <p>During turn-on (rise time t<sub>r</sub>), the voltage across the MOSFET transitions from V<sub>DD</sub> to &asymp;0 while current ramps from 0 to I<sub>D</sub>. The instantaneous power during this transition is approximately:</p>
+    <p><code>p(t) &asymp; V<sub>DD</sub> &times; I<sub>D</sub> &times; (t/t<sub>r</sub>) &times; [1 &minus; t/t<sub>r</sub>]</code></p>
+    <p>Energy per turn-on: <code>E<sub>on</sub> = (1/6) &times; V<sub>DD</sub> &times; I<sub>D</sub> &times; t<sub>r</sub></code></p>
+    <p><code>= (1/6) &times; 48 &times; 4.78 &times; 50 &times; 10<sup>&minus;9</sup> = 1.912 &mu;J</code></p>
+
+    <p>Energy per turn-off: <code>E<sub>off</sub> = (1/6) &times; V<sub>DD</sub> &times; I<sub>D</sub> &times; t<sub>f</sub></code></p>
+    <p><code>= (1/6) &times; 48 &times; 4.78 &times; 35 &times; 10<sup>&minus;9</sup> = 1.338 &mu;J</code></p>
+
+    <p>Average switching power:</p>
+    <p><code>P<sub>sw</sub> = (E<sub>on</sub> + E<sub>off</sub>) &times; f<sub>sw</sub></code></p>
+    <p><code>= (1.912 + 1.338) &times; 10<sup>&minus;6</sup> &times; 100 &times; 10<sup>3</sup> = 3.25 &times; 10<sup>&minus;6</sup> &times; 10<sup>5</sup> = 0.325 W</code></p>
+
+    <p><strong>Part (c): Total Dissipation and Junction Temperature</strong></p>
+    <p>Total power dissipation:</p>
+    <p><code>P<sub>total</sub> = P<sub>cond</sub> + P<sub>sw</sub> = 0.548 + 0.325 = 0.873 W</code></p>
+
+    <p>Junction temperature:</p>
+    <p><code>T<sub>J</sub> = T<sub>ambient</sub> + P<sub>total</sub> &times; &theta;<sub>JA</sub> = 25 + 0.873 &times; 40 = 25 + 34.9 = 59.9&deg;C</code></p>
+
+    <p>This is well within the maximum junction temperature of 175&deg;C for the IRF540.</p>
+
+    <div class="important"><strong>Design Notes:</strong> At higher switching frequencies, P<sub>sw</sub> increases linearly and may dominate. Gate driver design (fast gate charge/discharge) minimizes t<sub>r</sub> and t<sub>f</sub>. A heatsink can reduce &theta;<sub>JA</sub> significantly.</div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question-box">
+    <h3>Q11. FIR Digital Filter Design <span class="marks-tag">20 Marks</span></h3>
+    <p>Design a linear-phase FIR low-pass filter using the window method with the following specifications: cutoff frequency &omega;<sub>c</sub> = 0.4&pi; rad/sample, filter order N = 8 (i.e., 9 coefficients), using a Hamming window.</p>
+    <p>(a) Determine the ideal impulse response h<sub>d</sub>[n] for the desired low-pass filter.</p>
+    <p>(b) Apply the Hamming window and calculate the filter coefficients h[n] for n = 0, 1, ..., 8.</p>
+    <p>(c) Discuss the properties of the Hamming window and how it affects the filter's frequency response.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Ideal Impulse Response</strong></p>
+    <p>The ideal low-pass filter has frequency response:</p>
+    <p><code>H<sub>d</sub>(e<sup>j&omega;</sup>) = 1 for |&omega;| &le; &omega;<sub>c</sub>, and 0 otherwise</code></p>
+    <p>The ideal impulse response (infinite, non-causal):</p>
+    <p><code>h<sub>d</sub>[n] = sin(&omega;<sub>c</sub>n) / (&pi;n) = sin(0.4&pi;n) / (&pi;n)</code></p>
+    <p>For a causal Type I FIR (odd length = 9), center at M = N/2 = 4:</p>
+    <p><code>h<sub>d</sub>[n] = sin(0.4&pi;(n &minus; 4)) / (&pi;(n &minus; 4)), &nbsp; n = 0, 1, ..., 8</code></p>
+    <p>At n = 4: <code>h<sub>d</sub>[4] = &omega;<sub>c</sub>/&pi; = 0.4</code> (by L'H&ocirc;pital's rule)</p>
+
+    <p>Computed ideal coefficients:</p>
+    <table>
+      <tr><th>n</th><th>n &minus; 4</th><th>h<sub>d</sub>[n]</th></tr>
+      <tr><td>0</td><td>&minus;4</td><td>sin(&minus;1.6&pi;)/(&minus;4&pi;) = sin(1.6&pi;)/(4&pi;) = &minus;0.9511/(12.566) = &minus;0.0757</td></tr>
+      <tr><td>1</td><td>&minus;3</td><td>sin(&minus;1.2&pi;)/(&minus;3&pi;) = sin(1.2&pi;)/(3&pi;) = &minus;0.5878/(9.425) = &minus;0.0624</td></tr>
+      <tr><td>2</td><td>&minus;2</td><td>sin(&minus;0.8&pi;)/(&minus;2&pi;) = sin(0.8&pi;)/(2&pi;) = 0.5878/(6.283) = 0.0935</td></tr>
+      <tr><td>3</td><td>&minus;1</td><td>sin(&minus;0.4&pi;)/(&minus;&pi;) = sin(0.4&pi;)/&pi; = 0.9511/3.1416 = 0.3027</td></tr>
+      <tr><td>4</td><td>0</td><td>0.4</td></tr>
+      <tr><td>5</td><td>1</td><td>0.3027</td></tr>
+      <tr><td>6</td><td>2</td><td>0.0935</td></tr>
+      <tr><td>7</td><td>3</td><td>&minus;0.0624</td></tr>
+      <tr><td>8</td><td>4</td><td>&minus;0.0757</td></tr>
+    </table>
+
+    <p><strong>Part (b): Hamming Window and Filter Coefficients</strong></p>
+    <p>Hamming window: <code>w[n] = 0.54 &minus; 0.46 cos(2&pi;n/N) = 0.54 &minus; 0.46 cos(2&pi;n/8)</code></p>
+    <table>
+      <tr><th>n</th><th>w[n]</th><th>h<sub>d</sub>[n]</th><th>h[n] = h<sub>d</sub>[n] &times; w[n]</th></tr>
+      <tr><td>0</td><td>0.08</td><td>&minus;0.0757</td><td>&minus;0.0061</td></tr>
+      <tr><td>1</td><td>0.2532</td><td>&minus;0.0624</td><td>&minus;0.0158</td></tr>
+      <tr><td>2</td><td>0.6424</td><td>0.0935</td><td>0.0601</td></tr>
+      <tr><td>3</td><td>0.9544</td><td>0.3027</td><td>0.2889</td></tr>
+      <tr><td>4</td><td>1.0</td><td>0.4</td><td>0.4</td></tr>
+      <tr><td>5</td><td>0.9544</td><td>0.3027</td><td>0.2889</td></tr>
+      <tr><td>6</td><td>0.6424</td><td>0.0935</td><td>0.0601</td></tr>
+      <tr><td>7</td><td>0.2532</td><td>&minus;0.0624</td><td>&minus;0.0158</td></tr>
+      <tr><td>8</td><td>0.08</td><td>&minus;0.0757</td><td>&minus;0.0061</td></tr>
+    </table>
+
+    <p>The filter coefficients are symmetric about n = 4, confirming linear phase.</p>
+
+    <p><strong>Part (c): Hamming Window Properties</strong></p>
+    <ul>
+      <li><strong>Main lobe width:</strong> Approximately 8&pi;/N = 8&pi;/8 = &pi; rad (or 4&Delta;f in frequency bins). This is twice the rectangular window, meaning reduced frequency resolution.</li>
+      <li><strong>Sidelobe level:</strong> &minus;43 dB (vs. &minus;13 dB for rectangular). This provides excellent stopband attenuation.</li>
+      <li><strong>Minimum stopband attenuation:</strong> Approximately 53 dB, suitable for most practical applications.</li>
+      <li><strong>Transition bandwidth:</strong> Approximately 8&pi;/(N+1) &asymp; 2.79 rad/sample. The wider transition band is the trade-off for better stopband rejection.</li>
+    </ul>
+
+    <div class="note"><strong>Summary:</strong> The Hamming window provides a good balance between main lobe width and sidelobe suppression. It is widely used when stopband attenuation of 40&ndash;53 dB is sufficient. For higher attenuation, the Blackman or Kaiser window should be used.</div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question-box">
+    <h3>Q12. Cavity Resonator Q-Factor <span class="marks-tag">20 Marks</span></h3>
+    <p>A rectangular cavity resonator is formed by shorting both ends of a WR-90 waveguide (a = 22.86 mm, b = 10.16 mm) with conducting walls. The cavity length is d = 30 mm and the walls are made of copper (&sigma; = 5.8 &times; 10<sup>7</sup> S/m).</p>
+    <p>(a) Determine the resonant frequencies of the TE<sub>101</sub> and TE<sub>102</sub> modes.</p>
+    <p>(b) Calculate the quality factor Q for the TE<sub>101</sub> mode.</p>
+    <p>(c) Discuss the applications of cavity resonators and the factors that affect Q.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Part (a): Resonant Frequencies</strong></p>
+    <p>For a rectangular cavity resonator, the resonant frequency for TE<sub>mnp</sub> mode:</p>
+    <p><code>f<sub>mnp</sub> = (c/2) &times; &radic;[(m/a)<sup>2</sup> + (n/b)<sup>2</sup> + (p/d)<sup>2</sup>]</code></p>
+
+    <p>TE<sub>101</sub> mode (m=1, n=0, p=1):</p>
+    <p><code>f<sub>101</sub> = (3 &times; 10<sup>8</sup>/2) &times; &radic;[(1/0.02286)<sup>2</sup> + 0 + (1/0.030)<sup>2</sup>]</code></p>
+    <p><code>= 1.5 &times; 10<sup>8</sup> &times; &radic;[(43.74)<sup>2</sup> + (33.33)<sup>2</sup>]</code></p>
+    <p><code>= 1.5 &times; 10<sup>8</sup> &times; &radic;[1913.2 + 1110.9]</code></p>
+    <p><code>= 1.5 &times; 10<sup>8</sup> &times; &radic;3024.1 = 1.5 &times; 10<sup>8</sup> &times; 55.0 = 8.25 GHz</code></p>
+
+    <p>TE<sub>102</sub> mode (m=1, n=0, p=2):</p>
+    <p><code>f<sub>102</sub> = (3 &times; 10<sup>8</sup>/2) &times; &radic;[(43.74)<sup>2</sup> + (66.67)<sup>2</sup>]</code></p>
+    <p><code>= 1.5 &times; 10<sup>8</sup> &times; &radic;[1913.2 + 4444.9]</code></p>
+    <p><code>= 1.5 &times; 10<sup>8</sup> &times; &radic;6358.1 = 1.5 &times; 10<sup>8</sup> &times; 79.74 = 11.96 GHz</code></p>
+
+    <p><strong>Part (b): Q-Factor for TE<sub>101</sub></strong></p>
+    <p>For the TE<sub>101</sub> mode in a rectangular cavity, the unloaded Q is:</p>
+    <p><code>Q = &omega;&mu;<sub>0</sub>V / (R<sub>s</sub> &times; S<sub>eff</sub>)</code></p>
+    <p>where V is the cavity volume, R<sub>s</sub> is the surface resistance, and S<sub>eff</sub> accounts for wall losses.</p>
+
+    <p>Surface resistance of copper at f = 8.25 GHz:</p>
+    <p><code>R<sub>s</sub> = &radic;(&pi;f&mu;<sub>0</sub>/&sigma;) = &radic;(&pi; &times; 8.25 &times; 10<sup>9</sup> &times; 4&pi; &times; 10<sup>&minus;7</sup> / 5.8 &times; 10<sup>7</sup>)</code></p>
+    <p><code>= &radic;(1.784 &times; 10<sup>&minus;4</sup>) = 0.01336 &Omega;</code></p>
+
+    <p>Skin depth: <code>&delta; = 1/&radic;(&pi;f&mu;<sub>0</sub>&sigma;) = 1/&radic;(&pi; &times; 8.25 &times; 10<sup>9</sup> &times; 4&pi; &times; 10<sup>&minus;7</sup> &times; 5.8 &times; 10<sup>7</sup>) = 7.27 &times; 10<sup>&minus;7</sup> m = 0.727 &mu;m</code></p>
+
+    <p>For TE<sub>101</sub> mode, the simplified Q formula:</p>
+    <p><code>Q = (k<sub>101</sub> &times; a &times; b &times; d) / [2R<sub>s</sub>/((&omega;&mu;<sub>0</sub>)) &times; ...]</code></p>
+
+    <p>Using the standard result for TE<sub>10p</sub> mode:</p>
+    <p><code>Q = (&pi;&eta;/2R<sub>s</sub>) &times; [abd(k<sub>101</sub>)<sup>2</sup>] / [2b(a<sup>3</sup> + d<sup>3</sup>)(&pi;/a)<sup>2</sup>(&pi;/d)<sup>2</sup>/(k<sub>101</sub>)<sup>2</sup> + ad(a<sup>2</sup> + d<sup>2</sup>)]</code></p>
+
+    <p>More practically, for a TE<sub>101</sub> cavity with a &gt; d &gt; b:</p>
+    <p><code>Q &asymp; (&pi;&eta;abd(k<sub>101</sub>a)<sup>2</sup>) / (4R<sub>s</sub>[a<sup>3</sup>d + ad<sup>3</sup> + 2b(a<sup>3</sup> + d<sup>3</sup>)/2])</code></p>
+
+    <p>Simplified numerical estimate for typical X-band cavity:</p>
+    <p>Cavity volume: <code>V = abd = 0.02286 &times; 0.01016 &times; 0.030 = 6.97 &times; 10<sup>&minus;6</sup> m<sup>3</sup></code></p>
+    <p><code>Q &asymp; (2&pi;f&mu;<sub>0</sub>) &times; V / (2R<sub>s</sub> &times; S<sub>total</sub>/2)</code></p>
+    <p>Total inner surface area: <code>S = 2(ab + bd + ad) = 2(2.323 &times; 10<sup>&minus;4</sup> + 3.048 &times; 10<sup>&minus;4</sup> + 6.858 &times; 10<sup>&minus;4</sup>) = 2 &times; 1.2229 &times; 10<sup>&minus;3</sup> = 2.446 &times; 10<sup>&minus;3</sup> m<sup>2</sup></code></p>
+
+    <p>Approximate Q:</p>
+    <p><code>Q &asymp; (abd&delta;) &times; (&pi;f&mu;<sub>0</sub>&sigma;) / S = volume/(S &times; &delta;/2)</code></p>
+    <p>A useful approximation: <code>Q &asymp; Volume / (&delta; &times; S/2)</code></p>
+    <p><code>Q &asymp; 6.97 &times; 10<sup>&minus;6</sup> / (7.27 &times; 10<sup>&minus;7</sup> &times; 1.223 &times; 10<sup>&minus;3</sup>) = 6.97 &times; 10<sup>&minus;6</sup> / (8.89 &times; 10<sup>&minus;10</sup>) &asymp; 7840</code></p>
+
+    <p>The Q-factor for a copper TE<sub>101</sub> cavity at X-band is approximately <strong>Q &asymp; 7800</strong>.</p>
+
+    <p><strong>Part (c): Applications and Factors Affecting Q</strong></p>
+    <p><strong>Applications:</strong></p>
+    <ul>
+      <li>Frequency meters and wavemeters (tunable cavities)</li>
+      <li>Microwave oscillators (reflex klystron, magnetron)</li>
+      <li>Bandpass filters in communication systems</li>
+      <li>Particle accelerators (accelerating cavities)</li>
+      <li>Material characterization (dielectric measurements)</li>
+    </ul>
+    <p><strong>Factors affecting Q:</strong></p>
+    <ul>
+      <li><strong>Wall conductivity:</strong> Higher &sigma; &rArr; lower R<sub>s</sub> &rArr; higher Q. Silver-plated cavities offer the best Q.</li>
+      <li><strong>Surface roughness:</strong> Increases effective R<sub>s</sub>, reducing Q.</li>
+      <li><strong>Cavity dimensions:</strong> Larger cavities have higher Q (volume-to-surface ratio increases).</li>
+      <li><strong>Operating mode:</strong> Higher-order modes generally have higher Q.</li>
+      <li><strong>Coupling apertures:</strong> Coupling holes reduce loaded Q (Q<sub>L</sub> = Q<sub>0</sub>/(1 + &beta;)).</li>
+      <li><strong>Dielectric filling:</strong> Lossy dielectrics reduce Q; air-filled cavities have the highest Q.</li>
+    </ul>
+  </div>
+
+  <!-- ===================== QUIZ SECTION ===================== -->
+  <h2>Practice Quiz: ESE Mains 2023 E&amp;T Topics</h2>
+
+  <div class="note">Test your understanding with these 8 MCQs drawn from the paper's topics.</div>
+
+  <div class="question-box">
+    <h3>Quiz Q1</h3>
+    <p>In a collector-to-base feedback BJT amplifier, the feedback topology is:</p>
+    <p>(a) Series-series &nbsp; (b) Series-shunt &nbsp; (c) Shunt-shunt &nbsp; (d) Shunt-series</p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q2</h3>
+    <p>For the open-loop transfer function G(s) = K/[s(s+2)(s+4)], the Nyquist criterion requires N = 0 for stability because:</p>
+    <p>(a) There are 2 RHP poles &nbsp; (b) P = 0 (no RHP poles) &nbsp; (c) The system is type-2 &nbsp; (d) The gain is always positive</p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q3</h3>
+    <p>In OFDM, the cyclic prefix length must be:</p>
+    <p>(a) Equal to the OFDM symbol duration &nbsp; (b) Greater than the maximum channel delay spread &nbsp; (c) Equal to zero for maximum efficiency &nbsp; (d) Half the FFT size</p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q4</h3>
+    <p>The Hall coefficient R<sub>H</sub> for an n-type semiconductor is:</p>
+    <p>(a) Positive &nbsp; (b) Negative &nbsp; (c) Zero &nbsp; (d) Complex</p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q5</h3>
+    <p>For a broadside uniform linear array with N elements and spacing d = &lambda;/2, the directivity is:</p>
+    <p>(a) N &nbsp; (b) 2N &nbsp; (c) N<sup>2</sup> &nbsp; (d) N/2</p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q6</h3>
+    <p>In delta modulation, slope overload occurs when:</p>
+    <p>(a) Step size is too large &nbsp; (b) The signal changes faster than the encoder can track &nbsp; (c) Sampling rate is too high &nbsp; (d) The input signal is DC</p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q7</h3>
+    <p>The Hamming window provides a minimum stopband attenuation of approximately:</p>
+    <p>(a) 21 dB &nbsp; (b) 44 dB &nbsp; (c) 53 dB &nbsp; (d) 74 dB</p>
+  </div>
+
+  <div class="question-box">
+    <h3>Quiz Q8</h3>
+    <p>The Q-factor of a microwave cavity resonator can be increased by:</p>
+    <p>(a) Using walls with lower conductivity &nbsp; (b) Making the cavity smaller &nbsp; (c) Silver-plating the inner walls &nbsp; (d) Increasing coupling aperture size</p>
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: ESE Mains 2023 E&T",
+    "questions": [
+      {
+        "question": "In a collector-to-base feedback BJT amplifier, the feedback topology is:",
+        "options": ["Series-series", "Series-shunt", "Shunt-shunt", "Shunt-series"],
+        "answer": 2
+      },
+      {
+        "question": "For G(s) = K/[s(s+2)(s+4)], the Nyquist criterion requires N = 0 for stability because:",
+        "options": ["There are 2 RHP poles", "P = 0 (no RHP poles)", "The system is type-2", "The gain is always positive"],
+        "answer": 1
+      },
+      {
+        "question": "In OFDM, the cyclic prefix length must be:",
+        "options": ["Equal to the OFDM symbol duration", "Greater than the maximum channel delay spread", "Equal to zero for maximum efficiency", "Half the FFT size"],
+        "answer": 1
+      },
+      {
+        "question": "The Hall coefficient for an n-type semiconductor is:",
+        "options": ["Positive", "Negative", "Zero", "Complex"],
+        "answer": 1
+      },
+      {
+        "question": "For a broadside ULA with N elements and d = λ/2, the directivity is:",
+        "options": ["N", "2N", "N²", "N/2"],
+        "answer": 0
+      },
+      {
+        "question": "In delta modulation, slope overload occurs when:",
+        "options": ["Step size is too large", "The signal changes faster than the encoder can track", "Sampling rate is too high", "The input signal is DC"],
+        "answer": 1
+      },
+      {
+        "question": "The Hamming window provides a minimum stopband attenuation of approximately:",
+        "options": ["21 dB", "44 dB", "53 dB", "74 dB"],
+        "answer": 2
+      },
+      {
+        "question": "The Q-factor of a microwave cavity resonator can be increased by:",
+        "options": ["Using walls with lower conductivity", "Making the cavity smaller", "Silver-plating the inner walls", "Increasing coupling aperture size"],
+        "answer": 2
+      }
+    ]
+  }
+  </script>
+
+</article>
+</body>
+</html>

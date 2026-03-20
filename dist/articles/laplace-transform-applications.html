@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laplace Transform &amp; Applications | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Laplace Transform &amp; Applications</h1>
+  <p class="article-section-tag">Signals &amp; Systems &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>The Laplace transform is a powerful generalization of the Fourier transform that enables analysis of systems with growing/decaying signals and handles initial conditions naturally. It is the primary tool for solving linear differential equations and analyzing continuous-time LTI systems.</p>
+
+  <h2>1. Definition</h2>
+  <p><strong>Bilateral (Two-Sided) Laplace Transform:</strong></p>
+  <p><code>X(s) = &int;<sub>-&infin;</sub><sup>&infin;</sup> x(t) e<sup>-st</sup> dt</code> where s = &sigma; + j&omega;</p>
+  <p><strong>Unilateral (One-Sided) Laplace Transform:</strong></p>
+  <p><code>X(s) = &int;<sub>0<sup>-</sup></sub><sup>&infin;</sup> x(t) e<sup>-st</sup> dt</code></p>
+  <p>The unilateral form is used when initial conditions are needed (circuit analysis, control systems).</p>
+
+  <h2>2. Region of Convergence (ROC)</h2>
+  <p>The ROC is the set of values of s for which the Laplace integral converges. The ROC is essential for uniquely determining the inverse Laplace transform.</p>
+
+  <h3>ROC Properties</h3>
+  <table>
+    <tr><th>Signal Type</th><th>ROC</th></tr>
+    <tr><td>Right-sided (causal): e<sup>-at</sup>u(t)</td><td>Re{s} &gt; -a (right half-plane)</td></tr>
+    <tr><td>Left-sided (anti-causal): -e<sup>-at</sup>u(-t)</td><td>Re{s} &lt; -a (left half-plane)</td></tr>
+    <tr><td>Two-sided: e<sup>-a|t|</sup></td><td>Strip: -a &lt; Re{s} &lt; a</td></tr>
+    <tr><td>Finite duration</td><td>Entire s-plane (possibly excluding s=0 or s=&infin;)</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Critical Rule:</strong> A causal LTI system is BIBO stable if and only if all poles of H(s) lie in the left half of the s-plane (Re{s} &lt; 0), and the ROC includes the j&omega; axis.
+  </div>
+
+  <h2>3. Common Laplace Transform Pairs</h2>
+  <table>
+    <tr><th>x(t) [t &ge; 0]</th><th>X(s)</th><th>ROC</th></tr>
+    <tr><td>&delta;(t)</td><td>1</td><td>All s</td></tr>
+    <tr><td>u(t)</td><td>1/s</td><td>Re{s} &gt; 0</td></tr>
+    <tr><td>tu(t)</td><td>1/s<sup>2</sup></td><td>Re{s} &gt; 0</td></tr>
+    <tr><td>t<sup>n</sup>u(t)</td><td>n!/s<sup>n+1</sup></td><td>Re{s} &gt; 0</td></tr>
+    <tr><td>e<sup>-at</sup>u(t)</td><td>1/(s+a)</td><td>Re{s} &gt; -a</td></tr>
+    <tr><td>te<sup>-at</sup>u(t)</td><td>1/(s+a)<sup>2</sup></td><td>Re{s} &gt; -a</td></tr>
+    <tr><td>t<sup>n</sup>e<sup>-at</sup>u(t)</td><td>n!/(s+a)<sup>n+1</sup></td><td>Re{s} &gt; -a</td></tr>
+    <tr><td>sin(&omega;t)u(t)</td><td>&omega;/(s<sup>2</sup>+&omega;<sup>2</sup>)</td><td>Re{s} &gt; 0</td></tr>
+    <tr><td>cos(&omega;t)u(t)</td><td>s/(s<sup>2</sup>+&omega;<sup>2</sup>)</td><td>Re{s} &gt; 0</td></tr>
+    <tr><td>e<sup>-at</sup>sin(&omega;t)u(t)</td><td>&omega;/((s+a)<sup>2</sup>+&omega;<sup>2</sup>)</td><td>Re{s} &gt; -a</td></tr>
+    <tr><td>e<sup>-at</sup>cos(&omega;t)u(t)</td><td>(s+a)/((s+a)<sup>2</sup>+&omega;<sup>2</sup>)</td><td>Re{s} &gt; -a</td></tr>
+  </table>
+
+  <h2>4. Properties of the Laplace Transform</h2>
+  <table>
+    <tr><th>Property</th><th>Time Domain</th><th>s-Domain</th></tr>
+    <tr><td>Linearity</td><td>ax(t) + by(t)</td><td>aX(s) + bY(s)</td></tr>
+    <tr><td>Time Shift</td><td>x(t - t<sub>0</sub>)u(t - t<sub>0</sub>)</td><td>e<sup>-st<sub>0</sub></sup>X(s)</td></tr>
+    <tr><td>s-Domain Shift</td><td>e<sup>-at</sup>x(t)</td><td>X(s + a)</td></tr>
+    <tr><td>Time Scaling</td><td>x(at), a &gt; 0</td><td>(1/a)X(s/a)</td></tr>
+    <tr><td>Differentiation</td><td>dx/dt</td><td>sX(s) - x(0<sup>-</sup>)</td></tr>
+    <tr><td>nth Derivative</td><td>d<sup>n</sup>x/dt<sup>n</sup></td><td>s<sup>n</sup>X(s) - s<sup>n-1</sup>x(0<sup>-</sup>) - ... - x<sup>(n-1)</sup>(0<sup>-</sup>)</td></tr>
+    <tr><td>Integration</td><td>&int;<sub>0</sub><sup>t</sup> x(&tau;) d&tau;</td><td>X(s)/s</td></tr>
+    <tr><td>Convolution</td><td>x(t) * h(t)</td><td>X(s)H(s)</td></tr>
+    <tr><td>Multiplication by t</td><td>tx(t)</td><td>-dX(s)/ds</td></tr>
+  </table>
+
+  <h2>5. Inverse Laplace Transform: Partial Fraction Expansion</h2>
+  <p>The most common method for finding inverse Laplace transforms is partial fraction expansion followed by table lookup.</p>
+
+  <h3>Case 1: Distinct Real Poles</h3>
+  <p><code>X(s) = B(s)/A(s) = A<sub>1</sub>/(s - p<sub>1</sub>) + A<sub>2</sub>/(s - p<sub>2</sub>) + ... </code></p>
+  <p>Residues: <code>A<sub>k</sub> = (s - p<sub>k</sub>)X(s)|<sub>s=p<sub>k</sub></sub></code></p>
+
+  <div class="example">
+    <strong>Worked Example:</strong> Find x(t) for X(s) = (3s + 5)/[(s + 1)(s + 3)]<br><br>
+    Partial fractions: X(s) = A/(s+1) + B/(s+3)<br>
+    A = (s+1)X(s)|<sub>s=-1</sub> = (3(-1)+5)/((-1)+3) = 2/2 = 1<br>
+    B = (s+3)X(s)|<sub>s=-3</sub> = (3(-3)+5)/((-3)+1) = -4/(-2) = 2<br>
+    X(s) = 1/(s+1) + 2/(s+3)<br>
+    <strong>x(t) = (e<sup>-t</sup> + 2e<sup>-3t</sup>)u(t)</strong>
+  </div>
+
+  <h3>Case 2: Repeated Poles</h3>
+  <p>For a pole of multiplicity m at s = p:</p>
+  <p><code>X(s) = A<sub>1</sub>/(s-p) + A<sub>2</sub>/(s-p)<sup>2</sup> + ... + A<sub>m</sub>/(s-p)<sup>m</sup></code></p>
+  <p><code>A<sub>k</sub> = (1/(m-k)!) &middot; d<sup>m-k</sup>/ds<sup>m-k</sup> [(s-p)<sup>m</sup>X(s)]|<sub>s=p</sub></code></p>
+
+  <div class="example">
+    <strong>Worked Example:</strong> X(s) = (2s + 3)/(s + 1)<sup>2</sup><br>
+    X(s) = A<sub>1</sub>/(s+1) + A<sub>2</sub>/(s+1)<sup>2</sup><br>
+    A<sub>2</sub> = (s+1)<sup>2</sup>X(s)|<sub>s=-1</sub> = 2(-1)+3 = 1<br>
+    A<sub>1</sub> = d/ds[(s+1)<sup>2</sup>X(s)]|<sub>s=-1</sub> = d/ds[2s+3]|<sub>s=-1</sub> = 2<br>
+    <strong>x(t) = (2e<sup>-t</sup> + te<sup>-t</sup>)u(t)</strong>
+  </div>
+
+  <h3>Case 3: Complex Conjugate Poles</h3>
+  <p>Complex poles at s = -a &plusmn; j&omega; produce terms of the form e<sup>-at</sup>cos(&omega;t) and e<sup>-at</sup>sin(&omega;t).</p>
+
+  <div class="example">
+    <strong>Worked Example:</strong> X(s) = 10/(s<sup>2</sup> + 4s + 13)<br>
+    Complete the square: s<sup>2</sup> + 4s + 13 = (s+2)<sup>2</sup> + 9 = (s+2)<sup>2</sup> + 3<sup>2</sup><br>
+    X(s) = 10/[(s+2)<sup>2</sup> + 3<sup>2</sup>] = (10/3) &middot; 3/[(s+2)<sup>2</sup> + 3<sup>2</sup>]<br>
+    <strong>x(t) = (10/3)e<sup>-2t</sup>sin(3t)u(t)</strong>
+  </div>
+
+  <h2>6. Initial and Final Value Theorems</h2>
+
+  <h3>Initial Value Theorem</h3>
+  <p><code>x(0<sup>+</sup>) = lim<sub>s&rarr;&infin;</sub> sX(s)</code></p>
+  <p>Valid when x(t) has no impulse at t = 0.</p>
+
+  <h3>Final Value Theorem</h3>
+  <p><code>lim<sub>t&rarr;&infin;</sub> x(t) = lim<sub>s&rarr;0</sub> sX(s)</code></p>
+  <p>Valid only when sX(s) has all poles in the left half-plane (i.e., x(t) has a finite steady-state value).</p>
+
+  <div class="example">
+    <strong>Example:</strong> X(s) = 10/[s(s+2)]<br>
+    Initial value: lim<sub>s&rarr;&infin;</sub> s &middot; 10/[s(s+2)] = lim 10/(s+2) = 0<br>
+    Final value: lim<sub>s&rarr;0</sub> s &middot; 10/[s(s+2)] = 10/2 = 5<br>
+    Verify: x(t) = 5(1 - e<sup>-2t</sup>)u(t). x(0) = 0, x(&infin;) = 5. Correct!
+  </div>
+
+  <h2>7. Circuit Analysis Using Laplace Transform</h2>
+  <p>The Laplace transform converts differential equations into algebraic equations in s. Circuit elements in the s-domain:</p>
+
+  <table>
+    <tr><th>Element</th><th>Time Domain</th><th>s-Domain Impedance</th><th>s-Domain (with IC)</th></tr>
+    <tr><td>Resistor</td><td>v = Ri</td><td>R</td><td>V(s) = RI(s)</td></tr>
+    <tr><td>Inductor</td><td>v = L di/dt</td><td>sL</td><td>V(s) = sLI(s) - Li(0<sup>-</sup>)</td></tr>
+    <tr><td>Capacitor</td><td>i = C dv/dt</td><td>1/(sC)</td><td>V(s) = I(s)/(sC) + v(0<sup>-</sup>)/s</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Worked Example &mdash; Series RL Circuit:</strong><br>
+    Circuit: R = 10&Omega;, L = 2H, v(t) = 20u(t), i(0) = 0<br><br>
+    KVL: v(t) = Ri + L di/dt<br>
+    Laplace: V(s) = RI(s) + sLI(s) - Li(0<sup>-</sup>)<br>
+    20/s = 10&middot;I(s) + 2s&middot;I(s) - 0<br>
+    I(s) = 20/[s(2s + 10)] = 20/[2s(s + 5)] = 10/[s(s + 5)]<br><br>
+    Partial fractions: I(s) = 2/s - 2/(s+5)<br>
+    <strong>i(t) = 2(1 - e<sup>-5t</sup>)u(t) A</strong><br><br>
+    Check: i(0) = 0, i(&infin;) = 2A = V/R = 20/10. Correct!
+  </div>
+
+  <h2>8. Transfer Function</h2>
+  <p>For a causal LTI system with zero initial conditions:</p>
+  <p><code>H(s) = Y(s)/X(s) = L{h(t)}</code></p>
+  <p>The poles of H(s) determine system stability and natural response. The zeros affect the shape of the frequency response.</p>
+
+  <h3>Pole-Zero Plot and System Behavior</h3>
+  <table>
+    <tr><th>Pole Location</th><th>Time Response</th><th>Stability</th></tr>
+    <tr><td>Left half-plane (Re &lt; 0)</td><td>Decaying exponential</td><td>Stable</td></tr>
+    <tr><td>Right half-plane (Re &gt; 0)</td><td>Growing exponential</td><td>Unstable</td></tr>
+    <tr><td>j&omega; axis (simple)</td><td>Sustained oscillation</td><td>Marginally stable</td></tr>
+    <tr><td>j&omega; axis (repeated)</td><td>Growing oscillation</td><td>Unstable</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Laplace Transform",
+    "questions": [
+      {
+        "question": "The Laplace transform of e^(-3t)u(t) is:",
+        "options": ["1/(s+3)", "1/(s-3)", "s/(s+3)", "3/(s+3)"],
+        "answer": 0,
+        "explanation": "L{e^(-at)u(t)} = 1/(s+a). With a=3, we get 1/(s+3) with ROC Re{s} > -3."
+      },
+      {
+        "question": "The ROC of a causal signal is:",
+        "options": ["Left half-plane", "Right half-plane to the right of the rightmost pole", "A vertical strip", "The entire s-plane"],
+        "answer": 1,
+        "explanation": "For causal (right-sided) signals, the ROC is a right half-plane: Re{s} > sigma_max where sigma_max is the real part of the rightmost pole."
+      },
+      {
+        "question": "The final value theorem states: lim(t->inf) x(t) = ?",
+        "options": ["lim(s->inf) sX(s)", "lim(s->0) sX(s)", "lim(s->0) X(s)", "lim(s->inf) X(s)"],
+        "answer": 1,
+        "explanation": "Final value theorem: lim(t->inf) x(t) = lim(s->0) sX(s), valid when all poles of sX(s) are in the left half-plane."
+      },
+      {
+        "question": "The s-domain impedance of an inductor L is:",
+        "options": ["L", "sL", "1/(sL)", "L/s"],
+        "answer": 1,
+        "explanation": "v = L di/dt transforms to V(s) = sL I(s) (zero initial conditions), so impedance Z(s) = sL."
+      },
+      {
+        "question": "A system with H(s) = 1/[(s+1)(s-2)] is:",
+        "options": ["Stable", "Unstable", "Marginally stable", "Cannot be determined"],
+        "answer": 1,
+        "explanation": "The pole at s=2 is in the right half-plane, making the system unstable (for causal ROC)."
+      },
+      {
+        "question": "The Laplace transform of the derivative dx/dt (unilateral) is:",
+        "options": ["sX(s)", "sX(s) - x(0-)", "X(s)/s", "sX(s) + x(0-)"],
+        "answer": 1,
+        "explanation": "L{dx/dt} = sX(s) - x(0-). The initial condition term is crucial for solving differential equations."
+      },
+      {
+        "question": "If X(s) = 5/(s^2 + 4), then x(t) is:",
+        "options": ["5cos(2t)u(t)", "5sin(2t)u(t)", "(5/2)sin(2t)u(t)", "(5/2)cos(2t)u(t)"],
+        "answer": 2,
+        "explanation": "L{sin(wt)u(t)} = w/(s^2 + w^2). Here w=2, so X(s) = (5/2) * 2/(s^2+4), giving x(t) = (5/2)sin(2t)u(t)."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

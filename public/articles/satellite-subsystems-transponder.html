@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satellite Subsystems &amp; Transponder | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Satellite Subsystems &amp; Transponder</h1>
+  <p class="article-section-tag">Satellite Communication &mdash; Spacecraft Engineering</p>
+
+  <h2>1. Satellite Architecture Overview</h2>
+  <p>A communication satellite consists of two main sections:</p>
+  <ul>
+    <li><strong>Payload:</strong> The communication equipment (transponders, antennas) that performs the satellite's mission</li>
+    <li><strong>Bus (platform):</strong> The supporting subsystems that keep the payload operational (power, attitude control, thermal, propulsion, telemetry)</li>
+  </ul>
+
+  <h2>2. Communication Payload &mdash; Transponder</h2>
+
+  <h3>2.1 Bent-Pipe (Transparent) Transponder</h3>
+  <p>The most common type. It receives the uplink signal, translates it to the downlink frequency, amplifies it, and retransmits. There is no demodulation or processing of the signal content.</p>
+
+  <h3>Signal Flow:</h3>
+  <ol>
+    <li><strong>Receive antenna:</strong> Collects uplink signal (e.g., 6 GHz for C-band)</li>
+    <li><strong>Input filter (BPF):</strong> Selects the desired frequency band, rejects out-of-band signals</li>
+    <li><strong>Low Noise Amplifier (LNA):</strong> Amplifies weak received signal. Noise figure: 1.5&ndash;3 dB. Technologies: GaAs HEMT, InP pHEMT.</li>
+    <li><strong>Frequency converter (mixer + LO):</strong> Translates uplink to downlink frequency. C-band: 6&rarr;4 GHz (shift = 2225 MHz). Ku-band: 14&rarr;11 GHz.</li>
+    <li><strong>Channel filter (IMUX):</strong> Input multiplexer separates individual transponder channels</li>
+    <li><strong>High Power Amplifier (HPA):</strong> Provides the output power for downlink. TWTA (Travelling Wave Tube Amplifier) or SSPA (Solid State Power Amplifier).</li>
+    <li><strong>Output multiplexer (OMUX):</strong> Combines multiple transponder outputs to the transmit antenna</li>
+    <li><strong>Transmit antenna:</strong> Radiates the downlink signal</li>
+  </ol>
+
+  <h3>Transponder Characteristics</h3>
+  <table>
+    <tr><th>Parameter</th><th>C-band</th><th>Ku-band</th><th>Ka-band</th></tr>
+    <tr><td>Bandwidth</td><td>36 or 72 MHz</td><td>27, 36, or 54 MHz</td><td>125&ndash;500 MHz</td></tr>
+    <tr><td>Uplink frequency</td><td>5.925&ndash;6.425 GHz</td><td>14.0&ndash;14.5 GHz</td><td>27.5&ndash;31.0 GHz</td></tr>
+    <tr><td>Downlink frequency</td><td>3.7&ndash;4.2 GHz</td><td>11.7&ndash;12.2 GHz</td><td>17.7&ndash;21.2 GHz</td></tr>
+    <tr><td>Saturated output power</td><td>5&ndash;20 W</td><td>20&ndash;120 W</td><td>10&ndash;50 W</td></tr>
+    <tr><td>Typical transponders</td><td>24&ndash;48</td><td>24&ndash;48</td><td>50&ndash;200</td></tr>
+  </table>
+
+  <h3>2.2 Regenerative (Processing) Transponder</h3>
+  <p>Demodulates the uplink signal, processes it (error correction, switching), and re-modulates onto the downlink. This decouples uplink and downlink noise, providing better C/N performance.</p>
+
+  <p>Advantages over bent-pipe:</p>
+  <ul>
+    <li>Uplink and downlink noise do not add</li>
+    <li>On-board switching allows direct beam-to-beam routing</li>
+    <li>Can optimize modulation independently for up/down links</li>
+    <li>On-board error correction possible</li>
+  </ul>
+  <p>Disadvantage: More complex, less flexible (modulation format fixed by on-board hardware).</p>
+
+  <div class="important">
+    <strong>C/N advantage:</strong> For a bent-pipe transponder, 1/(C/N)_total = 1/(C/N)_up + 1/(C/N)_down. For a regenerative transponder, the total C/N is determined by the weaker link alone, typically providing 2&ndash;3 dB improvement.
+  </div>
+
+  <h3>HPA Technologies</h3>
+  <table>
+    <tr><th>Parameter</th><th>TWTA</th><th>SSPA</th></tr>
+    <tr><td>Power range</td><td>20&ndash;250 W</td><td>1&ndash;100 W</td></tr>
+    <tr><td>Efficiency</td><td>50&ndash;70%</td><td>30&ndash;50%</td></tr>
+    <tr><td>Linearity</td><td>Lower (requires linearizer)</td><td>Better inherent linearity</td></tr>
+    <tr><td>Lifetime</td><td>15&ndash;20 years</td><td>15+ years</td></tr>
+    <tr><td>Frequency</td><td>C, Ku, Ka, V bands</td><td>L, S, C bands primarily</td></tr>
+    <tr><td>Weight</td><td>Heavier</td><td>Lighter (at lower power)</td></tr>
+  </table>
+
+  <h2>3. Attitude and Orbit Control Subsystem (AOCS)</h2>
+  <p>Maintains the satellite in the correct orientation (pointing) and orbital position.</p>
+
+  <h3>Attitude Control Methods</h3>
+  <ul>
+    <li><strong>Spin stabilization:</strong> The entire satellite rotates (60&ndash;100 rpm). The gyroscopic effect provides pointing stability. Antenna is despun. Simple but limited antenna options. Used in older satellites.</li>
+    <li><strong>Three-axis stabilization:</strong> The satellite body is stabilized in all three axes using momentum/reaction wheels, thrusters, and sensors. Allows larger antennas and solar panels. Used in modern satellites.</li>
+  </ul>
+
+  <h3>Attitude Sensors</h3>
+  <table>
+    <tr><th>Sensor</th><th>Accuracy</th><th>Purpose</th></tr>
+    <tr><td>Earth sensor (IR)</td><td>0.05&ndash;0.1&deg;</td><td>Roll and pitch determination</td></tr>
+    <tr><td>Sun sensor</td><td>0.01&ndash;0.1&deg;</td><td>Yaw and spin rate</td></tr>
+    <tr><td>Star tracker</td><td>0.001&ndash;0.01&deg;</td><td>Precise three-axis determination</td></tr>
+    <tr><td>Gyroscopes (IRU)</td><td>0.001&deg;/hr drift</td><td>High-rate attitude changes</td></tr>
+  </table>
+
+  <h3>Attitude Actuators</h3>
+  <ul>
+    <li><strong>Reaction wheels:</strong> Spinning flywheels that exchange angular momentum with the satellite. Provide fine pointing. Must be periodically desaturated using thrusters.</li>
+    <li><strong>Momentum wheels:</strong> Continuously spinning at a bias speed. Provide gyroscopic stiffness.</li>
+    <li><strong>Thrusters:</strong> Chemical (hydrazine) or electric (ion, Hall effect) for coarse attitude control and orbit adjustments.</li>
+    <li><strong>Magnetic torquers:</strong> Electromagnetic coils that interact with Earth's magnetic field. Low power, limited torque. Used mainly in LEO.</li>
+  </ul>
+
+  <h2>4. Power Subsystem</h2>
+  <p>Provides all electrical power for the satellite throughout its mission life.</p>
+
+  <h3>Solar Arrays</h3>
+  <p>Primary power source. GaAs/InGaP triple-junction solar cells with efficiency 28&ndash;32%.</p>
+  <p>Power output: <code>P = &eta; &times; S &times; A &times; cos&theta; &times; degradation</code></p>
+  <p>where S = solar constant (1361 W/m&sup2;), A = array area, &theta; = sun angle, degradation = 2&ndash;3% per year.</p>
+  <p>Typical GEO satellite power: 5&ndash;25 kW (beginning of life).</p>
+
+  <h3>Batteries</h3>
+  <p>Provide power during eclipse. Li-ion batteries (replacing older NiH2). Must support full satellite load for up to 72 minutes (GEO eclipse).</p>
+  <p>Depth of discharge: 60&ndash;80% (Li-ion). 15-year lifetime requires ~1800 eclipse cycles for GEO.</p>
+
+  <h3>Power Conditioning</h3>
+  <p>Regulated bus (28V or 42V or 50V or 100V) with DC-DC converters for individual subsystems.</p>
+
+  <h2>5. Thermal Control Subsystem</h2>
+  <p>Maintains all satellite components within their operating temperature range despite extreme space environment (&minus;270&deg;C in shadow to +150&deg;C in sunlight).</p>
+  <ul>
+    <li><strong>Passive:</strong> Multi-layer insulation (MLI), radiators, heat pipes, optical surface coatings</li>
+    <li><strong>Active:</strong> Heaters (for cold conditions), louvers (variable thermal conductance), heat pipes, fluid loops</li>
+  </ul>
+  <p>HPA waste heat is the largest thermal load. Dedicated radiator panels face north and south (away from sun and earth).</p>
+
+  <h2>6. Telemetry, Tracking &amp; Command (TT&C)</h2>
+  <ul>
+    <li><strong>Telemetry:</strong> Downlink of satellite health data (temperatures, voltages, currents, attitude, fuel level) to ground control</li>
+    <li><strong>Tracking:</strong> Determines satellite position using ranging (time-of-flight) and Doppler measurements</li>
+    <li><strong>Command:</strong> Uplink of control commands from ground to satellite (switch transponders, fire thrusters, configure payload)</li>
+  </ul>
+  <p>TT&C typically uses dedicated frequencies separate from the communication payload. Encrypted to prevent unauthorized access.</p>
+
+  <h2>7. Frequency Bands for Satellite Communication</h2>
+  <table>
+    <tr><th>Band</th><th>Uplink (GHz)</th><th>Downlink (GHz)</th><th>Application</th></tr>
+    <tr><td>L</td><td>1.6</td><td>1.5</td><td>Mobile satellite (Inmarsat, Iridium)</td></tr>
+    <tr><td>S</td><td>2.6&ndash;2.7</td><td>2.5&ndash;2.6</td><td>Mobile, telemetry</td></tr>
+    <tr><td>C</td><td>5.9&ndash;6.4</td><td>3.7&ndash;4.2</td><td>Fixed satellite, telephony, TV distribution</td></tr>
+    <tr><td>Ku</td><td>14.0&ndash;14.5</td><td>11.7&ndash;12.2</td><td>DTH TV, VSAT, broadband</td></tr>
+    <tr><td>Ka</td><td>27.5&ndash;31.0</td><td>17.7&ndash;21.2</td><td>High-throughput satellites, broadband</td></tr>
+    <tr><td>V</td><td>47.2&ndash;50.2</td><td>37.5&ndash;42.5</td><td>Future broadband (limited by rain)</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Frequency Reuse:</strong> Satellite capacity is doubled by using orthogonal polarizations (horizontal/vertical or LHCP/RHCP) on the same frequencies, and further increased by using multiple spot beams with spatial frequency reuse.
+  </note>
+  </div>
+
+  <h2>8. Earth Station</h2>
+  <p>An earth station consists of:</p>
+  <ul>
+    <li><strong>Antenna:</strong> Parabolic reflector (0.45m for DTH to 30m for gateway). Cassegrain or offset-fed designs.</li>
+    <li><strong>Feed system:</strong> Horn + OMT (ortho-mode transducer) for dual polarization</li>
+    <li><strong>LNB/LNA:</strong> Low-noise block converter (for receive)</li>
+    <li><strong>HPA:</strong> SSPA or Klystron/TWTA (for transmit). Power: 1 W (VSAT) to 3 kW (gateway).</li>
+    <li><strong>Modem:</strong> Modulation/demodulation, coding, baseband processing</li>
+    <li><strong>Tracking system:</strong> For non-GEO or large GEO earth stations. Step-track, monopulse, or program track.</li>
+  </ul>
+
+  <h3>VSAT (Very Small Aperture Terminal)</h3>
+  <p>Compact earth stations with 0.6&ndash;2.4m antennas. Used for enterprise networks, Internet access, POS terminals, and remote connectivity. Star or mesh network topology.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Satellite Subsystems",
+    "questions": [
+      {
+        "question": "A bent-pipe transponder performs:",
+        "options": ["Full signal demodulation and re-modulation", "Frequency translation and amplification only", "Only amplification (no frequency change)", "Data storage and forwarding"],
+        "answer": 1
+      },
+      {
+        "question": "The C-band downlink frequency range is:",
+        "options": ["1.5-1.6 GHz", "3.7-4.2 GHz", "11.7-12.2 GHz", "17.7-21.2 GHz"],
+        "answer": 1
+      },
+      {
+        "question": "Three-axis stabilization provides what advantage over spin stabilization?",
+        "options": ["Simpler design", "Allows larger antennas and solar panels", "No sensors needed", "Lower cost"],
+        "answer": 1
+      },
+      {
+        "question": "The most accurate attitude sensor is the:",
+        "options": ["Earth sensor", "Sun sensor", "Star tracker", "Magnetometer"],
+        "answer": 2
+      },
+      {
+        "question": "A regenerative transponder improves C/N because:",
+        "options": ["It uses higher power", "Uplink and downlink noise don't add", "It uses larger antennas", "It operates at lower frequency"],
+        "answer": 1
+      },
+      {
+        "question": "TWTA is preferred over SSPA for high power because of:",
+        "options": ["Better linearity", "Higher efficiency at high power", "Lower cost", "Simpler design"],
+        "answer": 1
+      },
+      {
+        "question": "Satellite capacity is doubled using:",
+        "options": ["Higher power", "Orthogonal polarization frequency reuse", "Larger transponder bandwidth", "Lower orbit"],
+        "answer": 1
+      },
+      {
+        "question": "GEO satellite typical power is:",
+        "options": ["50-100 W", "500-1000 W", "5-25 kW", "100+ kW"],
+        "answer": 2
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

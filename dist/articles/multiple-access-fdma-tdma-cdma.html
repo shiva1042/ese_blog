@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multiple Access: FDMA, TDMA &amp; CDMA | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Multiple Access: FDMA, TDMA &amp; CDMA</h1>
+  <p class="article-section-tag">Satellite Communication &mdash; Multiple Access Techniques</p>
+
+  <h2>1. Introduction</h2>
+  <p>Multiple access techniques enable multiple earth stations to share a satellite transponder simultaneously. The transponder bandwidth (typically 36&ndash;72 MHz per transponder) must be efficiently divided among users. The three fundamental methods divide the resource in frequency (FDMA), time (TDMA), or code (CDMA).</p>
+
+  <h2>2. FDMA (Frequency Division Multiple Access)</h2>
+  <p>Each user is assigned a unique carrier frequency within the transponder bandwidth. All users transmit simultaneously on different frequencies.</p>
+
+  <h3>SCPC (Single Channel Per Carrier)</h3>
+  <p>Each carrier carries a single voice or data channel. Used for thin-route, low-capacity links.</p>
+  <p>Channel bandwidth: 45 kHz (for FM voice) or varies for digital (e.g., 128 kbps = ~100 kHz with QPSK).</p>
+
+  <h3>MCPC (Multiple Channels Per Carrier)</h3>
+  <p>Multiple voice/data channels are multiplexed (TDM or FDM) onto a single carrier. Used for high-capacity trunk links.</p>
+
+  <h3>Guard Bands</h3>
+  <p>Frequency gaps between adjacent channels prevent interference. Typically 10&ndash;25% of channel bandwidth.</p>
+
+  <h3>Intermodulation Distortion</h3>
+  <p>When multiple carriers pass through a nonlinear transponder amplifier (TWTA), intermodulation products are generated. To reduce IM, the transponder is backed off from saturation.</p>
+  <p><strong>Input back-off (IBO):</strong> <code>IBO = P_sat &minus; P_in(total)</code> (typically 3&ndash;7 dB)</p>
+  <p><strong>Output back-off (OBO):</strong> <code>OBO &asymp; IBO &minus; (1 to 3) dB</code></p>
+  <p>C/IM ratio improves with back-off but reduces available power per carrier.</p>
+
+  <div class="note">
+    <strong>FDMA Efficiency:</strong> FDMA has lower transponder efficiency due to guard bands and back-off requirements. Typical efficiency: 60&ndash;75% of transponder capacity.
+  </div>
+
+  <h3>FDMA Advantages and Disadvantages</h3>
+  <table>
+    <tr><th>Advantages</th><th>Disadvantages</th></tr>
+    <tr><td>Simple implementation</td><td>Intermodulation (requires back-off)</td></tr>
+    <tr><td>No timing synchronization needed</td><td>Guard bands waste bandwidth</td></tr>
+    <tr><td>Continuous transmission</td><td>Power efficiency reduced by back-off</td></tr>
+    <tr><td>Low equipment complexity</td><td>Capacity assignment is inflexible</td></tr>
+  </table>
+
+  <h2>3. TDMA (Time Division Multiple Access)</h2>
+  <p>All users share the same frequency band but transmit in assigned time slots. Each station transmits in bursts during its allocated slot.</p>
+
+  <h3>TDMA Frame Structure</h3>
+  <p>A TDMA frame consists of:</p>
+  <ul>
+    <li><strong>Reference burst:</strong> Contains synchronization and signaling information</li>
+    <li><strong>Traffic bursts:</strong> Each earth station transmits data in its assigned slot</li>
+    <li><strong>Guard times:</strong> Between bursts to prevent overlap (due to propagation delay differences)</li>
+  </ul>
+  <p>Frame duration: Typically 750 &mu;s to 20 ms. Frame efficiency:</p>
+  <p><code>&eta;_frame = 1 &minus; (overhead time) / (frame period)</code></p>
+
+  <h3>TDMA Advantages</h3>
+  <ul>
+    <li><strong>No intermodulation:</strong> Only one carrier uses the transponder at a time, so it operates at saturation (maximum power efficiency)</li>
+    <li><strong>No guard bands:</strong> Full transponder bandwidth available</li>
+    <li><strong>Flexible capacity:</strong> Time slots can be dynamically reassigned</li>
+    <li><strong>Digital format:</strong> Natural for digital signals, easy to encrypt</li>
+  </ul>
+
+  <h3>TDMA Disadvantages</h3>
+  <ul>
+    <li>Requires precise timing synchronization among all stations</li>
+    <li>Higher peak power needed (burst transmission)</li>
+    <li>Complex earth station equipment</li>
+    <li>Guard times reduce efficiency</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> A TDMA system uses a 72 MHz transponder at 120 Mbps data rate. Frame = 2 ms. Each burst has 300 bits overhead. Guard time = 1 &mu;s. 10 stations.<br>
+    Total bits per frame = 120 &times; 10^6 &times; 2 &times; 10^-3 = 240,000 bits<br>
+    Overhead per station = 300 bits. Guard time bits = 120 &times; 10^6 &times; 10^-6 = 120 bits.<br>
+    Total overhead = 10 &times; (300 + 120) = 4,200 bits<br>
+    Frame efficiency = (240,000 &minus; 4,200) / 240,000 = 98.25%
+  </div>
+
+  <h2>4. CDMA (Code Division Multiple Access)</h2>
+  <p>All users transmit simultaneously on the same frequency band. Each user is assigned a unique spreading code (pseudo-random sequence) that distinguishes it from others.</p>
+
+  <h3>Direct Sequence Spread Spectrum (DS-SS)</h3>
+  <p>The data signal is multiplied by a high-rate spreading code (chip sequence). The spread bandwidth:</p>
+  <p><code>B_spread = R_chip = R_data &times; G_p</code></p>
+  <p>where G_p = processing gain = B_spread / B_data = number of chips per bit.</p>
+
+  <h3>Processing Gain</h3>
+  <p><code>G_p = B_spread / B_data = R_chip / R_data = T_bit / T_chip</code></p>
+  <p>In dB: <code>G_p(dB) = 10 log(R_chip / R_data)</code></p>
+  <p>Typical values: 20&ndash;30 dB (100&ndash;1000 chips/bit)</p>
+
+  <h3>CDMA Capacity</h3>
+  <p>The number of simultaneous users (single cell):</p>
+  <p><code>N = 1 + G_p / (E_b/N_0)_required</code></p>
+  <p>In practice, reduced by voice activity factor, imperfect power control, and multi-cell interference.</p>
+
+  <h3>Near-Far Problem</h3>
+  <p>In CDMA, a strong signal from a nearby transmitter can overwhelm weak signals from distant transmitters. Solution: strict power control to ensure all signals arrive at the receiver with approximately equal power.</p>
+
+  <h3>CDMA Advantages and Disadvantages</h3>
+  <table>
+    <tr><th>Advantages</th><th>Disadvantages</th></tr>
+    <tr><td>No frequency planning needed</td><td>Near-far problem (power control critical)</td></tr>
+    <tr><td>Graceful degradation (no hard limit)</td><td>Complex receiver (RAKE, correlator)</td></tr>
+    <tr><td>Inherent resistance to interference</td><td>Self-interference limits capacity</td></tr>
+    <tr><td>Difficult to jam or intercept</td><td>Requires accurate code synchronization</td></tr>
+    <tr><td>Universal frequency reuse</td><td>Lower efficiency than TDMA for fixed users</td></tr>
+  </table>
+
+  <h2>5. Comparison of Multiple Access Schemes</h2>
+  <table>
+    <tr><th>Feature</th><th>FDMA</th><th>TDMA</th><th>CDMA</th></tr>
+    <tr><td>Separation method</td><td>Frequency</td><td>Time</td><td>Code</td></tr>
+    <tr><td>Guard requirement</td><td>Guard bands</td><td>Guard times</td><td>None (orthogonal codes)</td></tr>
+    <tr><td>Transponder operation</td><td>Multi-carrier (backed off)</td><td>Single carrier (saturated)</td><td>Spread spectrum</td></tr>
+    <tr><td>Synchronization</td><td>None needed</td><td>Precise timing</td><td>Code synchronization</td></tr>
+    <tr><td>Flexibility</td><td>Low (fixed frequencies)</td><td>Medium (slot assignment)</td><td>High (soft capacity)</td></tr>
+    <tr><td>Power efficiency</td><td>Low (back-off needed)</td><td>High (saturation)</td><td>Moderate</td></tr>
+    <tr><td>Bandwidth efficiency</td><td>Moderate</td><td>High</td><td>Lower (spreading)</td></tr>
+  </table>
+
+  <h2>6. Demand Assignment (DAMA)</h2>
+  <p>In fixed assignment, capacity is pre-allocated whether used or not. In demand assignment, capacity is allocated only when needed, improving efficiency for bursty traffic.</p>
+
+  <h3>Types of DAMA</h3>
+  <ul>
+    <li><strong>DA-FDMA:</strong> Frequencies assigned on demand from a pool. Used in SCPC systems.</li>
+    <li><strong>DA-TDMA:</strong> Time slots assigned on demand. Common in VSAT networks.</li>
+    <li><strong>Random access (ALOHA):</strong> Stations transmit whenever they have data. Collisions are resolved by retransmission. Maximum throughput: 18% (pure ALOHA), 36% (slotted ALOHA).</li>
+  </ul>
+
+  <h2>7. MF-TDMA (Multi-Frequency TDMA)</h2>
+  <p>Combines FDMA and TDMA: the transponder bandwidth is divided into sub-bands, each using TDMA. This allows smaller earth stations to access the satellite with lower burst rates and power.</p>
+  <p>Widely used in VSAT networks (e.g., DVB-RCS standard for satellite Internet access).</p>
+
+  <h2>8. Capacity Calculation</h2>
+
+  <h3>FDMA Capacity</h3>
+  <p><code>N_FDMA = B_T / (B_ch + B_guard)</code></p>
+  <p>where B_T = transponder bandwidth, B_ch = channel bandwidth, B_guard = guard band.</p>
+
+  <h3>TDMA Capacity</h3>
+  <p><code>N_TDMA = (T_frame &minus; T_overhead) / T_slot</code></p>
+  <p>TDMA typically achieves 5&ndash;10% higher capacity than FDMA for the same transponder.</p>
+
+  <h3>CDMA Capacity (single cell)</h3>
+  <p><code>N_CDMA = G_p / ((E_b/N_0) &times; (1 + f) / V_a)</code></p>
+  <p>where f = other-cell interference factor, V_a = voice activity factor (~0.4).</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Multiple Access",
+    "questions": [
+      {
+        "question": "In FDMA, intermodulation distortion requires the transponder to be:",
+        "options": ["Operated at saturation", "Backed off from saturation", "Turned off between transmissions", "Frequency-doubled"],
+        "answer": 1
+      },
+      {
+        "question": "TDMA achieves maximum transponder power efficiency because:",
+        "options": ["It uses guard bands", "Only one carrier uses the transponder at a time", "It uses spread spectrum", "It has no overhead"],
+        "answer": 1
+      },
+      {
+        "question": "The processing gain in CDMA is defined as:",
+        "options": ["Chip rate / Data rate", "Data rate / Chip rate", "Bandwidth / SNR", "Power / Noise"],
+        "answer": 0
+      },
+      {
+        "question": "The near-far problem is specific to:",
+        "options": ["FDMA", "TDMA", "CDMA", "All three equally"],
+        "answer": 2
+      },
+      {
+        "question": "The maximum throughput of slotted ALOHA is:",
+        "options": ["18%", "36%", "50%", "100%"],
+        "answer": 1
+      },
+      {
+        "question": "SCPC stands for:",
+        "options": ["Single Carrier Per Channel", "Single Channel Per Carrier", "Shared Channel Per Carrier", "Signal Carrier Power Control"],
+        "answer": 1
+      },
+      {
+        "question": "Which multiple access scheme requires no timing synchronization?",
+        "options": ["TDMA", "CDMA", "FDMA", "Both TDMA and CDMA"],
+        "answer": 2
+      },
+      {
+        "question": "MF-TDMA combines:",
+        "options": ["FDMA and CDMA", "FDMA and TDMA", "TDMA and CDMA", "All three techniques"],
+        "answer": 1
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dipole Antennas: Half-Wave &amp; Hertzian | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Dipole Antennas: Half-Wave &amp; Hertzian Dipole</h1>
+  <p class="article-section-tag">Antenna &amp; Wave Propagation &mdash; Fundamental Antenna Elements</p>
+
+  <h2>1. Hertzian Dipole (Infinitesimal Dipole)</h2>
+  <p>The Hertzian dipole is a theoretical antenna element of infinitesimal length (dl &laquo; &lambda;) carrying uniform current. It serves as the fundamental building block for analyzing practical antennas.</p>
+
+  <h3>Assumptions</h3>
+  <ul>
+    <li>Length dl &laquo; &lambda; (electrically small)</li>
+    <li>Uniform current distribution: <code>I(z) = I_0</code> (constant)</li>
+    <li>Oriented along the z-axis</li>
+  </ul>
+
+  <h3>Field Expressions (Far-field)</h3>
+  <p>In the far-field region (r &raquo; &lambda;), only the &theta;-component of E and &phi;-component of H exist:</p>
+  <p><code>E_&theta; = j &eta; (I_0 dl) k sin&theta; e^(-jkr) / (4&pi;r)</code></p>
+  <p><code>H_&phi; = j (I_0 dl) k sin&theta; e^(-jkr) / (4&pi;r)</code></p>
+  <p>where &eta; = 120&pi; &Omega; (intrinsic impedance of free space), k = 2&pi;/&lambda; (wave number).</p>
+
+  <h3>Radiation Pattern</h3>
+  <p>The normalized field pattern: <code>f(&theta;) = sin &theta;</code></p>
+  <p>The normalized power pattern: <code>P(&theta;) = sin&sup2; &theta;</code></p>
+  <p>This is a doughnut-shaped pattern with nulls along the dipole axis (&theta; = 0&deg;, 180&deg;) and maximum radiation in the equatorial plane (&theta; = 90&deg;).</p>
+
+  <h3>Key Parameters</h3>
+  <table>
+    <tr><th>Parameter</th><th>Hertzian Dipole Value</th></tr>
+    <tr><td>Radiation resistance</td><td><code>R_rad = 80&pi;&sup2;(dl/&lambda;)&sup2; = 790(dl/&lambda;)&sup2; &Omega;</code></td></tr>
+    <tr><td>Directivity</td><td>1.5 (1.76 dBi)</td></tr>
+    <tr><td>HPBW</td><td>90&deg;</td></tr>
+    <tr><td>Effective aperture</td><td><code>A_e = 3&lambda;&sup2; / (8&pi;) = 0.119&lambda;&sup2;</code></td></tr>
+    <tr><td>Maximum effective height</td><td><code>h_e = dl</code></td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Note:</strong> The radiation resistance of a Hertzian dipole is extremely small (e.g., for dl = &lambda;/100: R_rad = 0.079 &Omega;). This makes it very inefficient in practice due to high ohmic losses relative to the tiny radiation resistance.
+  </div>
+
+  <h2>2. Short Dipole (dl &lt; &lambda;/10)</h2>
+  <p>A practical short dipole has a triangular current distribution (maximum at the center, zero at the ends) instead of the uniform distribution assumed for the Hertzian dipole.</p>
+  <p>The average current is half the peak current: <code>I_avg = I_0/2</code></p>
+  <p>Radiation resistance: <code>R_rad = 20&pi;&sup2;(L/&lambda;)&sup2; &Omega;</code></p>
+  <p>Note this is 1/4 of the Hertzian dipole formula because the effective current is halved.</p>
+  <p>Directivity = 1.5 (same as Hertzian dipole since the pattern shape is identical).</p>
+
+  <h2>3. Half-Wave Dipole (&lambda;/2 Dipole)</h2>
+  <p>The half-wave dipole is the most fundamental practical antenna. Its total length is &lambda;/2 with a sinusoidal current distribution.</p>
+
+  <h3>Current Distribution</h3>
+  <p><code>I(z) = I_0 cos(kz)</code> for &minus;&lambda;/4 &le; z &le; &lambda;/4</p>
+  <p>Maximum current at the center (feed point), zero at the tips.</p>
+
+  <h3>Far-Field Pattern</h3>
+  <p><code>E_&theta; &prop; cos((&pi;/2) cos &theta;) / sin &theta;</code></p>
+  <p>This pattern is slightly narrower than the Hertzian dipole pattern, providing slightly higher directivity.</p>
+
+  <h3>Key Parameters</h3>
+  <table>
+    <tr><th>Parameter</th><th>Half-Wave Dipole Value</th></tr>
+    <tr><td>Radiation resistance</td><td><code>R_rad = 73.13 &Omega;</code></td></tr>
+    <tr><td>Input impedance</td><td><code>Z_in = 73.13 + j42.5 &Omega;</code></td></tr>
+    <tr><td>Directivity</td><td>1.64 (2.15 dBi)</td></tr>
+    <tr><td>HPBW</td><td>78&deg;</td></tr>
+    <tr><td>Effective aperture</td><td><code>A_e = 0.13&lambda;&sup2;</code></td></tr>
+    <tr><td>Effective height</td><td><code>h_e = &lambda;/&pi;</code></td></tr>
+  </table>
+
+  <div class="important">
+    <strong>ESE Key Point:</strong> The input impedance of a half-wave dipole has a reactive component (+j42.5 &Omega;) because the exact half-wavelength is slightly off resonance. To achieve pure resistive input impedance (~67 &Omega;), the dipole is shortened to about 0.48&lambda; (accounting for the end effect).
+  </div>
+
+  <h3>Radiation Resistance vs. Dipole Length</h3>
+  <table>
+    <tr><th>Dipole Length</th><th>R_rad (&Omega;)</th><th>Directivity</th><th>Pattern</th></tr>
+    <tr><td>dl &laquo; &lambda; (Hertzian)</td><td>790(dl/&lambda;)&sup2;</td><td>1.5</td><td>sin&theta;</td></tr>
+    <tr><td>&lambda;/10 (short)</td><td>~8 &Omega;</td><td>1.5</td><td>sin&theta;</td></tr>
+    <tr><td>&lambda;/2</td><td>73.13</td><td>1.64</td><td>Slightly narrower than sin&theta;</td></tr>
+    <tr><td>&lambda;</td><td>199</td><td>2.41</td><td>4 lobes (two main, two minor)</td></tr>
+    <tr><td>3&lambda;/2</td><td>105.5</td><td>2.28</td><td>6 lobes</td></tr>
+  </table>
+
+  <h2>4. Full-Wave Dipole</h2>
+  <p>A full-wave dipole (L = &lambda;) has a very high input impedance (~2500 &Omega;, nearly open circuit at the center feed) and a pattern with four lobes. It is rarely used due to impedance matching difficulties.</p>
+
+  <h2>5. Monopole Antenna</h2>
+  <p>A monopole is essentially half a dipole mounted vertically on a ground plane. The ground plane creates an image of the monopole, making it behave like a full dipole.</p>
+
+  <h3>Quarter-Wave Monopole (&lambda;/4 Monopole)</h3>
+  <p>Equivalent to a &lambda;/2 dipole with a ground plane:</p>
+  <table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Radiation resistance</td><td><code>R_rad = 36.56 &Omega;</code> (half of dipole)</td></tr>
+    <tr><td>Input impedance</td><td><code>Z_in = 36.56 + j21.25 &Omega;</code></td></tr>
+    <tr><td>Directivity</td><td>3.28 (5.15 dBi) &mdash; double the dipole</td></tr>
+    <tr><td>Radiation</td><td>Only upper hemisphere</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Why double the directivity?</strong> The monopole radiates the same total power as the dipole in only half the space (upper hemisphere), so the intensity per unit solid angle doubles. The radiation resistance halves because only half the radiating volume exists.
+  </div>
+
+  <h2>6. Image Theory</h2>
+  <p>Image theory simplifies the analysis of antennas above a perfect ground plane by replacing the ground plane with an image source:</p>
+  <ul>
+    <li><strong>Vertical current element:</strong> Image has the SAME direction (in-phase image)</li>
+    <li><strong>Horizontal current element:</strong> Image has the OPPOSITE direction (anti-phase image)</li>
+  </ul>
+  <p>This explains why vertical monopoles work well over ground planes (constructive interference) while horizontal dipoles at low heights suffer (destructive interference with image).</p>
+
+  <h3>Effect of Ground Plane Quality</h3>
+  <p>A perfect infinite ground plane is assumed in theory. In practice:</p>
+  <ul>
+    <li>Finite ground plane: Causes edge diffraction and back radiation</li>
+    <li>Imperfect conductivity: Increases ground losses, tilts the radiation pattern slightly upward</li>
+    <li>Minimum ground plane radius: &gt; &lambda;/4 for reasonable performance</li>
+  </ul>
+
+  <h2>7. Folded Dipole</h2>
+  <p>A folded dipole consists of two parallel &lambda;/2 conductors connected at the ends, with one conductor fed at the center.</p>
+
+  <h3>Key Properties</h3>
+  <ul>
+    <li><strong>Input impedance:</strong> <code>Z_in = 4 &times; 73 = 292 &Omega;</code> (4 times the standard dipole)</li>
+    <li><strong>Radiation pattern:</strong> Same as a standard &lambda;/2 dipole</li>
+    <li><strong>Bandwidth:</strong> Broader than a standard dipole (lower Q)</li>
+    <li><strong>Directivity:</strong> Same as &lambda;/2 dipole (1.64, 2.15 dBi)</li>
+  </ul>
+
+  <p>For N parallel conductors: <code>Z_in = N&sup2; &times; 73 &Omega;</code></p>
+
+  <p>The 292 &Omega; impedance is ideal for matching to 300 &Omega; twin-lead cable, which is why folded dipoles are used as elements in Yagi-Uda antennas and as FM radio antennas.</p>
+
+  <h3>Impedance Transformation Ratio</h3>
+  <p>If the two conductors have different radii a_1 (driven) and a_2 (parasitic), the impedance step-up ratio is:</p>
+  <p><code>Ratio = (1 + a_2/a_1)&sup2;</code> (for equal radii: ratio = 4)</p>
+
+  <h2>8. Dipole Above a Ground Plane</h2>
+  <p>When a horizontal dipole is placed at height h above a perfect ground plane, the far-field pattern is modified by an array factor due to the image:</p>
+  <p><code>AF = 2 sin(kh cos &theta;)</code></p>
+  <p>The total pattern = element pattern &times; array factor.</p>
+  <p>Optimum height for maximum radiation along the ground (horizontal): <code>h = &lambda;/4</code></p>
+  <p>For a vertical dipole above ground: <code>AF = 2 cos(kh cos &theta;)</code></p>
+
+  <div class="example">
+    <strong>Example:</strong> A &lambda;/2 dipole at height h = &lambda;/2 above a perfect ground plane. The pattern has a null at &theta; = 0&deg; (zenith) since AF = 2 sin(&pi; cos 0&deg;) = 2 sin &pi; = 0. The first maximum occurs at &theta; = 60&deg; from zenith.
+  </div>
+
+  <h2>9. Practical Considerations</h2>
+  <h3>Thick vs. Thin Dipoles</h3>
+  <p>Increasing the conductor radius (thicker dipole):</p>
+  <ul>
+    <li>Increases bandwidth (lower Q)</li>
+    <li>Reduces resonant length (shorter than 0.48&lambda;)</li>
+    <li>Slightly reduces radiation resistance</li>
+    <li>Reduces input reactance sensitivity to frequency</li>
+  </ul>
+
+  <h3>Feeding Methods</h3>
+  <ul>
+    <li><strong>Center-fed:</strong> Direct connection at the center. Standard method.</li>
+    <li><strong>Off-center fed (OCF):</strong> Feed point moved from center for impedance matching.</li>
+    <li><strong>Gamma match:</strong> Unbalanced feed using a parallel rod attached to one arm. Provides impedance transformation.</li>
+    <li><strong>Balun:</strong> Required when feeding a balanced antenna (dipole) from an unbalanced line (coaxial cable) to prevent common-mode current on the shield.</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Dipole Antennas",
+    "questions": [
+      {
+        "question": "The radiation resistance of a half-wave dipole is approximately:",
+        "options": ["36 ohms", "50 ohms", "73 ohms", "120 ohms"],
+        "answer": 2
+      },
+      {
+        "question": "The directivity of a quarter-wave monopole over a perfect ground plane is:",
+        "options": ["1.5 (1.76 dBi)", "1.64 (2.15 dBi)", "3.28 (5.15 dBi)", "6.56 (8.17 dBi)"],
+        "answer": 2
+      },
+      {
+        "question": "The input impedance of a folded dipole is:",
+        "options": ["73 ohms", "146 ohms", "292 ohms", "300 ohms"],
+        "answer": 2
+      },
+      {
+        "question": "For the Hertzian dipole, the radiation pattern has the form:",
+        "options": ["cos(theta)", "sin(theta)", "sin^2(theta)", "cos^2(theta)"],
+        "answer": 1
+      },
+      {
+        "question": "In image theory, a vertical current element above a ground plane has an image that is:",
+        "options": ["Opposite direction", "Same direction", "Zero (no image)", "Perpendicular"],
+        "answer": 1
+      },
+      {
+        "question": "The half-wave dipole is shortened to about 0.48 lambda to achieve:",
+        "options": ["Higher gain", "Pure resistive input impedance at resonance", "Wider bandwidth", "Higher radiation resistance"],
+        "answer": 1
+      },
+      {
+        "question": "A folded dipole has the same _____ as a standard half-wave dipole.",
+        "options": ["Input impedance", "Bandwidth", "Radiation pattern", "Feed method"],
+        "answer": 2
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

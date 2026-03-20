@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Previous Year: Electromagnetic Theory Solved | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ESE Previous Year: Electromagnetic Theory Solved (15 Questions)</h1>
+  <p class="article-section-tag">Previous Years | Electromagnetic Theory</p>
+  <p>15 ESE-style questions on Maxwell's equations, wave propagation, transmission lines, waveguides, and antennas with detailed solutions.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "ESE Previous Year: Electromagnetic Theory",
+    "questions": [
+      {"question": "PY1. The divergence of electric field due to a point charge at the origin is:", "options": ["Zero everywhere", "Zero everywhere except at origin", "Infinite everywhere", "Constant everywhere"], "answer": 1, "explanation": "div(E) = rho/epsilon. For point charge, rho=0 everywhere except origin where it's a delta function."},
+      {"question": "PY2. VSWR of a transmission line with Gamma = 0.333:", "options": ["1.5", "2.0", "3.0", "1.0"], "answer": 1, "explanation": "VSWR = (1+|Gamma|)/(1-|Gamma|) = (1+0.333)/(1-0.333) = 1.333/0.667 = 2.0."},
+      {"question": "PY3. Cutoff frequency of TE10 mode in rectangular waveguide with a=2.286cm (WR-90):", "options": ["6.56 GHz", "9.84 GHz", "13.12 GHz", "3.28 GHz"], "answer": 0, "explanation": "f_c = c/(2a) = 3*10^10/(2*2.286) = 6.56 GHz."},
+      {"question": "PY4. Velocity of EM wave in a medium with epsilon_r=4, mu_r=1:", "options": ["3*10^8 m/s", "1.5*10^8 m/s", "6*10^8 m/s", "0.75*10^8 m/s"], "answer": 1, "explanation": "v = c/sqrt(epsilon_r*mu_r) = 3*10^8/sqrt(4) = 1.5*10^8 m/s."},
+      {"question": "PY5. Poynting vector has units of:", "options": ["Watts", "W/m", "W/m^2", "V/m"], "answer": 2, "explanation": "Poynting vector S = E x H has units of W/m^2 (power per unit area)."},
+      {"question": "PY6. Quarter-wave transformer Z_0 to match 50 ohm to 200 ohm:", "options": ["75 ohm", "100 ohm", "125 ohm", "150 ohm"], "answer": 1, "explanation": "Z_t = sqrt(Z_1*Z_2) = sqrt(50*200) = sqrt(10000) = 100 ohm."},
+      {"question": "PY7. In good conductor, attenuation constant alpha equals:", "options": ["0", "omega/c", "sqrt(pi*f*mu*sigma)", "1/delta (inverse of skin depth)"], "answer": 2, "explanation": "In good conductor: alpha = beta = sqrt(pi*f*mu*sigma) = 1/delta."},
+      {"question": "PY8. TEM mode can propagate in:", "options": ["Rectangular waveguide", "Circular waveguide", "Coaxial cable", "Single wire"], "answer": 2, "explanation": "TEM requires two conductors. Coaxial cable has inner and outer conductors, supporting TEM."},
+      {"question": "PY9. Reflection coefficient for a short-circuited transmission line:", "options": ["0", "+1", "-1", "j"], "answer": 2, "explanation": "Gamma = (Z_L-Z_0)/(Z_L+Z_0). For short: Z_L=0, Gamma = -Z_0/Z_0 = -1."},
+      {"question": "PY10. Directivity of isotropic antenna:", "options": ["0 dBi", "2.15 dBi", "3 dBi", "Infinity"], "answer": 0, "explanation": "Isotropic antenna is the reference with directivity = 1 = 0 dBi."},
+      {"question": "PY11. Guide wavelength is related to free-space wavelength by:", "options": ["lambda_g = lambda", "lambda_g > lambda", "lambda_g < lambda", "lambda_g = lambda/2"], "answer": 1, "explanation": "lambda_g = lambda/sqrt(1-(f_c/f)^2). Since denominator < 1, lambda_g > lambda."},
+      {"question": "PY12. Skin depth decreases with:", "options": ["Increasing frequency", "Decreasing conductivity", "Decreasing frequency", "Decreasing permeability"], "answer": 0, "explanation": "delta = 1/sqrt(pi*f*mu*sigma). Higher frequency = smaller skin depth."},
+      {"question": "PY13. Friis equation relates:", "options": ["Noise figure to gain", "Received power to transmitted power, gains, and distance", "Impedance to frequency", "Bandwidth to capacity"], "answer": 1, "explanation": "Friis: P_r/P_t = G_t*G_r*(lambda/(4*pi*R))^2. Relates received to transmitted power."},
+      {"question": "PY14. Smith chart: moving toward generator on the line means:", "options": ["Moving counterclockwise", "Moving clockwise", "No movement", "Moving radially outward"], "answer": 1, "explanation": "Moving from load toward generator = clockwise on Smith chart. One full turn = lambda/2."},
+      {"question": "PY15. Radiation resistance of a half-wave dipole is approximately:", "options": ["36.5 ohm", "73 ohm", "120 ohm", "377 ohm"], "answer": 1, "explanation": "Half-wave dipole radiation resistance is approximately 73 ohms."}
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finite State Machines &amp; Design | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Finite State Machines &amp; Design</h1>
+  <p class="article-section-tag">Digital Electronics &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Finite State Machines (FSMs) are a fundamental model for sequential circuit design. They formalize the concept of a circuit having a finite number of internal states, transitioning between them based on inputs, and producing outputs based on state (and possibly input). FSM design is central to control logic, protocol handling, and digital system design.</p>
+
+  <h2>1. FSM Components</h2>
+  <ul>
+    <li><strong>States (S):</strong> A finite set of internal states {S0, S1, ..., Sn}</li>
+    <li><strong>Inputs (I):</strong> External signals that drive state transitions</li>
+    <li><strong>Outputs (O):</strong> Signals produced by the machine</li>
+    <li><strong>State Transition Function (&delta;):</strong> S &times; I &rarr; S</li>
+    <li><strong>Output Function (&lambda;):</strong> Determines outputs from current state (and input)</li>
+    <li><strong>Initial State:</strong> The starting state after reset</li>
+  </ul>
+
+  <h2>2. Mealy vs. Moore Machines</h2>
+  <table>
+    <tr><th>Property</th><th>Mealy Machine</th><th>Moore Machine</th></tr>
+    <tr><td>Output depends on</td><td>Current state AND current input</td><td>Current state only</td></tr>
+    <tr><td>Output function</td><td>&lambda;: S &times; I &rarr; O</td><td>&lambda;: S &rarr; O</td></tr>
+    <tr><td>Output labeling</td><td>On transitions (arcs)</td><td>Inside states (circles)</td></tr>
+    <tr><td>Output change</td><td>Immediately with input change</td><td>Only at clock edge (with state change)</td></tr>
+    <tr><td>Number of states</td><td>Generally fewer states</td><td>May need more states</td></tr>
+    <tr><td>Output timing</td><td>Asynchronous to clock (can glitch)</td><td>Synchronous, glitch-free</td></tr>
+    <tr><td>Notation</td><td>input/output on arc</td><td>state/output in node</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Key Insight:</strong> Every Mealy machine can be converted to an equivalent Moore machine (and vice versa). The Moore machine typically requires more states because each Mealy state with different outputs for different inputs must be split into multiple Moore states.
+  </div>
+
+  <h2>3. State Diagram Notation</h2>
+  <p><strong>Moore Machine:</strong> Each state circle contains <code>State_name / Output</code>. Transition arcs are labeled with input only.</p>
+  <p><strong>Mealy Machine:</strong> State circles contain only the state name. Transition arcs are labeled with <code>Input / Output</code>.</p>
+
+  <h2>4. FSM Design Procedure</h2>
+  <ol>
+    <li><strong>Problem specification:</strong> Define inputs, outputs, and desired behavior.</li>
+    <li><strong>State diagram:</strong> Draw the state transition diagram capturing all behaviors.</li>
+    <li><strong>State table:</strong> Tabulate present state, inputs, next state, and outputs.</li>
+    <li><strong>State minimization:</strong> Merge equivalent states (states with identical outputs and next-state behavior for all inputs).</li>
+    <li><strong>State assignment:</strong> Assign binary codes to states.</li>
+    <li><strong>Choose flip-flop type:</strong> D, JK, or T flip-flops.</li>
+    <li><strong>Derive next-state and output logic:</strong> Use K-maps or algebraic methods.</li>
+    <li><strong>Draw the circuit.</strong></li>
+  </ol>
+
+  <h2>5. Worked Example: Sequence Detector (1011)</h2>
+  <p>Design a Mealy machine that detects the sequence <code>1011</code> on a serial input X, producing output Z=1 when the sequence is detected. Allow overlapping sequences.</p>
+
+  <h3>Step 1: State Diagram</h3>
+  <p>States represent the progress toward detecting the sequence:</p>
+  <ul>
+    <li><strong>S0:</strong> No part of the sequence detected (initial state)</li>
+    <li><strong>S1:</strong> "1" detected</li>
+    <li><strong>S2:</strong> "10" detected</li>
+    <li><strong>S3:</strong> "101" detected</li>
+  </ul>
+
+  <pre><code>State transitions (Mealy: Input/Output):
+S0 --1/0--> S1    S0 --0/0--> S0
+S1 --0/0--> S2    S1 --1/0--> S1
+S2 --1/0--> S3    S2 --0/0--> S0
+S3 --1/1--> S1    S3 --0/0--> S2  (overlap: after 1011, the last "1" starts new sequence)</code></pre>
+
+  <h3>Step 2: State Table</h3>
+  <table>
+    <tr><th>Present State</th><th>X=0: Next State</th><th>X=0: Output Z</th><th>X=1: Next State</th><th>X=1: Output Z</th></tr>
+    <tr><td>S0</td><td>S0</td><td>0</td><td>S1</td><td>0</td></tr>
+    <tr><td>S1</td><td>S2</td><td>0</td><td>S1</td><td>0</td></tr>
+    <tr><td>S2</td><td>S0</td><td>0</td><td>S3</td><td>0</td></tr>
+    <tr><td>S3</td><td>S2</td><td>0</td><td>S1</td><td>1</td></tr>
+  </table>
+
+  <h3>Step 3: State Assignment</h3>
+  <table>
+    <tr><th>State</th><th>Q1</th><th>Q0</th></tr>
+    <tr><td>S0</td><td>0</td><td>0</td></tr>
+    <tr><td>S1</td><td>0</td><td>1</td></tr>
+    <tr><td>S2</td><td>1</td><td>0</td></tr>
+    <tr><td>S3</td><td>1</td><td>1</td></tr>
+  </table>
+
+  <h3>Step 4: State Transition Table with Binary Encoding</h3>
+  <table>
+    <tr><th>Q1</th><th>Q0</th><th>X</th><th>Q1(n+1)</th><th>Q0(n+1)</th><th>Z</th></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+  </table>
+
+  <h3>Step 5: K-Map Minimization for D Flip-Flops</h3>
+  <p>Since D = Q(n+1), we need to minimize D1 (= Q1_next) and D0 (= Q0_next) and Z.</p>
+  <p><strong>D1 (Q1 next):</strong></p>
+  <table>
+    <tr><th>Q1Q0 \ X</th><th>0</th><th>1</th></tr>
+    <tr><td>00</td><td>0</td><td>0</td></tr>
+    <tr><td>01</td><td>1</td><td>0</td></tr>
+    <tr><td>11</td><td>1</td><td>0</td></tr>
+    <tr><td>10</td><td>0</td><td>1</td></tr>
+  </table>
+  <p><code>D1 = Q0&middot;X' + Q1&middot;Q0'&middot;X</code></p>
+
+  <p><strong>D0 (Q0 next):</strong></p>
+  <table>
+    <tr><th>Q1Q0 \ X</th><th>0</th><th>1</th></tr>
+    <tr><td>00</td><td>0</td><td>1</td></tr>
+    <tr><td>01</td><td>0</td><td>1</td></tr>
+    <tr><td>11</td><td>0</td><td>1</td></tr>
+    <tr><td>10</td><td>0</td><td>1</td></tr>
+  </table>
+  <p><code>D0 = X</code></p>
+
+  <p><strong>Output Z:</strong></p>
+  <p><code>Z = Q1&middot;Q0&middot;X</code></p>
+
+  <h2>6. State Minimization</h2>
+  <p>Two states are <strong>equivalent</strong> if, for every input sequence, they produce identical output sequences. Equivalent states can be merged to reduce hardware.</p>
+
+  <h3>Implication Table Method</h3>
+  <ol>
+    <li>Create a triangular table with all state pairs.</li>
+    <li>Mark pairs with different outputs as non-equivalent.</li>
+    <li>For remaining pairs, list implied pairs (next-state pairs that must also be equivalent).</li>
+    <li>Iterate: if an implied pair is non-equivalent, mark the implying pair as non-equivalent.</li>
+    <li>Remaining unmarked pairs are equivalent and can be merged.</li>
+  </ol>
+
+  <h2>7. State Assignment Strategies</h2>
+  <table>
+    <tr><th>Strategy</th><th>Description</th><th>Benefit</th></tr>
+    <tr><td>Sequential</td><td>S0=00, S1=01, S2=10, S3=11</td><td>Simple, no optimization</td></tr>
+    <tr><td>Gray code</td><td>Adjacent states differ by 1 bit</td><td>Fewer transitions, less power</td></tr>
+    <tr><td>One-hot</td><td>One flip-flop per state</td><td>Simpler next-state logic, faster, common in FPGAs</td></tr>
+    <tr><td>Minimum-bit-change</td><td>Minimize total bit changes</td><td>Lower switching activity</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>One-hot encoding</strong> uses n flip-flops for n states (vs. ceil(log2(n)) for binary). While it uses more flip-flops, the next-state logic is simpler and faster, making it preferred in FPGA designs.
+  </div>
+
+  <h2>8. Moore Machine Sequence Detector Example</h2>
+  <p>Detect the sequence "110" (Moore machine, non-overlapping):</p>
+  <table>
+    <tr><th>State</th><th>Output</th><th>Meaning</th><th>X=0 Next</th><th>X=1 Next</th></tr>
+    <tr><td>A/0</td><td>0</td><td>Idle</td><td>A</td><td>B</td></tr>
+    <tr><td>B/0</td><td>0</td><td>Got "1"</td><td>A</td><td>C</td></tr>
+    <tr><td>C/0</td><td>0</td><td>Got "11"</td><td>D</td><td>C</td></tr>
+    <tr><td>D/1</td><td>1</td><td>Got "110" &mdash; Detected!</td><td>A</td><td>B</td></tr>
+  </table>
+
+  <h2>9. Mealy to Moore Conversion</h2>
+  <p>To convert a Mealy machine to Moore:</p>
+  <ol>
+    <li>If a Mealy state has the same output on all incoming transitions, assign that output to the corresponding Moore state.</li>
+    <li>If a Mealy state has different outputs on different incoming transitions, split it into multiple Moore states (one per distinct output).</li>
+    <li>Update all transitions to point to the correct split states.</li>
+  </ol>
+
+  <h2>10. Common FSM Applications</h2>
+  <ul>
+    <li><strong>Traffic light controller:</strong> States represent signal phases, transitions based on timers and sensors.</li>
+    <li><strong>Vending machine controller:</strong> States track accumulated coins, transitions on coin insertion.</li>
+    <li><strong>Serial communication protocol:</strong> UART receiver FSM tracks start bit, data bits, parity, stop bit.</li>
+    <li><strong>Sequence detectors:</strong> Pattern recognition in serial data streams.</li>
+    <li><strong>Elevator controller:</strong> States represent floor and direction.</li>
+    <li><strong>CPU control unit:</strong> Instruction fetch-decode-execute cycle as an FSM.</li>
+  </ul>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Finite State Machines",
+    "questions": [
+      {
+        "question": "In a Moore machine, the output depends on:",
+        "options": ["Current state and current input", "Current state only", "Current input only", "Previous state and current input"],
+        "answer": 1,
+        "explanation": "In a Moore machine, outputs are a function of the current state only, not the inputs."
+      },
+      {
+        "question": "In a Mealy machine state diagram, where are outputs labeled?",
+        "options": ["Inside state circles", "On transition arcs (input/output)", "Separately in a table", "On the clock signal"],
+        "answer": 1,
+        "explanation": "Mealy machines label outputs on transitions as input/output pairs since output depends on both state and input."
+      },
+      {
+        "question": "How many flip-flops are needed for a one-hot encoded FSM with 6 states?",
+        "options": ["3", "4", "6", "8"],
+        "answer": 2,
+        "explanation": "One-hot encoding uses one flip-flop per state, so 6 states require 6 flip-flops."
+      },
+      {
+        "question": "A Mealy machine sequence detector for '101' with overlapping detection needs minimum how many states?",
+        "options": ["2", "3", "4", "5"],
+        "answer": 1,
+        "explanation": "Three states suffice: S0 (idle), S1 (got '1'), S2 (got '10'). Detection output occurs on the transition from S2 with input 1."
+      },
+      {
+        "question": "When converting a Mealy machine to a Moore machine, the number of states:",
+        "options": ["Always decreases", "Always increases", "Stays the same or increases", "Stays the same"],
+        "answer": 2,
+        "explanation": "Moore machines may need more states because Mealy states with multiple output values on incoming transitions must be split."
+      },
+      {
+        "question": "Two states in an FSM are equivalent if:",
+        "options": [
+          "They have the same binary encoding",
+          "They produce the same output for all input sequences",
+          "They have the same next state",
+          "They are adjacent in the state diagram"
+        ],
+        "answer": 1,
+        "explanation": "States are equivalent if for every possible input sequence, they produce identical output sequences and reach equivalent states."
+      },
+      {
+        "question": "Which state assignment is preferred for FPGA implementations?",
+        "options": ["Binary encoding", "Gray code encoding", "One-hot encoding", "Johnson encoding"],
+        "answer": 2,
+        "explanation": "One-hot encoding is preferred in FPGAs because FPGAs have abundant flip-flops and the simpler next-state logic results in faster designs."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

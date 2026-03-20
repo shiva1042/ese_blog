@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESE Mains 2021 ECE Paper II Solved Questions | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .solution { background: #f3e5f5; border-left: 4px solid #7b1fa2; padding: 1rem; border-radius: 4px; margin: 0.5rem 0 1.5rem; }
+    .question-box { background: #fff; border: 2px solid #1565c0; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0 0.5rem; }
+    .question-box h3 { margin-top: 0; color: #0d47a1; }
+    .marks-tag { display: inline-block; background: #0d47a1; color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; margin-left: 0.5rem; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>ESE Mains 2021 &mdash; Electronics &amp; Telecommunication Paper II: Solved Question Bank</h1>
+  <p class="article-section-tag">UPSC Engineering Services Examination &bull; Conventional Paper &bull; Detailed Solutions</p>
+
+  <div class="note">
+    <strong>About this resource:</strong> This question bank contains 15 solved problems modelled on the ESE Mains 2021 Electronics &amp; Telecommunication Engineering Paper II pattern. Each solution shows the complete working with all intermediate steps.
+  </div>
+
+  <!-- ==================== Q1 ==================== -->
+  <div class="question-box">
+    <h3>Q1. Th&eacute;venin Equivalent with Dependent Sources <span class="marks-tag">15 Marks</span></h3>
+    <p>For the circuit shown, find the Th&eacute;venin equivalent at terminals A-B. The circuit contains a 12&nbsp;V independent voltage source, R<sub>1</sub>&nbsp;=&nbsp;4&nbsp;&Omega;, R<sub>2</sub>&nbsp;=&nbsp;6&nbsp;&Omega;, and a dependent current source of value <code>2V<sub>x</sub></code> (in amperes), where V<sub>x</sub> is the voltage across R<sub>2</sub>. R<sub>1</sub> is in series with the 12&nbsp;V source, and R<sub>2</sub> is connected from the junction node to ground. The dependent source is connected between the node and terminal A.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Step 1 &mdash; Find V<sub>Th</sub> (open-circuit voltage):</strong></p>
+    <p>With terminals A-B open, no current flows through the dependent source path to terminal A. Apply KVL around the loop containing the 12&nbsp;V source, R<sub>1</sub>, and R<sub>2</sub>:</p>
+    <p><code>12 = I &times; R<sub>1</sub> + I &times; R<sub>2</sub> = I(4 + 6) = 10I</code></p>
+    <p>Therefore <code>I = 1.2 A</code></p>
+    <p>Voltage across R<sub>2</sub>: <code>V<sub>x</sub> = 1.2 &times; 6 = 7.2 V</code></p>
+    <p>The dependent current source value: <code>2V<sub>x</sub> = 2 &times; 7.2 = 14.4 A</code></p>
+    <p>Since the terminal is open, the current from the dependent source must flow through a path. The open-circuit voltage at A-B equals the node voltage:</p>
+    <p><code>V<sub>Th</sub> = V<sub>x</sub> = 7.2 V</code></p>
+
+    <p><strong>Step 2 &mdash; Find R<sub>Th</sub> (using test source method):</strong></p>
+    <p>Because of the dependent source, we cannot simply deactivate sources. We turn off the independent 12&nbsp;V source (short circuit) and apply a test voltage V<sub>T</sub> at terminals A-B, measuring the test current I<sub>T</sub>.</p>
+    <p>With the 12&nbsp;V source shorted, R<sub>1</sub> and R<sub>2</sub> are in parallel as seen from the node:</p>
+    <p><code>R<sub>1</sub> || R<sub>2</sub> = (4 &times; 6)/(4 + 6) = 2.4 &Omega;</code></p>
+    <p>The voltage at the node: <code>V<sub>x</sub> = V<sub>T</sub> &times; R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>)</code> ... but we must account for the dependent source.</p>
+    <p>Applying KCL at the node:</p>
+    <p><code>I<sub>T</sub> = V<sub>T</sub>/(R<sub>1</sub> || R<sub>2</sub>) + 2V<sub>x</sub></code></p>
+    <p>Since <code>V<sub>x</sub> = V<sub>T</sub> &times; R<sub>2</sub>/(R<sub>1</sub> + R<sub>2</sub>) = 0.6 V<sub>T</sub></code>:</p>
+    <p><code>I<sub>T</sub> = V<sub>T</sub>/2.4 + 2(0.6 V<sub>T</sub>) = V<sub>T</sub>/2.4 + 1.2 V<sub>T</sub> = V<sub>T</sub>(1/2.4 + 1.2) = V<sub>T</sub> &times; 1.617</code></p>
+    <p><code>R<sub>Th</sub> = V<sub>T</sub>/I<sub>T</sub> = 1/1.617 &approx; 0.618 &Omega;</code></p>
+
+    <p><strong>Result:</strong></p>
+    <table>
+      <tr><th>Parameter</th><th>Value</th></tr>
+      <tr><td>V<sub>Th</sub></td><td>7.2 V</td></tr>
+      <tr><td>R<sub>Th</sub></td><td>0.618 &Omega;</td></tr>
+    </table>
+    <div class="important">
+      <strong>Key Point:</strong> When dependent sources are present, R<sub>Th</sub> must be found using the test-source method (apply V<sub>T</sub>, measure I<sub>T</sub>, then R<sub>Th</sub> = V<sub>T</sub>/I<sub>T</sub>). Never simply deactivate dependent sources.
+    </div>
+  </div>
+
+  <!-- ==================== Q2 ==================== -->
+  <div class="question-box">
+    <h3>Q2. CE Amplifier Frequency Response <span class="marks-tag">15 Marks</span></h3>
+    <p>A common-emitter amplifier has the following parameters: g<sub>m</sub>&nbsp;=&nbsp;40&nbsp;mA/V, r<sub>&pi;</sub>&nbsp;=&nbsp;2.5&nbsp;k&Omega;, C<sub>&pi;</sub>&nbsp;=&nbsp;20&nbsp;pF, C<sub>&mu;</sub>&nbsp;=&nbsp;2&nbsp;pF, R<sub>S</sub>&nbsp;=&nbsp;1&nbsp;k&Omega;, R<sub>C</sub>&nbsp;=&nbsp;5&nbsp;k&Omega;, R<sub>L</sub>&nbsp;=&nbsp;10&nbsp;k&Omega;, C<sub>C1</sub>&nbsp;=&nbsp;10&nbsp;&mu;F, C<sub>C2</sub>&nbsp;=&nbsp;10&nbsp;&mu;F, C<sub>E</sub>&nbsp;=&nbsp;100&nbsp;&mu;F, R<sub>E</sub>&nbsp;=&nbsp;1&nbsp;k&Omega;. Find the lower 3-dB frequency f<sub>L</sub> and upper 3-dB frequency f<sub>H</sub>.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Step 1 &mdash; Midband gain:</strong></p>
+    <p>Effective load: <code>R<sub>L</sub>' = R<sub>C</sub> || R<sub>L</sub> = (5 &times; 10)/(5 + 10) = 3.33 k&Omega;</code></p>
+    <p>Midband voltage gain: <code>A<sub>v</sub> = &minus;g<sub>m</sub> &times; R<sub>L</sub>' = &minus;40 &times; 10<sup>&minus;3</sup> &times; 3.33 &times; 10<sup>3</sup> = &minus;133.3</code></p>
+
+    <p><strong>Step 2 &mdash; Lower 3-dB frequency (f<sub>L</sub>):</strong></p>
+    <p>The lower cutoff is dominated by the coupling and bypass capacitors. We use the short-circuit time-constant method:</p>
+    <p><em>For C<sub>C1</sub>:</em> The resistance seen is <code>R<sub>S</sub> + (R<sub>B</sub> || r<sub>&pi;</sub>)</code>. Assuming R<sub>B</sub> is large: <code>R<sub>C1</sub> &approx; R<sub>S</sub> + r<sub>&pi;</sub> = 1k + 2.5k = 3.5 k&Omega;</code></p>
+    <p><code>&tau;<sub>C1</sub> = C<sub>C1</sub> &times; R<sub>C1</sub> = 10 &times; 10<sup>&minus;6</sup> &times; 3500 = 0.035 s</code></p>
+    <p><code>f<sub>C1</sub> = 1/(2&pi;&tau;<sub>C1</sub>) = 1/(2&pi; &times; 0.035) &approx; 4.55 Hz</code></p>
+
+    <p><em>For C<sub>E</sub>:</em> The resistance seen by C<sub>E</sub> is <code>R<sub>E</sub> || (r<sub>&pi;</sub> + R<sub>S</sub>)/(1 + &beta;)</code>. With &beta; = g<sub>m</sub> &times; r<sub>&pi;</sub> = 40 &times; 10<sup>&minus;3</sup> &times; 2500 = 100:</p>
+    <p><code>R<sub>CE</sub> = R<sub>E</sub> || [(r<sub>&pi;</sub> + R<sub>S</sub>)/(1 + &beta;)] = 1000 || [(2500 + 1000)/101] = 1000 || 34.65 = 33.5 &Omega;</code></p>
+    <p><code>&tau;<sub>E</sub> = C<sub>E</sub> &times; R<sub>CE</sub> = 100 &times; 10<sup>&minus;6</sup> &times; 33.5 = 3.35 &times; 10<sup>&minus;3</sup> s</code></p>
+    <p><code>f<sub>CE</sub> = 1/(2&pi;&tau;<sub>E</sub>) = 1/(2&pi; &times; 3.35 &times; 10<sup>&minus;3</sup>) &approx; 47.5 Hz</code></p>
+
+    <p><em>For C<sub>C2</sub>:</em> <code>R<sub>C2</sub> = R<sub>C</sub> + R<sub>L</sub> = 5k + 10k = 15 k&Omega;</code></p>
+    <p><code>f<sub>C2</sub> = 1/(2&pi; &times; 10 &times; 10<sup>&minus;6</sup> &times; 15000) &approx; 1.06 Hz</code></p>
+
+    <p>The dominant lower cutoff: <code>f<sub>L</sub> &approx; f<sub>CE</sub> &approx; <strong>47.5 Hz</strong></code> (bypass capacitor dominates)</p>
+
+    <p><strong>Step 3 &mdash; Upper 3-dB frequency (f<sub>H</sub>) using Miller's theorem:</strong></p>
+    <p>Miller capacitance: <code>C<sub>M</sub> = C<sub>&mu;</sub>(1 + g<sub>m</sub>R<sub>L</sub>') = 2 &times; (1 + 133.3) = 268.6 pF</code></p>
+    <p>Total input capacitance: <code>C<sub>in</sub> = C<sub>&pi;</sub> + C<sub>M</sub> = 20 + 268.6 = 288.6 pF</code></p>
+    <p>Input resistance: <code>R<sub>in</sub> = R<sub>S</sub> || r<sub>&pi;</sub> = 1000 || 2500 = 714.3 &Omega;</code></p>
+    <p><code>f<sub>H</sub> = 1/(2&pi; &times; R<sub>in</sub> &times; C<sub>in</sub>) = 1/(2&pi; &times; 714.3 &times; 288.6 &times; 10<sup>&minus;12</sup>)</code></p>
+    <p><code>f<sub>H</sub> &approx; <strong>772 kHz</strong></code></p>
+
+    <p><strong>Bandwidth:</strong> <code>BW = f<sub>H</sub> &minus; f<sub>L</sub> &approx; 772 kHz</code></p>
+
+    <div class="note">
+      <strong>Note:</strong> The Miller effect causes C<sub>&mu;</sub> (only 2 pF) to appear as 268.6 pF at the input, which is the primary bandwidth-limiting factor.
+    </div>
+  </div>
+
+  <!-- ==================== Q3 ==================== -->
+  <div class="question-box">
+    <h3>Q3. AM DSB-SC Demodulation <span class="marks-tag">15 Marks</span></h3>
+    <p>A DSB-SC signal is given by <code>s(t) = m(t) cos(2&pi;f<sub>c</sub>t)</code> where <code>m(t) = 3 cos(2&pi; &times; 1000t) + 2 cos(2&pi; &times; 3000t)</code> and f<sub>c</sub>&nbsp;=&nbsp;100&nbsp;kHz. (a) Sketch the frequency spectrum of s(t). (b) Explain coherent detection and derive the recovered signal. (c) What happens if the local oscillator has a phase error of &theta; = 30&deg;?</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Frequency Spectrum:</strong></p>
+    <p>Using the modulation property: <code>m(t)cos(2&pi;f<sub>c</sub>t) &harr; &frac12;[M(f &minus; f<sub>c</sub>) + M(f + f<sub>c</sub>)]</code></p>
+    <p>The message signal has components at 1 kHz (amplitude 3) and 3 kHz (amplitude 2). The DSB-SC spectrum has:</p>
+    <table>
+      <tr><th>Frequency (kHz)</th><th>Amplitude</th><th>Description</th></tr>
+      <tr><td>&plusmn;97</td><td>1.0</td><td>f<sub>c</sub> &minus; 3000</td></tr>
+      <tr><td>&plusmn;99</td><td>1.5</td><td>f<sub>c</sub> &minus; 1000</td></tr>
+      <tr><td>&plusmn;101</td><td>1.5</td><td>f<sub>c</sub> + 1000</td></tr>
+      <tr><td>&plusmn;103</td><td>1.0</td><td>f<sub>c</sub> + 3000</td></tr>
+    </table>
+    <p>No carrier component at 100 kHz (this is the key feature of DSB-SC).</p>
+
+    <p><strong>(b) Coherent Detection:</strong></p>
+    <p>Multiply s(t) by local oscillator: <code>v(t) = s(t) &times; cos(2&pi;f<sub>c</sub>t)</code></p>
+    <p><code>v(t) = m(t)cos<sup>2</sup>(2&pi;f<sub>c</sub>t) = m(t) &times; &frac12;[1 + cos(4&pi;f<sub>c</sub>t)]</code></p>
+    <p><code>v(t) = &frac12;m(t) + &frac12;m(t)cos(4&pi;f<sub>c</sub>t)</code></p>
+    <p>After passing through a low-pass filter with cutoff just above 3 kHz, the double-frequency term is removed:</p>
+    <p><code>v<sub>out</sub>(t) = &frac12;m(t) = &frac12;[3cos(2&pi; &times; 1000t) + 2cos(2&pi; &times; 3000t)]</code></p>
+    <p>The message signal is perfectly recovered (scaled by &frac12;).</p>
+
+    <p><strong>(c) Phase Error Effect:</strong></p>
+    <p>With local oscillator <code>cos(2&pi;f<sub>c</sub>t + &theta;)</code>:</p>
+    <p><code>v(t) = m(t)cos(2&pi;f<sub>c</sub>t) &times; cos(2&pi;f<sub>c</sub>t + &theta;)</code></p>
+    <p><code>= &frac12;m(t)[cos(&theta;) + cos(4&pi;f<sub>c</sub>t + &theta;)]</code></p>
+    <p>After LPF: <code>v<sub>out</sub>(t) = &frac12;m(t)cos(&theta;)</code></p>
+    <p>For &theta; = 30&deg;: <code>cos(30&deg;) = &radic;3/2 &approx; 0.866</code></p>
+    <p>Output is attenuated by factor 0.866. Signal amplitude reduces by about 13.4%.</p>
+
+    <div class="important">
+      <strong>Critical observation:</strong> If &theta; = 90&deg;, the output becomes zero &mdash; this is called the <em>quadrature null</em> effect, which is why carrier synchronisation is essential in DSB-SC systems.
+    </div>
+  </div>
+
+  <!-- ==================== Q4 ==================== -->
+  <div class="question-box">
+    <h3>Q4. Poynting Vector and Wave Impedance <span class="marks-tag">15 Marks</span></h3>
+    <p>A uniform plane wave in free space has the electric field <code><strong>E</strong> = 100 cos(6&pi; &times; 10<sup>8</sup>t &minus; 2&pi;z) &acirc;<sub>x</sub></code> V/m. Determine: (a) the frequency and wavelength, (b) the magnetic field <strong>H</strong>, (c) the time-averaged Poynting vector, and (d) the total power crossing a rectangular area of 2&nbsp;m &times; 3&nbsp;m in the z&nbsp;=&nbsp;0 plane.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Frequency and Wavelength:</strong></p>
+    <p>Angular frequency: <code>&omega; = 6&pi; &times; 10<sup>8</sup> rad/s</code></p>
+    <p><code>f = &omega;/(2&pi;) = 6&pi; &times; 10<sup>8</sup>/(2&pi;) = 3 &times; 10<sup>8</sup> Hz = 300 MHz</code></p>
+    <p>Phase constant: <code>&beta; = 2&pi; rad/m</code></p>
+    <p><code>&lambda; = 2&pi;/&beta; = 2&pi;/(2&pi;) = 1 m</code></p>
+    <p>Verification: <code>c = f&lambda; = 3 &times; 10<sup>8</sup> &times; 1 = 3 &times; 10<sup>8</sup> m/s</code> &#10003;</p>
+
+    <p><strong>(b) Magnetic Field:</strong></p>
+    <p>The wave propagates in the +z direction. In free space, <code>&eta;<sub>0</sub> = 377 &Omega; &approx; 120&pi; &Omega;</code></p>
+    <p>Since <strong>E</strong> is in the x-direction and propagation is in z-direction:</p>
+    <p><code><strong>H</strong> = (E<sub>0</sub>/&eta;<sub>0</sub>) cos(&omega;t &minus; &beta;z) &acirc;<sub>y</sub></code></p>
+    <p><code><strong>H</strong> = (100/377) cos(6&pi; &times; 10<sup>8</sup>t &minus; 2&pi;z) &acirc;<sub>y</sub></code></p>
+    <p><code><strong>H</strong> = 0.2653 cos(6&pi; &times; 10<sup>8</sup>t &minus; 2&pi;z) &acirc;<sub>y</sub> A/m</code></p>
+
+    <p><strong>(c) Time-Averaged Poynting Vector:</strong></p>
+    <p><code>&lt;<strong>S</strong>&gt; = &frac12; Re[<strong>E</strong><sub>s</sub> &times; <strong>H</strong><sub>s</sub>*]</code></p>
+    <p><code>&lt;<strong>S</strong>&gt; = &frac12; &times; E<sub>0</sub><sup>2</sup>/&eta;<sub>0</sub> &acirc;<sub>z</sub></code></p>
+    <p><code>&lt;<strong>S</strong>&gt; = &frac12; &times; 100<sup>2</sup>/377 &acirc;<sub>z</sub></code></p>
+    <p><code>&lt;<strong>S</strong>&gt; = <strong>13.26 &acirc;<sub>z</sub> W/m<sup>2</sup></strong></code></p>
+
+    <p><strong>(d) Total Power:</strong></p>
+    <p><code>P = &lt;<strong>S</strong>&gt; &times; Area = 13.26 &times; (2 &times; 3) = 13.26 &times; 6</code></p>
+    <p><code>P = <strong>79.58 W</strong></code></p>
+  </div>
+
+  <!-- ==================== Q5 ==================== -->
+  <div class="question-box">
+    <h3>Q5. Laplace Inverse &mdash; Partial Fractions <span class="marks-tag">15 Marks</span></h3>
+    <p>Find the inverse Laplace transform of <code>F(s) = (3s<sup>2</sup> + 7s + 2) / [s(s + 1)(s + 2)]</code> using partial fraction expansion. Also verify the initial and final value theorems.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Step 1 &mdash; Partial Fraction Expansion:</strong></p>
+    <p><code>F(s) = A/s + B/(s + 1) + C/(s + 2)</code></p>
+
+    <p>Finding A (multiply both sides by s, set s = 0):</p>
+    <p><code>A = [(3(0) + 7(0) + 2) / ((0 + 1)(0 + 2))] = 2/2 = 1</code></p>
+
+    <p>Finding B (multiply both sides by (s+1), set s = &minus;1):</p>
+    <p><code>B = [(3(1) &minus; 7 + 2) / ((&minus;1)(&minus;1 + 2))] = [&minus;2 / (&minus;1)(1)] = 2</code></p>
+
+    <p>Finding C (multiply both sides by (s+2), set s = &minus;2):</p>
+    <p><code>C = [(3(4) &minus; 14 + 2) / ((&minus;2)(&minus;2 + 1))] = [0 / ((&minus;2)(&minus;1))] = 0</code></p>
+
+    <p>Therefore: <code>F(s) = 1/s + 2/(s + 1)</code></p>
+
+    <p><strong>Step 2 &mdash; Inverse Laplace Transform:</strong></p>
+    <p><code>f(t) = &Lscr;<sup>&minus;1</sup>{F(s)} = u(t) + 2e<sup>&minus;t</sup>u(t)</code></p>
+    <p><code><strong>f(t) = (1 + 2e<sup>&minus;t</sup>)u(t)</strong></code></p>
+
+    <p><strong>Step 3 &mdash; Verification using Initial Value Theorem:</strong></p>
+    <p><code>f(0<sup>+</sup>) = lim<sub>s&rarr;&infin;</sub> sF(s) = lim<sub>s&rarr;&infin;</sub> (3s<sup>2</sup> + 7s + 2)/[(s + 1)(s + 2)]</code></p>
+    <p>Dividing numerator and denominator by s<sup>2</sup>:</p>
+    <p><code>= lim<sub>s&rarr;&infin;</sub> (3 + 7/s + 2/s<sup>2</sup>)/[(1 + 1/s)(1 + 2/s)] = 3/1 = 3</code></p>
+    <p>From f(t): <code>f(0<sup>+</sup>) = 1 + 2(1) = 3</code> &#10003;</p>
+
+    <p><strong>Step 4 &mdash; Final Value Theorem:</strong></p>
+    <p><code>f(&infin;) = lim<sub>s&rarr;0</sub> sF(s) = lim<sub>s&rarr;0</sub> (3s<sup>2</sup> + 7s + 2)/[(s + 1)(s + 2)] = 2/2 = 1</code></p>
+    <p>From f(t): <code>f(&infin;) = 1 + 2(0) = 1</code> &#10003;</p>
+  </div>
+
+  <!-- ==================== Q6 ==================== -->
+  <div class="question-box">
+    <h3>Q6. Sequential Circuit State Reduction <span class="marks-tag">15 Marks</span></h3>
+    <p>A synchronous sequential circuit has states {A, B, C, D, E, F} with one input X and one output Z. The state table is given below. Reduce the number of states using the implication table method and draw the reduced state table.</p>
+    <table>
+      <tr><th>Present State</th><th>Next State (X=0)</th><th>Next State (X=1)</th><th>Output (X=0)</th><th>Output (X=1)</th></tr>
+      <tr><td>A</td><td>B</td><td>C</td><td>0</td><td>1</td></tr>
+      <tr><td>B</td><td>D</td><td>A</td><td>0</td><td>1</td></tr>
+      <tr><td>C</td><td>F</td><td>E</td><td>1</td><td>0</td></tr>
+      <tr><td>D</td><td>B</td><td>C</td><td>0</td><td>1</td></tr>
+      <tr><td>E</td><td>F</td><td>A</td><td>1</td><td>0</td></tr>
+      <tr><td>F</td><td>D</td><td>E</td><td>1</td><td>0</td></tr>
+    </table>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Step 1 &mdash; Check output compatibility:</strong></p>
+    <p>States with same outputs for both inputs can potentially be equivalent:</p>
+    <ul>
+      <li>Group 1 (outputs 0,1): {A, B, D}</li>
+      <li>Group 2 (outputs 1,0): {C, E, F}</li>
+    </ul>
+    <p>States from different groups are definitely <em>not</em> equivalent (mark &times; in implication table).</p>
+
+    <p><strong>Step 2 &mdash; Build Implication Table:</strong></p>
+    <p>Check pairs within each group for next-state compatibility:</p>
+    <p><em>Pair (A,D):</em> X=0: A&rarr;B, D&rarr;B (same). X=1: A&rarr;C, D&rarr;C (same). <strong>A &equiv; D</strong></p>
+    <p><em>Pair (A,B):</em> X=0: A&rarr;B, B&rarr;D (need B&equiv;D). X=1: A&rarr;C, B&rarr;A (need C&equiv;A &mdash; impossible, different outputs). <strong>A &ne; B</strong></p>
+    <p><em>Pair (B,D):</em> X=0: B&rarr;D, D&rarr;B (need B&equiv;D). X=1: B&rarr;A, D&rarr;C (need A&equiv;C &mdash; impossible). <strong>B &ne; D</strong></p>
+    <p><em>Pair (C,E):</em> X=0: C&rarr;F, E&rarr;F (same). X=1: C&rarr;E, E&rarr;A (need E&equiv;A &mdash; impossible). <strong>C &ne; E</strong></p>
+    <p><em>Pair (C,F):</em> X=0: C&rarr;F, F&rarr;D (need F&equiv;D &mdash; impossible). <strong>C &ne; F</strong></p>
+    <p><em>Pair (E,F):</em> X=0: E&rarr;F, F&rarr;D (need F&equiv;D &mdash; impossible). <strong>E &ne; F</strong></p>
+
+    <p><strong>Step 3 &mdash; Equivalent states:</strong> Only A &equiv; D</p>
+    <p>Replace D with A everywhere. Reduced state set: {A, B, C, E, F} (5 states).</p>
+
+    <p><strong>Reduced State Table:</strong></p>
+    <table>
+      <tr><th>Present State</th><th>Next (X=0)</th><th>Next (X=1)</th><th>Z (X=0)</th><th>Z (X=1)</th></tr>
+      <tr><td>A</td><td>B</td><td>C</td><td>0</td><td>1</td></tr>
+      <tr><td>B</td><td>A</td><td>A</td><td>0</td><td>1</td></tr>
+      <tr><td>C</td><td>F</td><td>E</td><td>1</td><td>0</td></tr>
+      <tr><td>E</td><td>F</td><td>A</td><td>1</td><td>0</td></tr>
+      <tr><td>F</td><td>A</td><td>E</td><td>1</td><td>0</td></tr>
+    </table>
+
+    <div class="note">
+      <strong>Note:</strong> The number of flip-flops needed = &lceil;log<sub>2</sub>(5)&rceil; = 3 (same as original 6 states). State reduction is more beneficial when it reduces the number of required flip-flops.
+    </div>
+  </div>
+
+  <!-- ==================== Q7 ==================== -->
+  <div class="question-box">
+    <h3>Q7. PLL Capture and Lock Range <span class="marks-tag">15 Marks</span></h3>
+    <p>A phase-locked loop uses a VCO with free-running frequency f<sub>0</sub>&nbsp;=&nbsp;100&nbsp;kHz and VCO gain K<sub>v</sub>&nbsp;=&nbsp;5&nbsp;kHz/V. The phase detector gain is K<sub>d</sub>&nbsp;=&nbsp;0.5&nbsp;V/rad, and the loop filter is a first-order LPF with cutoff frequency f<sub>LP</sub>&nbsp;=&nbsp;1&nbsp;kHz and DC gain of unity. Calculate (a) the lock range, (b) the capture range, and (c) explain what happens when the input frequency is 103&nbsp;kHz.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Lock Range (&Delta;f<sub>L</sub>):</strong></p>
+    <p>The lock range is the range of frequencies over which the PLL can maintain lock once acquired:</p>
+    <p><code>&Delta;f<sub>L</sub> = &plusmn; K<sub>v</sub> &times; K<sub>d</sub> &times; A<sub>0</sub> &times; &pi;/2</code></p>
+    <p>where A<sub>0</sub> is the DC gain of the loop filter = 1.</p>
+    <p>For a sinusoidal phase detector, the maximum output is K<sub>d</sub> &times; &pi;/2 V, giving maximum VCO deviation:</p>
+    <p><code>&Delta;f<sub>L</sub> = K<sub>v</sub> &times; K<sub>d</sub> &times; &pi;/2 = 5000 &times; 0.5 &times; &pi;/2</code></p>
+    <p><code>&Delta;f<sub>L</sub> &approx; &plusmn; 3927 Hz &approx; &plusmn; 3.93 kHz</code></p>
+    <p>Lock range extends from <strong>96.07 kHz to 103.93 kHz</strong>.</p>
+
+    <p><strong>(b) Capture Range (&Delta;f<sub>C</sub>):</strong></p>
+    <p>For a first-order LPF:</p>
+    <p><code>&Delta;f<sub>C</sub> = &plusmn; &radic;(&Delta;f<sub>L</sub> &times; f<sub>LP</sub>)</code></p>
+    <p><code>&Delta;f<sub>C</sub> = &plusmn; &radic;(3927 &times; 1000) = &plusmn; &radic;(3.927 &times; 10<sup>6</sup>)</code></p>
+    <p><code>&Delta;f<sub>C</sub> &approx; &plusmn; 1982 Hz &approx; &plusmn; 1.98 kHz</code></p>
+    <p>Capture range extends from <strong>98.02 kHz to 101.98 kHz</strong>.</p>
+
+    <p><strong>(c) Input at 103 kHz:</strong></p>
+    <p>Frequency offset from f<sub>0</sub>: <code>&Delta;f = 103 &minus; 100 = 3 kHz</code></p>
+    <ul>
+      <li>3 kHz &lt; &Delta;f<sub>L</sub> (3.93 kHz): Within the lock range</li>
+      <li>3 kHz &gt; &Delta;f<sub>C</sub> (1.98 kHz): Outside the capture range</li>
+    </ul>
+    <p>The PLL <strong>cannot acquire lock</strong> from an unlocked state at 103 kHz because it is outside the capture range. However, if the PLL was previously locked and the input frequency gradually swept to 103 kHz, it <strong>would maintain lock</strong> because 103 kHz is within the lock range.</p>
+
+    <div class="important">
+      <strong>Key concept:</strong> The capture range is always &le; the lock range. The capture range depends on the loop filter bandwidth, while the lock range depends on the loop gain.
+    </div>
+  </div>
+
+  <!-- ==================== Q8 ==================== -->
+  <div class="question-box">
+    <h3>Q8. Bridge Rectifier with RL Load <span class="marks-tag">15 Marks</span></h3>
+    <p>A single-phase full-bridge rectifier supplies an RL load with R&nbsp;=&nbsp;10&nbsp;&Omega; and L&nbsp;=&nbsp;50&nbsp;mH. The supply is 230&nbsp;V (rms), 50&nbsp;Hz. Assuming continuous conduction, find: (a) average output voltage, (b) average output current, (c) ripple factor of the output voltage, and (d) input power factor.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Given:</strong> V<sub>rms</sub> = 230 V, f = 50 Hz, R = 10 &Omega;, L = 50 mH</p>
+    <p>Peak voltage: <code>V<sub>m</sub> = 230&radic;2 = 325.27 V</code></p>
+
+    <p><strong>(a) Average Output Voltage:</strong></p>
+    <p>For a full-bridge rectifier:</p>
+    <p><code>V<sub>dc</sub> = 2V<sub>m</sub>/&pi; = 2 &times; 325.27/&pi; = 207.07 V</code></p>
+
+    <p><strong>(b) Average Output Current:</strong></p>
+    <p>In continuous conduction mode with large L, the current is nearly constant:</p>
+    <p><code>I<sub>dc</sub> = V<sub>dc</sub>/R = 207.07/10 = 20.71 A</code></p>
+
+    <p><strong>(c) Ripple Factor:</strong></p>
+    <p>The RMS value of the full-wave rectified output:</p>
+    <p><code>V<sub>rms(out)</sub> = V<sub>m</sub>/&radic;2 = 325.27/&radic;2 = 230 V</code></p>
+    <p>Ripple factor:</p>
+    <p><code>RF = &radic;[(V<sub>rms(out)</sub>/V<sub>dc</sub>)<sup>2</sup> &minus; 1]</code></p>
+    <p><code>RF = &radic;[(230/207.07)<sup>2</sup> &minus; 1] = &radic;[1.2337 &minus; 1] = &radic;0.2337</code></p>
+    <p><code>RF = <strong>0.483</strong> (or 48.3%)</code></p>
+
+    <p>For the dominant 2nd harmonic ripple with RL load:</p>
+    <p><code>X<sub>L</sub> = 2&omega;L = 2 &times; 2&pi; &times; 50 &times; 0.05 = 31.42 &Omega;</code></p>
+    <p><code>Z<sub>2</sub> = &radic;(R<sup>2</sup> + X<sub>L</sub><sup>2</sup>) = &radic;(100 + 987.8) = 32.97 &Omega;</code></p>
+    <p>Effective ripple current factor is reduced due to inductance filtering.</p>
+
+    <p><strong>(d) Input Power Factor:</strong></p>
+    <p>For an ideal full-bridge rectifier (neglecting commutation overlap):</p>
+    <p>The input current is approximately a square wave. For a square wave, the fundamental RMS value:</p>
+    <p><code>I<sub>1,rms</sub> = (2&radic;2/&pi;) &times; I<sub>dc</sub> = 0.9 &times; 20.71 = 18.64 A</code></p>
+    <p>Total RMS input current &approx; I<sub>dc</sub> = 20.71 A</p>
+    <p>Displacement power factor = 1 (current fundamental in phase with voltage)</p>
+    <p><code>PF = (I<sub>1,rms</sub>/I<sub>rms</sub>) &times; cos(&phi;<sub>1</sub>) = (18.64/20.71) &times; 1 = <strong>0.90</strong></code></p>
+
+    <div class="note">
+      <strong>Note:</strong> The inductor in the load improves the current waveform by smoothing it, but the input power factor remains below unity due to the non-sinusoidal input current harmonics.
+    </div>
+  </div>
+
+  <!-- ==================== Q9 ==================== -->
+  <div class="question-box">
+    <h3>Q9. Bode Plot &mdash; Gain and Phase Margin <span class="marks-tag">15 Marks</span></h3>
+    <p>Determine the gain margin and phase margin for a system with open-loop transfer function:</p>
+    <p><code>G(s)H(s) = 100 / [s(1 + 0.1s)(1 + 0.01s)]</code></p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Step 1 &mdash; Identify corner frequencies:</strong></p>
+    <p><code>&omega;<sub>1</sub> = 1/0.1 = 10 rad/s</code></p>
+    <p><code>&omega;<sub>2</sub> = 1/0.01 = 100 rad/s</code></p>
+    <p>DC gain factor K = 100</p>
+
+    <p><strong>Step 2 &mdash; Magnitude in different regions:</strong></p>
+    <table>
+      <tr><th>Frequency Range</th><th>Slope (dB/dec)</th><th>Asymptotic Magnitude</th></tr>
+      <tr><td>&omega; &lt; 10</td><td>&minus;20</td><td>20 log(100/&omega;)</td></tr>
+      <tr><td>10 &lt; &omega; &lt; 100</td><td>&minus;40</td><td>slope changes at &omega;<sub>1</sub></td></tr>
+      <tr><td>&omega; &gt; 100</td><td>&minus;60</td><td>slope changes at &omega;<sub>2</sub></td></tr>
+    </table>
+
+    <p><strong>Step 3 &mdash; Gain Crossover Frequency (&omega;<sub>gc</sub>):</strong></p>
+    <p>Set |G(j&omega;)H(j&omega;)| = 1:</p>
+    <p><code>100 / [&omega;&radic;(1 + 0.01&omega;<sup>2</sup>) &times; &radic;(1 + 0.0001&omega;<sup>2</sup>)] = 1</code></p>
+    <p>By trial: at &omega; = 10: <code>|G| = 100/(10 &times; &radic;2 &times; 1.005) &approx; 7.04</code> (too high)</p>
+    <p>At &omega; = 50: <code>|G| = 100/(50 &times; &radic;(1+25) &times; &radic;(1+0.25)) = 100/(50 &times; 5.1 &times; 1.118) &approx; 0.35</code> (too low)</p>
+    <p>At &omega; = 30: <code>|G| = 100/(30 &times; &radic;(1+9) &times; &radic;(1+0.09)) = 100/(30 &times; 3.162 &times; 1.044) &approx; 1.01</code></p>
+    <p><code>&omega;<sub>gc</sub> &approx; 30 rad/s</code></p>
+
+    <p><strong>Step 4 &mdash; Phase Margin:</strong></p>
+    <p><code>&phi;(&omega;<sub>gc</sub>) = &minus;90&deg; &minus; tan<sup>&minus;1</sup>(0.1 &times; 30) &minus; tan<sup>&minus;1</sup>(0.01 &times; 30)</code></p>
+    <p><code>= &minus;90&deg; &minus; tan<sup>&minus;1</sup>(3) &minus; tan<sup>&minus;1</sup>(0.3)</code></p>
+    <p><code>= &minus;90&deg; &minus; 71.57&deg; &minus; 16.70&deg; = &minus;178.27&deg;</code></p>
+    <p><code>PM = 180&deg; + (&minus;178.27&deg;) = <strong>1.73&deg;</strong></code></p>
+
+    <p><strong>Step 5 &mdash; Phase Crossover Frequency (&omega;<sub>pc</sub>):</strong></p>
+    <p>Set phase = &minus;180&deg;:</p>
+    <p><code>&minus;90&deg; &minus; tan<sup>&minus;1</sup>(0.1&omega;) &minus; tan<sup>&minus;1</sup>(0.01&omega;) = &minus;180&deg;</code></p>
+    <p><code>tan<sup>&minus;1</sup>(0.1&omega;) + tan<sup>&minus;1</sup>(0.01&omega;) = 90&deg;</code></p>
+    <p>Using the identity: if tan<sup>&minus;1</sup>(a) + tan<sup>&minus;1</sup>(b) = 90&deg;, then ab = 1:</p>
+    <p><code>0.1&omega; &times; 0.01&omega; = 1 &rArr; 0.001&omega;<sup>2</sup> = 1 &rArr; &omega;<sub>pc</sub> = &radic;1000 = 31.62 rad/s</code></p>
+
+    <p><strong>Step 6 &mdash; Gain Margin:</strong></p>
+    <p><code>|G(j31.62)| = 100 / [31.62 &times; &radic;(1 + 10) &times; &radic;(1 + 0.1)] = 100/(31.62 &times; 3.317 &times; 1.049)</code></p>
+    <p><code>= 100/110 = 0.909</code></p>
+    <p><code>GM = &minus;20 log(0.909) = <strong>0.83 dB</strong></code></p>
+
+    <div class="important">
+      <strong>Conclusion:</strong> Both PM (1.73&deg;) and GM (0.83 dB) are very small, indicating the system is marginally stable. For good design practice, PM &ge; 45&deg; and GM &ge; 6 dB are desired. A compensator is needed.
+    </div>
+  </div>
+
+  <!-- ==================== Q10 ==================== -->
+  <div class="question-box">
+    <h3>Q10. Z-Transform Stability &mdash; Pole Location <span class="marks-tag">15 Marks</span></h3>
+    <p>A discrete-time system has the transfer function <code>H(z) = (z<sup>2</sup> + 0.5z) / (z<sup>2</sup> &minus; 0.6z + 0.08)</code>. (a) Find the poles and zeros. (b) Determine if the system is BIBO stable. (c) Find the impulse response h[n]. (d) If a pole is moved to z = 0.9, how does stability change?</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Poles and Zeros:</strong></p>
+    <p><em>Zeros:</em> <code>z<sup>2</sup> + 0.5z = z(z + 0.5) = 0</code></p>
+    <p>Zeros at z = 0 and z = &minus;0.5</p>
+
+    <p><em>Poles:</em> <code>z<sup>2</sup> &minus; 0.6z + 0.08 = 0</code></p>
+    <p>Using quadratic formula: <code>z = [0.6 &plusmn; &radic;(0.36 &minus; 0.32)] / 2 = [0.6 &plusmn; &radic;0.04] / 2 = [0.6 &plusmn; 0.2] / 2</code></p>
+    <p>Poles at <code>z<sub>1</sub> = 0.4</code> and <code>z<sub>2</sub> = 0.2</code></p>
+
+    <p><strong>(b) BIBO Stability:</strong></p>
+    <p>For a causal discrete-time system, BIBO stability requires all poles to be inside the unit circle (|z| &lt; 1):</p>
+    <ul>
+      <li>|z<sub>1</sub>| = |0.4| = 0.4 &lt; 1 &#10003;</li>
+      <li>|z<sub>2</sub>| = |0.2| = 0.2 &lt; 1 &#10003;</li>
+    </ul>
+    <p>The system is <strong>BIBO stable</strong>.</p>
+
+    <p><strong>(c) Impulse Response:</strong></p>
+    <p>Partial fraction of H(z)/z:</p>
+    <p><code>H(z)/z = (z + 0.5)/[(z &minus; 0.4)(z &minus; 0.2)]</code></p>
+    <p><code>= A/(z &minus; 0.4) + B/(z &minus; 0.2)</code></p>
+    <p>A = (0.4 + 0.5)/(0.4 &minus; 0.2) = 0.9/0.2 = 4.5</p>
+    <p>B = (0.2 + 0.5)/(0.2 &minus; 0.4) = 0.7/(&minus;0.2) = &minus;3.5</p>
+    <p><code>H(z) = 4.5z/(z &minus; 0.4) &minus; 3.5z/(z &minus; 0.2)</code></p>
+    <p><code><strong>h[n] = [4.5(0.4)<sup>n</sup> &minus; 3.5(0.2)<sup>n</sup>]u[n]</strong></code></p>
+
+    <p><strong>(d) Effect of Pole at z = 0.9:</strong></p>
+    <p>If one pole moves to z = 0.9 (still |0.9| &lt; 1), the system remains stable. However:</p>
+    <ul>
+      <li>The impulse response component (0.9)<sup>n</sup> decays much more slowly than (0.4)<sup>n</sup></li>
+      <li>The system becomes less damped and has a longer settling time</li>
+      <li>If the pole were at z = 1.0 or beyond, the system would become unstable</li>
+    </ul>
+
+    <div class="note">
+      <strong>Stability summary:</strong> In the z-domain, |pole| &lt; 1 means stable, |pole| = 1 means marginally stable, |pole| &gt; 1 means unstable. This is analogous to the left-half plane criterion in the s-domain.
+    </div>
+  </div>
+
+  <!-- ==================== Q11 ==================== -->
+  <div class="question-box">
+    <h3>Q11. Optical Fiber &mdash; NA and V-Number <span class="marks-tag">15 Marks</span></h3>
+    <p>A step-index optical fiber has core refractive index n<sub>1</sub>&nbsp;=&nbsp;1.48, cladding refractive index n<sub>2</sub>&nbsp;=&nbsp;1.46, and core diameter d&nbsp;=&nbsp;50&nbsp;&mu;m. Operating wavelength is &lambda;&nbsp;=&nbsp;850&nbsp;nm. Calculate: (a) the numerical aperture, (b) the acceptance angle, (c) the V-number, (d) the approximate number of modes, and (e) the minimum core diameter for single-mode operation.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>(a) Numerical Aperture (NA):</strong></p>
+    <p><code>NA = &radic;(n<sub>1</sub><sup>2</sup> &minus; n<sub>2</sub><sup>2</sup>)</code></p>
+    <p><code>NA = &radic;(1.48<sup>2</sup> &minus; 1.46<sup>2</sup>) = &radic;(2.1904 &minus; 2.1316) = &radic;0.0588</code></p>
+    <p><code>NA = <strong>0.2425</strong></code></p>
+
+    <p>Alternative using relative index difference: <code>&Delta; = (n<sub>1</sub> &minus; n<sub>2</sub>)/n<sub>1</sub> = 0.02/1.48 = 0.01351</code></p>
+    <p><code>NA = n<sub>1</sub>&radic;(2&Delta;) = 1.48&radic;(0.02703) = 1.48 &times; 0.1644 = 0.2433</code> (close approximation)</p>
+
+    <p><strong>(b) Acceptance Angle:</strong></p>
+    <p><code>&theta;<sub>a</sub> = sin<sup>&minus;1</sup>(NA) = sin<sup>&minus;1</sup>(0.2425) = <strong>14.03&deg;</strong></code></p>
+    <p>Total acceptance cone = 2&theta;<sub>a</sub> = 28.06&deg;</p>
+
+    <p><strong>(c) V-Number (Normalized Frequency):</strong></p>
+    <p><code>V = (&pi; &times; d &times; NA) / &lambda;</code></p>
+    <p><code>V = (&pi; &times; 50 &times; 10<sup>&minus;6</sup> &times; 0.2425) / (850 &times; 10<sup>&minus;9</sup>)</code></p>
+    <p><code>V = (38.09 &times; 10<sup>&minus;6</sup>) / (850 &times; 10<sup>&minus;9</sup>) = <strong>44.81</strong></code></p>
+
+    <p><strong>(d) Number of Modes:</strong></p>
+    <p>For step-index fiber: <code>N &approx; V<sup>2</sup>/2 = 44.81<sup>2</sup>/2 = 2008/2 &approx; <strong>1004 modes</strong></code></p>
+
+    <p><strong>(e) Single-Mode Core Diameter:</strong></p>
+    <p>For single-mode operation, V &lt; 2.405:</p>
+    <p><code>d<sub>max</sub> = 2.405 &times; &lambda; / (&pi; &times; NA)</code></p>
+    <p><code>d<sub>max</sub> = 2.405 &times; 850 &times; 10<sup>&minus;9</sup> / (&pi; &times; 0.2425)</code></p>
+    <p><code>d<sub>max</sub> = 2044.25 &times; 10<sup>&minus;9</sup> / 0.7618 = 2.684 &times; 10<sup>&minus;6</sup> m</code></p>
+    <p><code>d<sub>max</sub> &approx; <strong>2.68 &mu;m</strong></code></p>
+
+    <div class="note">
+      <strong>Observation:</strong> The large core (50 &mu;m) supports ~1004 modes, making it highly multimodal. Single-mode fibers typically have core diameters of 4&ndash;10 &mu;m for near-infrared wavelengths.
+    </div>
+  </div>
+
+  <!-- ==================== Q12 ==================== -->
+  <div class="question-box">
+    <h3>Q12. Antenna Gain and Effective Aperture <span class="marks-tag">15 Marks</span></h3>
+    <p>A parabolic dish antenna has a diameter of 2&nbsp;m and operates at 10&nbsp;GHz. The aperture efficiency is 55%. (a) Calculate the effective aperture. (b) Find the gain in dBi. (c) Determine the half-power beamwidth. (d) If this antenna transmits 20&nbsp;W, what is the power density at a distance of 10&nbsp;km?</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Given:</strong> D = 2 m, f = 10 GHz, &eta;<sub>ap</sub> = 0.55, P<sub>t</sub> = 20 W</p>
+    <p>Wavelength: <code>&lambda; = c/f = 3 &times; 10<sup>8</sup> / (10 &times; 10<sup>9</sup>) = 0.03 m = 3 cm</code></p>
+
+    <p><strong>(a) Effective Aperture:</strong></p>
+    <p>Physical aperture: <code>A<sub>phys</sub> = &pi;D<sup>2</sup>/4 = &pi; &times; 4/4 = &pi; = 3.1416 m<sup>2</sup></code></p>
+    <p><code>A<sub>e</sub> = &eta;<sub>ap</sub> &times; A<sub>phys</sub> = 0.55 &times; 3.1416 = <strong>1.728 m<sup>2</sup></strong></code></p>
+
+    <p><strong>(b) Gain:</strong></p>
+    <p><code>G = 4&pi;A<sub>e</sub>/&lambda;<sup>2</sup> = 4&pi; &times; 1.728 / (0.03)<sup>2</sup></code></p>
+    <p><code>G = 4&pi; &times; 1.728 / 9 &times; 10<sup>&minus;4</sup> = 21.73 / (9 &times; 10<sup>&minus;4</sup>) = 24,143</code></p>
+    <p><code>G<sub>dBi</sub> = 10 log<sub>10</sub>(24143) = <strong>43.83 dBi</strong></code></p>
+
+    <p>Alternative formula: <code>G = &eta;<sub>ap</sub>(&pi;D/&lambda;)<sup>2</sup> = 0.55 &times; (&pi; &times; 2/0.03)<sup>2</sup> = 0.55 &times; (209.44)<sup>2</sup> = 0.55 &times; 43,864 = 24,125</code></p>
+
+    <p><strong>(c) Half-Power Beamwidth:</strong></p>
+    <p>Approximate formula for parabolic antennas:</p>
+    <p><code>HPBW &approx; 70&lambda;/D = 70 &times; 0.03 / 2 = <strong>1.05&deg;</strong></code></p>
+
+    <p><strong>(d) Power Density at 10 km:</strong></p>
+    <p><code>S = P<sub>t</sub>G / (4&pi;r<sup>2</sup>)</code></p>
+    <p><code>S = 20 &times; 24143 / (4&pi; &times; (10<sup>4</sup>)<sup>2</sup>)</code></p>
+    <p><code>S = 482,860 / (4&pi; &times; 10<sup>8</sup>)</code></p>
+    <p><code>S = 482,860 / (1.2566 &times; 10<sup>9</sup>)</code></p>
+    <p><code>S = <strong>3.84 &times; 10<sup>&minus;4</sup> W/m<sup>2</sup></strong> = 0.384 mW/m<sup>2</sup></code></p>
+    <p>EIRP = P<sub>t</sub> &times; G = 20 &times; 24143 = 482.86 kW</p>
+  </div>
+
+  <!-- ==================== Q13 ==================== -->
+  <div class="question-box">
+    <h3>Q13. AM Bandwidth and Power Efficiency <span class="marks-tag">10 Marks</span></h3>
+    <p>An AM transmitter has carrier power P<sub>c</sub>&nbsp;=&nbsp;10&nbsp;kW and is modulated by a single tone with modulation index m&nbsp;=&nbsp;0.7. Calculate the total transmitted power, sideband power, and transmission efficiency. Also find the bandwidth if the modulating frequency is 5&nbsp;kHz.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Total transmitted power:</strong></p>
+    <p><code>P<sub>T</sub> = P<sub>c</sub>(1 + m<sup>2</sup>/2) = 10000(1 + 0.49/2) = 10000 &times; 1.245 = <strong>12,450 W</strong></code></p>
+
+    <p><strong>Sideband power:</strong></p>
+    <p><code>P<sub>SB</sub> = P<sub>c</sub> &times; m<sup>2</sup>/2 = 10000 &times; 0.245 = <strong>2,450 W</strong></code></p>
+    <p>Each sideband carries: 2450/2 = 1,225 W</p>
+
+    <p><strong>Transmission efficiency:</strong></p>
+    <p><code>&eta; = P<sub>SB</sub>/P<sub>T</sub> = m<sup>2</sup>/(2 + m<sup>2</sup>) = 0.49/2.49 = <strong>19.68%</strong></code></p>
+
+    <p><strong>Bandwidth:</strong></p>
+    <p><code>BW = 2f<sub>m</sub> = 2 &times; 5 = <strong>10 kHz</strong></code></p>
+
+    <div class="important">
+      <strong>Note:</strong> Even at 100% modulation (m = 1), maximum efficiency is only 33.3%. This is why DSB-SC and SSB are preferred for power-efficient communication.
+    </div>
+  </div>
+
+  <!-- ==================== Q14 ==================== -->
+  <div class="question-box">
+    <h3>Q14. Superposition Theorem Application <span class="marks-tag">10 Marks</span></h3>
+    <p>In a linear circuit, two voltage sources V<sub>1</sub>&nbsp;=&nbsp;20&nbsp;V and V<sub>2</sub>&nbsp;=&nbsp;10&nbsp;V are connected with resistors R<sub>1</sub>&nbsp;=&nbsp;5&nbsp;&Omega;, R<sub>2</sub>&nbsp;=&nbsp;10&nbsp;&Omega;, and R<sub>3</sub>&nbsp;=&nbsp;20&nbsp;&Omega;. V<sub>1</sub> is in series with R<sub>1</sub>, V<sub>2</sub> is in series with R<sub>2</sub>, and R<sub>3</sub> is the load between the two branches. Find the current through R<sub>3</sub> using superposition.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Case 1: V<sub>1</sub> acting alone (V<sub>2</sub> = 0, short circuit):</strong></p>
+    <p>R<sub>2</sub> || R<sub>3</sub> = (10 &times; 20)/(10 + 20) = 6.667 &Omega;</p>
+    <p>Total resistance seen by V<sub>1</sub>: <code>R<sub>T1</sub> = R<sub>1</sub> + R<sub>2</sub> || R<sub>3</sub> = 5 + 6.667 = 11.667 &Omega;</code></p>
+    <p>Current from V<sub>1</sub>: <code>I<sub>T1</sub> = 20/11.667 = 1.714 A</code></p>
+    <p>Current through R<sub>3</sub> (current divider): <code>I<sub>R3</sub>' = 1.714 &times; R<sub>2</sub>/(R<sub>2</sub> + R<sub>3</sub>) = 1.714 &times; 10/30 = 0.571 A</code> (downward)</p>
+
+    <p><strong>Case 2: V<sub>2</sub> acting alone (V<sub>1</sub> = 0, short circuit):</strong></p>
+    <p>R<sub>1</sub> || R<sub>3</sub> = (5 &times; 20)/(5 + 20) = 4.0 &Omega;</p>
+    <p>Total resistance seen by V<sub>2</sub>: <code>R<sub>T2</sub> = R<sub>2</sub> + R<sub>1</sub> || R<sub>3</sub> = 10 + 4.0 = 14.0 &Omega;</code></p>
+    <p>Current from V<sub>2</sub>: <code>I<sub>T2</sub> = 10/14.0 = 0.714 A</code></p>
+    <p>Current through R<sub>3</sub>: <code>I<sub>R3</sub>'' = 0.714 &times; R<sub>1</sub>/(R<sub>1</sub> + R<sub>3</sub>) = 0.714 &times; 5/25 = 0.143 A</code> (upward)</p>
+
+    <p><strong>Total current through R<sub>3</sub>:</strong></p>
+    <p><code>I<sub>R3</sub> = I<sub>R3</sub>' &minus; I<sub>R3</sub>'' = 0.571 &minus; 0.143 = <strong>0.429 A</strong></code> (downward, from V<sub>1</sub> side to V<sub>2</sub> side)</p>
+  </div>
+
+  <!-- ==================== Q15 ==================== -->
+  <div class="question-box">
+    <h3>Q15. Digital Filter Design &mdash; FIR Window Method <span class="marks-tag">10 Marks</span></h3>
+    <p>Design a 5-tap FIR low-pass filter with cutoff frequency &omega;<sub>c</sub>&nbsp;=&nbsp;&pi;/3 using the rectangular window method. Find the filter coefficients and plot the magnitude response qualitatively.</p>
+  </div>
+  <div class="solution">
+    <h3>Solution</h3>
+    <p><strong>Ideal LPF impulse response:</strong></p>
+    <p><code>h<sub>d</sub>[n] = sin(&omega;<sub>c</sub>(n &minus; M)) / (&pi;(n &minus; M))</code></p>
+    <p>For a 5-tap filter (N = 5), M = (N&minus;1)/2 = 2</p>
+
+    <p><strong>Computing coefficients:</strong></p>
+    <p>For n = 0: <code>h<sub>d</sub>[0] = sin(&pi;/3 &times; (&minus;2)) / (&pi; &times; (&minus;2)) = sin(&minus;2&pi;/3)/(&minus;2&pi;) = (&minus;&radic;3/2)/(&minus;2&pi;) = &radic;3/(4&pi;) = 0.1378</code></p>
+    <p>For n = 1: <code>h<sub>d</sub>[1] = sin(&pi;/3 &times; (&minus;1)) / (&pi; &times; (&minus;1)) = sin(&minus;&pi;/3)/(&minus;&pi;) = (&radic;3/2)/&pi; = 0.2757</code></p>
+    <p>For n = 2 (center): <code>h<sub>d</sub>[2] = &omega;<sub>c</sub>/&pi; = 1/3 = 0.3333</code></p>
+    <p>By symmetry: h<sub>d</sub>[3] = h<sub>d</sub>[1] = 0.2757, h<sub>d</sub>[4] = h<sub>d</sub>[0] = 0.1378</p>
+
+    <p><strong>Filter coefficients (rectangular window, w[n] = 1):</strong></p>
+    <table>
+      <tr><th>n</th><th>h[n]</th></tr>
+      <tr><td>0</td><td>0.1378</td></tr>
+      <tr><td>1</td><td>0.2757</td></tr>
+      <tr><td>2</td><td>0.3333</td></tr>
+      <tr><td>3</td><td>0.2757</td></tr>
+      <tr><td>4</td><td>0.1378</td></tr>
+    </table>
+
+    <p>Sum of coefficients: 0.1378 + 0.2757 + 0.3333 + 0.2757 + 0.1378 = 1.1603 (passband gain slightly &gt; 1 due to Gibbs phenomenon).</p>
+
+    <div class="note">
+      <strong>Note:</strong> The rectangular window produces 21% overshoot (Gibbs phenomenon). Using a Hamming or Hanning window reduces this at the cost of wider transition band.
+    </div>
+  </div>
+
+  <hr />
+
+  <h2>Practice Quiz</h2>
+  <p>Test your understanding of the concepts covered in this question bank.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "ESE 2021 ECE Paper II Quiz",
+    "questions": [
+      {
+        "question": "When finding the Thévenin resistance of a circuit containing dependent sources, which method must be used?",
+        "options": [
+          "Deactivate all sources and combine resistances",
+          "Apply a test source at the terminals and compute V_T/I_T",
+          "Use the open-circuit voltage divided by short-circuit current only",
+          "Replace dependent sources with their Norton equivalents first"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Dependent sources cannot be deactivated. The test-source method (applying V_T and measuring I_T, or vice versa) must be used, though V_OC/I_SC also works if both can be found."
+      },
+      {
+        "question": "In a CE amplifier, the Miller capacitance is given by C_M = C_μ(1 + g_m R_L'). If C_μ = 3 pF and the midband gain magnitude is 200, what is C_M?",
+        "options": [
+          "600 pF",
+          "603 pF",
+          "597 pF",
+          "6 pF"
+        ],
+        "correctAnswer": 1,
+        "explanation": "C_M = C_μ × (1 + |A_v|) = 3 × (1 + 200) = 3 × 201 = 603 pF. The '1+' term is often significant for low-gain stages but negligible for high-gain ones."
+      },
+      {
+        "question": "In DSB-SC coherent detection, if the local oscillator has a phase error θ, the output signal amplitude is scaled by:",
+        "options": [
+          "sin(θ)",
+          "cos(θ)",
+          "tan(θ)",
+          "1/cos(θ)"
+        ],
+        "correctAnswer": 1,
+        "explanation": "With phase error θ, the demodulated output is (1/2)m(t)cos(θ). At θ = 0°, full recovery; at θ = 90° (quadrature null), zero output."
+      },
+      {
+        "question": "The time-averaged Poynting vector of a uniform plane wave with E₀ = 50 V/m in free space (η₀ = 377 Ω) is approximately:",
+        "options": [
+          "6.63 W/m²",
+          "3.32 W/m²",
+          "13.26 W/m²",
+          "1.33 W/m²"
+        ],
+        "correctAnswer": 1,
+        "explanation": "<S> = E₀²/(2η₀) = 2500/(2×377) = 2500/754 ≈ 3.32 W/m²."
+      },
+      {
+        "question": "For a discrete-time system to be BIBO stable, all poles must be:",
+        "options": [
+          "In the left half of the s-plane",
+          "Inside the unit circle in the z-plane",
+          "On the unit circle in the z-plane",
+          "Outside the unit circle in the z-plane"
+        ],
+        "correctAnswer": 1,
+        "explanation": "For causal discrete-time systems, BIBO stability requires all poles to have magnitude less than 1, i.e., lie strictly inside the unit circle."
+      },
+      {
+        "question": "The V-number of an optical fiber determines the number of propagating modes. For single-mode operation, V must be less than:",
+        "options": [
+          "1.000",
+          "3.142",
+          "2.405",
+          "2.718"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The cutoff V-number for the first higher-order mode (LP₁₁) in a step-index fiber is 2.405. Below this value, only the fundamental LP₀₁ mode propagates."
+      },
+      {
+        "question": "In a PLL, if the input frequency is within the lock range but outside the capture range, the PLL will:",
+        "options": [
+          "Acquire and maintain lock",
+          "Neither acquire nor maintain lock",
+          "Acquire lock but lose it quickly",
+          "Maintain lock if already locked, but cannot acquire lock from unlocked state"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The capture range (where lock can be acquired) is always ≤ the lock range (where lock can be maintained). A frequency between these ranges can only be tracked if lock was already established."
+      },
+      {
+        "question": "For a gain margin of exactly 0 dB, the system is classified as:",
+        "options": [
+          "Stable with adequate margin",
+          "Unstable",
+          "Marginally stable",
+          "Conditionally stable"
+        ],
+        "correctAnswer": 2,
+        "explanation": "A gain margin of 0 dB means the gain is exactly 1 at the phase crossover frequency. Any increase in gain will make the system unstable, so it is marginally stable."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probability & Statistics: Random Variables for ESE | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Probability &amp; Statistics: Random Variables for ESE</h1>
+  <p class="article-section-tag">Engineering Mathematics | Probability &amp; Statistics</p>
+
+  <p>Probability theory is central to communication systems, signal processing, and noise analysis. This article covers axioms, distributions, and statistical tools frequently tested in ESE.</p>
+
+  <h2>1. Probability Axioms &amp; Rules</h2>
+  <ul>
+    <li>0 &le; P(A) &le; 1 for any event A</li>
+    <li>P(sample space) = 1</li>
+    <li>P(A union B) = P(A) + P(B) - P(A intersection B)</li>
+    <li>P(A') = 1 - P(A) (complement)</li>
+    <li>For mutually exclusive events: P(A union B) = P(A) + P(B)</li>
+  </ul>
+
+  <h3>Conditional Probability</h3>
+  <p><code>P(A|B) = P(A intersection B) / P(B)</code></p>
+
+  <h3>Independence</h3>
+  <p>A and B are independent if: <code>P(A intersection B) = P(A) * P(B)</code></p>
+
+  <h2>2. Bayes' Theorem</h2>
+  <div class="important">
+    <code>P(A<sub>i</sub>|B) = P(B|A<sub>i</sub>) * P(A<sub>i</sub>) / sum[P(B|A<sub>j</sub>) * P(A<sub>j</sub>)]</code><br><br>
+    The denominator is the <strong>total probability</strong>: P(B) = sum of P(B|A<sub>j</sub>)*P(A<sub>j</sub>) over all j.
+  </div>
+
+  <div class="example">
+    <strong>Example:</strong> A factory has machines M1 (40%) and M2 (60%) producing items. Defective rates: M1 = 5%, M2 = 3%. If an item is defective, probability it came from M1?<br>
+    P(M1|D) = P(D|M1)*P(M1) / [P(D|M1)*P(M1) + P(D|M2)*P(M2)]<br>
+    = (0.05 * 0.40) / (0.05*0.40 + 0.03*0.60) = 0.02 / (0.02 + 0.018) = 0.02/0.038 = <strong>0.526 (52.6%)</strong>
+  </div>
+
+  <h2>3. Random Variables</h2>
+  <h3>Discrete Random Variables</h3>
+  <ul>
+    <li><strong>PMF:</strong> P(X = x<sub>i</sub>) = p<sub>i</sub>, with sum of all p<sub>i</sub> = 1</li>
+    <li><strong>CDF:</strong> F(x) = P(X &le; x) = sum of P(X = x<sub>i</sub>) for all x<sub>i</sub> &le; x</li>
+  </ul>
+
+  <h3>Continuous Random Variables</h3>
+  <ul>
+    <li><strong>PDF:</strong> f(x) &ge; 0, integral(-inf to inf) f(x)dx = 1</li>
+    <li><strong>CDF:</strong> F(x) = P(X &le; x) = integral(-inf to x) f(t)dt</li>
+    <li>f(x) = dF(x)/dx</li>
+    <li>P(a &le; X &le; b) = integral(a to b) f(x)dx = F(b) - F(a)</li>
+  </ul>
+
+  <h2>4. Expectation &amp; Variance</h2>
+  <table>
+    <tr><th>Measure</th><th>Discrete</th><th>Continuous</th></tr>
+    <tr><td>Mean (E[X])</td><td>sum of x<sub>i</sub>*p<sub>i</sub></td><td>integral of x*f(x)dx</td></tr>
+    <tr><td>E[g(X)]</td><td>sum of g(x<sub>i</sub>)*p<sub>i</sub></td><td>integral of g(x)*f(x)dx</td></tr>
+    <tr><td>Variance (Var[X])</td><td colspan="2">E[X<sup>2</sup>] - (E[X])<sup>2</sup></td></tr>
+    <tr><td>Std Deviation</td><td colspan="2">sqrt(Var[X])</td></tr>
+  </table>
+
+  <h3>Properties</h3>
+  <ul>
+    <li>E[aX + b] = a*E[X] + b</li>
+    <li>Var[aX + b] = a<sup>2</sup> * Var[X]</li>
+    <li>E[X + Y] = E[X] + E[Y] (always true)</li>
+    <li>Var[X + Y] = Var[X] + Var[Y] + 2*Cov(X,Y)</li>
+    <li>If X, Y independent: Var[X + Y] = Var[X] + Var[Y]</li>
+  </ul>
+
+  <h2>5. Important Distributions</h2>
+
+  <h3>Discrete Distributions</h3>
+  <table>
+    <tr><th>Distribution</th><th>PMF</th><th>Mean</th><th>Variance</th></tr>
+    <tr><td>Bernoulli(p)</td><td>P(X=1) = p, P(X=0) = 1-p</td><td>p</td><td>p(1-p)</td></tr>
+    <tr><td>Binomial(n,p)</td><td>C(n,k)*p<sup>k</sup>*(1-p)<sup>n-k</sup></td><td>np</td><td>np(1-p)</td></tr>
+    <tr><td>Poisson(lambda)</td><td>e<sup>-lambda</sup>*lambda<sup>k</sup>/k!</td><td>lambda</td><td>lambda</td></tr>
+    <tr><td>Geometric(p)</td><td>(1-p)<sup>k-1</sup>*p</td><td>1/p</td><td>(1-p)/p<sup>2</sup></td></tr>
+  </table>
+
+  <h3>Continuous Distributions</h3>
+  <table>
+    <tr><th>Distribution</th><th>PDF</th><th>Mean</th><th>Variance</th></tr>
+    <tr><td>Uniform(a,b)</td><td>1/(b-a) for a &le; x &le; b</td><td>(a+b)/2</td><td>(b-a)<sup>2</sup>/12</td></tr>
+    <tr><td>Exponential(lambda)</td><td>lambda*e<sup>-lambda*x</sup> for x &ge; 0</td><td>1/lambda</td><td>1/lambda<sup>2</sup></td></tr>
+    <tr><td>Gaussian(mu, sigma<sup>2</sup>)</td><td>(1/sigma*sqrt(2*pi))*e<sup>-(x-mu)<sup>2</sup>/(2*sigma<sup>2</sup>)</sup></td><td>mu</td><td>sigma<sup>2</sup></td></tr>
+    <tr><td>Rayleigh(sigma)</td><td>(x/sigma<sup>2</sup>)*e<sup>-x<sup>2</sup>/(2*sigma<sup>2</sup>)</sup> for x &ge; 0</td><td>sigma*sqrt(pi/2)</td><td>(2-pi/2)*sigma<sup>2</sup></td></tr>
+  </table>
+
+  <h3>Gaussian (Normal) Distribution Properties</h3>
+  <div class="note">
+    <ul>
+      <li>Symmetric about mean mu</li>
+      <li>68.27% of data within mu +/- sigma</li>
+      <li>95.45% within mu +/- 2*sigma</li>
+      <li>99.73% within mu +/- 3*sigma</li>
+      <li>Sum of independent Gaussians is Gaussian</li>
+      <li>Q-function: Q(x) = P(Z &gt; x) where Z ~ N(0,1)</li>
+      <li>Q(0) = 0.5, Q(-x) = 1 - Q(x)</li>
+    </ul>
+  </div>
+
+  <h2>6. Joint Distributions</h2>
+  <ul>
+    <li><strong>Joint PDF:</strong> f(x,y) &ge; 0, double_integral f(x,y) dx dy = 1</li>
+    <li><strong>Marginal PDF:</strong> f<sub>X</sub>(x) = integral f(x,y) dy</li>
+    <li><strong>Independence:</strong> f(x,y) = f<sub>X</sub>(x) * f<sub>Y</sub>(y)</li>
+    <li><strong>Covariance:</strong> Cov(X,Y) = E[XY] - E[X]*E[Y]</li>
+    <li><strong>Correlation coefficient:</strong> rho = Cov(X,Y) / (sigma<sub>X</sub> * sigma<sub>Y</sub>), -1 &le; rho &le; 1</li>
+  </ul>
+
+  <h2>7. Central Limit Theorem</h2>
+  <div class="important">
+    If X<sub>1</sub>, X<sub>2</sub>, ..., X<sub>n</sub> are i.i.d. random variables with mean mu and variance sigma<sup>2</sup>, then as n becomes large:<br>
+    <code>(X_bar - mu) / (sigma/sqrt(n))</code> approaches N(0,1)<br><br>
+    where X_bar = (X<sub>1</sub> + X<sub>2</sub> + ... + X<sub>n</sub>) / n
+  </div>
+
+  <div class="note">
+    <strong>Practical Rule:</strong> CLT is a good approximation for n &ge; 30, regardless of the original distribution.
+  </div>
+
+  <h2>8. Moment Generating Function</h2>
+  <p><code>M<sub>X</sub>(t) = E[e<sup>tX</sup>]</code></p>
+  <ul>
+    <li>nth moment: E[X<sup>n</sup>] = d<sup>n</sup>M<sub>X</sub>/dt<sup>n</sup> evaluated at t = 0</li>
+    <li>If X and Y are independent: M<sub>X+Y</sub>(t) = M<sub>X</sub>(t) * M<sub>Y</sub>(t)</li>
+  </ul>
+
+  <h2>9. ECE Applications</h2>
+  <table>
+    <tr><th>Topic</th><th>Distribution Used</th></tr>
+    <tr><td>AWGN noise</td><td>Gaussian</td></tr>
+    <tr><td>Fading channel envelope</td><td>Rayleigh</td></tr>
+    <tr><td>Bit Error Rate</td><td>Q-function (Gaussian tail)</td></tr>
+    <tr><td>Arrival of packets</td><td>Poisson process</td></tr>
+    <tr><td>Component lifetime</td><td>Exponential</td></tr>
+    <tr><td>Digital communication errors</td><td>Binomial</td></tr>
+    <tr><td>Quantization noise</td><td>Uniform</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> In a BPSK system, BER = Q(sqrt(2*E<sub>b</sub>/N<sub>0</sub>)). If E<sub>b</sub>/N<sub>0</sub> = 10 dB:<br>
+    E<sub>b</sub>/N<sub>0</sub> = 10<sup>10/10</sup> = 10 (linear)<br>
+    BER = Q(sqrt(20)) = Q(4.47) = approximately <strong>3.9 * 10<sup>-6</sup></strong>
+  </div>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Probability & Statistics",
+    "questions": [
+      {
+        "question": "For a Poisson distribution, the mean and variance are:",
+        "options": ["Mean > Variance", "Mean < Variance", "Mean = Variance", "Cannot be compared"],
+        "answer": 2,
+        "explanation": "For Poisson(lambda), both mean and variance equal lambda."
+      },
+      {
+        "question": "What percentage of data falls within 2 standard deviations of the mean in a normal distribution?",
+        "options": ["68.27%", "95.45%", "99.73%", "50%"],
+        "answer": 1,
+        "explanation": "In a normal distribution, approximately 95.45% of data falls within mu +/- 2*sigma."
+      },
+      {
+        "question": "If X ~ Exponential(lambda), then E[X] = ?",
+        "options": ["lambda", "1/lambda", "lambda^2", "1/lambda^2"],
+        "answer": 1,
+        "explanation": "For exponential distribution with parameter lambda, the mean is 1/lambda."
+      },
+      {
+        "question": "Var[3X + 5] equals:",
+        "options": ["3*Var[X] + 5", "9*Var[X]", "9*Var[X] + 25", "3*Var[X]"],
+        "answer": 1,
+        "explanation": "Var[aX + b] = a^2 * Var[X]. So Var[3X + 5] = 9*Var[X]. Constants don't affect variance."
+      },
+      {
+        "question": "Bayes' theorem is used to find:",
+        "options": ["Total probability", "Joint probability", "Posterior probability given prior and likelihood", "Marginal probability"],
+        "answer": 2,
+        "explanation": "Bayes' theorem computes posterior probability P(A|B) using prior P(A) and likelihood P(B|A)."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

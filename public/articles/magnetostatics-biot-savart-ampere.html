@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magnetostatics: Biot-Savart & Ampere's Law | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Magnetostatics: Biot-Savart Law &amp; Ampere's Circuital Law</h1>
+  <p class="article-section-tag">Electromagnetic Theory &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Magnetostatics deals with magnetic fields produced by steady (DC) currents. The two fundamental laws are the Biot-Savart law (for arbitrary current distributions) and Ampere's circuital law (for symmetric configurations).</p>
+
+  <h2>1. Biot-Savart Law</h2>
+
+  <p>The magnetic field dH at a point P due to a current element Idl is:</p>
+  <pre><code>dH = (I dl &times; a_R) / (4&pi;R&sup2;)</code></pre>
+
+  <p>where R is the distance from the current element to P, and a_R is the unit vector from the element to P.</p>
+
+  <p>In terms of magnetic flux density B = &mu;H:</p>
+  <pre><code>dB = (&mu;_0 I dl &times; a_R) / (4&pi;R&sup2;)</code></pre>
+
+  <h3>Magnetic Field from Common Configurations</h3>
+
+  <table>
+    <tr>
+      <th>Configuration</th>
+      <th>Magnetic Field H (or B)</th>
+    </tr>
+    <tr>
+      <td>Infinite straight wire (current I)</td>
+      <td>H = I/(2&pi;&rho;) a_&phi;</td>
+    </tr>
+    <tr>
+      <td>Finite wire (angles &alpha;_1, &alpha;_2)</td>
+      <td>H = I(sin&alpha;_2 - sin&alpha;_1)/(4&pi;&rho;)</td>
+    </tr>
+    <tr>
+      <td>Circular loop (radius a, on axis at distance h)</td>
+      <td>H_z = Ia&sup2;/(2(a&sup2;+h&sup2;)^(3/2))</td>
+    </tr>
+    <tr>
+      <td>Circular loop (at center, h=0)</td>
+      <td>H = I/(2a)</td>
+    </tr>
+    <tr>
+      <td>Solenoid (n turns/m, length >> radius)</td>
+      <td>H = nI (inside), H &asymp; 0 (outside)</td>
+    </tr>
+    <tr>
+      <td>Toroid (N turns, mean radius R)</td>
+      <td>H = NI/(2&pi;&rho;) (inside), H = 0 (outside)</td>
+    </tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> Find the magnetic field at the center of a square loop of side 2a carrying current I.<br><br>
+    Each side contributes equally. For one side at distance a from center:<br>
+    H_one_side = I(sin45&deg; + sin45&deg;)/(4&pi;a) = I&radic;2/(4&pi;a)<br>
+    Total: H = 4 &times; I&radic;2/(4&pi;a) = &radic;2 I/(&pi;a)
+  </div>
+
+  <h2>2. Ampere's Circuital Law</h2>
+
+  <pre><code>&oint; H &middot; dl = I_enclosed</code></pre>
+
+  <p>The line integral of H around a closed path equals the total current enclosed by that path. In differential form:</p>
+  <pre><code>&nabla; &times; H = J</code></pre>
+
+  <div class="note">
+    <strong>When to Use Ampere's Law:</strong> Ampere's law is most useful when the magnetic field has sufficient symmetry (cylindrical, planar) to be pulled out of the integral. Common applications: infinite wire, coaxial cable, solenoid, toroid.
+  </div>
+
+  <h3>Ampere's Law Application: Coaxial Cable</h3>
+  <div class="example">
+    <strong>Example:</strong> A coaxial cable has inner conductor radius a (current I), outer conductor between radii b and c (return current -I).<br><br>
+    <strong>Region 1 (&rho; < a):</strong> H = I&rho;/(2&pi;a&sup2;) a_&phi; (linearly increasing)<br>
+    <strong>Region 2 (a < &rho; < b):</strong> H = I/(2&pi;&rho;) a_&phi; (inversely proportional)<br>
+    <strong>Region 3 (b < &rho; < c):</strong> H = I[c&sup2;-&rho;&sup2;]/(2&pi;&rho;(c&sup2;-b&sup2;)) a_&phi;<br>
+    <strong>Region 4 (&rho; > c):</strong> H = 0 (total enclosed current = 0)
+  </div>
+
+  <h2>3. Magnetic Flux and Flux Density</h2>
+
+  <p>The magnetic flux through a surface S:</p>
+  <pre><code>&Phi; = &int;&int; B &middot; dS   (Weber, Wb)</code></pre>
+
+  <p>Gauss's law for magnetism: &oint; B &middot; dS = 0 (no magnetic monopoles)</p>
+
+  <h2>4. Vector Magnetic Potential</h2>
+
+  <p>Since &nabla; &middot; B = 0, we can define a vector magnetic potential A such that:</p>
+  <pre><code>B = &nabla; &times; A</code></pre>
+
+  <p>The vector potential due to a current distribution:</p>
+  <pre><code>A = (&mu;_0/(4&pi;)) &int; (J dv)/R   (for volume current)
+A = (&mu;_0/(4&pi;)) &int; (I dl)/R   (for line current)</code></pre>
+
+  <p>The flux through a surface S can also be computed as:</p>
+  <pre><code>&Phi; = &oint; A &middot; dl   (line integral around the boundary of S)</code></pre>
+
+  <div class="note">
+    <strong>Advantage of A:</strong> The vector potential is useful because it is a line integral (simpler) compared to the surface integral needed for flux. It is also essential in antenna theory and electromagnetic radiation problems.
+  </div>
+
+  <h2>5. Magnetic Force</h2>
+
+  <h3>Force on a Moving Charge</h3>
+  <pre><code>F = qv &times; B   (Lorentz force, magnetic component)</code></pre>
+
+  <p>Complete Lorentz force: F = q(E + v &times; B)</p>
+
+  <h3>Force on a Current-Carrying Conductor</h3>
+  <pre><code>F = I &int; dl &times; B
+For a straight conductor in uniform B: F = IL &times; B = BIL sin&theta;</code></pre>
+
+  <h3>Force Between Two Parallel Conductors</h3>
+  <pre><code>F/L = &mu;_0 I_1 I_2 / (2&pi;d)</code></pre>
+  <p>Parallel currents in the same direction attract; opposite currents repel. This is the basis for the definition of the ampere.</p>
+
+  <div class="example">
+    <strong>Example:</strong> Two parallel wires carry 10 A each in the same direction, separated by 1 cm.<br>
+    F/L = (4&pi;&times;10&supmin;&sup7; &times; 10 &times; 10)/(2&pi; &times; 0.01) = 2 &times; 10&supmin;&sup3; N/m = 2 mN/m (attractive)
+  </div>
+
+  <h2>6. Torque on a Current Loop</h2>
+
+  <pre><code>T = m &times; B</code></pre>
+  <p>where m = NIA a_n is the magnetic dipole moment (N = number of turns, A = area of the loop).</p>
+
+  <h2>7. Inductance</h2>
+
+  <h3>Self-Inductance</h3>
+  <pre><code>L = N&Phi;/I = &Lambda;/I   (Henry, H)</code></pre>
+  <p>where &Lambda; = N&Phi; is the flux linkage.</p>
+
+  <h3>Inductance of Common Configurations</h3>
+  <table>
+    <tr>
+      <th>Configuration</th>
+      <th>Inductance</th>
+    </tr>
+    <tr><td>Solenoid (N turns, length l, area A)</td><td>L = &mu;N&sup2;A/l</td></tr>
+    <tr><td>Toroid (N turns, cross-section A, mean radius R)</td><td>L = &mu;N&sup2;A/(2&pi;R)</td></tr>
+    <tr><td>Coaxial cable (length l, radii a, b)</td><td>L = (&mu;l/(2&pi;)) ln(b/a)</td></tr>
+    <tr><td>Two-wire line (wire radius a, separation d)</td><td>L = (&mu;l/&pi;) cosh&supmin;&sup1;(d/(2a))</td></tr>
+  </table>
+
+  <h3>Mutual Inductance</h3>
+  <pre><code>M_12 = N_2 &Phi;_12 / I_1 = M_21</code></pre>
+  <p>Neumann formula for mutual inductance:</p>
+  <pre><code>M = (&mu;_0/(4&pi;)) &oint;&oint; (dl_1 &middot; dl_2)/R</code></pre>
+
+  <h2>8. Energy Stored in Magnetic Fields</h2>
+
+  <pre><code>W_M = &frac12; &int;&int;&int; B &middot; H dv = &frac12; &int;&int;&int; &mu;H&sup2; dv
+
+For an inductor: W_M = &frac12;LI&sup2;</code></pre>
+
+  <h2>9. Magnetic Circuits</h2>
+
+  <p>Magnetic circuits are analogous to electric circuits:</p>
+  <table>
+    <tr>
+      <th>Electric Circuit</th>
+      <th>Magnetic Circuit</th>
+    </tr>
+    <tr><td>EMF (V)</td><td>MMF = NI (ampere-turns)</td></tr>
+    <tr><td>Current I</td><td>Flux &Phi;</td></tr>
+    <tr><td>Resistance R</td><td>Reluctance R = l/(&mu;A)</td></tr>
+    <tr><td>V = IR</td><td>MMF = &Phi; &times; R</td></tr>
+    <tr><td>Conductivity &sigma;</td><td>Permeability &mu;</td></tr>
+  </table>
+
+  <p>Ohm's law for magnetic circuits:</p>
+  <pre><code>&Phi; = MMF / R = NI / (l/(&mu;A)) = &mu;NIA/l</code></pre>
+
+  <div class="example">
+    <strong>Example:</strong> A toroidal core with &mu;_r = 1000, mean circumference 40 cm, cross-section 4 cm&sup2;, has 200 turns carrying 2 A. Find the flux.<br><br>
+    R = l/(&mu;A) = 0.4/(4&pi;&times;10&supmin;&sup7; &times; 1000 &times; 4&times;10&supmin;&sup4;) = 7.96 &times; 10&sup5; AT/Wb<br>
+    &Phi; = NI/R = (200 &times; 2)/(7.96 &times; 10&sup5;) = 5.03 &times; 10&supmin;&sup4; Wb = 0.503 mWb
+  </div>
+
+  <h2>10. Magnetic Boundary Conditions</h2>
+
+  <table>
+    <tr>
+      <th>Component</th>
+      <th>Condition</th>
+    </tr>
+    <tr><td>Normal component of B</td><td>B_n1 = B_n2 (continuous)</td></tr>
+    <tr><td>Tangential component of H</td><td>H_t1 - H_t2 = J_s (surface current)</td></tr>
+    <tr><td>No surface current</td><td>H_t1 = H_t2</td></tr>
+  </table>
+
+  <h3>Refraction of Magnetic Field Lines</h3>
+  <pre><code>tan&theta;_1/tan&theta;_2 = &mu;_1/&mu;_2</code></pre>
+
+  <h2>11. Magnetic Materials</h2>
+
+  <table>
+    <tr>
+      <th>Type</th>
+      <th>&mu;_r</th>
+      <th>Susceptibility &chi;_m</th>
+      <th>Examples</th>
+    </tr>
+    <tr><td>Diamagnetic</td><td>Slightly < 1</td><td>Small, negative</td><td>Copper, gold, silver</td></tr>
+    <tr><td>Paramagnetic</td><td>Slightly > 1</td><td>Small, positive</td><td>Aluminum, platinum</td></tr>
+    <tr><td>Ferromagnetic</td><td>>> 1 (100-100000)</td><td>Large, positive</td><td>Iron, nickel, cobalt</td></tr>
+  </table>
+
+  <p>For ferromagnetic materials, the B-H curve is nonlinear and exhibits hysteresis. Key parameters include saturation flux density, remanence (B_r), and coercivity (H_c).</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Magnetostatics",
+    "questions": [
+      {
+        "question": "The magnetic field at the center of a circular loop of radius a carrying current I is:",
+        "options": ["I/(2*pi*a)", "I/(2a)", "mu_0*I/(2a)", "mu_0*I/(2*pi*a)"],
+        "answer": 1,
+        "explanation": "Using the Biot-Savart law for a circular loop at the center: H = I/(2a). Note: B = mu_0*I/(2a)."
+      },
+      {
+        "question": "Two parallel wires carrying currents in the same direction will:",
+        "options": ["Repel each other", "Attract each other", "Have no force between them", "Rotate"],
+        "answer": 1,
+        "explanation": "Parallel currents in the same direction attract. This can be shown using the force formula F/L = mu_0*I1*I2/(2*pi*d)."
+      },
+      {
+        "question": "The self-inductance of a solenoid is proportional to:",
+        "options": ["N", "N^2", "1/N", "sqrt(N)"],
+        "answer": 1,
+        "explanation": "L = mu*N^2*A/l, so inductance is proportional to the square of the number of turns."
+      },
+      {
+        "question": "The reluctance of a magnetic circuit is analogous to:",
+        "options": ["Capacitance in electric circuits", "Inductance in electric circuits", "Resistance in electric circuits", "EMF in electric circuits"],
+        "answer": 2,
+        "explanation": "Reluctance is the opposition to magnetic flux, analogous to resistance opposing current flow."
+      },
+      {
+        "question": "The vector magnetic potential A is related to B by:",
+        "options": ["B = nabla . A", "B = nabla x A", "B = -nabla A", "A = nabla x B"],
+        "answer": 1,
+        "explanation": "B = curl of A (nabla x A). This is consistent with nabla . B = 0 since divergence of a curl is always zero."
+      },
+      {
+        "question": "At the boundary between two magnetic media (no surface current), which component is continuous?",
+        "options": ["B_tangential", "H_normal", "B_normal and H_tangential", "B_tangential and H_normal"],
+        "answer": 2,
+        "explanation": "B_normal is continuous (nabla . B = 0) and H_tangential is continuous when there is no surface current."
+      },
+      {
+        "question": "A ferromagnetic material has relative permeability mu_r that is:",
+        "options": ["Slightly less than 1", "Exactly 1", "Slightly greater than 1", "Much greater than 1 (100-100000)"],
+        "answer": 3,
+        "explanation": "Ferromagnetic materials like iron have mu_r >> 1, typically ranging from hundreds to hundreds of thousands."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

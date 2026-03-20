@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boolean Algebra &amp; Logic Minimization | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Boolean Algebra &amp; Logic Minimization</h1>
+  <p class="article-section-tag">Digital Electronics &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Boolean algebra is the mathematical framework underlying all digital circuit design. Mastering its laws, theorems, and minimization techniques is essential for designing efficient combinational logic circuits. This article covers the complete theory from axioms through advanced minimization methods.</p>
+
+  <h2>1. Fundamental Postulates of Boolean Algebra</h2>
+  <p>Boolean algebra operates on a set <code>B = {0, 1}</code> with two binary operations (AND denoted by <code>&middot;</code> and OR denoted by <code>+</code>) and one unary operation (complement denoted by <code>'</code> or overbar).</p>
+
+  <h3>Huntington's Postulates</h3>
+  <table>
+    <tr><th>Postulate</th><th>OR Form</th><th>AND Form</th></tr>
+    <tr><td>Identity</td><td>A + 0 = A</td><td>A &middot; 1 = A</td></tr>
+    <tr><td>Complement</td><td>A + A' = 1</td><td>A &middot; A' = 0</td></tr>
+    <tr><td>Commutative</td><td>A + B = B + A</td><td>A &middot; B = B &middot; A</td></tr>
+    <tr><td>Distributive</td><td>A + (B &middot; C) = (A+B) &middot; (A+C)</td><td>A &middot; (B + C) = A&middot;B + A&middot;C</td></tr>
+  </table>
+
+  <h2>2. Laws and Theorems of Boolean Algebra</h2>
+
+  <h3>Basic Laws</h3>
+  <table>
+    <tr><th>Law</th><th>OR Form</th><th>AND Form</th></tr>
+    <tr><td>Idempotent</td><td>A + A = A</td><td>A &middot; A = A</td></tr>
+    <tr><td>Null (Dominance)</td><td>A + 1 = 1</td><td>A &middot; 0 = 0</td></tr>
+    <tr><td>Involution</td><td colspan="2">(A')' = A</td></tr>
+    <tr><td>Associative</td><td>A + (B + C) = (A + B) + C</td><td>A(BC) = (AB)C</td></tr>
+    <tr><td>Absorption</td><td>A + AB = A</td><td>A(A + B) = A</td></tr>
+    <tr><td>Consensus</td><td>AB + A'C + BC = AB + A'C</td><td>(A+B)(A'+C)(B+C) = (A+B)(A'+C)</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Proof of Absorption Law:</strong> A + AB = A(1 + B) = A &middot; 1 = A. This uses distributive, null, and identity laws.
+  </div>
+
+  <h3>De Morgan's Theorems</h3>
+  <p>De Morgan's theorems are critical for converting between AND/OR logic and for complementing Boolean expressions.</p>
+  <p><strong>Theorem 1:</strong> <code>(A + B)' = A' &middot; B'</code></p>
+  <p><strong>Theorem 2:</strong> <code>(A &middot; B)' = A' + B'</code></p>
+  <p><strong>Generalized form:</strong> <code>(X1 + X2 + ... + Xn)' = X1' &middot; X2' &middot; ... &middot; Xn'</code></p>
+  <p><strong>Generalized form:</strong> <code>(X1 &middot; X2 &middot; ... &middot; Xn)' = X1' + X2' + ... + Xn'</code></p>
+
+  <div class="example">
+    <strong>Example &mdash; Apply De Morgan's to find complement of F = AB + C'D:</strong><br>
+    F' = (AB + C'D)' = (AB)' &middot; (C'D)' = (A' + B') &middot; (C + D')
+  </div>
+
+  <h3>Proof of De Morgan's Theorem 1 via Truth Table</h3>
+  <table>
+    <tr><th>A</th><th>B</th><th>A+B</th><th>(A+B)'</th><th>A'</th><th>B'</th><th>A'&middot;B'</th></tr>
+    <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  </table>
+  <p>Columns 4 and 7 are identical, proving (A+B)' = A'&middot;B'.</p>
+
+  <h2>3. Canonical Forms: SOP and POS</h2>
+
+  <h3>Sum of Products (SOP)</h3>
+  <p>A canonical SOP expression uses <strong>minterms</strong>. For n variables, each minterm is a product term where every variable appears exactly once (complemented or uncomplemented). Each minterm evaluates to 1 for exactly one combination of input values.</p>
+  <p>Notation: m<sub>i</sub> where i is the decimal equivalent of the binary input combination.</p>
+
+  <div class="example">
+    <strong>Example:</strong> For F(A,B,C) = &Sigma;m(1,3,5,7), the canonical SOP is:<br>
+    F = A'B'C + A'BC + AB'C + ABC = m<sub>1</sub> + m<sub>3</sub> + m<sub>5</sub> + m<sub>7</sub>
+  </div>
+
+  <h3>Product of Sums (POS)</h3>
+  <p>A canonical POS expression uses <strong>maxterms</strong>. Each maxterm is a sum term where every variable appears exactly once. Each maxterm evaluates to 0 for exactly one input combination.</p>
+  <p>Notation: M<sub>i</sub> where i is the decimal equivalent of the binary combination that makes the maxterm 0.</p>
+
+  <div class="example">
+    <strong>Example:</strong> For F(A,B,C) = &Pi;M(0,2,4,6), the canonical POS is:<br>
+    F = (A+B+C)(A+B'+C)(A'+B+C)(A'+B'+C) = M<sub>0</sub> &middot; M<sub>2</sub> &middot; M<sub>4</sub> &middot; M<sub>6</sub>
+  </div>
+
+  <div class="important">
+    <strong>Key Relationship:</strong> If F = &Sigma;m(1,3,5,7), then F' = &Sigma;m(0,2,4,6), and F = &Pi;M(0,2,4,6). The minterm list of F and the maxterm list of F are complementary sets.
+  </div>
+
+  <h2>4. Karnaugh Map (K-Map) Minimization</h2>
+  <p>The K-map is a graphical method for simplifying Boolean functions. Cells are arranged so that adjacent cells differ in exactly one variable (Gray code ordering), enabling visual identification of prime implicants.</p>
+
+  <h3>2-Variable K-Map</h3>
+  <table>
+    <tr><th>A \ B</th><th>0</th><th>1</th></tr>
+    <tr><td><strong>0</strong></td><td>m<sub>0</sub></td><td>m<sub>1</sub></td></tr>
+    <tr><td><strong>1</strong></td><td>m<sub>2</sub></td><td>m<sub>3</sub></td></tr>
+  </table>
+
+  <h3>3-Variable K-Map</h3>
+  <table>
+    <tr><th>A \ BC</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+    <tr><td><strong>0</strong></td><td>m<sub>0</sub></td><td>m<sub>1</sub></td><td>m<sub>3</sub></td><td>m<sub>2</sub></td></tr>
+    <tr><td><strong>1</strong></td><td>m<sub>4</sub></td><td>m<sub>5</sub></td><td>m<sub>7</sub></td><td>m<sub>6</sub></td></tr>
+  </table>
+
+  <h3>4-Variable K-Map</h3>
+  <table>
+    <tr><th>AB \ CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+    <tr><td><strong>00</strong></td><td>m<sub>0</sub></td><td>m<sub>1</sub></td><td>m<sub>3</sub></td><td>m<sub>2</sub></td></tr>
+    <tr><td><strong>01</strong></td><td>m<sub>4</sub></td><td>m<sub>5</sub></td><td>m<sub>7</sub></td><td>m<sub>6</sub></td></tr>
+    <tr><td><strong>11</strong></td><td>m<sub>12</sub></td><td>m<sub>13</sub></td><td>m<sub>15</sub></td><td>m<sub>14</sub></td></tr>
+    <tr><td><strong>10</strong></td><td>m<sub>8</sub></td><td>m<sub>9</sub></td><td>m<sub>11</sub></td><td>m<sub>10</sub></td></tr>
+  </table>
+
+  <h3>K-Map Grouping Rules</h3>
+  <ul>
+    <li>Groups must contain 1, 2, 4, 8, or 16 cells (powers of 2).</li>
+    <li>Groups must be rectangular (including wrap-around adjacency).</li>
+    <li>Each group should be as large as possible (to eliminate the most variables).</li>
+    <li>Every 1 (for SOP) must be covered by at least one group.</li>
+    <li>A group of 2<sup>k</sup> cells eliminates k variables from the product term.</li>
+  </ul>
+
+  <div class="example">
+    <strong>Worked Example &mdash; 4-variable K-map:</strong><br>
+    F(A,B,C,D) = &Sigma;m(0,1,2,5,8,9,10)<br><br>
+    <table>
+      <tr><th>AB \ CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+      <tr><td><strong>00</strong></td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+      <tr><td><strong>01</strong></td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+      <tr><td><strong>11</strong></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td><strong>10</strong></td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+    </table>
+    Groups identified:<br>
+    &bull; Quad: m<sub>0</sub>, m<sub>2</sub>, m<sub>8</sub>, m<sub>10</sub> &rarr; <code>B'D'</code><br>
+    &bull; Quad: m<sub>0</sub>, m<sub>1</sub>, m<sub>8</sub>, m<sub>9</sub> &rarr; <code>B'C'</code><br>
+    &bull; Pair: m<sub>1</sub>, m<sub>5</sub> &rarr; <code>C'D</code><br>
+    <strong>Minimized: F = B'D' + B'C' + C'D</strong><br>
+    Further simplification: F = B'D' + C'D + B'C' (check if C'D covers remaining &mdash; m5 needs it). This is already minimal with 3 terms.
+  </div>
+
+  <h2>5. Don't Care Conditions</h2>
+  <p>Don't care conditions (denoted by 'd' or 'X') arise when certain input combinations:</p>
+  <ul>
+    <li>Can never occur (e.g., invalid BCD codes 1010-1111)</li>
+    <li>Produce outputs that are irrelevant to the application</li>
+  </ul>
+  <p>In K-maps, don't cares can be treated as either 0 or 1 to form larger groups, yielding simpler expressions.</p>
+
+  <div class="example">
+    <strong>Example &mdash; BCD input with don't cares:</strong><br>
+    F(A,B,C,D) = &Sigma;m(1,3,7,11,15) + d(10,12,13,14)<br>
+    The don't care minterms (10,12,13,14) represent invalid BCD inputs. By including d-terms in groups, we can often achieve significantly simpler expressions.
+  </div>
+
+  <h2>6. Quine-McCluskey Method</h2>
+  <p>The Quine-McCluskey (QM) algorithm is a tabular method for minimization, suitable for functions with many variables where K-maps become impractical (5+ variables). It is algorithmic and can be computerized.</p>
+
+  <h3>Step-by-Step Procedure</h3>
+  <ol>
+    <li><strong>List minterms in binary</strong> and group by number of 1s.</li>
+    <li><strong>Compare adjacent groups:</strong> combine minterms that differ in exactly one bit. Replace the differing bit with a dash (-).</li>
+    <li><strong>Repeat</strong> until no more combinations are possible. Unchecked terms are <strong>prime implicants</strong>.</li>
+    <li><strong>Construct a prime implicant chart:</strong> rows = prime implicants, columns = original minterms.</li>
+    <li><strong>Identify essential prime implicants:</strong> a minterm covered by only one prime implicant makes that PI essential.</li>
+    <li><strong>Select minimum cover</strong> from remaining PIs using Petrick's method if needed.</li>
+  </ol>
+
+  <div class="example">
+    <strong>Worked Example:</strong> F(A,B,C,D) = &Sigma;m(0,1,2,5,6,7,8,9,10,14)<br><br>
+    <strong>Step 1 &mdash; Group by number of 1s:</strong>
+    <table>
+      <tr><th>Group</th><th>Minterm</th><th>ABCD</th></tr>
+      <tr><td>0 (zero 1s)</td><td>0</td><td>0000</td></tr>
+      <tr><td>1 (one 1)</td><td>1</td><td>0001</td></tr>
+      <tr><td></td><td>2</td><td>0010</td></tr>
+      <tr><td></td><td>8</td><td>1000</td></tr>
+      <tr><td>2 (two 1s)</td><td>5</td><td>0101</td></tr>
+      <tr><td></td><td>6</td><td>0110</td></tr>
+      <tr><td></td><td>9</td><td>1001</td></tr>
+      <tr><td></td><td>10</td><td>1010</td></tr>
+      <tr><td>3 (three 1s)</td><td>7</td><td>0111</td></tr>
+      <tr><td></td><td>14</td><td>1110</td></tr>
+    </table>
+    <strong>Step 2 &mdash; First pass combinations:</strong>
+    <table>
+      <tr><th>Combined</th><th>Pattern</th><th>Minterms</th></tr>
+      <tr><td>(0,1)</td><td>000-</td><td>{0,1}</td></tr>
+      <tr><td>(0,2)</td><td>00-0</td><td>{0,2}</td></tr>
+      <tr><td>(0,8)</td><td>-000</td><td>{0,8}</td></tr>
+      <tr><td>(1,5)</td><td>0-01</td><td>{1,5}</td></tr>
+      <tr><td>(1,9)</td><td>-001</td><td>{1,9}</td></tr>
+      <tr><td>(2,6)</td><td>0-10</td><td>{2,6}</td></tr>
+      <tr><td>(2,10)</td><td>-010</td><td>{2,10}</td></tr>
+      <tr><td>(8,9)</td><td>100-</td><td>{8,9}</td></tr>
+      <tr><td>(8,10)</td><td>10-0</td><td>{8,10}</td></tr>
+      <tr><td>(5,7)</td><td>01-1</td><td>{5,7}</td></tr>
+      <tr><td>(6,7)</td><td>011-</td><td>{6,7}</td></tr>
+      <tr><td>(6,14)</td><td>-110</td><td>{6,14}</td></tr>
+      <tr><td>(10,14)</td><td>1-10</td><td>{10,14}</td></tr>
+    </table>
+    <strong>Step 3 &mdash; Second pass:</strong> Continue combining terms with one dash difference, e.g., (0,1,8,9) &rarr; -00-, (0,2,8,10) &rarr; -0-0, (2,6,10,14) &rarr; --10, etc.<br><br>
+    <strong>Step 4 &mdash; Prime Implicant Chart:</strong> Identify essential PIs that uniquely cover certain minterms and select minimum cover.
+  </div>
+
+  <h2>7. Petrick's Method</h2>
+  <p>When the prime implicant chart has no more essential PIs but uncovered minterms remain, Petrick's method finds all minimal covers:</p>
+  <ol>
+    <li>For each uncovered minterm, write a sum (OR) of PIs that cover it.</li>
+    <li>AND all these sums together.</li>
+    <li>Expand into SOP form.</li>
+    <li>Select the term with fewest PIs (and fewest literals as tiebreaker).</li>
+  </ol>
+
+  <h2>8. NAND-NAND and NOR-NOR Implementations</h2>
+  <p>Minimized SOP expressions map directly to two-level AND-OR circuits, which are equivalent to NAND-NAND implementations. Minimized POS expressions map to OR-AND, equivalent to NOR-NOR implementations.</p>
+
+  <div class="note">
+    <strong>NAND-NAND conversion:</strong> F = AB + CD can be written as F = ((AB)' &middot; (CD)')' which is implemented using only NAND gates: first level NANDs compute (AB)' and (CD)', second level NAND combines them.
+  </div>
+
+  <h2>9. Summary of Minimization Techniques</h2>
+  <table>
+    <tr><th>Method</th><th>Variables</th><th>Pros</th><th>Cons</th></tr>
+    <tr><td>Algebraic</td><td>Any</td><td>Flexible, good for simple cases</td><td>No guarantee of minimum</td></tr>
+    <tr><td>K-Map</td><td>2-5</td><td>Visual, fast, easy</td><td>Impractical beyond 5 variables</td></tr>
+    <tr><td>Quine-McCluskey</td><td>Any</td><td>Systematic, computerizable</td><td>Exponential growth with variables</td></tr>
+    <tr><td>Espresso</td><td>Any</td><td>Heuristic, fast for large functions</td><td>Not guaranteed optimal</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Boolean Algebra & Logic Minimization",
+    "questions": [
+      {
+        "question": "What is the simplified form of F = A + AB using the absorption law?",
+        "options": ["AB", "A", "B", "A + B"],
+        "answer": 1,
+        "explanation": "By the absorption law, A + AB = A."
+      },
+      {
+        "question": "Apply De Morgan's theorem: (A + B + C)' = ?",
+        "options": ["A' + B' + C'", "A'B'C'", "A'B' + C'", "(ABC)'"],
+        "answer": 1,
+        "explanation": "By De Morgan's generalized theorem, the complement of a sum is the product of complements: (A+B+C)' = A'B'C'."
+      },
+      {
+        "question": "How many cells does a 4-variable K-map have?",
+        "options": ["4", "8", "16", "32"],
+        "answer": 2,
+        "explanation": "A 4-variable K-map has 2^4 = 16 cells."
+      },
+      {
+        "question": "In a K-map, a group of 4 cells eliminates how many variables?",
+        "options": ["1", "2", "3", "4"],
+        "answer": 1,
+        "explanation": "A group of 2^k cells eliminates k variables. For 4 = 2^2, k = 2 variables are eliminated."
+      },
+      {
+        "question": "If F(A,B,C) = Sigma m(1,3,5,7), what is the minimized expression?",
+        "options": ["A + B", "C", "A'C + AC", "B + C"],
+        "answer": 1,
+        "explanation": "Minterms 1,3,5,7 all have C=1. The K-map shows a single group covering all four: F = C."
+      },
+      {
+        "question": "In the Quine-McCluskey method, what is a prime implicant?",
+        "options": [
+          "A minterm that appears in the function",
+          "An implicant that cannot be combined with any other to form a larger implicant",
+          "The smallest possible product term",
+          "A term that covers all minterms"
+        ],
+        "answer": 1,
+        "explanation": "A prime implicant is an implicant that cannot be further combined (reduced) with another implicant."
+      },
+      {
+        "question": "What is the dual of the expression A + B'C?",
+        "options": ["A(B' + C)", "A'(B + C')", "A' + BC'", "A(B + C)"],
+        "answer": 0,
+        "explanation": "To find the dual, swap AND/OR and swap 0/1 (but do not complement variables): A + B'C becomes A(B' + C)."
+      },
+      {
+        "question": "Don't care conditions in K-maps should be treated as:",
+        "options": [
+          "Always 0",
+          "Always 1",
+          "Either 0 or 1, whichever gives a simpler expression",
+          "Ignored completely"
+        ],
+        "answer": 2,
+        "explanation": "Don't cares can be assigned 0 or 1 as needed to maximize group sizes and simplify the expression."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

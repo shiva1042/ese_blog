@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peripheral Interfacing: 8255, 8257, 8253, 8259 | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Peripheral Interfacing: 8255, 8257, 8253 &amp; 8259</h1>
+  <p class="article-section-tag">Microprocessors &amp; Microcontrollers &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>Peripheral interface chips extend the microprocessor's capabilities by providing programmable I/O, timing, interrupt management, and DMA functionality. These chips are frequently tested in ESE and understanding their control words and modes is essential.</p>
+
+  <h2>1. 8255 Programmable Peripheral Interface (PPI)</h2>
+
+  <h3>Overview</h3>
+  <ul>
+    <li>24 programmable I/O pins organized into three 8-bit ports: Port A, Port B, Port C</li>
+    <li>Port C can be split into upper nibble (PC7-PC4) and lower nibble (PC3-PC0)</li>
+    <li>Three operating modes: Mode 0, Mode 1, Mode 2</li>
+    <li>Two types of control words: Mode Definition and Bit Set/Reset (BSR)</li>
+  </ul>
+
+  <h3>Port Addresses</h3>
+  <table>
+    <tr><th>A1</th><th>A0</th><th>Selection</th></tr>
+    <tr><td>0</td><td>0</td><td>Port A</td></tr>
+    <tr><td>0</td><td>1</td><td>Port B</td></tr>
+    <tr><td>1</td><td>0</td><td>Port C</td></tr>
+    <tr><td>1</td><td>1</td><td>Control Register</td></tr>
+  </table>
+
+  <h3>Mode Definition Control Word</h3>
+  <pre><code>Bit 7: Mode set flag = 1 (always 1 for mode definition)
+Bits 6-5: Mode for Group A (Port A + PC upper)
+  00 = Mode 0, 01 = Mode 1, 1x = Mode 2
+Bit 4: Port A direction (0 = Output, 1 = Input)
+Bit 3: Port C upper direction (0 = Output, 1 = Input)
+Bit 2: Mode for Group B (Port B + PC lower)
+  0 = Mode 0, 1 = Mode 1
+Bit 1: Port B direction (0 = Output, 1 = Input)
+Bit 0: Port C lower direction (0 = Output, 1 = Input)</code></pre>
+
+  <h3>BSR (Bit Set/Reset) Control Word</h3>
+  <pre><code>Bit 7: Mode set flag = 0 (distinguishes from mode definition)
+Bits 6-4: Don't care (X X X)
+Bits 3-1: Bit select (000 = PC0, 001 = PC1, ..., 111 = PC7)
+Bit 0: Set/Reset (1 = Set, 0 = Reset)</code></pre>
+
+  <h3>Mode 0 &mdash; Simple I/O</h3>
+  <ul>
+    <li>Basic input/output mode, no handshaking</li>
+    <li>All three ports can be independently configured as input or output</li>
+    <li>Port C can be split into two 4-bit ports</li>
+    <li>Outputs are latched; inputs are not latched</li>
+  </ul>
+
+  <h3>Mode 1 &mdash; Strobed I/O (Handshaking)</h3>
+  <p>Ports A and B operate with handshaking signals using Port C lines.</p>
+  <table>
+    <tr><th>Signal</th><th>Input Mode</th><th>Output Mode</th></tr>
+    <tr><td>STB' (Strobe)</td><td>Low pulse latches data into port</td><td>N/A</td></tr>
+    <tr><td>IBF (Input Buffer Full)</td><td>High when data is latched</td><td>N/A</td></tr>
+    <tr><td>OBF' (Output Buffer Full)</td><td>N/A</td><td>Low when CPU writes new data</td></tr>
+    <tr><td>ACK' (Acknowledge)</td><td>N/A</td><td>Low pulse from peripheral after reading</td></tr>
+    <tr><td>INTR (Interrupt)</td><td>High when data ready for CPU</td><td>High when peripheral has accepted data</td></tr>
+  </table>
+
+  <h3>Mode 2 &mdash; Bidirectional (Port A Only)</h3>
+  <ul>
+    <li>Port A becomes bidirectional with handshaking</li>
+    <li>Uses 5 Port C lines for control (PC3-PC7)</li>
+    <li>Port B can operate in Mode 0 or Mode 1 simultaneously</li>
+    <li>Supports both input and output with full handshaking</li>
+  </ul>
+
+  <div class="example">
+    <strong>Example:</strong> Configure 8255 with Port A as output in Mode 0, Port B as input in Mode 1, Port C upper as output.<br>
+    Control word: 1 | 00 | 0 | 0 | 1 | 1 | x = 10000110 = 86H<br>
+    (Bit 7=1, Group A Mode 0, PA=out, PCU=out, Group B Mode 1, PB=input, PCL depends on Mode 1)
+  </div>
+
+  <h2>2. 8253/8254 Programmable Interval Timer</h2>
+
+  <h3>Overview</h3>
+  <ul>
+    <li>Three independent 16-bit counters (Counter 0, 1, 2)</li>
+    <li>Each counter can be programmed in 6 different modes</li>
+    <li>Maximum input clock frequency: 2 MHz (8253), 8 MHz (8254)</li>
+    <li>Count can be binary (16-bit) or BCD (4 decades, 0-9999)</li>
+  </ul>
+
+  <h3>Control Word Format</h3>
+  <pre><code>Bits 7-6: Counter select (00=Counter 0, 01=Counter 1, 10=Counter 2, 11=Read-back)
+Bits 5-4: Read/Write mode
+  00 = Counter Latch, 01 = LSB only, 10 = MSB only, 11 = LSB then MSB
+Bits 3-1: Mode select
+  000 = Mode 0 (Interrupt on terminal count)
+  001 = Mode 1 (Programmable one-shot)
+  010 = Mode 2 (Rate generator)
+  011 = Mode 3 (Square wave generator)
+  100 = Mode 4 (Software triggered strobe)
+  101 = Mode 5 (Hardware triggered strobe)
+Bit 0: Count type (0 = Binary, 1 = BCD)</code></pre>
+
+  <h3>Counter Modes</h3>
+  <table>
+    <tr><th>Mode</th><th>Name</th><th>Description</th></tr>
+    <tr><td>0</td><td>Interrupt on Terminal Count</td><td>Output goes high when count reaches zero</td></tr>
+    <tr><td>1</td><td>Programmable One-Shot</td><td>Output goes low for N clock cycles after trigger</td></tr>
+    <tr><td>2</td><td>Rate Generator</td><td>Periodic negative pulse (1 clock wide) every N clocks</td></tr>
+    <tr><td>3</td><td>Square Wave Generator</td><td>Square wave output with period = N clocks</td></tr>
+    <tr><td>4</td><td>Software Triggered Strobe</td><td>Single negative pulse after N clocks</td></tr>
+    <tr><td>5</td><td>Hardware Triggered Strobe</td><td>Single negative pulse N clocks after trigger</td></tr>
+  </table>
+
+  <div class="example">
+    <strong>Example:</strong> Generate a 1 kHz square wave using Counter 0 with a 1 MHz input clock.<br>
+    Count = f_in/f_out = 1,000,000/1,000 = 1000 = 03E8H<br>
+    Control Word: 00 | 11 | 011 | 0 = 00110110 = 36H<br>
+    (Counter 0, LSB then MSB, Mode 3, Binary)<br>
+    Write 36H to control register, then E8H (LSB), then 03H (MSB) to Counter 0.
+  </div>
+
+  <h2>3. 8259 Programmable Interrupt Controller (PIC)</h2>
+
+  <h3>Overview</h3>
+  <ul>
+    <li>Manages up to 8 hardware interrupt inputs (IR0-IR7)</li>
+    <li>Cascadable: up to 8 PICs for 64 interrupts</li>
+    <li>Programmable priority modes: fixed, rotating, specific</li>
+    <li>Provides vectored interrupt on the data bus</li>
+  </ul>
+
+  <h3>Initialization Command Words (ICWs)</h3>
+  <table>
+    <tr><th>Command</th><th>When Needed</th><th>Key Fields</th></tr>
+    <tr><td>ICW1</td><td>Always (to port A0=0)</td><td>Edge/level trigger, single/cascade, ICW4 needed?</td></tr>
+    <tr><td>ICW2</td><td>Always (to port A0=1)</td><td>Upper 5 bits of interrupt vector (T7-T3)</td></tr>
+    <tr><td>ICW3</td><td>Only in cascade mode</td><td>Master: which IR lines have slaves; Slave: slave ID</td></tr>
+    <tr><td>ICW4</td><td>Only if bit 0 of ICW1 = 1</td><td>8086/8085 mode, auto EOI, buffered mode</td></tr>
+  </table>
+
+  <h3>Operation Command Words (OCWs)</h3>
+  <table>
+    <tr><th>Command</th><th>Purpose</th></tr>
+    <tr><td>OCW1</td><td>Interrupt Mask Register (IMR): mask/unmask individual interrupts</td></tr>
+    <tr><td>OCW2</td><td>End of Interrupt (EOI): specific/non-specific, rotate priority</td></tr>
+    <tr><td>OCW3</td><td>Read IRR/ISR, set special mask mode, poll command</td></tr>
+  </table>
+
+  <h3>Interrupt Handling Sequence</h3>
+  <ol>
+    <li>Device asserts IRx line</li>
+    <li>8259 sets corresponding bit in IRR (Interrupt Request Register)</li>
+    <li>Priority resolver compares with ISR (In-Service Register) and IMR</li>
+    <li>If higher priority, 8259 asserts INT to processor</li>
+    <li>Processor acknowledges with INTA pulse</li>
+    <li>8259 puts interrupt vector on data bus</li>
+    <li>ISR bit is set; IRR bit is cleared</li>
+    <li>After ISR executes, EOI command clears ISR bit</li>
+  </ol>
+
+  <h2>4. 8257 DMA Controller</h2>
+
+  <h3>Overview</h3>
+  <ul>
+    <li>4 independent DMA channels (CH0-CH3)</li>
+    <li>Each channel can transfer up to 16384 (16K) bytes</li>
+    <li>Supports memory-to-I/O, I/O-to-memory, and verify transfers</li>
+    <li>Priority: fixed (CH0 highest) or rotating</li>
+  </ul>
+
+  <h3>DMA Transfer Types</h3>
+  <table>
+    <tr><th>Type</th><th>Description</th></tr>
+    <tr><td>Read (memory to I/O)</td><td>Data read from memory, written to I/O device</td></tr>
+    <tr><td>Write (I/O to memory)</td><td>Data read from I/O device, written to memory</td></tr>
+    <tr><td>Verify</td><td>Pseudo transfer for verification (no actual data transfer)</td></tr>
+  </table>
+
+  <h3>DMA Transfer Sequence</h3>
+  <ol>
+    <li>I/O device sends DRQ (DMA Request) to 8257</li>
+    <li>8257 sends HRQ (Hold Request) to CPU</li>
+    <li>CPU completes current bus cycle, sends HLDA (Hold Acknowledge)</li>
+    <li>8257 takes control of the bus</li>
+    <li>8257 generates address and control signals for data transfer</li>
+    <li>After transfer, TC (Terminal Count) signal indicates completion</li>
+    <li>8257 releases the bus</li>
+  </ol>
+
+  <h3>Channel Registers (per channel)</h3>
+  <table>
+    <tr><th>Register</th><th>Size</th><th>Contents</th></tr>
+    <tr><td>DMA Address Register</td><td>16-bit</td><td>Starting address of transfer</td></tr>
+    <tr><td>Terminal Count Register</td><td>16-bit</td><td>Bits 13-0: count (0-16383), Bits 15-14: transfer type</td></tr>
+  </table>
+
+  <h3>Mode Register</h3>
+  <pre><code>Bit 7: Auto-load (1 = enable, reloads CH2 from CH3)
+Bit 6: TC stop (1 = stop DMA after TC)
+Bit 5: Extended write (timing control)
+Bit 4: Rotating priority (1 = rotating, 0 = fixed)
+Bits 3-0: Enable channels (bit 3=CH3, ..., bit 0=CH0)</code></pre>
+
+  <div class="important">
+    <strong>DMA vs. Programmed I/O vs. Interrupt-driven I/O:</strong>
+    <ul>
+      <li><strong>Programmed I/O:</strong> CPU polls device status, wastes CPU time</li>
+      <li><strong>Interrupt-driven I/O:</strong> CPU interrupted when device ready, still CPU transfers data byte-by-byte</li>
+      <li><strong>DMA:</strong> Data transferred directly between memory and I/O without CPU intervention; fastest method for bulk transfers</li>
+    </ul>
+  </div>
+
+  <h2>5. Interfacing Summary</h2>
+
+  <table>
+    <tr><th>Chip</th><th>Function</th><th>Key Feature</th></tr>
+    <tr><td>8255 PPI</td><td>Parallel I/O</td><td>24 programmable I/O lines, 3 modes</td></tr>
+    <tr><td>8253/8254</td><td>Timer/Counter</td><td>3 independent 16-bit counters, 6 modes</td></tr>
+    <tr><td>8259 PIC</td><td>Interrupt Controller</td><td>8 priority-managed interrupts, cascadable</td></tr>
+    <tr><td>8257 DMA</td><td>DMA Controller</td><td>4 channels, 16K bytes each, bus mastering</td></tr>
+    <tr><td>8251 USART</td><td>Serial I/O</td><td>Synchronous/Asynchronous communication</td></tr>
+    <tr><td>8279</td><td>Keyboard/Display</td><td>Scanned keyboard, multiplexed display</td></tr>
+  </table>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Peripheral Interfacing",
+    "questions": [
+      {
+        "question": "The 8255 PPI has how many programmable I/O pins?",
+        "options": ["8", "16", "24", "32"],
+        "answer": 2,
+        "explanation": "The 8255 has three 8-bit ports (A, B, C) providing 24 programmable I/O pins."
+      },
+      {
+        "question": "In 8255 Mode 2, which port operates bidirectionally?",
+        "options": ["Port A only", "Port B only", "Both Port A and B", "Port C only"],
+        "answer": 0,
+        "explanation": "Mode 2 (bidirectional) is available only for Port A. Port B can simultaneously operate in Mode 0 or Mode 1."
+      },
+      {
+        "question": "The 8253 timer Mode 3 generates:",
+        "options": ["A single pulse", "An interrupt on terminal count", "A square wave", "A rate generator output"],
+        "answer": 2,
+        "explanation": "Mode 3 is the square wave generator mode. The output frequency is f_clock / count."
+      },
+      {
+        "question": "How many interrupt inputs does a single 8259 PIC handle?",
+        "options": ["4", "8", "16", "32"],
+        "answer": 1,
+        "explanation": "A single 8259 handles 8 interrupt inputs (IR0-IR7). Multiple 8259s can be cascaded for up to 64 interrupts."
+      },
+      {
+        "question": "During DMA transfer, the CPU:",
+        "options": ["Controls the bus", "Executes instructions normally", "Is in HOLD state (bus released)", "Generates addresses"],
+        "answer": 2,
+        "explanation": "During DMA, the CPU releases the bus (HOLD state) and the DMA controller takes control for direct memory-I/O transfers."
+      },
+      {
+        "question": "The BSR (Bit Set/Reset) control word of 8255 has bit 7 equal to:",
+        "options": ["1", "0", "Don't care", "Same as mode definition"],
+        "answer": 1,
+        "explanation": "Bit 7 = 0 distinguishes BSR mode from mode definition (where bit 7 = 1)."
+      },
+      {
+        "question": "In 8259 PIC, the ICW2 contains:",
+        "options": ["Interrupt mask", "Edge/level trigger selection", "Upper 5 bits of interrupt vector", "End of interrupt command"],
+        "answer": 2,
+        "explanation": "ICW2 contains the upper 5 bits (T7-T3) of the interrupt vector address. The lower 3 bits identify the specific interrupt line."
+      },
+      {
+        "question": "The 8257 DMA controller can transfer a maximum of how many bytes per channel?",
+        "options": ["256", "1024", "16384", "65536"],
+        "answer": 2,
+        "explanation": "Each channel has a 14-bit count register (bits 13-0), allowing 0 to 16383 transfers, effectively up to 16384 bytes."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>

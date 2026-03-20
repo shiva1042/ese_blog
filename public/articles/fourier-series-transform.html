@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fourier Series &amp; Fourier Transform | ESE ECE</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0 auto; max-width: 900px; padding: 2rem; line-height: 1.7; color: #23272f; background: #f8fafc; }
+    article { background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    h1 { color: #0d47a1; border-bottom: 3px solid #bbdefb; padding-bottom: 0.5rem; }
+    h2 { color: #1565c0; margin-top: 2rem; }
+    h3 { color: #1976d2; }
+    .article-section-tag { font-size: 1.1rem; color: #1e88e5; font-weight: 600; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #bbdefb; padding: 0.6rem 1rem; text-align: left; }
+    th { background: #e3f2fd; color: #0d47a1; }
+    tr:nth-child(even) { background: #f5f9ff; }
+    code { background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 0.97em; }
+    pre { background: #263238; color: #eeffff; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    pre code { background: none; color: inherit; }
+    .mermaid { margin: 1.5rem 0; text-align: center; }
+    .note { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .example { background: #f1f8e9; border-left: 4px solid #689f38; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+    .important { background: #fff3e0; border-left: 4px solid #ef6c00; padding: 0.8rem 1rem; border-radius: 4px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<article>
+  <h1>Fourier Series &amp; Fourier Transform</h1>
+  <p class="article-section-tag">Signals &amp; Systems &mdash; ESE Electronics &amp; Telecom</p>
+
+  <p>The Fourier analysis framework is one of the most powerful tools in electrical engineering. It decomposes signals into sinusoidal components, revealing their frequency content. Fourier series handles periodic signals, while the Fourier transform extends the analysis to aperiodic signals.</p>
+
+  <h2>1. Fourier Series: Trigonometric Form</h2>
+  <p>A periodic signal x(t) with fundamental period T<sub>0</sub> and fundamental frequency &omega;<sub>0</sub> = 2&pi;/T<sub>0</sub> can be represented as:</p>
+  <p><code>x(t) = a<sub>0</sub>/2 + &Sigma;<sub>n=1</sub><sup>&infin;</sup> [a<sub>n</sub> cos(n&omega;<sub>0</sub>t) + b<sub>n</sub> sin(n&omega;<sub>0</sub>t)]</code></p>
+
+  <h3>Fourier Coefficients</h3>
+  <p><code>a<sub>0</sub> = (2/T<sub>0</sub>) &int;<sub>T0</sub> x(t) dt</code> (twice the DC component)</p>
+  <p><code>a<sub>n</sub> = (2/T<sub>0</sub>) &int;<sub>T0</sub> x(t) cos(n&omega;<sub>0</sub>t) dt</code></p>
+  <p><code>b<sub>n</sub> = (2/T<sub>0</sub>) &int;<sub>T0</sub> x(t) sin(n&omega;<sub>0</sub>t) dt</code></p>
+
+  <div class="note">
+    <strong>Symmetry Shortcuts:</strong><br>
+    &bull; Even function [x(t) = x(-t)]: b<sub>n</sub> = 0, only cosine terms<br>
+    &bull; Odd function [x(t) = -x(-t)]: a<sub>0</sub> = 0, a<sub>n</sub> = 0, only sine terms<br>
+    &bull; Half-wave symmetry [x(t) = -x(t + T/2)]: only odd harmonics (a<sub>n</sub> = b<sub>n</sub> = 0 for even n)
+  </div>
+
+  <h2>2. Fourier Series: Exponential (Complex) Form</h2>
+  <p><code>x(t) = &Sigma;<sub>n=-&infin;</sub><sup>&infin;</sup> c<sub>n</sub> e<sup>jn&omega;<sub>0</sub>t</sup></code></p>
+  <p>where the complex coefficients are:</p>
+  <p><code>c<sub>n</sub> = (1/T<sub>0</sub>) &int;<sub>T0</sub> x(t) e<sup>-jn&omega;<sub>0</sub>t</sup> dt</code></p>
+
+  <h3>Relationship Between Forms</h3>
+  <p><code>c<sub>0</sub> = a<sub>0</sub>/2</code></p>
+  <p><code>c<sub>n</sub> = (a<sub>n</sub> - jb<sub>n</sub>)/2</code> for n &gt; 0</p>
+  <p><code>c<sub>-n</sub> = c<sub>n</sub>*</code> (conjugate symmetry for real signals)</p>
+  <p><code>|c<sub>n</sub>| = &radic;(a<sub>n</sub><sup>2</sup> + b<sub>n</sub><sup>2</sup>)/2</code></p>
+
+  <h2>3. Dirichlet Conditions</h2>
+  <p>A periodic signal x(t) has a convergent Fourier series if:</p>
+  <ol>
+    <li>x(t) is absolutely integrable over one period: <code>&int;<sub>T0</sub> |x(t)| dt &lt; &infin;</code></li>
+    <li>x(t) has a finite number of maxima and minima in one period.</li>
+    <li>x(t) has a finite number of discontinuities in one period, and each discontinuity is finite.</li>
+  </ol>
+  <p>At a point of discontinuity, the Fourier series converges to the average of the left and right limits.</p>
+
+  <div class="example">
+    <strong>Worked Example &mdash; Square Wave Fourier Series:</strong><br>
+    x(t) = +A for 0 &lt; t &lt; T/2, x(t) = -A for T/2 &lt; t &lt; T<br><br>
+    This is an odd function with half-wave symmetry, so a<sub>0</sub> = 0 and a<sub>n</sub> = 0.<br>
+    b<sub>n</sub> = (4A/n&pi;) for odd n, b<sub>n</sub> = 0 for even n<br><br>
+    <code>x(t) = (4A/&pi;) [sin(&omega;<sub>0</sub>t) + (1/3)sin(3&omega;<sub>0</sub>t) + (1/5)sin(5&omega;<sub>0</sub>t) + ...]</code><br><br>
+    The square wave contains only odd harmonics, with amplitudes decreasing as 1/n.
+  </div>
+
+  <div class="example">
+    <strong>Worked Example &mdash; Sawtooth Wave:</strong><br>
+    x(t) = (A/T)t for -T/2 &lt; t &lt; T/2, odd function.<br>
+    b<sub>n</sub> = (-1)<sup>n+1</sup> &middot; (2A)/(n&pi;)<br>
+    <code>x(t) = (2A/&pi;) [sin(&omega;<sub>0</sub>t) - (1/2)sin(2&omega;<sub>0</sub>t) + (1/3)sin(3&omega;<sub>0</sub>t) - ...]</code>
+  </div>
+
+  <h2>4. Gibbs Phenomenon</h2>
+  <p>At discontinuities, the partial sum of the Fourier series exhibits an overshoot/undershoot of approximately <strong>9%</strong> of the discontinuity magnitude. This overshoot does not diminish as more terms are added; it merely narrows in width.</p>
+
+  <h2>5. Fourier Transform</h2>
+  <p>The Fourier transform extends Fourier analysis to aperiodic signals by letting the period approach infinity:</p>
+  <p><strong>Analysis (Forward):</strong> <code>X(&omega;) = &int;<sub>-&infin;</sub><sup>&infin;</sup> x(t) e<sup>-j&omega;t</sup> dt</code></p>
+  <p><strong>Synthesis (Inverse):</strong> <code>x(t) = (1/2&pi;) &int;<sub>-&infin;</sub><sup>&infin;</sup> X(&omega;) e<sup>j&omega;t</sup> d&omega;</code></p>
+
+  <h3>Common Fourier Transform Pairs</h3>
+  <table>
+    <tr><th>Signal x(t)</th><th>Transform X(&omega;)</th></tr>
+    <tr><td>&delta;(t)</td><td>1</td></tr>
+    <tr><td>1</td><td>2&pi;&delta;(&omega;)</td></tr>
+    <tr><td>e<sup>-at</sup>u(t), a &gt; 0</td><td>1/(a + j&omega;)</td></tr>
+    <tr><td>e<sup>-a|t|</sup>, a &gt; 0</td><td>2a/(a<sup>2</sup> + &omega;<sup>2</sup>)</td></tr>
+    <tr><td>rect(t/T)</td><td>T sinc(&omega;T/2&pi;)</td></tr>
+    <tr><td>sinc(Wt/&pi;)</td><td>(&pi;/W) rect(&omega;/2W)</td></tr>
+    <tr><td>u(t)</td><td>&pi;&delta;(&omega;) + 1/(j&omega;)</td></tr>
+    <tr><td>cos(&omega;<sub>0</sub>t)</td><td>&pi;[&delta;(&omega;-&omega;<sub>0</sub>) + &delta;(&omega;+&omega;<sub>0</sub>)]</td></tr>
+    <tr><td>sin(&omega;<sub>0</sub>t)</td><td>&pi;/j [&delta;(&omega;-&omega;<sub>0</sub>) - &delta;(&omega;+&omega;<sub>0</sub>)]</td></tr>
+    <tr><td>e<sup>j&omega;<sub>0</sub>t</sup></td><td>2&pi;&delta;(&omega; - &omega;<sub>0</sub>)</td></tr>
+    <tr><td>e<sup>-at<sup>2</sup></sup></td><td>&radic;(&pi;/a) e<sup>-&omega;<sup>2</sup>/(4a)</sup></td></tr>
+  </table>
+
+  <h2>6. Properties of the Fourier Transform</h2>
+  <table>
+    <tr><th>Property</th><th>Time Domain</th><th>Frequency Domain</th></tr>
+    <tr><td>Linearity</td><td>ax(t) + by(t)</td><td>aX(&omega;) + bY(&omega;)</td></tr>
+    <tr><td>Time Shift</td><td>x(t - t<sub>0</sub>)</td><td>X(&omega;)e<sup>-j&omega;t<sub>0</sub></sup></td></tr>
+    <tr><td>Frequency Shift</td><td>x(t)e<sup>j&omega;<sub>0</sub>t</sup></td><td>X(&omega; - &omega;<sub>0</sub>)</td></tr>
+    <tr><td>Time Scaling</td><td>x(at)</td><td>(1/|a|)X(&omega;/a)</td></tr>
+    <tr><td>Time Reversal</td><td>x(-t)</td><td>X(-&omega;)</td></tr>
+    <tr><td>Convolution</td><td>x(t) * h(t)</td><td>X(&omega;)H(&omega;)</td></tr>
+    <tr><td>Multiplication</td><td>x(t)y(t)</td><td>(1/2&pi;) X(&omega;) * Y(&omega;)</td></tr>
+    <tr><td>Differentiation</td><td>dx/dt</td><td>j&omega;X(&omega;)</td></tr>
+    <tr><td>Integration</td><td>&int; x(&tau;) d&tau;</td><td>X(&omega;)/(j&omega;) + &pi;X(0)&delta;(&omega;)</td></tr>
+    <tr><td>Duality</td><td>X(t)</td><td>2&pi;x(-&omega;)</td></tr>
+    <tr><td>Conjugation</td><td>x*(t)</td><td>X*(-&omega;)</td></tr>
+  </table>
+
+  <div class="important">
+    <strong>Convolution Theorem:</strong> Convolution in the time domain becomes multiplication in the frequency domain. This is the key property that makes frequency-domain analysis so powerful for LTI systems: Y(&omega;) = X(&omega;)H(&omega;).
+  </div>
+
+  <h2>7. Parseval's Theorem</h2>
+
+  <h3>For Fourier Series (Periodic Signals)</h3>
+  <p><code>(1/T<sub>0</sub>) &int;<sub>T0</sub> |x(t)|<sup>2</sup> dt = &Sigma;<sub>n=-&infin;</sub><sup>&infin;</sup> |c<sub>n</sub>|<sup>2</sup></code></p>
+  <p>The average power equals the sum of the powers in all harmonic components.</p>
+
+  <h3>For Fourier Transform (Aperiodic Signals)</h3>
+  <p><code>&int;<sub>-&infin;</sub><sup>&infin;</sup> |x(t)|<sup>2</sup> dt = (1/2&pi;) &int;<sub>-&infin;</sub><sup>&infin;</sup> |X(&omega;)|<sup>2</sup> d&omega;</code></p>
+  <p>Total energy is preserved in both time and frequency domains. |X(&omega;)|<sup>2</sup> is the <strong>energy spectral density (ESD)</strong>.</p>
+
+  <div class="example">
+    <strong>Example &mdash; Parseval's for Square Wave:</strong><br>
+    For the square wave with amplitude A:<br>
+    Average power = (1/T) &int; A<sup>2</sup> dt = A<sup>2</sup><br>
+    Power in harmonics: &Sigma; |c<sub>n</sub>|<sup>2</sup> = (2A/&pi;)<sup>2</sup>[1 + 1/9 + 1/25 + ...] = (4A<sup>2</sup>/&pi;<sup>2</sup>)(&pi;<sup>2</sup>/8) = A<sup>2</sup>/2 per side.<br>
+    Total = A<sup>2</sup> (verified).
+  </div>
+
+  <h2>8. Fourier Transform of Periodic Signals</h2>
+  <p>A periodic signal with Fourier series coefficients c<sub>n</sub> has a Fourier transform consisting of impulses at harmonics:</p>
+  <p><code>X(&omega;) = 2&pi; &Sigma;<sub>n=-&infin;</sub><sup>&infin;</sup> c<sub>n</sub> &delta;(&omega; - n&omega;<sub>0</sub>)</code></p>
+  <p>This unifies the Fourier series and Fourier transform frameworks.</p>
+
+  <h2>9. Bandwidth and Time-Bandwidth Product</h2>
+  <p>The <strong>uncertainty principle</strong> states that a signal cannot be simultaneously localized in both time and frequency:</p>
+  <p><code>&Delta;t &middot; &Delta;&omega; &ge; 1/2</code></p>
+  <p>A signal with short duration must have wide bandwidth, and vice versa. The Gaussian pulse achieves the minimum time-bandwidth product.</p>
+
+  <script class="quiz-data" type="application/json">
+  {
+    "title": "Quiz: Fourier Series & Transform",
+    "questions": [
+      {
+        "question": "The Fourier series of an even periodic function contains only:",
+        "options": ["Sine terms", "Cosine terms", "Both sine and cosine terms", "Constant term only"],
+        "answer": 1,
+        "explanation": "Even functions have b_n = 0 (sine coefficients vanish), leaving only the cosine terms and DC component."
+      },
+      {
+        "question": "A square wave's Fourier series contains:",
+        "options": ["All harmonics", "Only even harmonics", "Only odd harmonics", "Only the fundamental"],
+        "answer": 2,
+        "explanation": "A square wave has half-wave symmetry, so only odd harmonics are present (1st, 3rd, 5th, etc.)."
+      },
+      {
+        "question": "The Fourier transform of a rectangular pulse is:",
+        "options": ["Another rectangular pulse", "A sinc function", "A Gaussian", "An impulse"],
+        "answer": 1,
+        "explanation": "The Fourier transform of rect(t/T) is T*sinc(wT/2pi), which is the sinc function."
+      },
+      {
+        "question": "Convolution in time domain corresponds to what in frequency domain?",
+        "options": ["Convolution", "Multiplication", "Addition", "Differentiation"],
+        "answer": 1,
+        "explanation": "The convolution theorem states that convolution in time maps to multiplication in frequency: F{x*h} = X(w)H(w)."
+      },
+      {
+        "question": "The Gibbs phenomenon overshoot at discontinuities is approximately:",
+        "options": ["5%", "7%", "9%", "15%"],
+        "answer": 2,
+        "explanation": "The Gibbs phenomenon produces an overshoot of approximately 9% of the discontinuity magnitude, regardless of the number of terms."
+      },
+      {
+        "question": "Parseval's theorem states that:",
+        "options": [
+          "Energy in time domain equals energy in frequency domain",
+          "Power in time equals power in frequency for periodic signals",
+          "Both of the above",
+          "Neither"
+        ],
+        "answer": 2,
+        "explanation": "Parseval's theorem (Rayleigh's energy theorem) applies to both periodic signals (power) and aperiodic signals (energy), equating time and frequency domain computations."
+      },
+      {
+        "question": "The Fourier transform of delta(t) is:",
+        "options": ["0", "1", "delta(w)", "1/(jw)"],
+        "answer": 1,
+        "explanation": "F{delta(t)} = integral of delta(t)e^(-jwt) dt = e^0 = 1. The impulse has a flat (constant) spectrum."
+      },
+      {
+        "question": "Time shifting x(t) by t0 affects the Fourier transform by:",
+        "options": [
+          "Adding t0 to the magnitude",
+          "Multiplying by e^(-jwt0) (phase shift only)",
+          "Shifting X(w) by w0",
+          "Scaling the magnitude by t0"
+        ],
+        "answer": 1,
+        "explanation": "Time delay adds a linear phase: F{x(t-t0)} = X(w)e^(-jwt0). The magnitude spectrum is unchanged."
+      }
+    ]
+  }
+  </script>
+</article>
+</body>
+</html>
